@@ -149,6 +149,9 @@ var gal=$("#galerie");if(gal){
   voir(i)})}
 
 /* ---------- apparition au défilement ---------- */
-var aps=$$(".ap");
-if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});aps.forEach(function(a){io.observe(a)})}else aps.forEach(function(a){a.classList.add("vu")});
+function reveler(){var aps=$$(".ap:not(.vu)");
+if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});aps.forEach(function(a){io.observe(a)})}else aps.forEach(function(a){a.classList.add("vu")})}
+/* après les autres scripts (cartes métier, outils) : rien ne reste caché */
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",reveler);else setTimeout(reveler,0);
+setTimeout(function(){$$(".ap:not(.vu)").forEach(function(a){if(a.getBoundingClientRect().top<innerHeight)a.classList.add("vu")})},1500);
 })();
