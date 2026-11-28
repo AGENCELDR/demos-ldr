@@ -4,7 +4,7 @@
 var S=window.SANI,$=S.$,$$=S.$$,esc=S.esc;
 /* les travaux du métier : chaque carte prépare la demande */
 $$("[data-travaux]").forEach(function(z){var s=S.SERV.filter(function(x){return x.id===z.dataset.travaux})[0];
- z.innerHTML=s.jobs.map(function(j){return '<a class="tv ap" href="'+S.lienDemande(j[3],j[4])+'"><span class="md">'+S.ico(j[2])+"</span><h3>"+esc(j[0])+"</h3><p>"+esc(j[1])+'</p><span class="go">C\'est mon cas</span></a>'}).join("")});
+ z.innerHTML=s.jobs.map(function(j){return '<a class="tv ap" href="'+S.lienDemande(j[3],j[4])+'"><span class="md">'+S.ico(j[2])+"</span><h3>"+esc(j[0])+"</h3><p>"+esc(j[1])+"</p>"+(j[5]?'<ul class="pts">'+j[5].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>":"")+'<span class="go">C\'est mon cas</span></a>'}).join("")});
 
 var o=$("[data-outil]");if(!o)return;
 var choix={};
