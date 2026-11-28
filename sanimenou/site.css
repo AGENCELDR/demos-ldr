@@ -569,3 +569,10 @@ a.cd:hover{transform:translateY(-2px)}
 .liens-pied{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:12px 14px 0;font-size:14px}
 .liens-pied a{color:#dfe8e7;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .liens-pied a:hover{color:var(--laiton-c)}
+
+.tv .pts{list-style:none;padding:0;margin:10px 0 2px;display:grid;gap:6px;grid-column:2}
+.tv .pts li{position:relative;padding-left:16px;font-size:14.5px;line-height:1.35;color:#2b3b41}
+.tv .pts li:before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;background:var(--laiton);transform:rotate(45deg)}
+.tv .go{grid-column:2}
+@media (min-width:1100px){.tv .pts,.tv .go{grid-column:1}}
+@media (min-width:1100px){.tv{align-content:start}}
