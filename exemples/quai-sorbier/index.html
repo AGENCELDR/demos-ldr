@@ -73,7 +73,7 @@ h2{margin-top:10px;font:400 34px/1.05 var(--d);text-wrap:balance}
 /* engagements / étapes */
 .eng{margin-top:24px}.eng li{display:grid;grid-template-columns:40px 1fr;gap:2px 14px;padding:16px 0;border-top:1px solid rgba(251,244,238,.16)}
 .eng li i{grid-row:span 2;font:italic 400 26px/1 var(--d);color:var(--rose)}.eng h3{font:700 18px/1.25 var(--s)}.eng p{font-size:15.5px;color:var(--clair2)}.sec.creme .eng li{border-top-color:rgba(42,14,19,.14)}.sec.creme .eng li i{color:var(--vin)}.sec.creme .eng p{color:var(--gris)}
-.etapes{margin-top:24px;display:grid;gap:10px;counter-reset:e}
+.etapes{margin-top:24px;display:grid;gap:10px;counter-reset:e;list-style:none;padding-left:0}
 .etapes li{position:relative;padding:18px 18px 18px 66px;border-radius:16px;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(251,244,238,.18)}
 .etapes li::before{counter-increment:e;content:counter(e);position:absolute;left:18px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--creme);color:var(--vin);font:800 17px var(--s)}
 .etapes h3{font:700 17px/1.3 var(--s)}.etapes p{margin-top:2px;font-size:15px;color:var(--clair2)}
@@ -94,7 +94,7 @@ h2{margin-top:10px;font:400 34px/1.05 var(--d);text-wrap:balance}
 .pied .logo{font-size:28px}.pied nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:18px}.pied nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--clair2)}
 .mentions{margin-top:22px;padding:16px 18px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(251,244,238,.16);font-size:14.5px;color:var(--clair2)}.mentions b{display:block;color:var(--clair);margin-bottom:4px}
 .bas{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:14px;color:rgba(251,244,238,.6)}.bas a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
-.ldr-sign-txt small{font-size:12px!important;white-space:nowrap}.ldr-sign-txt b{white-space:nowrap}
+.ldr-sign-txt small{font-size:12px!important;white-space:nowrap}.ldr-sign-txt b{white-space:nowrap}@media(max-width:420px){.ldr-sign-in{gap:8px;padding-right:12px}.ldr-sign-lien{font-size:12px!important;margin-left:0!important;padding-left:8px!important}.ldr-sign-txt small{font-size:10.5px!important}}
 /* barre du bas (téléphone) */
 .barre{visibility:hidden;position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(42,14,19,.95);border-top:1px solid rgba(244,214,207,.3);transform:translateY(110%);transition:transform .3s,visibility 0s linear .3s}
 .barre.vue{transform:none;visibility:visible;transition:transform .3s}.barre .btn{flex:1;height:50px}
@@ -206,7 +206,7 @@ h2{margin-top:10px;font:400 34px/1.05 var(--d);text-wrap:balance}
 .pr-etapes li{display:flex;align-items:center;gap:5px;flex:1;min-width:0;padding:6px 7px;white-space:nowrap;border-radius:10px;box-shadow:inset 0 0 0 1px var(--pr-trait)}
 .pr-etapes i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-style:normal;font-weight:800;font-size:11.5px;box-shadow:inset 0 0 0 1.4px currentColor}
 .pr-etapes .pr-ici{color:var(--pr-texte);box-shadow:inset 0 0 0 1.5px var(--pr-accent)}.pr-etapes .pr-ici i{background:var(--pr-accent);color:var(--pr-sur-accent);box-shadow:none}
-.pr-zone-plan{position:relative}
+.pr-zone-plan{position:relative}@media(max-width:600px){.pr-zone-plan{overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}.pr-zone-plan::-webkit-scrollbar{display:none}.pr-zone-plan .pr-svg{width:520px;max-width:none;max-height:none}.pr-libres::before{content:"Glissez le plan sur le côté : la terrasse et la Marne sont à droite.";display:block;margin:-2px 0 12px;font:500 13.5px var(--pr-police);color:var(--pr-texte-doux)}}
 .pr-libre .pr-forme{fill:var(--pr-libre-fond-fort,rgba(244,214,207,.26))}
 .pr-plus-o{fill:var(--pr-accent);stroke:var(--pr-fond);stroke-width:1.5}.pr-plus{stroke:var(--pr-sur-accent);stroke-width:1.7;stroke-linecap:round}
 .pr-pris .pr-plus-o,.pr-pris .pr-plus,.pr-choisi .pr-plus-o,.pr-choisi .pr-plus,.pr-groupe .pr-plus-o,.pr-groupe .pr-plus{display:none}
@@ -266,7 +266,7 @@ h2{margin-top:10px;font:400 34px/1.05 var(--d);text-wrap:balance}
 :root{--vt-accent:var(--vin);--vt-doux:var(--gris);--vt-champ:#EFE1DA}
 .pr-gr .vt-t{font-size:20px}
 </style></head><body>
-<div class="strip"><b>Exemple</b> · données fictives</div>
+
 <div class="top" id="top">
 <nav class="nav" aria-label="Rubriques"><a class="logo" href="#accueil">Le Quai Sorbier<i>Châlons · au bord de l'eau</i></a>
 <div class="links"><a href="#midi">Le menu du midi</a><a href="#carte">La carte</a><a href="#groupes">Grandes tablées</a><a href="#trouver">Nous trouver</a></div>
