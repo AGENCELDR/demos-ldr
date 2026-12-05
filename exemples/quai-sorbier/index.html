@@ -128,17 +128,17 @@
 <section class="sec salle" id="salle">
  <div class="w salle-g">
   <div class="monte">
-   <span class="lieu">La salle, ce soir</span>
+   <span class="lieu">La salle, <span data-quand>ce soir</span></span>
    <h2>Touchez une table, <em>elle est à vous.</em></h2>
    <p class="lead">Le plan montre les tables libres en ce moment. Face à la baie, en terrasse ou au coin de la cheminée : vous choisissez avant de venir.</p>
    <ul class="points">
     <li><i>1</i><span><b>Choisissez votre place</b> sur le plan, ou laissez-nous choisir.</span></li>
-    <li><i>2</i><span><b>Pressé le midi ?</b> Servi en 45 minutes, plat choisi à l’avance.</span></li>
+    <li><i>2</i><span><b>Pressé le midi ?</b> Dites-le en réservant : vous êtes servi en 45 minutes.</span></li>
     <li><i>3</i><span><b>Confirmation par SMS</b>, rappel la veille.</span></li>
    </ul>
   </div>
   <div class="carte-plan monte" id="reserver" aria-labelledby="plan-t">
-   <div class="carte-plan-h"><b id="plan-t">Ce soir au Quai</b><small>17 tables · terrasse</small></div>
+   <div class="carte-plan-h"><b id="plan-t"><span data-quand="cap">Ce soir</span> au Quai</b><small>17 tables · terrasse</small></div>
    <div id="plan"></div>
   </div>
  </div>
@@ -148,9 +148,9 @@
 <section class="sec papier" id="midi" style="padding-top:44px">
  <div class="w deux">
   <div class="monte"><span class="lieu">Le menu du midi</span><h2>Le marché décide, <em>la cuisine suit.</em></h2><p class="lead">Écrit chaque matin, du mardi au samedi. Entrée, plat, dessert : simple, de saison, fait ici.</p>
-   <div class="ardoise"><div class="ardoise-h">Aujourd’hui <b id="jour">mardi</b></div>
-   <ul><li><span>Entrée</span><b>Velouté du moment</b><small>Légumes du marché, crème légère</small></li><li><span>Plat</span><b>Le plat du jour</b><small>Selon l’arrivage du matin</small></li><li><span>Dessert</span><b>Tarte de saison</b><small>Fruits du moment</small></li></ul>
-   <p class="presse">Pressé ? Choisissez votre plat en réservant : il arrive dès que vous êtes assis.</p></div>
+   <div class="ardoise"><div class="ardoise-h"><span id="ardoise-quand">Aujourd’hui</span> <b id="jour">mardi</b></div>
+   <ul><li><span>Entrée</span><b>Velouté de potimarron</b><small>Noisettes torréfiées, crème légère</small></li><li><span>Plat</span><b>Suprême de volaille</b><small>Jus au thym, purée maison</small></li><li><span>Dessert</span><b>Tarte fine aux pommes</b><small>Caramel au beurre salé</small></li></ul>
+   <p class="presse">Pressé ? Réservez en « Pressé » : vous êtes servi en 45 minutes, café compris.</p></div>
    <div class="acts"><a class="lien" href="menu-du-midi.html">Le menu du midi en entier</a></div>
   </div>
   <figure class="photo haute monte"><img src="photos/midi-legumes.webp" loading="lazy" alt="Légumes grillés du marché servis en salle"></figure>
@@ -159,9 +159,9 @@
 
 <section class="sec" id="carte">
  <div class="w deux inv">
-  <div class="monte"><span class="lieu">La carte du soir</span><h2>Une carte courte, <em>tout fait maison.</em></h2><p class="lead">Elle change avec les saisons. Trois plats qu’on vous recommande ce mois-ci :</p>
+  <div class="monte"><span class="lieu">La carte</span><h2>Une carte courte, <em>tout fait maison.</em></h2><p class="lead">Elle change avec les saisons. Trois plats à goûter en ce moment :</p>
    <ul class="plats"><li><span><b>Poisson du jour</b><small>Beurre blanc, purée maison</small></span><span class="tag">Arrivage</span></li><li><span><b>Risotto de saison</b><small>Parmesan, herbes fraîches</small></span><span class="tag">Végétarien</span></li><li><span><b>Tarte fine aux fruits</b><small>Crème légère</small></span><span class="tag">Saison</span></li></ul>
-   <div class="duo"><div><b>Carte rapide</b><small>Servie en 45 min, le midi</small></div><div><b>Carte complète</b><small>À votre rythme</small></div></div>
+   <div class="duo"><div><b>Le midi, carte rapide</b><small>Servie en 45 minutes</small></div><div><b>Midi et soir, toute la carte</b><small>À votre rythme</small></div></div>
    <div class="acts"><a class="lien" href="la-carte.html">Toute la carte</a></div>
   </div>
   <figure class="photo haute monte"><img src="photos/carte-dressage.webp" loading="lazy" alt="Dressage d’une assiette en cuisine, une goutte d’huile d’herbes"></figure>
@@ -173,7 +173,7 @@
  <svg class="vague" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C60 2 120 2 200 14 S340 28 400 10 V28 H0Z" fill="currentColor"/></svg>
  <div class="w monte"><span class="lieu">La terrasse</span><h2 id="eau-t">Dîner <em>au-dessus de l’eau.</em></h2>
   <p>Quatre tables sur le ponton, face à la Marne. Aux beaux jours, ce sont les premières réservées.</p>
-  <div class="chips"><span>4 tables pour 2</span><span>Coucher de soleil</span><span>Couvertures le soir</span></div>
+  <div class="chips"><span>4 tables pour 2</span><span>Face à la Marne</span><span>Aux beaux jours</span></div>
   <div class="acts"><a class="btn terre" href="#salle" data-filtre="terrasse">Voir les tables en terrasse</a></div>
  </div>
 </section>
@@ -182,7 +182,7 @@
  <div class="w deux">
   <figure class="photo large monte"><img src="photos/salle-soir.webp" loading="lazy" alt="La salle un soir de service, avec ses grandes baies vitrées"></figure>
   <div class="monte"><span class="lieu">Groupes et événements</span><h2>Venez à plusieurs, <em>on s’occupe de tout.</em></h2><p class="lead">Famille, anniversaire, équipe : le fond de la salle, au calme, accueille les groupes. Privatisation sur demande.</p>
-   <ol class="etapes"><li><i>1</i><h3>Dites combien vous êtes</h3><p>On vous propose les tables, rapprochées sur le plan.</p></li><li><i>2</i><h3>Choisissez parmi 3 menus</h3><p>Moins de choix, donc un tarif groupe plus doux.</p></li><li><i>3</i><h3>Tout est écrit</h3><p>Un numéro de demande et son suivi, sans appeler.</p></li></ol>
+   <ol class="etapes"><li><i>1</i><h3>Dites combien vous êtes</h3><p>On vous propose les tables, rapprochées sur le plan.</p></li><li><i>2</i><h3>Choisissez parmi 3 menus</h3><p>Moins de choix, donc un tarif groupe plus doux.</p></li><li><i>3</i><h3>Vous recevez tout par écrit</h3><p>Un numéro de demande, et la réponse du restaurant par SMS.</p></li></ol>
    <div class="acts"><button class="btn" type="button" data-groupe>Réserver pour un groupe</button><a class="lien" href="groupes.html">Les menus de groupe</a></div>
   </div>
  </div>
@@ -191,7 +191,7 @@
 <section class="sec" id="trouver">
  <div class="w deux">
   <div class="monte"><span class="lieu">Nous trouver</span><h2>Au bord de la Marne, <em>en plein centre.</em></h2>
-   <ul class="horaires" id="horaires"><li data-j="2,3,4,5,6"><span>Mardi au samedi</span><span>Midi et soir</span></li><li data-j="0,1"><span>Dimanche et lundi</span><span>Fermé</span></li></ul>
+   <ul class="horaires" id="horaires"><li data-j="2,3,4,5,6"><span>Mardi au samedi</span><span>12 h à 14 h · 19 h à 22 h</span></li><li data-j="0,1"><span>Dimanche et lundi</span><span>Fermé</span></li></ul>
    <div class="acts"><a class="lien" href="infos.html">Accès, parking, questions</a></div>
   </div>
   <div class="adresse monte"><small>Notre adresse</small><b>7 quai des Sorbiers</b><p>51000 Châlons-en-Champagne</p>
@@ -203,7 +203,7 @@
 <footer class="pied">
  <div class="w">
   <div class="pied-g">
-   <div><p class="logo">Le Quai Sorbier<i>Restaurant au bord de la Marne</i></p><p class="coord" style="margin-top:16px"><b>7 quai des Sorbiers</b>51000 Châlons-en-Champagne<br>Mardi au samedi, midi et soir</p></div>
+   <div><p class="logo">Le Quai Sorbier<i>Restaurant au bord de la Marne</i></p><p class="coord" style="margin-top:16px"><b>7 quai des Sorbiers</b>51000 Châlons-en-Champagne<br>Mardi au samedi, 12 h à 14 h et 19 h à 22 h</p></div>
    <nav aria-label="Pages du site"><a href="index.html">Accueil</a><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a></nav>
    <nav class="legal" aria-label="Informations légales"><a href="mentions.html">Mentions légales</a><a href="mentions.html#cgv">Conditions de réservation</a><a href="mentions.html#donnees">Vos données</a></nav>
   </div>
@@ -218,10 +218,11 @@
  <span class="poignee"></span>
  <div class="fiche-h"><div><b class="pr-f-t" id="f-t">Table</b><p class="pr-f-z"></p></div><button class="pr-fermer" type="button" aria-label="Fermer">×</button></div>
  <div class="pr-f-a"></div>
- <div class="choix"><p>Votre rythme</p><div class="pr-rang rythme" data-nom="rythme"><button type="button" aria-pressed="false" data-v="Pressé"><b>Pressé</b><small>Servi en 45 min</small></button><button type="button" aria-pressed="true" data-v="On prend le temps"><b>On prend le temps</b><small>Toute la carte</small></button></div><p class="rythme-note" id="rythme-note">Le midi, si vous êtes pressé, choisissez votre plat en réservant : il arrive dès que vous êtes assis.</p></div>
- <div class="choix"><p>Quand</p><div class="pr-rang pr-r-j"><button type="button" aria-pressed="true">Ce soir</button><button type="button" aria-pressed="false">Demain</button><button type="button" aria-pressed="false">Samedi</button></div></div>
+ <div class="choix"><p>Quel jour</p><div class="pr-rang pr-r-j" id="r-jours"><button type="button" aria-pressed="true">Ce soir</button></div></div>
+ <div class="choix"><p>Midi ou soir</p><div class="pr-rang rythme" data-nom="service" id="r-service"><button type="button" aria-pressed="false" data-v="midi"><b>Midi</b><small>12 h à 14 h</small></button><button type="button" aria-pressed="true" data-v="soir"><b>Soir</b><small>19 h à 22 h</small></button></div></div>
+ <div class="choix"><p>Heure</p><div class="pr-rang h pr-r-h" id="r-heures"><button type="button" aria-pressed="false" data-v="19 h (apéritif offert)">19 h<small>apéritif offert</small></button><button type="button" aria-pressed="true">19 h 30</button><button type="button" aria-pressed="false">20 h</button><button type="button" aria-pressed="false">20 h 30</button></div></div>
+ <div class="choix" id="c-rythme" hidden><p>Votre rythme, le midi</p><div class="pr-rang rythme" data-nom="rythme"><button type="button" aria-pressed="false" data-v="Pressé"><b>Pressé</b><small>Servi en 45 minutes</small></button><button type="button" aria-pressed="true" data-v="On prend le temps"><b>On prend le temps</b><small>Toute la carte</small></button></div></div>
  <div class="choix"><p>Personnes</p><div class="pr-rang q pr-r-p"></div></div>
- <div class="choix"><p>Heure</p><div class="pr-rang h pr-r-h"><button type="button" aria-pressed="false" data-v="19 h (apéritif offert)">19 h<small>apéritif offert</small></button><button type="button" aria-pressed="true">19 h 30</button><button type="button" aria-pressed="false">20 h</button><button type="button" aria-pressed="false">20 h 30</button></div></div>
  <button class="pr-valider" type="button">Réserver cette table</button>
  <button class="lien-groupe" type="button" data-groupe>Plus de 6 ? Réservation de groupe</button>
  <p class="pr-msg" aria-live="polite"></p>

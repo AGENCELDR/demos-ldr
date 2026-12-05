@@ -21,13 +21,13 @@
         '<label class="vt-c"><span>Portable</span><input type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" value="' + h(memo.tel) + '"></label>' +
         '<label class="vt-c"><span>E-mail</span><input type="email" inputmode="email" autocomplete="email" placeholder="prenom@exemple.fr" value="' + h(memo.email) + '"></label>' +
         '<p class="vt-conf">Vous recevrez une confirmation par SMS et par e-mail.</p>' +
-        '<label class="vt-case"><input type="checkbox"' + (memo.offres ? " checked" : "") + '><span>J’accepte de recevoir les nouveautés et offres' + (o.commerce ? " de " + h(o.commerce) : "") + '. Facultatif.</span></label>' +
+        '<label class="vt-case"><input type="checkbox"' + (memo.offres ? " checked" : "") + '><span>J’accepte de recevoir les nouveautés et offres' + (o.commerce ? (" de " + h(o.commerce)).replace(/^ de Le /, " du ") : "") + '. Facultatif.</span></label>' +
         '<p class="vt-err" role="alert">' + h(err || "") + '</p><button type="button" class="vt-go">Recevoir mon code</button>' +
         '<p class="vt-rgpd">Vos coordonnées servent seulement à cette réservation. Vous pouvez les faire effacer à tout moment.</p></div>';
       var I = Z.querySelectorAll("input"), B = Z.querySelector(".vt-go");
       B.addEventListener("click", function () {
         prenom = I[0].value.trim(); tel = net(I[1].value); memo.prenom = prenom; memo.tel = I[1].value; memo.email = I[2].value.trim(); memo.offres = I[3].checked;
-        if (!prenom) return etape1("Votre prénom, pour que le commerçant sache qui vient.");
+        if (!prenom) return etape1("Votre prénom, pour que le restaurant sache qui vient.");
         if (!bon(tel)) return etape1("Un numéro de portable : 10 chiffres, qui commence par 06 ou 07.");
         if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(memo.email)) return etape1("Une adresse e-mail valide, pour recevoir la confirmation.");
         if (lire().indexOf(tel) >= 0) return fini({ prenom: prenom, tel: beau(tel), email: memo.email, offres: memo.offres, deja: true });
@@ -63,13 +63,13 @@
       '<p class="vt-statut"><i></i>' + h(o.statut || "Envoyée, en attente de confirmation") + '</p>' +
       '<p class="vt-s">' + h(o.resume || "") + '</p>' +
       '<ul class="vt-mentions"><li>Confirmation envoyée par SMS au ' + h(u.tel || "") + ' et par e-mail à ' + h(u.email || "") + '.</li>' +
-      '<li>Rappel par SMS la veille.</li><li>Un lien dans le SMS et l’e-mail pour modifier ou annuler, jusqu’à ' + h(o.annulation || "[à confirmer]") + '.</li></ul>' +
+      '<li>Rappel par SMS avant votre venue.</li><li>Un lien dans le SMS et l’e-mail pour modifier ou annuler, jusqu’à ' + h(o.annulation || "[à confirmer]") + '.</li></ul>' +
       '<div class="vt-apercus"><button type="button" class="vt-ap" aria-expanded="false" data-k="sms">Voir le SMS reçu</button><button type="button" class="vt-ap" aria-expanded="false" data-k="mail">Voir l’e-mail reçu</button></div>' +
       '<div class="vt-sms" hidden><p class="vt-de">' + h(o.commerce || "") + '</p><p></p></div>' +
       '<div class="vt-mail" hidden><p class="vt-de">De : ' + h(o.commerce || "") + ' · Objet : votre demande n° ' + h(o.numero) + '</p><p class="vt-mail-c"></p></div>' +
       '<p class="vt-demo">Exemple : aucun SMS ni e-mail n’est envoyé.</p><button type="button" class="vt-go vt-ok">C’est noté</button></div>';
     Z.querySelector(".vt-sms p:last-child").textContent = (o.commerce ? o.commerce + " : " : "") + "Bonjour " + (u.prenom || "") + ", demande n° " + o.numero + " bien reçue. " + (o.court || "") + " Modifier ou annuler : lien.exemple/" + o.numero;
-    Z.querySelector(".vt-mail-c").textContent = "Bonjour " + (u.prenom || "") + ",\n\nNous avons bien reçu votre demande n° " + o.numero + ".\n" + (o.resume || "") + "\n\nVous recevrez un rappel la veille. Pour modifier ou annuler, utilisez le lien de ce message.\n\n" + (o.commerce || "");
+    Z.querySelector(".vt-mail-c").textContent = "Bonjour " + (u.prenom || "") + ",\n\nNous avons bien reçu votre demande n° " + o.numero + ".\n" + (o.resume || "") + "\n\nVous recevrez un rappel avant votre venue. Pour modifier ou annuler, utilisez le lien de ce message.\n\n" + (o.commerce || "");
     Z.querySelectorAll(".vt-ap").forEach(function (b) { b.addEventListener("click", function () { var p = Z.querySelector(".vt-" + b.getAttribute("data-k")), o2 = p.hidden; p.hidden = !o2; b.setAttribute("aria-expanded", o2 ? "true" : "false") }) });
     Z.querySelector(".vt-ok").addEventListener("click", fermer);
   }
@@ -102,7 +102,7 @@
     /* squelette */
     var ET = M.etapes || ["Le jour", "La place", "Je confirme"];
     root.innerHTML = '<p class="pr-consigne"><b>' + (M.consigne || "Touchez une place libre pour la réserver") + '</b></p>' +
-      '<ol class="pr-etapes">' + ET.map(function (t, i) { return '<li' + (i === 1 ? ' class="pr-ici"' : '') + '><i>' + (i + 1) + '</i>' + t + '</li>' }).join("") + '</ol>' +
+      '<ol class="pr-etapes">' + ET.map(function (t, i) { return '<li' + (i === 0 ? ' class="pr-ici"' : '') + '><i>' + (i + 1) + '</i>' + t + '</li>' }).join("") + '</ol>' +
       '<div class="pr-filtres" role="group" aria-label="' + (M.filtrer || "Filtrer") + '"></div><button type="button" class="pr-bulle" hidden></button><div class="pr-zone-plan"><svg class="pr-svg" role="img"></svg></div>' +
       '<div class="pr-libres"><p>' + (M.listeLibres || "Libres maintenant") + '</p><div class="pr-libres-l"></div></div>' +
       '<button type="button" class="pr-auto">' + (M.peuImporte || "Peu importe la place : choisissez pour moi") + '</button>' +
@@ -302,7 +302,7 @@
         P.innerHTML = html; lier();
         if (mode === "verif") w.VerifTel.demander(P.querySelector(".pr-gr-v"), { titre: "Vos coordonnées", bouton: G.motEnvoyer || "Valider et envoyer", commerce: C.commerce }, function (u) { T.u = u; montrer("fin") });
         if (mode === "fin" && w.VerifTel && T.u) { var Z2 = document.createElement("div"); P.querySelector(".pr-gr-ecrit").after(Z2);
-          w.VerifTel.confirmation(Z2, { u: T.u, numero: T.num, commerce: C.commerce, annulation: C.annulation, statut: "Envoyée au " + (G.qui || "commerçant") + ", en attente de confirmation", resume: "Groupe de " + T.nb + " personnes, " + (T.jour || J[0]).toLowerCase() + ".", court: "Groupe de " + T.nb + ", " + (T.jour || J[0]).toLowerCase() + "." }, fermerG);
+          w.VerifTel.confirmation(Z2, { u: T.u, numero: T.num, commerce: C.commerce, annulation: G.annulation || C.annulation, statut: "Envoyée au " + (G.qui || "commerçant") + ", en attente de confirmation", resume: "Groupe de " + T.nb + " personnes, " + (T.jour || J[0]).toLowerCase() + ".", court: "Groupe de " + T.nb + ", " + (T.jour || J[0]).toLowerCase() + "." }, fermerG);
           Z2.querySelector(".vt-t").remove(); Z2.querySelector(".vt-statut").remove(); Z2.querySelector(".vt-s").remove(); var dup = P.querySelectorAll(".pr-gr-demo, .pr-gr-fin-btn"); dup.forEach(function (d) { d.remove() }) }
         if (mode !== "tables") setTimeout(function () { try { P.querySelector("button").focus({ preventScroll: true }) } catch (x) {} }, 60);
       }
@@ -340,7 +340,7 @@ var PLAN_QUAI_SORBIER = {
   echelle: 25, origine: [0.4, 0.4], taille: [13.6, 14.4],
   sieges: true,
   atouts: { baie: "Baie sur l'eau", terrasse: "Terrasse", cheminee: "Coin cheminée", alcove: "L'alcôve", groupe: "Grande tablée", calme: "Côté calme", comptoir: "Près du comptoir" },
-  mots: { consigne: "Touchez une table libre pour la réserver.", etapes: ["Le jour", "La table", "Je confirme"], peuImporte: "Peu importe la table : choisissez pour moi", peuImporteTitre: "Peu importe la table", peuImporteSous: "On vous propose la meilleure, surlignée sur le plan.", listeLibres: "Tables libres ce soir", libreBulle: "Libre ce soir", reserver: "Réserver", tous: "Toutes", elements: "Tables", element: "Table", places: "places", libre: "Libre", pris: "Prise", plan: "Plan de la salle et de la terrasse", filtrer: "Filtrer les tables", sansAtout: "Au cœur de la salle",
+  mots: { consigne: "Touchez une table libre pour la réserver.", etapes: ["La table", "Jour et heure", "Je confirme"], peuImporte: "Peu importe la table : choisissez pour moi", peuImporteTitre: "Peu importe la table", peuImporteSous: "On vous propose la meilleure, surlignée sur le plan.", listeLibres: "Tables libres ce soir", libreBulle: "Libre ce soir", reserver: "Réserver", tous: "Toutes", elements: "Tables", element: "Table", places: "places", libre: "Libre", pris: "Prise", plan: "Plan de la salle et de la terrasse", filtrer: "Filtrer les tables", sansAtout: "Au cœur de la salle",
           mention: "Exemple · disponibilités fictives · réservation en direct en option, sur devis" },
   legende: '<span class="pr-b"><i></i>Baie vitrée</span>',
   decor: [
@@ -386,11 +386,11 @@ var PLAN_QUAI_SORBIER = {
     motProposer: "Voir les tables proposées", motAjuster: "Le restaurant les rapproche. Touchez le plan pour changer.",
     motFormules: "Vos menus de groupe", motRepartir: "Deux ou trois menus au choix : combien de personnes pour chacun ?",
     formules: [{ nom: "Menu du marché", detail: "Entrée, plat et dessert de saison" }, { nom: "Menu de la rivière", detail: "Poisson du jour, fromage, dessert" }, { nom: "Menu des enfants", detail: "Plat et dessert, jusqu'à 10 ans" }],
-    prix: "Prix [à confirmer]", tarif: "Tarif groupe, moins cher que la carte",
+    prix: "", tarif: "Tarif groupe, moins cher que la carte",
     pourquoi: "Moins de choix, donc le restaurant prévoit et achète mieux. Tout le monde y gagne.",
     suivi: ["Demande envoyée", "Confirmée par le restaurant", "Modifiable jusqu'à la veille"],
     ecrit: "Pas besoin d'appeler. Tout est écrit : en cas de souci, on retrouve votre demande.",
-    demo: "Exemple : rien n'est envoyé.", prefixe: "QS", motQui: "Groupe", motFin: "C'est noté"
+    demo: "Exemple : rien n'est envoyé.", annulation: "la veille", qui: "restaurant", prefixe: "QS", motQui: "Groupe", motFin: "C'est noté"
   },
   vue3d: {
     lien: "Voir la salle en 3D", image: "photos/salle-3d.webp", alt: "Plan en 3D d'un restaurant d'exemple : la salle, la cuisine et la réserve.",
@@ -399,12 +399,12 @@ var PLAN_QUAI_SORBIER = {
     bouton: "Demander mon devis", mention: "Atelier 3D, sur devis. Option proposée par l'Agence LDR.",
     data: "Exemple : ici, le bouton mène à la demande de devis de l'Agence LDR pour l'Atelier 3D."
   },
-  montrer: 3, commerce: "Le Quai Sorbier", prefixe: "QS", annulation: "[à confirmer]",
-  court: function (e, jour, heure, pers) { return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure + ", " + pers + " pers." },
+  montrer: 3, commerce: "Le Quai Sorbier", prefixe: "QS", annulation: "2 heures avant",
+  court: function (e, jour, heure, pers) { return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure.replace(/ \(.*/, "") + ", " + pers + " pers." },
   prisAuDepart: [2, 5, 11, 15, 8],
   direct: { min: 3, max: 8, ms: 5000 },
   message: function (e, jour, heure, pers, x) {
-    var r = x && x.rythme ? (x.rythme === "Pressé" ? ", carte rapide (servi en 45 min)" : ", carte complète") : "";
+    var r = x && x.service === "midi" && x.rythme === "Pressé" ? ", servi en 45 minutes" : "";
     return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure + ", " + pers + (pers === "1" ? " personne" : " personnes") + r + ".";
   }
 };

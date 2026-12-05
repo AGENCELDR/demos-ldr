@@ -3,9 +3,47 @@
   var d = document, $ = function (s) { return d.querySelector(s) }, $$ = function (s) { return [].slice.call(d.querySelectorAll(s)) };
   d.documentElement.classList.add("js");
 
+  /* le calendrier du restaurant : ouvert du mardi au samedi, midi (12 h à 14 h) et soir (19 h à 22 h) */
+  var JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], now = new Date();
+  function ouvert(dt) { var j = dt.getDay(); return j >= 2 && j <= 6 }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1) }
+  var hNow = now.getHours() + now.getMinutes() / 60, soirPasse = hNow >= 20.5, midiPasse = hNow >= 13.5;
+  var prochains = [], dt = new Date(now); if (!ouvert(now) || soirPasse) dt.setDate(dt.getDate() + 1);
+  while (prochains.length < 3) { if (ouvert(dt)) prochains.push(new Date(dt)); dt.setDate(dt.getDate() + 1) }
+  var auj = prochains[0].toDateString() === now.toDateString();
+  var quand = auj ? "ce soir" : JOURS[prochains[0].getDay()] + " soir";
+  $$("[data-quand]").forEach(function (el) { el.textContent = el.getAttribute("data-quand") === "cap" ? cap(quand) : quand });
+
   /* plan de salle : seulement sur les pages qui l'affichent */
   var plan = null;
-  if ($("#plan") && window.PlanResa && window.PLAN_QUAI_SORBIER) plan = PlanResa(PLAN_QUAI_SORBIER);
+  if ($("#plan") && window.PlanResa && window.PLAN_QUAI_SORBIER) {
+    var MO = PLAN_QUAI_SORBIER.mots; MO.listeLibres = "Tables libres " + quand; MO.libreBulle = "Libre " + quand;
+    /* groupes : les 3 prochains jours d'ouverture après aujourd'hui */
+    var gj = [], gd = new Date(now); while (gj.length < 3) { gd.setDate(gd.getDate() + 1); if (ouvert(gd)) gj.push(cap(JOURS[gd.getDay()]) + " " + gd.getDate()) }
+    if (PLAN_QUAI_SORBIER.groupe) PLAN_QUAI_SORBIER.groupe.jours = gj;
+    plan = PlanResa(PLAN_QUAI_SORBIER);
+  }
+
+  /* fiche de réservation : les 3 prochains jours d'ouverture, midi ou soir, puis l'heure. Le rythme « Pressé » n'existe que le midi. */
+  var RJ = $("#r-jours"), RS = $("#r-service"), RH = $("#r-heures"), CR = $("#c-rythme");
+  if (RJ && RS && RH) {
+    RJ.innerHTML = prochains.map(function (p, i) { var a = p.toDateString() === now.toDateString(); return '<button type="button" aria-pressed="' + (i === 0) + '" data-auj="' + (a ? 1 : 0) + '" data-v="' + (a ? "Aujourd’hui" : cap(JOURS[p.getDay()]) + " " + p.getDate()) + '">' + (a ? "Aujourd’hui" : cap(JOURS[p.getDay()]) + " " + p.getDate()) + '</button>' }).join("");
+    var H = { midi: [["12 h"], ["12 h 30"], ["13 h"], ["13 h 30"]], soir: [["19 h", "apéritif offert"], ["19 h 30"], ["20 h"], ["20 h 30"]] };
+    var majFiche = function () {
+      var jAuj = (RJ.querySelector("[aria-pressed=true]") || {}).getAttribute && RJ.querySelector("[aria-pressed=true]").getAttribute("data-auj") === "1";
+      var bm = RS.querySelector('[data-v="midi"]'), bs = RS.querySelector('[data-v="soir"]');
+      bm.disabled = jAuj && midiPasse; bm.style.opacity = bm.disabled ? .4 : "";
+      if (bm.disabled && bm.getAttribute("aria-pressed") === "true") { bm.setAttribute("aria-pressed", "false"); bs.setAttribute("aria-pressed", "true") }
+      var s = bm.getAttribute("aria-pressed") === "true" ? "midi" : "soir";
+      if (RH.getAttribute("data-s") !== s) {
+        RH.setAttribute("data-s", s);
+        RH.innerHTML = H[s].map(function (h, i) { return '<button type="button" aria-pressed="' + (i === 1) + '"' + (h[1] ? ' data-v="' + h[0] + " (" + h[1] + ')"' : "") + '>' + h[0] + (h[1] ? "<small>" + h[1] + "</small>" : "") + '</button>' }).join("");
+      }
+      if (CR) CR.hidden = s !== "midi";
+    };
+    RJ.addEventListener("click", function () { setTimeout(majFiche, 0) }); RS.addEventListener("click", function () { setTimeout(majFiche, 0) });
+    majFiche();
+  }
   $$("[data-groupe]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (plan) { var s = $("#salle") || $("#plan"); if (s) s.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { plan.groupe() }, 450) }
@@ -21,7 +59,7 @@
     var maj = function () {
       var libres = E.filter(function (e) { return e.g && e.g.classList.contains("pr-libre") });
       var baie = libres.filter(function (e) { return (e.atouts || []).some(function (a) { return a === "baie" || a === "terrasse" }) }).length;
-      nb.textContent = libres.length + (libres.length > 1 ? " tables libres ce soir" : " table libre ce soir");
+      nb.textContent = libres.length + (libres.length > 1 ? " tables libres " : " table libre ") + quand;
       var nbb = $("#nb-baie"); if (nbb) nbb.textContent = baie ? "dont " + baie + " face à l’eau" : "la terrasse est complète";
       var p = $$("#pastilles i"), n = Math.round(libres.length / E.length * p.length * 1.6);
       p.forEach(function (i, k) { i.classList.toggle("p", k >= Math.max(1, Math.min(p.length, n))) });
@@ -30,8 +68,9 @@
   }
 
   /* jour de l'ardoise et horaires du jour */
-  var jours = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], now = new Date();
-  $$("#jour,.jour-auj").forEach(function (el) { el.textContent = jours[now.getDay()] + " " + now.getDate() });
+  var pm = ouvert(now) && !midiPasse ? now : (function () { var x = new Date(now); do { x.setDate(x.getDate() + 1) } while (!ouvert(x)); return x })();
+  $$("#jour,.jour-auj").forEach(function (el) { el.textContent = JOURS[pm.getDay()] + " " + pm.getDate() });
+  var aq = $("#ardoise-quand"); if (aq) aq.textContent = pm === now ? "Aujourd’hui" : "Prochain menu";
   $$("#horaires li[data-j]").forEach(function (li) { if (("," + li.getAttribute("data-j") + ",").indexOf("," + now.getDay() + ",") >= 0) li.classList.add("auj") });
 
   /* menu téléphone */
