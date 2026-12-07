@@ -1,0 +1,114 @@
+/* Le Quai Sorbier · « magazine au bord de l'eau » (planches du 05-07/12/2026).
+   La matière vient de vraies images, pas du code : papier (Adobe Stock), eau de la Marne (Adobe Stock, retouchée),
+   ardoise et branches d'olivier (Adobe Stock, détourées), plan de salle peint (planche validée).
+   Se charge APRÈS quai-base.css et quai-composants.css. */
+:root{
+ --papier-img:url(matiere/papier.webp);
+ --encre:#1F2A2D;--marne:#1D4E63;--marne2:#25627A;--terre:#B9552F;--terre2:#A2472A;--terre-clair:#F2DFD2;--creme:#F3EADB;--papier:#F7F0E3;
+ --gris:#56625F;--trait:rgba(60,44,24,.16);--coin:10px;
+}
+html,body{background:var(--creme) var(--papier-img) 0 0/700px auto}
+html,body{overflow-x:clip}
+
+/* ---------- en-tête papier ---------- */
+.top{position:sticky;top:0;color:var(--encre);background:var(--creme) var(--papier-img) 0 0/700px auto;box-shadow:0 1px 0 var(--trait),0 14px 26px -26px rgba(40,30,14,.7)}
+.top::before{display:none}
+.top.plein,.top.clair{background:var(--creme) var(--papier-img) 0 0/700px auto;backdrop-filter:none}
+.nav{display:flex;align-items:center;gap:16px;min-height:64px;padding:6px var(--gx)}
+.logo{position:relative;display:flex;flex-direction:column;align-items:center;margin-right:auto;padding-top:15px;font:400 25px/1 var(--d);letter-spacing:0;color:var(--encre)}
+.logo::before{content:"";position:absolute;top:-3px;left:50%;width:40px;height:22px;transform:translateX(-50%) rotate(-8deg);background:url(matiere/olivier-branche.webp) center/contain no-repeat}
+.logo i{margin-top:3px;font:600 10.5px/1 var(--s);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--gris);opacity:1}
+.menu{height:44px;padding:0 6px 0 12px;border-radius:var(--coin);background:none;box-shadow:none;font-weight:700;color:var(--encre)}
+.menu s{width:22px;height:14px;border-top:2px solid;border-bottom:2px solid;position:relative}.menu s::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid}
+.links a{font-weight:500;font-size:15px;color:var(--encre)}
+.links a::after{background:var(--terre)}
+.tiroir{background:transparent}
+.tiroir a.res,.btn,.pr-valider,.pr-gr-go,.vt-go,.pr-3d-btn{border-radius:var(--coin)}
+
+/* boutons : terre cuite, fins, coins doux */
+.btn{min-height:50px;padding:0 26px;background:linear-gradient(180deg,#C4603A,#AE4E2B);color:#FFF8F0;font:600 16.5px var(--s);letter-spacing:.01em;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 18px -12px rgba(120,48,20,.8)}
+.btn:hover{background:linear-gradient(180deg,#B9552F,#9C4424)}
+.btn.s{background:transparent;color:var(--marne);box-shadow:inset 0 0 0 1.5px rgba(29,78,99,.45)}
+.pcbtn{min-height:44px!important;padding:0 18px!important;font-size:15px!important}
+.lien{color:var(--marne);border-bottom-color:var(--terre)}
+
+/* ---------- titres ---------- */
+h1,h2{font-family:var(--d);font-weight:400;color:var(--encre)}
+h1 em,h2 em{font-style:italic;color:var(--marne)}
+.sur{font:500 15px/1.3 var(--s);color:var(--terre)}
+
+/* ---------- bandes d'eau (vraie eau) ---------- */
+.eau-bande{position:relative;z-index:2;display:block;width:100%;height:clamp(58px,9vw,118px);margin:-14px 0;background:url(matiere/eau-bande-1200.webp) center/100% 100% no-repeat;pointer-events:none}
+@media(min-width:1000px){.eau-bande{background-image:url(matiere/eau-bande.webp)}}
+
+/* ---------- papier déchiré (étiquettes, cartes) ---------- */
+.dechire{position:relative;filter:drop-shadow(0 6px 8px rgba(70,48,20,.18)) drop-shadow(0 1px 1px rgba(70,48,20,.18))}
+.dechire>.p{position:relative;padding:14px 18px;background:#FBF6EC var(--papier-img) 30% 40%/520px auto;-webkit-mask:url(matiere/papier-dechire.png) center/100% 100% no-repeat;mask:url(matiere/papier-dechire.png) center/100% 100% no-repeat}
+
+/* ---------- ardoise (vraie ardoise, texte à la craie) ---------- */
+.ardoise2{position:relative;aspect-ratio:760/929;width:100%;max-width:360px;margin:0 auto;background:url(matiere/ardoise.webp) center/100% 100% no-repeat;filter:drop-shadow(0 18px 22px rgba(40,26,10,.35))}
+.ardoise2 .craie{position:absolute;left:14.5%;right:14.5%;top:9%;bottom:12%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center;color:#F4F1E8;font-family:var(--d);text-shadow:0 0 1px rgba(255,255,255,.5),0 0 6px rgba(255,255,255,.12)}
+.ardoise2 .craie h3{font:italic 400 clamp(26px,7vw,34px)/1 var(--d);letter-spacing:.01em}
+.ardoise2 .craie small{display:block;margin-top:4px;font:600 10.5px/1.2 var(--s);letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,232,.72)}
+.ardoise2 .craie p{font:italic 400 clamp(19px,5.2vw,23px)/1.15 var(--d)}
+.ardoise2 .craie p span{display:block;font:600 10px/1 var(--s);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,241,232,.6);margin-bottom:5px}
+.ardoise2 .craie hr{width:38%;height:1px;margin:0;border:0;background:linear-gradient(90deg,transparent,rgba(244,241,232,.45),transparent)}
+
+/* ---------- branches d'olivier ---------- */
+.olivier{position:absolute;z-index:3;pointer-events:none;background:url(matiere/olivier-branche.webp) center/contain no-repeat}
+.olives{position:absolute;z-index:3;pointer-events:none;background:url(matiere/olivier-olives.webp) center/contain no-repeat}
+
+/* ---------- plan peint ---------- */
+.pr-peint .pr-svg{border-radius:6px;-webkit-mask:radial-gradient(130% 120% at 50% 50%,#000 62%,transparent 80%);mask:radial-gradient(130% 120% at 50% 50%,#000 62%,transparent 80%)}
+.pr-peint .pr-forme{transition:fill .5s,stroke .3s,opacity .3s}
+.pr-peint .pr-libre .pr-forme{fill:rgba(255,236,200,.08);stroke:#FFE3B0;stroke-width:2.2;filter:drop-shadow(0 0 3px rgba(255,214,140,.9))}
+.pr-peint .pr-libre:hover .pr-forme,.pr-peint .pr-libre:focus-visible .pr-forme{fill:rgba(255,236,200,.28);stroke-width:3}
+.pr-peint .pr-pris .pr-forme{fill:rgba(30,24,18,.5);stroke:rgba(30,24,18,.25);stroke-width:1}
+.pr-peint .pr-choisi .pr-forme,.pr-peint .pr-groupe .pr-forme{fill:rgba(185,85,47,.55);stroke:#fff;stroke-width:2.6}
+.pr-peint .pr-num{font:700 12px var(--s);fill:#fff;paint-order:stroke;stroke:rgba(40,24,10,.75);stroke-width:3px}
+.pr-peint .pr-pris .pr-num{fill:rgba(255,255,255,.55)}
+.pr-peint .pr-plus-o{fill:var(--terre);stroke:#fff;stroke-width:1.2}.pr-peint .pr-plus{stroke:#fff;stroke-width:1.6}
+.pr-peint .pr-pris .pr-plus-o,.pr-peint .pr-pris .pr-plus{display:none}
+.pr-peint .pr-halo{fill:none;stroke:#FFE3B0;stroke-width:2;opacity:.9;animation:halo 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes halo{0%{opacity:.9;transform:scale(.85)}100%{opacity:0;transform:scale(1.35)}}
+.pr-peint .pr-leg .pr-l i{background:rgba(255,227,176,.4);box-shadow:inset 0 0 0 2px #E8B86A}
+.pr-peint .pr-leg .pr-p i{background:rgba(30,24,18,.5)}
+.pr-peint .pr-zone-plan{overflow:visible;margin:0;padding:0}.pr-peint .pr-zone-plan .pr-svg{width:100%;max-width:100%}.pr-peint .pr-libres::before{content:none!important}
+@media(max-width:600px){.pr-peint .pr-zone-plan{margin:0 calc(var(--gx) * -1)}.pr-peint .pr-svg{-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+.pr-consigne{margin:0 0 10px;font-size:15.5px;color:var(--gris)}.pr-consigne b{font-weight:600;color:var(--encre)}
+.pr-etapes{display:none}
+.pr-filtres{margin-bottom:12px}
+.pr-filtres button{height:38px;border-radius:var(--coin);font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1px rgba(60,44,24,.22);background:rgba(255,250,240,.5)}
+.pr-filtres button[aria-pressed=true]{background:var(--marne);color:#fff;box-shadow:none}
+.pr-libres{margin-top:14px}.pr-libres>p{font:600 12px var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.pr-libres-l{display:flex;gap:6px;overflow-x:auto;padding:6px 0 4px;scrollbar-width:none}.pr-libres-l::-webkit-scrollbar{display:none}
+.pr-libres-l button{flex:none;display:grid;grid-template-columns:auto auto;gap:0 6px;align-items:baseline;padding:8px 12px;border-radius:var(--coin);background:rgba(255,250,240,.75);box-shadow:inset 0 0 0 1px rgba(60,44,24,.18);font-size:13.5px;text-align:left}
+.pr-libres-l button b{font:400 21px/1 var(--d);color:var(--terre)}.pr-libres-l button small{grid-column:1/-1;font-size:12px;color:var(--gris)}
+.pr-auto{display:block;margin:10px 0 0;min-height:44px;font-weight:600;font-size:15px;color:var(--marne);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--terre)}
+.pr-gr-lien{display:inline-flex;width:auto;min-height:44px;margin:4px 18px 0 0;padding:0;border-radius:0;box-shadow:none;background:none;color:var(--marne);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--terre)}
+.pr-3d-lien{margin:4px 0 0}
+.pr-leg{padding-top:4px}
+.pr-bulle{display:none!important}
+
+/* ---------- fiche de réservation, sur papier ---------- */
+.fiche,.pr-gr{background:#F8F1E4 var(--papier-img) 0 0/700px auto}
+.pr-rang button{border-radius:var(--coin);background:rgba(29,78,99,.08);font-weight:600}.pr-rang button[aria-pressed=true]{background:var(--marne)}
+.pr-valider{background:linear-gradient(180deg,#C4603A,#AE4E2B);font-weight:600}
+
+/* ---------- pied de page ---------- */
+.pied2{position:relative;padding:0 0 10px;text-align:center}
+.pied2 .eau-bande{margin:0 0 -6px}
+.pied2 .logo{align-items:center;margin:28px auto 0;font-size:32px}
+.pied2 .logo::before{width:52px;height:28px;top:-8px}
+.pied2 .infos{margin-top:14px;font-size:15px;color:var(--gris)}
+.pied2 nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:10px}.pied2 nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.pied2 .bas2{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px;font-size:13.5px;color:var(--gris)}
+.pied2 .bas2 span+span::before{content:"";display:inline-block;width:1px;height:14px;margin-right:16px;background:rgba(60,44,24,.3);vertical-align:-2px}
+@media(max-width:520px){.pied2 .bas2{flex-direction:column}.pied2 .bas2 span+span::before{display:none}}
+
+@media(min-width:900px){
+ .nav{min-height:78px;padding:8px 4vw}
+ .logo{font-size:29px}
+ .links{gap:30px}
+ .pr-filtres{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
+}

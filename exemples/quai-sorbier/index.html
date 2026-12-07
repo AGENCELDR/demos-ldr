@@ -6,209 +6,166 @@
 <title>Le Quai Sorbier · restaurant au bord de la Marne, Châlons · Exemple</title>
 <meta name="description" content="Restaurant au bord de la Marne à Châlons-en-Champagne : cuisine du marché, terrasse sur l'eau. Choisissez votre table sur le plan. Site d'exemple de l'Agence LDR.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EADB">
 <link rel="stylesheet" href="https://use.typekit.net/hyq6cev.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="preload" as="image" href="photos/haut-a-900.webp" imagesrcset="photos/haut-a-900.webp 900w, photos/haut-a.webp 1800w" imagesizes="(min-width:900px) 50vw, 100vw">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="matiere/haut-rose-1000.webp" imagesrcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w" imagesizes="100vw">
 <link rel="stylesheet" href="quai-base.css">
 <link rel="stylesheet" href="quai-composants.css">
+<link rel="stylesheet" href="quai-matiere.css">
 <style>
-/* plan sur fond blanc */
-.pr-mur{fill:#FBF8F3}.pr-zone{fill:rgba(43,102,119,.05)}.pr-ouverture{stroke:#fff}
-.pr-bulle{color:var(--encre)}
-
-/* 1. haut de page A, la terrasse */
-.hero{position:relative;background:var(--creme)}
-.hero .ph{position:relative;height:62svh;min-height:360px;max-height:600px;overflow:hidden}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.04);animation:respire 14s ease-out forwards}
+/* ---------- 1. haut de page ---------- */
+.haut{position:relative;padding:22px 0 0}
+.haut .titre{position:relative;z-index:2;text-align:center;padding:0 var(--gx)}
+.haut .sur{display:none}
+.haut h1{font-size:clamp(46px,12.4vw,104px);line-height:.98;letter-spacing:-.012em}
+.haut h1 em{display:block}
+.libres{display:inline-flex;align-items:center;gap:10px;margin-top:16px}
+.libres .p{display:flex;align-items:center;gap:10px;padding:9px 18px 10px;font-size:14.5px;line-height:1.25;text-align:left}
+.libres i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--terre);box-shadow:0 0 0 0 rgba(185,85,47,.55);animation:vif 2.2s infinite}
+@keyframes vif{to{box-shadow:0 0 0 8px rgba(185,85,47,0)}}
+.libres b{font-weight:600}
+@media(max-width:899px){.libres b{display:block}.libres .v{display:none}}
+.haut .photo2{position:relative;margin-top:18px;height:58vw;max-height:520px;min-height:230px;overflow:hidden;
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V12C350 26 300 4 240 14S120 30 60 16 10 10 0 18Z'/%3E%3C/svg%3E") bottom/100% 27px no-repeat;
+ mask:linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V12C350 26 300 4 240 14S120 30 60 16 10 10 0 18Z'/%3E%3C/svg%3E") bottom/100% 27px no-repeat}
+.haut .photo2 img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.05);animation:respire 16s ease-out forwards}
 @keyframes respire{to{transform:none}}
-.hero .ph .vague{position:absolute;left:0;right:0;bottom:-1px}
-.hero .corps{padding:10px var(--gx) 44px}
-.hero h1{margin:14px 0 12px;font-size:clamp(48px,13vw,96px);line-height:.96}
-.hero .accroche{max-width:34ch;font-size:17.5px;color:var(--gris)}
-.hero .ctas{display:grid;gap:10px;margin-top:24px}
-.soir{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 16px 30px -24px rgba(30,42,46,.6);max-width:430px}
-.soir .pastilles{display:flex;gap:5px}.soir .pastilles i{width:11px;height:11px;border-radius:50%;background:var(--marne);transition:background .5s}.soir .pastilles i.p{background:#D9D3C7}
-.soir p{font-size:15px;line-height:1.35}.soir b{font-size:16.5px}
-.soir .vif{flex:none;width:8px;height:8px;margin-left:auto;border-radius:50%;background:#3E9B6B;box-shadow:0 0 0 0 rgba(62,155,107,.6);animation:vif 2s infinite}
-@keyframes vif{to{box-shadow:0 0 0 9px rgba(62,155,107,0)}}
+.haut .olivier.o1{right:-46px;top:-18px;width:118px;height:72px;transform:rotate(-30deg) scaleX(-1)}
+.haut .olivier.o2{left:-40px;bottom:-26px;width:160px;height:96px;transform:rotate(14deg)}
 
-/* 2. la salle, ce soir (le plan) */
-.salle{background:#fff}
-.salle-g{display:grid;gap:26px}.salle-g>*,.deux>*{min-width:0}
-.salle .points{display:grid;gap:10px;margin-top:22px}
-.salle .points li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--gris)}.salle .points b{color:var(--encre)}
-.salle .points i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--terre-clair);color:#8F4426;font:italic 400 17px/1 var(--d)}
-.carte-plan{border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(30,75,87,.12),0 34px 60px -40px rgba(30,42,46,.55);padding:16px 12px 12px}
-.carte-plan-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px}.carte-plan-h b{font:400 27px/1.1 var(--d)}.carte-plan-h small{font-size:13.5px;color:var(--gris)}
+/* ---------- 2. la salle + l'ardoise ---------- */
+.salle2{position:relative;padding:34px 0 30px}
+.salle2-g{display:grid;gap:30px}.salle2-g>*,.jours-g>*{min-width:0}
+.salle2 .entete h2{font-size:clamp(34px,8.6vw,54px);line-height:1.02}
+.salle2 .entete p{margin-top:8px;font-size:16px;color:var(--gris);max-width:46ch}
+#plan{margin-top:16px}
+.cote{display:grid;gap:18px;justify-items:center}.cote .ardoise2{max-width:320px}
+.etiq{width:min(100%,330px);text-align:center}
+.etiq .p{padding:13px 20px 14px}
+.etiq b{display:block;font:italic 400 25px/1.05 var(--d);color:var(--terre)}
+.etiq span{display:block;margin-top:2px;font-size:15px;line-height:1.35}
+.etiq.e1{transform:rotate(-1.2deg)}.etiq.e2{transform:rotate(1.4deg)}
+.cote .lien{margin-top:2px}
 
-/* 3. menu du midi */
-.ardoise{position:relative;margin-top:26px;padding:22px 22px 16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--trait),0 24px 40px -30px rgba(30,42,46,.5)}
-.ardoise::before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--terre)}
-.ardoise-h{display:flex;justify-content:space-between;align-items:baseline;font:700 12.5px var(--s);letter-spacing:.15em;text-transform:uppercase;color:var(--marne)}.ardoise-h b{font:italic 400 22px var(--d);letter-spacing:0;text-transform:none;color:var(--terre)}
-.ardoise li{display:grid;grid-template-columns:78px 1fr;gap:2px 12px;padding:13px 0;border-bottom:1px dashed rgba(30,42,46,.18)}.ardoise li:last-child{border:0}
-.ardoise li span{font:700 11.5px/2 var(--s);letter-spacing:.13em;text-transform:uppercase;color:var(--gris)}.ardoise li b{font:400 23px/1.15 var(--d)}.ardoise li small{grid-column:2;font-size:14.5px;color:var(--gris)}
-.ardoise .presse{margin-top:6px;padding-top:12px;border-top:1px solid var(--trait);font-size:14.5px;font-weight:600;color:var(--terre)}
-.photo.haute img{aspect-ratio:4/5}.photo.large img{aspect-ratio:4/3}
-
-/* 4. la carte du soir */
-.plats{margin-top:22px;border-top:1px solid var(--trait)}
-.plats li{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 0;border-bottom:1px solid var(--trait)}
-.plats b{font:400 25px/1.15 var(--d)}.plats small{display:block;margin-top:3px;font-size:15px;color:var(--gris)}
-.tag{flex:none;margin-top:4px;padding:3px 10px;border-radius:999px;background:var(--marne-clair);font-size:12.5px;font-weight:700;color:var(--marne)}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
-.duo div{padding:14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--trait)}.duo b{display:block;font-size:15.5px}.duo small{font-size:13.5px;color:var(--gris)}
-.duo div:first-child b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--terre);vertical-align:2px}
-.duo div:last-child b::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--marne);vertical-align:2px}
-
-/* 5. bandeau terrasse sur l'eau */
-.eau{position:relative;isolation:isolate;min-height:520px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
-.eau>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2}
-.eau::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,26,30,0) 30%,rgba(14,26,30,.72) 100%)}
-.eau .vague{position:absolute;left:0;right:0;top:-1px;transform:scaleY(-1)}
-.eau .w{width:100%;padding-bottom:48px}
-.eau .lieu{color:#fff}.eau h2 em{color:#F6D9C8}
-.eau p{margin-top:12px;max-width:42ch;font-size:17px;color:rgba(255,255,255,.88)}
-.eau .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.eau .chips span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font-size:14px;font-weight:600}
-
-/* 6. groupes */
-.etapes{display:grid;gap:10px;margin-top:24px}
-.etapes li{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:16px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--trait)}
-.etapes li i{grid-row:span 2;font:italic 400 34px/1 var(--d);color:var(--terre)}
-.etapes h3{font:700 16.5px/1.3 var(--s)}.etapes p{font-size:15px;color:var(--gris)}
-
-/* 7. nous trouver */
-.adresse{padding:24px;border-radius:18px;background:var(--marne);color:#fff;background-image:radial-gradient(120% 90% at 100% 0,rgba(255,255,255,.12),transparent 60%)}
-.adresse small{font:700 12.5px var(--s);letter-spacing:.15em;text-transform:uppercase;color:#F6D9C8}.adresse b{display:block;margin-top:8px;font:400 36px/1.02 var(--d)}.adresse p{margin-top:6px;color:rgba(255,255,255,.82)}
-.horaires{margin-top:18px}.horaires li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--trait);font-weight:700}.horaires li span:last-child{font-weight:500;color:var(--gris)}
-.horaires li.auj{color:var(--marne)}.horaires li.auj span:first-child::after{content:"Aujourd'hui";margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--terre-clair);font-size:12px;color:#8F4426}
+/* ---------- 3. les prochains jours + événements ---------- */
+.jours{position:relative;padding:18px 0 54px}
+.jours-g{display:grid;gap:44px}
+.jours h2,.evt h2{font-size:clamp(32px,8vw,44px);line-height:1.04}
+.jours .h{display:flex;align-items:center;gap:16px}.jours .h::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--terre),transparent)}
+.cartes-j{display:flex;gap:12px;margin:16px calc(var(--gx) * -1) 0;padding:6px var(--gx) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cartes-j::-webkit-scrollbar{display:none}
+.cartes-j .dechire{flex:0 0 148px;scroll-snap-align:start}
+.cartes-j .dechire{display:flex}.cartes-j .p{flex:1;min-height:132px;padding:16px 14px 18px;text-align:center}
+.cartes-j b{display:block;font:400 23px/1 var(--d);color:var(--terre)}
+.cartes-j small{display:block;margin-top:2px;font:600 10.5px var(--s);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.cartes-j span{display:block;margin-top:9px;font-size:14px;line-height:1.35}
+.cartes-j .dechire:nth-child(odd){transform:rotate(-.8deg)}.cartes-j .dechire:nth-child(even){transform:rotate(.9deg)}
+.jours .btn{margin-top:14px;width:100%}
+.evt{position:relative}
+.evt p{margin-top:10px;font-size:16px;color:var(--gris);max-width:40ch}
+.evt .ph{position:relative;margin-top:20px;height:240px;
+ -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%) center/112% 128% no-repeat;mask:radial-gradient(closest-side,#000 62%,transparent 100%) center/112% 128% no-repeat}
+.evt .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.evt .acts{margin-top:14px}
+.evt .olives{right:-18px;top:-30px;width:86px;height:132px;transform:rotate(28deg)}
 
 @media(min-width:900px){
- .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:min(100vh,860px)}
- .hero .ph{order:2;height:auto;max-height:none}
- .hero .ph .vague{display:none}
- .hero .corps{order:1;display:flex;flex-direction:column;justify-content:center;padding:130px 56px 70px 4vw}
- .hero h1{font-size:clamp(64px,6vw,100px)}.hero h1 em{white-space:nowrap}
- .hero .ctas{grid-template-columns:auto auto;justify-content:start}
- .top:not(.plein) .links a{text-shadow:none}
- .top:not(.plein){color:var(--encre)}.top:not(.plein)::before{opacity:0}
- .top:not(.plein) .links{padding:10px 22px;border-radius:14px;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(0,0,0,.45)}
- .salle-g{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}.salle-g>div:first-child{position:sticky;top:130px;padding-top:30px}
- .carte-plan{padding:22px 20px 16px}
- .pr-svg{max-height:620px;width:auto;max-width:100%;margin:0 auto}
- .pr-filtres{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
- .eau{min-height:660px}.eau .w{padding-bottom:80px}.eau::after{background:linear-gradient(90deg,rgba(14,26,30,.78) 0,rgba(14,26,30,.45) 45%,rgba(14,26,30,0) 75%),linear-gradient(180deg,rgba(14,26,30,0) 50%,rgba(14,26,30,.4) 100%)}
+ .haut{padding-top:0}
+ .haut .photo2{order:-1;margin-top:0;height:min(27vw,400px);max-height:none}
+ .haut{display:flex;flex-direction:column}
+ .haut .titre{max-width:1200px;margin:4px auto 0;padding:0 4vw;text-align:left;width:100%}
+ .haut .sur{display:block;margin-bottom:6px}
+ .haut h1{font-size:clamp(70px,6.6vw,104px)}.haut h1 em{display:inline}
+ .haut .olivier.o1{right:3vw;top:auto;bottom:-46px;width:260px;height:150px;transform:rotate(-12deg) scaleX(-1)}
+ .haut .olivier.o2{display:none}
+ .salle2{padding:46px 0 40px}
+ .salle2-g{grid-template-columns:minmax(0,1.55fr) minmax(0,.62fr);gap:44px;align-items:start}
+ .cote{padding-top:56px}
+ .jours{padding:30px 0 80px}
+ .jours-g{grid-template-columns:1.2fr 1px .9fr;gap:52px;align-items:center}
+ .jours-g .sep{align-self:stretch;background:linear-gradient(180deg,transparent,rgba(60,44,24,.25),transparent)}
+ .cartes-j{margin:20px 0 0;padding:6px 0 10px;overflow:visible;display:grid;grid-template-columns:repeat(4,1fr)}
+ .cartes-j .dechire{flex:auto}
+ .jours .btn{width:auto;min-width:260px;margin:22px auto 0;display:flex}
+ .evt .ph{height:300px;margin-top:22px}
 }
-@media(min-width:900px) and (max-width:1180px){.top:not(.plein) .links{gap:18px;font-size:14.5px}}
+@media(max-width:899px){.jours-g .sep{display:none}}
+@media(max-width:370px){.libres .p{font-size:13.5px;padding:8px 14px}.cartes-j .dechire{flex-basis:138px}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
-<nav class="nav" aria-label="Rubriques"><a class="logo" href="index.html" aria-current="page">Le Quai Sorbier<i>Châlons · bord de Marne</i></a>
-<div class="links"><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a></div>
+<nav class="nav" aria-label="Rubriques"><a class="logo" href="index.html" aria-current="page">Le Quai Sorbier<i>Restaurant</i></a>
+<div class="links"><a href="index.html" aria-current="page">Accueil</a><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes &amp; événements</a><a href="infos.html">Infos</a></div>
 <a class="btn pcbtn" href="reserver.html">Réserver une table</a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="tiroir"><s></s>Menu</button></nav>
-<div class="tiroir" id="tiroir"><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Le menu du midi</a><a href="groupes.html">Groupes et événements</a><a href="infos.html">Infos et accès</a><a class="res" href="reserver.html">Réserver une table</a></div>
+<button class="menu" type="button" aria-expanded="false" aria-controls="tiroir" aria-label="Ouvrir le menu"><s></s></button></nav>
+<div class="tiroir" id="tiroir"><a href="reserver.html">Réserver une table</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Le menu du midi</a><a href="groupes.html">Groupes et événements</a><a href="infos.html">Infos et accès</a><a class="res" href="#salle">Choisir ma table sur le plan</a></div>
 </header>
 
 <main>
-<section class="hero" id="accueil">
- <div class="ph"><img src="photos/haut-a-900.webp" srcset="photos/haut-a-900.webp 900w, photos/haut-a.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" alt="Chaises en rotin et tables dressées sur la terrasse" fetchpriority="high">
-  <svg class="vague" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C60 2 120 2 200 14 S340 28 400 10 V28 H0Z" fill="currentColor"/></svg></div>
- <div class="corps">
-  <span class="lieu">Restaurant · Châlons-en-Champagne</span>
-  <h1>Votre table<br><em>au bord de l’eau.</em></h1>
-  <p class="accroche">Cuisine du marché, terrasse sur la Marne. Choisissez votre table sur le plan, on vous la garde.</p>
-  <div class="ctas"><a class="btn" href="#salle">Choisir ma table</a><a class="btn s" href="menu-du-midi.html">Voir le menu du midi</a></div>
-  <a class="soir" href="#salle"><span class="pastilles" id="pastilles"><i></i><i></i><i></i><i></i><i class="p"></i></span><p><b id="nb-libres">Des tables libres ce soir</b><br><span id="nb-baie">dont plusieurs face à l’eau</span></p><span class="vif" aria-hidden="true"></span></a>
+<section class="haut" id="accueil">
+ <div class="titre">
+  <p class="sur">Restaurant · Châlons-en-Champagne</p>
+  <h1>Votre table <em>au bord de l’eau.</em></h1>
+  <a class="libres dechire" href="#salle"><span class="p"><i aria-hidden="true"></i><span><b id="nb-libres">Des tables libres ce soir</b><span class="v">, </span><span id="nb-baie">dont plusieurs face à l’eau</span>.</span></span></a>
  </div>
+ <div class="photo2"><img src="matiere/haut-rose-1000.webp" srcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w" sizes="100vw" alt="Deux verres de rosé sur une table, face à la rivière, sous la glycine" fetchpriority="high" width="1000" height="668"></div>
+ <span class="olivier o1" aria-hidden="true"></span><span class="olivier o2" aria-hidden="true"></span>
 </section>
 
-<section class="sec salle" id="salle">
- <div class="w salle-g">
+<span class="eau-bande" aria-hidden="true"></span>
+
+<section class="salle2" id="salle">
+ <div class="w salle2-g">
   <div class="monte">
-   <span class="lieu">La salle, <span data-quand>ce soir</span></span>
-   <h2>Touchez une table, <em>elle est à vous.</em></h2>
-   <p class="lead">Le plan montre les tables libres en ce moment. Face à la baie, en terrasse ou au coin de la cheminée : vous choisissez avant de venir.</p>
-   <ul class="points">
-    <li><i>1</i><span><b>Choisissez votre place</b> sur le plan, ou laissez-nous choisir.</span></li>
-    <li><i>2</i><span><b>Pressé le midi ?</b> Dites-le en réservant : vous êtes servi en 45 minutes.</span></li>
-    <li><i>3</i><span><b>Confirmation par SMS</b>, rappel la veille.</span></li>
-   </ul>
+   <div class="entete"><h2>La salle, <em><span data-quand>ce soir</span>.</em></h2><p>Face à la baie, au coin de la cheminée ou sur la terrasse : touchez une table libre, elle est à vous.</p></div>
+   <div id="plan" aria-labelledby="plan-t"><span id="plan-t" hidden>Plan de la salle</span></div>
   </div>
-  <div class="carte-plan monte" id="reserver" aria-labelledby="plan-t">
-   <div class="carte-plan-h"><b id="plan-t"><span data-quand="cap">Ce soir</span> au Quai</b><small>17 tables · terrasse</small></div>
-   <div id="plan"></div>
-  </div>
+  <aside class="cote monte" aria-label="Le menu du jour">
+   <div class="ardoise2" role="img" aria-label="L'ardoise du jour">
+    <div class="craie"><h3>Menu du jour<small id="jour">mardi</small></h3>
+     <p><span>Entrée</span>Velouté de potimarron</p><hr><p><span>Plat</span>Suprême de volaille et risotto aux champignons</p><hr><p><span>Dessert</span>Tarte fine aux pommes</p></div>
+   </div>
+   <div class="etiq dechire e1"><div class="p"><span>Du mardi au samedi,<br>de 12 h à 14 h.</span></div></div>
+   <div class="etiq dechire e2"><div class="p"><b>Pressé ?</b><span>Servi en 45 minutes, café compris.</span></div></div>
+   <a class="lien" href="menu-du-midi.html">Tout le menu du midi</a>
+  </aside>
  </div>
 </section>
 
-<svg class="vague papier" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true" style="background:#fff"><path d="M0 16 C60 2 120 2 200 14 S340 28 400 10 V28 H0Z" fill="currentColor"/></svg>
-<section class="sec papier" id="midi" style="padding-top:44px">
- <div class="w deux">
-  <div class="monte"><span class="lieu">Le menu du midi</span><h2>Le marché décide, <em>la cuisine suit.</em></h2><p class="lead">Écrit chaque matin, du mardi au samedi. Entrée, plat, dessert : simple, de saison, fait ici.</p>
-   <div class="ardoise"><div class="ardoise-h"><span id="ardoise-quand">Aujourd’hui</span> <b id="jour">mardi</b></div>
-   <ul><li><span>Entrée</span><b>Velouté de potimarron</b><small>Noisettes torréfiées, crème légère</small></li><li><span>Plat</span><b>Suprême de volaille</b><small>Jus au thym, purée maison</small></li><li><span>Dessert</span><b>Tarte fine aux pommes</b><small>Caramel au beurre salé</small></li></ul>
-   <p class="presse">Pressé ? Réservez en « Pressé » : vous êtes servi en 45 minutes, café compris.</p></div>
-   <div class="acts"><a class="lien" href="menu-du-midi.html">Le menu du midi en entier</a></div>
+<section class="jours">
+ <div class="w jours-g">
+  <div class="monte">
+   <h2 class="h">Les prochains <em>jours</em></h2>
+   <div class="cartes-j" id="cartes-j">
+    <div class="dechire"><div class="p"><b>Mercredi</b><span>Dos de poisson, légumes de saison</span></div></div>
+    <div class="dechire"><div class="p"><b>Jeudi</b><span>Échine de porc confite, purée maison</span></div></div>
+    <div class="dechire"><div class="p"><b>Vendredi</b><span>Pièce du boucher, accompagnement du moment</span></div></div>
+    <div class="dechire"><div class="p"><b>Samedi</b><span>Suggestion du chef</span></div></div>
+   </div>
+   <a class="btn" href="reserver.html?service=midi">Réserver ce midi</a>
   </div>
-  <figure class="photo haute monte"><img src="photos/midi-legumes.webp" loading="lazy" alt="Légumes grillés du marché servis en salle"></figure>
- </div>
-</section>
-
-<section class="sec" id="carte">
- <div class="w deux inv">
-  <div class="monte"><span class="lieu">La carte</span><h2>Une carte courte, <em>tout fait maison.</em></h2><p class="lead">Elle change avec les saisons. Trois plats à goûter en ce moment :</p>
-   <ul class="plats"><li><span><b>Poisson du jour</b><small>Beurre blanc, purée maison</small></span><span class="tag">Arrivage</span></li><li><span><b>Risotto de saison</b><small>Parmesan, herbes fraîches</small></span><span class="tag">Végétarien</span></li><li><span><b>Tarte fine aux fruits</b><small>Crème légère</small></span><span class="tag">Saison</span></li></ul>
-   <div class="duo"><div><b>Le midi, carte rapide</b><small>Servie en 45 minutes</small></div><div><b>Midi et soir, toute la carte</b><small>À votre rythme</small></div></div>
-   <div class="acts"><a class="lien" href="la-carte.html">Toute la carte</a></div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="evt monte">
+   <h2>Un espace modulable <em>pour vos événements.</em></h2>
+   <p>Anniversaire, repas de famille, équipe : le fond de la salle, surélevé et au calme, est fait pour les tablées. Trois menus de groupe au choix, tout est écrit.</p>
+   <div class="ph"><img src="matiere/evenement-800.webp" srcset="matiere/evenement-800.webp 800w, matiere/evenement-1400.webp 1400w" sizes="(min-width:900px) 40vw, 100vw" loading="lazy" alt="Une table dressée pour un repas de fête, bouquet de roses au centre" width="800" height="533"></div>
+   <div class="acts"><button class="btn s" type="button" data-groupe>Réserver pour un groupe</button><a class="lien" href="groupes.html">Groupes et événements</a></div>
+   <span class="olives" aria-hidden="true"></span>
   </div>
-  <figure class="photo haute monte"><img src="photos/carte-dressage.webp" loading="lazy" alt="Dressage d’une assiette en cuisine, une goutte d’huile d’herbes"></figure>
- </div>
-</section>
-
-<section class="eau" id="terrasse" aria-labelledby="eau-t">
- <img src="photos/terrasse-bois.webp" loading="lazy" alt="La terrasse en bois au-dessus de la Marne, tables dressées">
- <svg class="vague" viewBox="0 0 400 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16 C60 2 120 2 200 14 S340 28 400 10 V28 H0Z" fill="currentColor"/></svg>
- <div class="w monte"><span class="lieu">La terrasse</span><h2 id="eau-t">Dîner <em>au-dessus de l’eau.</em></h2>
-  <p>Quatre tables sur le ponton, face à la Marne. Aux beaux jours, ce sont les premières réservées.</p>
-  <div class="chips"><span>4 tables pour 2</span><span>Face à la Marne</span><span>Aux beaux jours</span></div>
-  <div class="acts"><a class="btn terre" href="#salle" data-filtre="terrasse">Voir les tables en terrasse</a></div>
- </div>
-</section>
-
-<section class="sec papier" id="groupes">
- <div class="w deux">
-  <figure class="photo large monte"><img src="photos/salle-soir.webp" loading="lazy" alt="La salle un soir de service, avec ses grandes baies vitrées"></figure>
-  <div class="monte"><span class="lieu">Groupes et événements</span><h2>Venez à plusieurs, <em>on s’occupe de tout.</em></h2><p class="lead">Famille, anniversaire, équipe : le fond de la salle, au calme, accueille les groupes. Privatisation sur demande.</p>
-   <ol class="etapes"><li><i>1</i><h3>Dites combien vous êtes</h3><p>On vous propose les tables, rapprochées sur le plan.</p></li><li><i>2</i><h3>Choisissez parmi 3 menus</h3><p>Moins de choix, donc un tarif groupe plus doux.</p></li><li><i>3</i><h3>Vous recevez tout par écrit</h3><p>Un numéro de demande, et la réponse du restaurant par SMS.</p></li></ol>
-   <div class="acts"><button class="btn" type="button" data-groupe>Réserver pour un groupe</button><a class="lien" href="groupes.html">Les menus de groupe</a></div>
-  </div>
- </div>
-</section>
-
-<section class="sec" id="trouver">
- <div class="w deux">
-  <div class="monte"><span class="lieu">Nous trouver</span><h2>Au bord de la Marne, <em>en plein centre.</em></h2>
-   <ul class="horaires" id="horaires"><li data-j="2,3,4,5,6"><span>Mardi au samedi</span><span>12 h à 14 h · 19 h à 22 h</span></li><li data-j="0,1"><span>Dimanche et lundi</span><span>Fermé</span></li></ul>
-   <div class="acts"><a class="lien" href="infos.html">Accès, parking, questions</a></div>
-  </div>
-  <div class="adresse monte"><small>Notre adresse</small><b>7 quai des Sorbiers</b><p>51000 Châlons-en-Champagne</p>
-   <div class="acts"><button class="btn s" type="button" data-ex="Exemple : sur le vrai site, ce bouton ouvre l’itinéraire.">Itinéraire</button></div></div>
  </div>
 </section>
 </main>
 
-<footer class="pied">
- <div class="w">
-  <div class="pied-g">
-   <div><p class="logo">Le Quai Sorbier<i>Restaurant au bord de la Marne</i></p><p class="coord" style="margin-top:16px"><b>7 quai des Sorbiers</b>51000 Châlons-en-Champagne<br>Mardi au samedi, 12 h à 14 h et 19 h à 22 h</p></div>
-   <nav aria-label="Pages du site"><a href="index.html">Accueil</a><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a></nav>
-   <nav class="legal" aria-label="Informations légales"><a href="mentions.html">Mentions légales</a><a href="mentions.html#cgv">Conditions de réservation</a><a href="mentions.html#donnees">Vos données</a></nav>
-  </div>
-  <div class="bas"><span>Exemple · restaurant et données fictifs</span></div>
- </div>
+<footer class="pied2">
+ <span class="eau-bande" aria-hidden="true"></span>
+ <a class="logo" href="index.html">Le Quai Sorbier<i>Restaurant</i></a>
+ <p class="infos">7 quai des Sorbiers, 51000 Châlons-en-Champagne<br>Du mardi au samedi, 12 h à 14 h et 19 h à 22 h</p>
+ <nav aria-label="Pages du site"><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a><a href="mentions.html">Mentions légales</a></nav>
+ <p class="bas2"><span>Exemple · restaurant et données fictifs</span><span>Site réalisé et géré par Agence LDR</span></p>
  <p class="ldr-veux"><a href="https://agence-lelderetour.systeme.io/e8a3647b?modele=Le%20Quai%20Sorbier#devis" target="_blank" rel="noopener">Ce modèle vous plaît&#8239;? <b>Je veux ce site</b> <span aria-hidden="true">→</span></a></p>
  <div class="ldr-sign"><a class="ldr-sign-in" href="https://agence-lelderetour.systeme.io/e8a3647b#devis" target="_blank" rel="noopener"><span class="ldr-sign-aigle" aria-hidden="true"></span><span class="ldr-sign-txt"><small>Site réalisé et géré par</small><b>AGENCE <i>LDR</i></b></span><span class="ldr-sign-lien">Nous contacter <span aria-hidden="true">→</span></span></a></div>
 </footer>
@@ -227,10 +184,21 @@
  <button class="lien-groupe" type="button" data-groupe>Plus de 6 ? Réservation de groupe</button>
  <p class="pr-msg" aria-live="polite"></p>
 </div>
-<nav class="barre" id="barre" aria-label="Réserver"><a class="btn" href="#salle">Réserver une table</a></nav>
+<nav class="barre" id="barre" aria-label="Réserver"><a class="btn" href="#salle">Choisir ma table</a><a class="btn s" href="menu-du-midi.html">Menu du midi</a></nav>
 <p class="message" id="message" role="status" aria-live="polite"></p>
 
 <script src="quai-commun.js"></script>
 <script src="quai-pages.js"></script>
+<script>
+/* les 4 prochains jours d'ouverture après aujourd'hui, avec le plat du jour prévu */
+(function () {
+  var Z = document.getElementById("cartes-j"); if (!Z) return;
+  var J = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+  var P = { 2: "Filet de truite, beurre blanc", 3: "Dos de poisson, légumes de saison", 4: "Échine de porc confite, purée maison", 5: "Pièce du boucher, accompagnement du moment", 6: "Suggestion du chef" };
+  var d = new Date(), out = [];
+  while (out.length < 4) { d.setDate(d.getDate() + 1); var j = d.getDay(); if (j >= 2 && j <= 6) out.push('<div class="dechire"><div class="p"><b>' + J[j] + '</b><small>' + d.getDate() + ' ' + ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][d.getMonth()] + '</small><span>' + P[j] + '</span></div></div>') }
+  Z.innerHTML = out.join("");
+})();
+</script>
 </body>
 </html>

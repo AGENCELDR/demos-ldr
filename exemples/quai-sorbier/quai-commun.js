@@ -111,6 +111,8 @@
       b3.addEventListener("click", function () { var o = p3.hidden; p3.hidden = !o; b3.setAttribute("aria-expanded", o ? "true" : "false"); if (o) p3.scrollIntoView({ behavior: "smooth", block: "nearest" }) });
       root.querySelector(".pr-3d-fermer").addEventListener("click", function () { p3.hidden = true; b3.setAttribute("aria-expanded", "false"); b3.focus() }) }
     var svg = root.querySelector("svg"); svg.setAttribute("viewBox", "0 0 " + C.taille[0] * S + " " + C.taille[1] * S); svg.setAttribute("aria-label", M.plan || "Plan");
+    /* plan peint (dessin de la planche) : l'image fait le décor, les tables restent touchables par-dessus */
+    if (C.fond) { root.classList.add("pr-peint"); var im = el("image", { x: 0, y: 0, width: C.taille[0] * S, height: C.taille[1] * S, preserveAspectRatio: "none", "class": "pr-fond" }); im.setAttribute("href", C.fond); }
     /* décor */
     (C.decor || []).forEach(function (d) {
       var t = d.type;
@@ -132,7 +134,7 @@
       var g = el("g", { "class": "pr-e", tabindex: 0, role: "button" }); e.g = g;
       var cx = X(e.x), cy = Y(e.y), f = e.forme;
       var rx = (f === "rond" ? e.r : e.l / 2) * S, ry = (f === "rond" ? e.r : e.h / 2) * S;
-      el("rect", { x: cx - Math.max(rx + 10, 22), y: cy - Math.max(ry + 10, 22), width: 2 * Math.max(rx + 10, 22), height: 2 * Math.max(ry + 10, 22), fill: "transparent" }, g);
+      var hz = C.fond ? 30 : 22; el("rect", { x: cx - Math.max(rx + 10, hz), y: cy - Math.max(ry + 10, hz), width: 2 * Math.max(rx + 10, hz), height: 2 * Math.max(ry + 10, hz), fill: "transparent" }, g);
       if (C.sieges && e.places) sieges(g, e, cx, cy, rx, ry);
       if (f === "rond") el("circle", { cx: cx, cy: cy, r: rx, "class": "pr-forme" }, g);
       else if (f === "ovale") el("ellipse", { cx: cx, cy: cy, rx: rx, ry: ry, "class": "pr-forme" }, g);
@@ -337,48 +339,34 @@
 /* Données du plan · Le Quai Sorbier (restaurant fictif). Unité = mètre. Salle 9 × 13,5 m, environ 60 couverts + terrasse. */
 var PLAN_QUAI_SORBIER = {
   cible: "#plan", fiche: "#fiche", voile: "#voile",
-  echelle: 25, origine: [0.4, 0.4], taille: [13.6, 14.4],
-  sieges: true,
-  atouts: { baie: "Baie sur l'eau", terrasse: "Terrasse", cheminee: "Coin cheminée", alcove: "L'alcôve", groupe: "Grande tablée", calme: "Côté calme", comptoir: "Près du comptoir" },
-  mots: { consigne: "Touchez une table libre pour la réserver.", etapes: ["La table", "Jour et heure", "Je confirme"], peuImporte: "Peu importe la table : choisissez pour moi", peuImporteTitre: "Peu importe la table", peuImporteSous: "On vous propose la meilleure, surlignée sur le plan.", listeLibres: "Tables libres ce soir", libreBulle: "Libre ce soir", reserver: "Réserver", tous: "Toutes", elements: "Tables", element: "Table", places: "places", libre: "Libre", pris: "Prise", plan: "Plan de la salle et de la terrasse", filtrer: "Filtrer les tables", sansAtout: "Au cœur de la salle",
-          mention: "Exemple · disponibilités fictives · réservation en direct en option, sur devis" },
-  legende: '<span class="pr-b"><i></i>Baie vitrée</span>',
-  decor: [
-    { type: "eau", x: 12.1, y: -0.2, l: 1.1, h: 13.9, arrondi: 6, label: "LA MARNE", lx: 12.75, ly: 6.8, rot: 90, classe: "pr-lab pr-lab-eau" },
-    { type: "zone", x: 9.5, y: 0.2, l: 2.3, h: 12.6, label: "TERRASSE", lx: 10.65, ly: 13.3, classe: "pr-lab pr-c" },
-    { type: "mur", points: [[0, 1.8], [5, 1.8], [5, 0], [9, 0], [9, 13.5], [0, 13.5]], ferme: true },
-    { type: "baie", de: [9, 0.2], a: [9, 12.9] },
-    { type: "marche", x: 0, y: 2.2, l: 0.6, h: 2.8 },
-    { type: "demimur", de: [0, 5.3], a: [2.5, 5.3] }, { type: "demimur", de: [6.5, 5.3], a: [9, 5.3] },
-    { type: "marche", x: 2.7, y: 5.1, l: 3.6, h: 0.4, label: "MARCHE", lx: 3.6, ly: 4.85, classe: "pr-lab pr-c" },
-    { type: "bloc", x: 0, y: 8.2, l: 0.3, h: 1.2, label: "CHEMINÉE", lx: 0.62, ly: 8.5, rot: -90, classe: "pr-lab pr-c" },
-    { type: "porte", x: 0, y: 9.8, r: 0.9, sens: 1, dx: 0.9, dy: 0.9, label: "CUISINE", lx: 0.62, ly: 11.3, rot: -90, classe: "pr-lab pr-c" },
-    { type: "porte", x: 0.3, y: 13.5, r: 0.9, sens: 1, dx: 0.9, dy: -0.9 },
-    { type: "comptoir", points: [[2.9, 11.9], [6.6, 11.9], [6.6, 13.5]], label: "COMPTOIR", lx: 4.7, ly: 11.55, classe: "pr-lab pr-c" },
-    { type: "ouverture", de: [7.2, 13.5], a: [8.8, 13.5], label: "ENTRÉE", lx: 8.0, ly: 13.25, classe: "pr-lab pr-c" },
-    { type: "cloison", de: [6.6, 0], a: [6.6, 1.5] }
-  ],
+  /* le plan est le dessin validé (planche Réserver) : coordonnées en pixels du dessin (804 × 510) */
+  fond: "matiere/plan-salle.webp",
+  echelle: 1, origine: [0, 0], taille: [804, 510],
+  sieges: false,
+  atouts: { baie: "Baie sur l'eau", terrasse: "Terrasse", cheminee: "Coin cheminée", fond: "Le fond, au calme", groupe: "Grande tablée", comptoir: "Près du comptoir" },
+  mots: { consigne: "Touchez une table libre pour la réserver.", etapes: ["La table", "Jour et heure", "Je confirme"], peuImporte: "Peu importe la table : choisissez pour moi", peuImporteTitre: "Peu importe la table", peuImporteSous: "On vous propose la meilleure, surlignée sur le plan.", listeLibres: "Tables libres ce soir", libreBulle: "Libre ce soir", reserver: "Réserver", tous: "Toutes", elements: "Tables", element: "Table", places: "places", libre: "Libre", pris: "Prise", plan: "Plan de la salle et de la terrasse, au bord de la Marne", filtrer: "Filtrer les tables", sansAtout: "Au cœur de la salle",
+          mention: "Exemple · disponibilités fictives" },
+  legende: "",
+  decor: [],
   elements: [
-    /* devant : 24 couverts */
-    { n: 1, forme: "rect", x: 8.2, y: 8.3, l: 0.8, h: 0.8, places: 2, atouts: ["baie"] },
-    { n: 2, forme: "rect", x: 8.2, y: 9.9, l: 0.8, h: 0.8, places: 2, atouts: ["baie"] },
-    { n: 3, forme: "rond", x: 7.6, y: 6.5, r: 0.55, places: 4, atouts: ["baie"] },
-    { n: 4, forme: "rond", x: 1.9, y: 6.6, r: 0.7, places: 6, atouts: ["cheminee"] },
-    { n: 5, forme: "rect", x: 4.1, y: 7.5, l: 0.8, h: 0.8, places: 2, atouts: [] },
-    { n: 6, forme: "rect", x: 1.7, y: 8.8, l: 0.8, h: 0.8, places: 2, atouts: ["cheminee"] },
-    { n: 7, forme: "rect", x: 4.6, y: 9.6, l: 0.8, h: 0.8, places: 2, atouts: ["comptoir"] },
-    { n: 8, forme: "rond", x: 2.0, y: 10.7, r: 0.55, places: 4, atouts: ["cheminee"] },
-    /* le fond, surélevé : 34 couverts, pour les groupes */
-    { n: 9, forme: "rond", x: 7.8, y: 1.1, r: 0.7, places: 6, atouts: ["alcove", "calme"] },
-    { n: 10, forme: "rect", x: 7.5, y: 3.7, l: 0.9, h: 2.6, places: 12, atouts: ["groupe", "baie"] },
-    { n: 11, forme: "ovale", x: 2.9, y: 3.5, l: 3.0, h: 1.1, places: 10, atouts: ["groupe", "calme"] },
-    { n: 12, forme: "rect", x: 5.7, y: 1.0, l: 1.2, h: 0.8, places: 4, atouts: ["calme"] },
-    { n: 13, forme: "rect", x: 5.6, y: 4.3, l: 0.8, h: 0.8, places: 2, atouts: ["calme"] },
-    /* terrasse */
-    { n: 14, forme: "rond", x: 10.65, y: 1.8, r: 0.45, places: 2, atouts: ["terrasse"] },
-    { n: 15, forme: "rond", x: 10.65, y: 5.0, r: 0.45, places: 2, atouts: ["terrasse"] },
-    { n: 16, forme: "rond", x: 10.65, y: 8.2, r: 0.45, places: 2, atouts: ["terrasse"] },
-    { n: 17, forme: "rond", x: 10.65, y: 11.2, r: 0.45, places: 2, atouts: ["terrasse"] }
+    /* la salle */
+    { n: 1, forme: "ovale", x: 240, y: 272, l: 82, h: 42, places: 8, atouts: ["cheminee"] },
+    { n: 2, forme: "rect", x: 357, y: 280, l: 42, h: 38, places: 4, atouts: [] },
+    { n: 3, forme: "rect", x: 461, y: 280, l: 42, h: 38, places: 4, atouts: [] },
+    { n: 4, forme: "rect", x: 560, y: 295, l: 46, h: 36, places: 4, atouts: ["baie"] },
+    { n: 5, forme: "rect", x: 317, y: 364, l: 42, h: 38, places: 4, atouts: ["comptoir"] },
+    { n: 6, forme: "rond", x: 463, y: 366, r: 24, places: 4, atouts: [] },
+    { n: 7, forme: "rect", x: 566, y: 370, l: 48, h: 36, places: 4, atouts: ["baie"] },
+    /* le fond, surélevé, au calme : les groupes */
+    { n: 8, forme: "rond", x: 236, y: 110, r: 32, places: 8, atouts: ["fond", "groupe"] },
+    { n: 9, forme: "rect", x: 387, y: 90, l: 132, h: 30, places: 12, atouts: ["fond", "groupe"] },
+    { n: 10, forme: "ovale", x: 522, y: 116, l: 56, h: 92, places: 10, atouts: ["fond", "groupe", "baie"] },
+    { n: 11, forme: "rect", x: 440, y: 164, l: 32, h: 26, places: 2, atouts: ["fond"] },
+    { n: 12, forme: "rect", x: 558, y: 205, l: 34, h: 30, places: 4, atouts: ["fond", "baie"] },
+    /* la terrasse, sur l'eau */
+    { n: 13, forme: "rond", x: 658, y: 160, r: 17, places: 2, atouts: ["terrasse"] },
+    { n: 14, forme: "rond", x: 693, y: 278, r: 18, places: 2, atouts: ["terrasse"] },
+    { n: 15, forme: "rond", x: 708, y: 349, r: 18, places: 2, atouts: ["terrasse"] }
   ],
   groupe: {
     bouton: "Vous êtes un groupe ?", titre: "Réservation de groupe", intro: "Dites-nous combien vous êtes : on vous propose les tables, rapprochées pour vous.",
@@ -399,10 +387,10 @@ var PLAN_QUAI_SORBIER = {
     bouton: "Demander mon devis", mention: "Atelier 3D, sur devis. Option proposée par l'Agence LDR.",
     data: "Exemple : ici, le bouton mène à la demande de devis de l'Agence LDR pour l'Atelier 3D."
   },
-  montrer: 3, commerce: "Le Quai Sorbier", prefixe: "QS", annulation: "2 heures avant",
+  montrer: 4, commerce: "Le Quai Sorbier", prefixe: "QS", annulation: "2 heures avant",
   court: function (e, jour, heure, pers) { return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure.replace(/ \(.*/, "") + ", " + pers + " pers." },
-  prisAuDepart: [2, 5, 11, 15, 8],
-  direct: { min: 3, max: 8, ms: 5000 },
+  prisAuDepart: [2, 5, 9, 14],
+  direct: { min: 3, max: 6, ms: 6000 },
   message: function (e, jour, heure, pers, x) {
     var r = x && x.service === "midi" && x.rythme === "Pressé" ? ", servi en 45 minutes" : "";
     return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure + ", " + pers + (pers === "1" ? " personne" : " personnes") + r + ".";
