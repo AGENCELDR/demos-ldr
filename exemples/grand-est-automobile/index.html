@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Voitures d'occasion à Matougues : reprise, essai et financement en ligne. Site d'exemple de l'Agence LDR.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0B0B">
+<title>Grand Est Automobile</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,600;1,700&family=Barlow:wght@400;500;600;700&display=swap">
+<script src="js/photos-rapides.js"></script>
+<style>
+/* Mise en page : appli sombre à pages (une page à la fois), bandes photo du garage derrière chaque partie, orange réservé aux actions. */
+:root{
+  --noir:#0B0B0B; --anthracite:#1A1A1A; --bloc:#222222; --trait:#333333;
+  --orange:#FF6A00; --orange-fonce:#D95800; --blanc:#FFFFFF; --gris:#A0A0A0; --vert:#3DDC84;
+  --titre:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --texte:"Barlow","Segoe UI",Arial,sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--noir);color:var(--blanc);font-family:var(--texte);font-size:16px;line-height:1.5;overflow-x:hidden;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--noir)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.w{max-width:1180px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+h1,h2,h3,.t{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,64px)} h2{font-size:clamp(26px,4.4vw,40px)} h3{font-size:22px}
+.h2b{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.h2b::before{content:"";width:5px;height:1.05em;background:var(--orange);transform:skewX(-12deg);flex:none}
+p{margin:0}
+.gris{color:var(--gris)} .petit{font-size:14px}
+/* boutons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:2px solid var(--orange);background:var(--orange);color:var(--blanc);font-family:var(--titre);font-style:italic;font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.03em;border-radius:6px;text-decoration:none;transition:background .15s,transform .1s;white-space:nowrap}
+.b:hover{background:var(--orange-fonce);border-color:var(--orange-fonce)}
+.b:active{transform:translateY(1px)}
+.b.s{background:rgba(11,11,11,.72);border-color:var(--blanc)}
+.b.s:hover{background:var(--blanc);color:var(--noir)}
+.b.m{min-height:42px;font-size:17px;padding:0 16px}
+.b.bloc{width:100%}
+.b svg,.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* en-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,11,11,.96);border-bottom:1px solid var(--trait)}
+.top .w{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;background:none;border:0;padding:0}
+.logo svg{width:54px;height:30px}
+.logo b{display:block;font-family:var(--titre);font-style:italic;font-weight:700;font-size:25px;line-height:.9;letter-spacing:.02em}
+.logo i{display:block;font-family:var(--titre);font-weight:700;font-size:15px;line-height:1;color:var(--orange);letter-spacing:.08em}
+nav.pc{display:none;margin-left:auto;gap:4px;align-items:center}
+nav.pc button:not(.b){background:none;border:0;padding:10px 12px;font-family:var(--titre);font-style:italic;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:.03em;border-bottom:3px solid transparent}
+nav.pc button:not(.b):hover{color:var(--orange)} nav.pc button.on{border-color:var(--orange)}
+.burger{margin-left:auto;width:48px;height:48px;background:none;border:0;display:grid;place-items:center}
+.burger svg{width:30px;height:30px;stroke:var(--blanc);stroke-width:2.4;stroke-linecap:round}
+.compte{position:relative;background:none;border:0;width:44px;height:44px;display:grid;place-items:center}
+.compte span{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--orange);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+@media(min-width:980px){nav.pc{display:flex}.burger{margin-left:0}}
+/* menu plein écran */
+#menu{position:fixed;inset:0;z-index:80;background:linear-gradient(rgba(11,11,11,.9),rgba(11,11,11,.97)),url(img/facade.webp) center/cover;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 18px) var(--gl);overflow:auto}
+#menu .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-width:720px;width:100%;margin-inline:auto}
+#menu li button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:none;border:0;border-bottom:1px solid var(--trait);padding:13px 4px;text-align:left;font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:clamp(28px,7.4vw,40px);line-height:1}
+#menu li button small{font-family:var(--texte);font-style:normal;font-weight:500;text-transform:none;font-size:14px;color:var(--gris)}
+#menu li button:hover,#menu li button.on{color:var(--orange)}
+#menu .bas{max-width:720px;width:100%;margin:18px auto 0;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+/* bandeau exemple */
+.demo{background:var(--anthracite);border-bottom:1px solid var(--trait);font-size:13px;color:var(--gris)}
+.demo .w{padding-block:6px;display:flex;gap:8px;align-items:center}
+.demo b{color:var(--orange);font-family:var(--titre);font-style:italic;text-transform:uppercase;letter-spacing:.05em;font-size:14px}
+/* héros photo */
+.hero{position:relative;background:var(--anthracite) center/cover no-repeat;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,11,.9) 0%,rgba(11,11,11,.55) 55%,rgba(11,11,11,.15) 100%),linear-gradient(0deg,var(--noir) 0%,transparent 35%)}
+.hero .w{padding-block:clamp(120px,24vw,230px) clamp(30px,6vw,64px)}
+.hero.court .w{padding-block:clamp(44px,8vw,80px) clamp(26px,5vw,44px)}
+.hero h1{border-left:5px solid var(--orange);padding-left:14px}
+.hero p{max-width:46ch;margin-top:12px;color:#E5E5E5}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+section.p{padding-block:clamp(28px,5vw,52px)}
+/* carrousel */
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;min-width:0}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:0 0 min(82%,340px)}
+.fl{display:flex;gap:8px;margin-left:auto}
+.fl button{width:44px;height:44px;border-radius:6px;border:1px solid var(--trait);background:var(--anthracite);display:grid;place-items:center}
+.fl button:last-child{background:var(--orange);border-color:var(--orange)}
+/* carte voiture */
+.carte{background:var(--anthracite);border:1px solid var(--trait);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;position:relative;min-width:0}
+.carte .ph{position:relative;aspect-ratio:16/10;background:var(--bloc);overflow:hidden;border:0;padding:0;width:100%;display:block}
+.carte .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.carte:hover .ph img{transform:scale(1.04)}
+.carte .in{padding:14px 14px 16px;display:grid;gap:8px}
+.carte .nm{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:23px;line-height:1}
+.carte .vs{font-size:14px;color:var(--gris);min-height:1.5em}
+.specs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:#D8D8D8}
+.specs span{display:inline-flex;align-items:center;gap:5px}
+.specs .ic{width:16px;height:16px;color:var(--gris)}
+.prix{font-family:var(--titre);font-style:italic;font-weight:700;font-size:30px;color:var(--orange);line-height:1;font-variant-numeric:tabular-nums}
+.ex{display:inline-block;font-family:var(--titre);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--noir);background:var(--gris);border-radius:4px;padding:1px 7px}
+.pied{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coeur{position:absolute;top:8px;right:8px;width:42px;height:42px;border-radius:6px;border:0;background:rgba(11,11,11,.72);display:grid;place-items:center}
+.coeur.on .ic{fill:var(--orange);stroke:var(--orange)}
+.cmp{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gris)}
+.cmp input{width:18px;height:18px;accent-color:var(--orange)}
+.grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+/* tuiles d'accès */
+.tuiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.tuile{position:relative;min-height:190px;border-radius:10px;overflow:hidden;border:1px solid var(--trait);background:var(--anthracite) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;text-align:left;isolation:isolate}
+.tuile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(11,11,11,.95) 12%,rgba(11,11,11,.35) 100%);transition:background .2s}
+.tuile:hover::after{background:linear-gradient(0deg,rgba(255,106,0,.55) 0%,rgba(11,11,11,.4) 100%)}
+.tuile p{color:#E0E0E0;font-size:15px;margin-top:4px}
+.tuile .go{margin-top:10px;font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;color:var(--orange);font-size:18px}
+/* pastilles et filtres */
+.past{display:flex;gap:8px;flex-wrap:wrap}
+.past button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--trait);background:var(--bloc);font-weight:600;font-size:15px}
+.past button.on{background:var(--orange);border-color:var(--orange)}
+.filtres{display:grid;gap:12px;background:var(--anthracite);border:1px solid var(--trait);border-radius:10px;padding:14px;margin-bottom:16px}
+.ligne{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+select,input[type=text],input[type=tel],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;background:var(--blanc);color:#111;border:2px solid transparent;border-radius:6px;font:inherit;font-weight:500}
+textarea{min-height:90px;resize:vertical}
+select:focus,input:focus,textarea:focus{border-color:var(--orange);outline:0}
+label.ch{display:grid;gap:5px;font-size:14px;font-weight:600;color:#DDD}
+.barre{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.barre b{font-family:var(--titre);font-style:italic;font-size:22px;text-transform:uppercase}
+.vide{border:1px dashed var(--trait);border-radius:10px;padding:28px 18px;text-align:center;color:var(--gris)}
+/* showroom */
+.show{position:relative;background:linear-gradient(rgba(11,11,11,.55),rgba(11,11,11,.9)),url(img/parking.webp) center/cover}
+.show .rail>*{flex:0 0 100%}
+.dia{display:grid;gap:18px;align-items:center;padding-block:22px 8px}
+.dia .img{border-radius:12px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--trait);background:var(--bloc);padding:0;width:100%}
+.dia .img img{width:100%;height:100%;object-fit:cover;display:block}
+.dia .tx{display:grid;gap:10px;justify-items:start}
+.dia .nm{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:clamp(30px,6vw,52px);line-height:1}
+.dia .prix{font-size:clamp(38px,7vw,60px)}
+@media(min-width:860px){.dia{grid-template-columns:1.35fr 1fr;gap:36px;padding-block:36px 14px}}
+.cpt{font-family:var(--titre);font-weight:700;font-size:20px;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.vign{display:flex;gap:10px;overflow-x:auto;padding:10px 0 18px;scrollbar-width:none}
+.vign::-webkit-scrollbar{display:none}
+.vign button{flex:0 0 112px;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:2px solid var(--trait);padding:0;background:var(--bloc);opacity:.65}
+.vign button.on{border-color:var(--orange);opacity:1}
+.vign img{width:100%;height:100%;object-fit:cover;display:block}
+/* fiche */
+.fil{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gris);padding-block:14px}
+.fil button{background:none;border:0;padding:0;color:var(--gris);text-decoration:underline}
+.fiche{display:grid;gap:20px}.fiche>*{min-width:0}
+@media(min-width:900px){.fiche{grid-template-columns:1.15fr 1fr;gap:32px;align-items:start}}
+.gal{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--trait);aspect-ratio:16/10;background:var(--bloc)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .n{position:absolute;top:10px;right:10px;background:rgba(11,11,11,.75);border-radius:6px;padding:2px 10px;font-weight:700;font-size:14px}
+.gal .av{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:6px;background:rgba(11,11,11,.75);display:grid;place-items:center}
+.gal .av.g{left:10px} .gal .av.d{right:10px}
+.ong{display:grid;grid-template-columns:1fr 1.35fr 1.2fr 1.3fr;border:1px solid var(--trait);border-radius:8px;overflow:hidden;margin:14px 0}
+.ong button{min-height:46px;background:var(--anthracite);border:0;border-right:1px solid var(--trait);font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:clamp(12px,3.5vw,17px);letter-spacing:0;padding:0 2px;min-width:0;overflow:hidden}
+.ong button:last-child{border-right:0}
+.ong button.on{background:var(--orange)}
+.tab{background:var(--anthracite);border:1px solid var(--trait);border-radius:10px;padding:6px 16px}
+.tab dl{margin:0}
+.tab .r{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--trait)}
+.tab .r:last-child{border-bottom:0}
+.tab dt{color:var(--gris)} .tab dd{margin:0;font-weight:600;text-align:right}
+.tab ul{margin:0;padding:10px 0;list-style:none;display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.tab li{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.tab li .ic{color:var(--orange);width:18px;height:18px;margin-top:3px}
+.barreprix{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(11,11,11,.97);border-top:1px solid var(--trait);padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl)}
+.barreprix .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.barreprix .prix{color:var(--blanc);font-size:clamp(24px,6.4vw,40px);margin-right:auto;white-space:nowrap}
+.barreprix .b{padding:0 12px;min-height:48px;font-size:clamp(14px,3.9vw,19px);gap:6px}
+.barreprix .b .ic{width:18px;height:18px}
+@media(max-width:420px){.barreprix .b span{display:none}.barreprix .b{width:52px;padding:0}.barreprix .b .ic{width:22px;height:22px}}
+.espace{height:86px}
+/* barre du bas téléphone */
+.basbar{position:fixed;left:0;right:0;bottom:0;z-index:38;display:grid;grid-template-columns:1fr 1fr;gap:10px;background:rgba(11,11,11,.97);border-top:1px solid var(--trait);padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl)}
+@media(min-width:980px){.basbar{display:none}.espace.tel{display:none}}
+/* étapes */
+.etapes{display:flex;align-items:flex-start;margin:0 0 22px;padding:0;list-style:none}
+.etapes li{flex:1;display:grid;justify-items:center;gap:6px;position:relative;font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:14px;color:var(--gris);text-align:center}
+.etapes li i{width:38px;height:38px;border-radius:50%;border:2px solid var(--gris);display:grid;place-items:center;font-style:normal;font-size:19px;background:var(--noir);position:relative;z-index:1}
+.etapes li::before{content:"";position:absolute;top:19px;left:-50%;width:100%;height:2px;background:var(--trait)}
+.etapes li:first-child::before{display:none}
+.etapes li.ok{color:var(--blanc)} .etapes li.ok i{border-color:var(--orange);background:var(--orange);color:var(--blanc)}
+.etapes li.ok::before{background:var(--orange)}
+.boite{background:var(--anthracite);border:1px solid var(--trait);border-radius:12px;padding:18px;display:grid;gap:14px;max-width:760px}
+.deux{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.choix{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.choix button{min-height:52px;border-radius:8px;border:2px solid var(--trait);background:var(--bloc);font-weight:600;padding:8px 10px;text-align:left}
+.choix button small{display:block;font-weight:400;color:var(--gris);font-size:13px}
+.choix button.on{border-color:var(--orange);background:rgba(255,106,0,.14)}
+.err{color:#FF8A70;font-size:14px;font-weight:600}
+.plaque{font-family:var(--titre);font-weight:700;font-size:26px;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+/* envoyé */
+.envoye{border:2px solid var(--vert);border-radius:12px;padding:18px;background:rgba(61,220,132,.07);display:grid;gap:14px;max-width:760px}
+.envoye h3{color:var(--vert)}
+.sms{background:var(--bloc);border-radius:14px 14px 14px 4px;padding:12px 14px;max-width:420px;font-size:15px}
+.sms small{display:block;color:var(--gris);margin-bottom:4px}
+/* simulateur */
+.simu{display:grid;gap:18px}
+@media(min-width:860px){.simu{grid-template-columns:1fr 1fr;align-items:start}}
+input[type=range]{width:100%;height:36px;accent-color:var(--orange);background:none}
+.mens{background:var(--anthracite);border:2px solid var(--orange);border-radius:12px;padding:20px;display:grid;gap:8px;text-align:center}
+.mens .v{font-family:var(--titre);font-style:italic;font-weight:700;font-size:clamp(52px,12vw,84px);line-height:1;color:var(--orange);font-variant-numeric:tabular-nums}
+.bornes{display:flex;justify-content:space-between;font-size:13px;color:var(--gris)}
+.val{font-family:var(--titre);font-weight:700;font-size:24px;color:var(--blanc)}
+/* calendrier */
+.cal{background:var(--bloc);border-radius:10px;padding:12px}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-family:var(--titre);font-weight:700;font-size:20px;text-transform:uppercase}
+.cal .hd button{width:40px;height:40px;background:none;border:0;display:grid;place-items:center}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .g span{font-size:13px;color:var(--gris);font-weight:700;padding:4px 0}
+.cal .g button{aspect-ratio:1;border:0;border-radius:6px;background:none;font-weight:600;font-size:15px;min-width:0}
+.cal .g button:disabled{color:#555;cursor:default}
+.cal .g button:not(:disabled):hover{background:var(--trait)}
+.cal .g button.on{background:var(--orange)}
+.cren{display:flex;flex-wrap:wrap;gap:8px}
+.cren button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--trait);background:var(--bloc);font-weight:700;font-variant-numeric:tabular-nums}
+.cren button.on{background:var(--orange);border-color:var(--orange)}
+.cren button:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+/* contact */
+.sites{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.site{background:var(--anthracite);border:1px solid var(--trait);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:start}
+.aconf{display:inline-block;font-size:12px;font-weight:700;color:var(--orange);border:1px solid var(--orange);border-radius:4px;padding:0 6px;text-transform:uppercase;letter-spacing:.04em}
+.plan{border-radius:10px;overflow:hidden;border:1px solid var(--trait);background:#141414}
+.plan svg{display:block;width:100%;height:auto}
+.num{font-family:var(--titre);font-weight:700;font-size:34px;letter-spacing:.04em;user-select:all}
+/* comparateur */
+.cmpt{overflow-x:auto;border:1px solid var(--trait);border-radius:10px}
+.cmpt table{border-collapse:collapse;width:100%;min-width:560px}
+.cmpt th,.cmpt td{padding:11px 12px;border-bottom:1px solid var(--trait);text-align:left;vertical-align:top;font-size:15px}
+.cmpt th{color:var(--gris);font-weight:500;width:130px}
+.cmpt img{width:100%;max-width:220px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px}
+.cmpbar{position:fixed;left:0;right:0;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:39;display:flex;justify-content:center;padding:0 var(--gr) 0 var(--gl);pointer-events:none}
+.cmpbar .b{pointer-events:auto;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+@media(min-width:980px){.cmpbar{bottom:18px}}
+/* patron */
+.pat{display:grid;gap:18px}
+.dem{background:var(--anthracite);border:1px solid var(--trait);border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px;display:grid;gap:4px}
+.dem .tp{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;color:var(--orange);font-size:17px}
+.dem.fait{border-left-color:var(--vert);opacity:.7}
+.lg{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center;background:var(--anthracite);border:1px solid var(--trait);border-radius:8px;padding:8px}
+.lg img{width:76px;aspect-ratio:16/10;object-fit:cover;border-radius:5px;display:block}
+.lg .a{display:flex;gap:6px}
+.lien{background:none;border:0;padding:6px 4px;color:var(--orange);font-weight:700;text-decoration:underline}
+.lien.r{color:#FF8A70}
+/* feuille appel + toast */
+#feuille{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
+#feuille .c{background:var(--anthracite);border:1px solid var(--trait);border-radius:16px 16px 0 0;width:100%;max-width:520px;padding:22px var(--gr) calc(22px + env(safe-area-inset-bottom,0px)) var(--gl);display:grid;gap:12px;text-align:center}
+@media(min-width:700px){#feuille{align-items:center}#feuille .c{border-radius:16px}}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:var(--blanc);color:#111;font-weight:700;padding:10px 18px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+footer{border-top:1px solid var(--trait);background:var(--anthracite);margin-top:30px}
+footer .w{padding-block:24px 30px;display:grid;gap:14px}
+footer .l{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer button{background:none;border:0;padding:0;color:var(--gris);text-decoration:underline;font-size:14px}
+footer a{color:var(--gris);font-size:14px}
+.legal{display:grid;gap:14px;max-width:760px}
+.legal h3{margin-top:8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* finition façon planche thème (05/12) */
+.b{border-radius:10px;font-style:normal;letter-spacing:.04em;border:0;background:linear-gradient(180deg,#FF8A2B 0%,#FF6A00 46%,#E55A00 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -2px 0 rgba(0,0,0,.18),0 6px 18px -6px rgba(255,106,0,.65);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.b:hover{background:linear-gradient(180deg,#FF9A45 0%,#FF7410 46%,#EE6000 100%)}
+.b.s{background:rgba(11,11,11,.55);box-shadow:inset 0 0 0 2px #fff,0 6px 18px -8px rgba(0,0,0,.8);text-shadow:none;backdrop-filter:blur(4px)}
+.b.s:hover{background:#fff;color:var(--noir)}
+.past button.on,.cren button.on,.ong button.on{background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.carte .prix{display:inline-block;color:#fff;background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);padding:6px 14px 5px;border-radius:8px 3px 8px 3px;transform:skewX(-8deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px rgba(255,106,0,.7)}
+.fprix{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.fprix .prix,.barreprix .prix{display:inline-block;color:#fff;background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);border-radius:10px 3px 10px 3px;transform:skewX(-8deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 26px -10px rgba(255,106,0,.85);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.fprix .prix{font-size:clamp(34px,9vw,52px);padding:8px 18px 6px}
+.fprix .fpx{color:var(--gris);font-size:13px;line-height:1.3}
+.barreprix .prix{font-size:clamp(22px,6vw,32px)!important;padding:6px 12px 4px;margin-right:auto}
+/* écrans utiles habillés (07/12) */
+.form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:780px;margin:0 auto}.form>*,.form .boite>*{min-width:0}
+.form .boite{max-width:none;gap:20px;grid-template-columns:minmax(0,1fr)}
+.q{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:19px;letter-spacing:.03em;margin:0 0 9px;line-height:1.1}
+.q .val{color:var(--orange);margin-left:6px}
+.rcp{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px 14px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(135deg,#202020,#111);border:1px solid rgba(255,106,0,.4);box-shadow:0 16px 34px -20px rgba(255,106,0,.7)}
+.rcp .rv{width:96px;height:72px;border-radius:10px;overflow:hidden;background:#0b0b0b;display:grid;place-items:center}
+.rcp .rv img{width:100%;height:100%;object-fit:cover}
+.rcp .rt{min-width:0}
+.rcp .rt small{display:block;color:var(--orange);font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
+.rcp .rt b{display:block;font-family:var(--titre);font-style:italic;text-transform:uppercase;font-size:23px;line-height:1.05}
+.rcp .rp{grid-column:1/-1;display:flex;align-items:center;gap:10px;border-top:1px solid #2c2c2c;padding-top:11px}
+.rcp .prix,.rcp .pq,.vpc .mp{display:inline-block;color:#fff;font-family:var(--titre);font-style:italic;font-weight:700;background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);border-radius:10px 3px 10px 3px;transform:skewX(-8deg);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 24px -10px rgba(255,106,0,.85);text-shadow:0 1px 0 rgba(0,0,0,.25);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rcp .prix{font-size:30px;padding:5px 14px 3px}
+.rcp .pq{font-size:20px;padding:6px 14px 4px;text-transform:uppercase}
+.rcp .pm{color:var(--gris);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:2px 10px;border-radius:15px;background:#272727;border:1px solid #3a3a3a;font-size:13px;font-weight:600;line-height:1.2}
+.tag button{width:28px;height:28px;margin:-2px -8px -2px 0;border:0;background:none;color:#bbb;display:grid;place-items:center;border-radius:50%}
+.tag button:hover{color:#fff;background:#383838}.tag button .ic{width:14px;height:14px}
+.pl{display:flex;flex-wrap:wrap;gap:8px}
+#pa,#pd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 8px;scroll-snap-type:x proximity}
+#pa::-webkit-scrollbar,#pd::-webkit-scrollbar,.vpk::-webkit-scrollbar{display:none}
+.pl button{flex:none;min-height:46px;padding:6px 16px;border-radius:10px 3px 10px 3px;border:1.5px solid #3a3a3a;background:linear-gradient(180deg,#252525,#181818);font-weight:700;white-space:nowrap;text-align:left;line-height:1.15;scroll-snap-align:start}
+.pl button small{display:block;font-weight:500;font-size:12px;color:var(--gris)}
+.pl button.on,.choix button.on{border-color:#FF8A2B;background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -10px rgba(255,106,0,.9)}
+.pl button.on small,.choix button.on small{color:#fff}
+.choix.etat .st{display:block;color:var(--orange);letter-spacing:2px;font-size:13px}
+.choix.etat button.on .st{color:#fff}
+.vpk{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 10px;scrollbar-width:none}
+.vpc{flex:none;width:158px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:0 0 12px;border-radius:12px;border:2px solid #2e2e2e;background:#181818;overflow:hidden;position:relative}
+.vpc img,.vpc .nrx{width:100%;height:98px;object-fit:cover;margin-bottom:6px}
+.vpc b,.vpc small{padding:0 10px}
+.vpc b{font-family:var(--titre);font-style:italic;text-transform:uppercase;font-size:17px;line-height:1.05}
+.vpc small{color:var(--gris);font-size:12px}
+.vpc .mp{margin:7px 10px 0 12px;font-size:17px;padding:3px 9px 2px}
+.vpc.on{border-color:var(--orange);box-shadow:0 12px 26px -12px rgba(255,106,0,.95)}
+.vpc.on::after{content:"";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.vpc .nrx{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#1c1c1c 0 10px,#222 10px 20px)}
+.vpc .nrx .ic{width:42px;height:42px;color:var(--orange)}
+.fld{display:grid;grid-template-columns:50px 1fr;align-items:stretch;border-radius:12px;background:linear-gradient(180deg,#1d1d1d,#141414);border:1.5px solid #383838;overflow:hidden;transition:border-color .15s,box-shadow .15s;cursor:text}
+.fld:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,106,0,.22)}
+.fld .fi{display:grid;place-items:center;background:#222;border-right:1px solid #2e2e2e;color:var(--orange)}
+.fld .fi .ic{width:22px;height:22px}
+.fld .fc{display:grid;padding:8px 12px 3px;min-width:0}
+.fld small{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--gris)}
+.fld input,.fld textarea{background:none!important;border:0!important;color:#fff!important;padding:2px 0 7px!important;min-height:32px!important;border-radius:0!important;font-size:17px!important;font-weight:600!important;box-shadow:none!important}
+.fld textarea{min-height:84px!important}
+.fld input::placeholder,.fld textarea::placeholder{color:#626262;font-weight:500}
+.manque{animation:mq 1.3s ease 2}
+.fld.manque{border-color:var(--orange)}
+@keyframes mq{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}35%{box-shadow:0 0 0 5px rgba(255,106,0,.75)}}
+.plq{display:flex;align-items:stretch;max-width:330px;height:64px;border-radius:8px;overflow:hidden;background:#fff;border:3px solid #111;box-shadow:0 0 0 2px #e6e6e6,0 12px 26px -12px #000}
+.plq i,.pfr i{flex:none;width:34px;background:#0039A6;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-size:16px}
+.plq input{flex:1;min-width:0;background:#fff!important;color:#111!important;border:0!important;text-align:center;font-family:var(--titre)!important;font-weight:700!important;font-size:31px!important;letter-spacing:.08em;text-transform:uppercase;padding:0 4px!important;min-height:0!important}
+.plq input::placeholder{color:#c4c4c4}
+.pfr{display:flex;height:34px;width:90px;border-radius:4px;overflow:hidden;background:#fff;color:#111;border:2px solid #111}
+.pfr i{width:12px;font-size:8px;padding-bottom:2px}
+.pfr span{flex:1;display:grid;place-items:center;font-family:var(--titre);font-weight:700;font-size:13px;letter-spacing:.03em}
+.go{position:sticky;bottom:14px;z-index:6;display:grid;gap:9px;margin:2px -18px -18px;padding:16px 18px 18px;background:linear-gradient(180deg,rgba(26,26,26,0),var(--anthracite) 26%);border-radius:0 0 12px 12px}
+@media(max-width:979px){.go{bottom:calc(66px + env(safe-area-inset-bottom,0px))}}
+.rass{display:flex;gap:8px;align-items:center;font-size:13.5px;color:#d0d0d0;line-height:1.35}
+.rass .ic{width:20px;height:20px;color:var(--vert);flex:none}
+.form .lien{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--gris);text-decoration:none;background:none;border:0;padding:6px 0}
+.form .lien .ic{width:16px;height:16px}
+.form .cal{max-width:420px}
+
+.ptr{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.35}
+.ptr.ok{background:rgba(61,220,132,.1);border:1px solid rgba(61,220,132,.45)}.ptr.ok .ic{color:var(--vert);width:22px;height:22px;flex:none}.ptr.ok b{font-family:var(--titre);font-style:italic;text-transform:uppercase;font-size:18px}
+.ptr.ko{background:rgba(255,106,0,.1);border:1px solid rgba(255,106,0,.45);color:#f2c9a8}
+.pex{margin-top:10px;font-size:13px;color:var(--gris);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pex button{font-family:var(--titre);font-weight:700;letter-spacing:.06em;font-size:14px;padding:4px 10px;border-radius:4px;background:#fff;color:#111;border:2px solid #111;box-shadow:inset 8px 0 0 #0039A6}
+.pex button{padding-left:16px}
+.svc{border:1px solid #333;border-radius:12px;padding:12px 14px;background:#141414;display:grid;gap:8px;text-align:left}
+.svh{display:flex;align-items:center;gap:10px}.svh b{font-family:var(--titre);font-style:italic;font-size:19px;letter-spacing:.04em}.svh .lien{margin-left:auto;font-size:14px}
+.svc .tp,.dem .tp{font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;font-size:13px;padding:2px 9px;border-radius:8px 2px 8px 2px;background:var(--orange);color:#fff}
+.svl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.svl li{position:relative;padding:4px 0 10px 28px;color:#8a8a8a;font-weight:600;font-size:15px}
+.svl li i{position:absolute;left:4px;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid #555;background:#141414}
+.svl li:not(:last-child)::before{content:"";position:absolute;left:10px;top:21px;bottom:-4px;width:2px;background:#333}
+.svl li.ok{color:#fff}.svl li.ok i{border-color:var(--vert);background:var(--vert)}.svl li.ok:not(:last-child)::before{background:var(--vert)}
+.svl li.cur i{box-shadow:0 0 0 5px rgba(61,220,132,.2)}.svl li.ko{color:#FF8A70}.svl li.ko i{border-color:#FF8A70;background:#FF8A70}
+.dem.pd{display:grid;gap:6px}.dem.pd .ph{display:flex;justify-content:space-between;align-items:center}
+.dem .st{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:12px;background:#2a2a2a;color:#ddd}
+.dem .s-recue,.dem .s-en_attente{background:rgba(255,106,0,.18);color:#FFB27A}.dem .s-acceptee,.dem .s-fait{background:rgba(61,220,132,.15);color:var(--vert)}
+.dem.pd a{color:inherit}.dem .dd{display:grid;gap:2px;font-size:14px;color:#cfcfcf}.dem .pa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.dem .pa .b{min-height:42px;font-size:17px;padding:0 14px}
+[hidden]{display:none!important}
+.cta .b{max-width:100%;white-space:normal;text-align:center;line-height:1.1;padding-top:8px;padding-bottom:8px}
+
+/* parcours client téléphone (05/12) */
+.demo .dlg{font-style:normal}
+.basbar{grid-template-columns:repeat(5,1fr);gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.basbar button{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:6px 0 4px;border-radius:10px;font-family:var(--titre);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:13px;color:#D8D8D8;min-height:52px}
+.basbar button .ic{width:23px;height:23px}
+.basbar button.on{color:var(--orange)}
+.basbar button.ap{color:#fff;background:linear-gradient(180deg,#FF8A2B,#FF6A00 50%,#E55A00);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+@media(max-width:640px){
+ .demo{font-size:12px}.demo .w{padding-block:3px}.demo .dlg{display:none}.demo b{font-size:12px}
+ .hero.court .w{padding-block:26px 16px}
+ .filtres{padding:10px;gap:8px}
+ .filtres .past{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding-inline:10px}
+ .filtres .past::-webkit-scrollbar{display:none}
+ .filtres .past button{flex:none;min-height:36px;padding:0 14px;font-size:14px}
+ .filtres .ligne{grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .filtres .ligne .ch{font-size:12px;min-width:0}
+ .filtres .ligne select{min-height:40px;padding-inline:8px;font-size:13px;min-width:0;width:100%}
+ .grille{gap:10px}
+ .grille .carte{display:grid;grid-template-columns:42% 1fr;align-items:stretch}
+ .grille .carte .ph{aspect-ratio:auto;height:100%;min-height:136px}
+ .grille .carte .in{padding:10px 10px 10px 12px;gap:5px;align-content:center}
+ .grille .carte .nm{font-size:19px;padding-right:0}
+ .grille .carte .vs{font-size:12px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .grille .carte .specs{font-size:12px;gap:2px 8px}
+ .grille .carte .specs .ic{width:13px;height:13px}
+ .grille .carte .prix{font-size:22px;padding:4px 10px 3px}
+ .grille .carte .ex{font-size:10px;padding:1px 5px}
+ .grille .carte .coeur{top:6px;left:6px;right:auto;width:36px;height:36px}
+ .grille .carte .pied .b{min-height:34px;font-size:14px;padding:0 10px;box-shadow:none}
+ .grille .carte .pied .b .ic{display:none}
+ .grille .carte .cmp{font-size:12px;gap:5px}
+ .grille .carte .cmp{font-size:12px}
+}
+@media(max-width:420px){.barreprix .b span{display:inline}.barreprix .b{width:auto;padding:0 12px;font-size:15px}.barreprix .b .ic{width:18px;height:18px}.barreprix .b[data-go="reprise"]{display:none}.barreprix .prix{font-size:23px}}
+.filtres select{appearance:none;-webkit-appearance:none;background:#141414 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FF6A00' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center/11px;color:#fff;border:1px solid #3a3a3a;border-radius:10px;padding-right:26px;font-weight:600;text-overflow:ellipsis}
+.filtres select option{background:#141414;color:#fff}
+.filtres{background:linear-gradient(180deg,#1e1e1e,#161616);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.grille .carte{box-shadow:0 10px 24px -16px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+@media(max-width:640px){.filtres .ligne select{padding:0 24px 0 10px}.grille .carte .in{min-width:0}.grille .carte .pied{flex-wrap:wrap;gap:6px;min-width:0}.grille .carte .pied .b{margin-left:auto}}
+@media(max-width:379px){.grille .carte .cmp{font-size:0;gap:0}}
+</style>
+
+<header class="top"><div class="w">
+  <button class="logo" data-go="accueil" aria-label="Grand Est Automobile, accueil">
+    <svg viewBox="0 0 108 60" aria-hidden="true"><path d="M4 44c14-22 34-34 58-36 16-1 30 4 42 14-14-6-27-8-40-6C42 19 22 28 4 44z" fill="#FF6A00"/><path d="M30 40c12-10 26-15 42-15 10 0 20 3 30 9-10-3-20-4-30-3-15 1-29 4-42 9z" fill="#fff"/></svg>
+    <span><b>GRAND EST</b><i>AUTOMOBILE</i></span>
+  </button>
+  <nav class="pc" id="navpc"></nav>
+  <button class="compte" data-go="favoris" aria-label="Mes favoris"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.4A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span id="nfav" hidden>0</span></button>
+  <button class="burger" data-act="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 30 30"><path d="M4 8h22M4 15h22M4 22h22"/></svg></button>
+</div></header>
+<div class="demo"><div class="w"><b>Site d'exemple</b><span>Véhicules et prix d'exemple<i class="dlg">, pas le stock réel du garage</i>.</span></div></div>
+<main id="page"></main>
+<footer><div class="w">
+  <div class="l" id="pied"></div>
+  <p class="gris petit">Grand Est Automobile, 3 rue des Artisans, Matougues (Marne). Véhicules d'occasion.</p>
+  <p class="petit"><a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Réalisé par Agence LDR</a></p>
+</div></footer>
+<div id="menu" hidden></div>
+<div id="feuille" hidden></div>
+<div id="toast" hidden role="status"></div>
+<div class="basbar" id="basbar"></div>
+
+<script>
+(function(){
+"use strict";
+var TEL="07 49 23 26 32";
+/* ---------- icônes ---------- */
+var I={
+ tel:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ rep:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ fl:'<path d="M9 6l6 6-6 6"/>', flg:'<path d="M15 6l-6 6 6 6"/>',
+ coeur:'<path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.400A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/>',
+ km:'<path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/>', carb:'<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M14 9h3l2 2v6a1.500 1.500 0 0 1-3 0v-3h-2M8 8h3"/>',
+ bte:'<path d="M6 5v14M12 5v14M18 5v7M6 12h12"/>', ok:'<path d="M5 12l5 5 9-10"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ euro:'<path d="M17 7a6 6 0 1 0 0 10M5 10h8M5 14h8"/>', lieu:'<path d="M12 21s-6-5.500-6-10a6 6 0 0 1 12 0c0 4.500-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>'
+};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[n]+'</svg>';}
+/* ---------- équipements par niveau ---------- */
+var EQ={
+ B:["Climatisation manuelle","Régulateur et limiteur de vitesse","Bluetooth et prise USB","Vitres avant électriques","Fermeture centralisée à distance","ESP et aide au démarrage en côte","Fixations ISOFIX à l'arrière"],
+ M:["Climatisation automatique","Écran tactile compatible Apple CarPlay et Android Auto","Radar de recul","Régulateur et limiteur de vitesse","Jantes alliage","Allumage automatique des feux et des essuie-glaces","Rétroviseurs électriques et dégivrants","Fixations ISOFIX à l'arrière"],
+ H:["Climatisation automatique bizone","Navigation GPS sur écran tactile","Caméra de recul et radars avant et arrière","Accès et démarrage mains libres","Feux à LED","Jantes alliage 17 pouces","Aide au maintien dans la voie","Freinage automatique d'urgence","Rétroviseurs rabattables électriquement"],
+ U:["Climatisation manuelle","Cloison de séparation tôlée","Porte latérale coulissante","Portes arrière battantes 180°","Bluetooth et prise USB","Régulateur et limiteur de vitesse","Plancher de chargement protégé"]
+};
+/* ---------- véhicules d'exemple ---------- */
+/* id, marque, modèle, version, année, km, carburant, boîte, ch, couleur, prix, type, photo, portes, places, niveau, extras, mains, distribution, note */
+var BASE=[
+[1,"Renault","Clio V","1.0 TCe 90 Evolution",2021,48200,"Essence","Manuelle",90,"Gris Titanium",13990,"Citadine","citadine-grise",5,5,"M",["Feux de jour à LED","Aide au stationnement arrière"],1,"Chaîne de distribution","Première main, carnet d'entretien tamponné chez le constructeur."],
+[2,"Peugeot","208","1.2 PureTech 100 Allure",2020,61500,"Essence","Manuelle",100,"Blanc Banquise",13490,"Citadine","p208-blanche",5,5,"M",["Combiné numérique 3D","Petit volant cuir"],1,"Courroie contrôlée à la dernière révision","Révision faite à 60 000 km, deux clés."],
+[3,"Citroën","C3","1.2 PureTech 83 Shine",2019,72300,"Essence","Manuelle",83,"Blanc Banquise",10490,"Citadine","c3-blanche",5,5,"M",["Protections latérales Airbump","Aide au stationnement arrière"],2,"Courroie contrôlée à la dernière révision","Deux propriétaires, factures d'entretien disponibles."],
+[4,"Citroën","C3","1.5 BlueHDi 100 Feel",2020,88900,"Diesel","Manuelle",100,"Noir Perla Nera",10990,"Citadine","c3-noire",5,5,"B",["Radar de recul","Écran tactile 7 pouces"],1,"Courroie à remplacer à 180 000 km ou 10 ans","Usage surtout routier, plaquettes avant neuves."],
+[5,"Dacia","Sandero","1.0 TCe 90 Confort",2021,39800,"Essence","Manuelle",90,"Bleu Iron",11990,"Citadine","sandero-bleue",5,5,"M",["Support smartphone Media Control","Barres de toit modulables"],1,"Chaîne de distribution","Première main, faible kilométrage."],
+[6,"Opel","Corsa","1.2 75 Edition",2021,41000,"Essence","Manuelle",75,"Noir Diamant",11990,"Citadine","corsa-noire",5,5,"B",["Écran tactile 7 pouces","Alerte de franchissement de ligne"],1,"Courroie contrôlée à la dernière révision","Première main, entretien à jour."],
+[7,"Volkswagen","Polo","1.0 TSI 95 Confortline",2019,58700,"Essence","Manuelle",95,"Blanc Pur",13290,"Citadine","polo-blanche",5,5,"M",["Détecteur de fatigue","Accoudoir central avant"],1,"Courroie à remplacer à 210 000 km","Carnet d'entretien complet, pneus avant récents."],
+[8,"Ford","Fiesta","1.0 EcoBoost 95 Titanium",2020,52000,"Essence","Manuelle",95,"Bleu Chrome",12490,"Citadine","fiesta-bleue",5,5,"M",["Pare-brise dégivrant","Démarrage sans clé"],1,"Courroie contrôlée à la dernière révision","Révision annuelle respectée."],
+[9,"Renault","Mégane IV","1.5 Blue dCi 115 Business",2019,98400,"Diesel","Manuelle",115,"Bleu Cosmos",12990,"Compacte","compacte-bleue",5,5,"M",["Navigation GPS R-Link 2","Radars avant et arrière"],1,"Courroie à remplacer à 150 000 km ou 6 ans","Ancien véhicule de société, suivi en concession."],
+[10,"Peugeot","308","1.5 BlueHDi 130 Allure",2019,104200,"Diesel","Manuelle",130,"Gris Artense",12990,"Compacte","compacte-grise",5,5,"H",["Toit panoramique","Sellerie mi-cuir"],2,"Courroie à remplacer à 180 000 km ou 10 ans","Deux propriétaires, disques et plaquettes avant remplacés."],
+[11,"Volkswagen","Golf VII","1.6 TDI 115 Confortline",2018,121000,"Diesel","Manuelle",115,"Noir Intense",13990,"Compacte","compacte-noire",5,5,"M",["Régulateur adaptatif ACC","Sièges avant chauffants"],2,"Courroie remplacée à 118 000 km","Distribution et pompe à eau faites, facture à l'appui."],
+[12,"Seat","Leon","1.0 TSI 115 Style",2019,69000,"Essence","Manuelle",115,"Noir Minuit",13490,"Compacte","berline-noire",5,5,"M",["Feux arrière à LED","Écran tactile 8 pouces"],1,"Courroie à remplacer à 210 000 km","Première main, non fumeur."],
+[13,"Skoda","Octavia Combi","2.0 TDI 150 Style DSG7",2018,138000,"Diesel","Automatique",150,"Gris Quartz",14490,"Break","compacte-grise",5,5,"H",["Hayon électrique","Coffre de 610 litres"],2,"Courroie remplacée à 135 000 km","Vidange de boîte DSG faite, attelage démontable."],
+[14,"Renault","Captur II","1.3 TCe 130 Intens EDC",2020,54600,"Essence","Automatique",130,"Rouge Flamme",17990,"SUV","suv-rouge",5,5,"H",["Banquette arrière coulissante","Carte mains libres"],1,"Chaîne de distribution","Première main, peinture biton toit noir."],
+[15,"Peugeot","2008","1.2 PureTech 130 Allure EAT8",2021,42100,"Essence","Automatique",130,"Blanc Nacré",19990,"SUV","suv-blanc",5,5,"H",["Combiné numérique 3D","Chargeur à induction"],1,"Courroie contrôlée à la dernière révision","Première main, garantie constructeur terminée."],
+[16,"Peugeot","3008","1.5 BlueHDi 130 Active Business EAT8",2019,109000,"Diesel","Automatique",130,"Bleu Célèbes",18490,"SUV","suv-bleu",5,5,"H",["Hayon mains libres","Navigation connectée"],1,"Courroie à remplacer à 180 000 km ou 10 ans","Ancien véhicule de société, entretien suivi."],
+[17,"Citroën","C3 Aircross","1.2 PureTech 110 Shine",2019,67400,"Essence","Manuelle",110,"Gris Platinium",13490,"SUV","suv-gris",5,5,"M",["Banquette coulissante","Affichage tête haute"],2,"Courroie remplacée à 62 000 km","Courroie de distribution remplacée, facture à l'appui."],
+[18,"Dacia","Duster","1.5 Blue dCi 115 Prestige 4x2",2020,79500,"Diesel","Manuelle",115,"Blanc Glacier",15990,"SUV","suv-blanc",5,5,"H",["Caméra multivues","Barres de toit longitudinales"],1,"Courroie à remplacer à 150 000 km ou 6 ans","Première main, usage familial."],
+[19,"Toyota","Yaris Cross","1.5 Hybride 116h Design",2022,38000,"Hybride","Automatique",116,"Rouge Intense",22490,"SUV","suv-rouge",5,5,"H",["Régulateur adaptatif","Recharge sans branchement"],1,"Chaîne de distribution","Première main, suivi hybride fait en concession."],
+[20,"Toyota","C-HR","1.8 Hybride 122h Dynamic",2019,76800,"Hybride","Automatique",122,"Gris Atlas",18990,"SUV","suv-gris",5,5,"H",["Sièges avant chauffants","Caméra de recul"],1,"Chaîne de distribution","Bilan de la batterie hybride réalisé."],
+[21,"Kia","Sportage","1.6 CRDi 136 MHEV Active DCT7",2020,74000,"Diesel","Automatique",136,"Blanc Perle",20990,"SUV","suv-blanc",5,5,"H",["Hybridation légère 48 V","Navigation avec caméra"],1,"Chaîne de distribution","Garantie constructeur 7 ans ou 150 000 km en cours."],
+[22,"Nissan","Qashqai","1.3 DIG-T 140 N-Connecta",2019,83500,"Essence","Manuelle",140,"Rouge Magnétique",15990,"SUV","suv-rouge",5,5,"H",["Vision 360°","Toit panoramique en verre"],2,"Chaîne de distribution","Deux propriétaires, carnet à jour."],
+[23,"Citroën","C3 Picasso","1.6 BlueHDi 100 Confort",2016,132000,"Diesel","Manuelle",100,"Gris Shark",7490,"Monospace","monospace-gris",5,5,"B",["Pare-brise panoramique","Banquette coulissante"],2,"Courroie remplacée à 128 000 km","Distribution faite, embrayage d'origine."],
+[24,"Renault","Scénic IV","1.3 TCe 140 Intens",2019,81000,"Essence","Manuelle",140,"Gris Cassiopée",14990,"Monospace","monospace-gris",5,5,"H",["Jantes 20 pouces","Console centrale coulissante"],1,"Chaîne de distribution","Première main, quatre pneus récents."],
+[25,"Renault","Kangoo Express","1.5 Blue dCi 95 Grand Confort",2020,92000,"Diesel","Manuelle",95,"Blanc Minéral",11990,"Utilitaire","utilitaire-blanc",4,2,"U",["Volume utile 3 m³","Charge utile 650 kg"],1,"Courroie à remplacer à 150 000 km ou 6 ans","Ancien véhicule d'artisan, plancher bois."],
+[26,"Citroën","Berlingo Van","M 1.5 BlueHDi 100 Club",2020,85600,"Diesel","Manuelle",100,"Blanc Banquise",13490,"Utilitaire","utilitaire-blanc",4,3,"U",["Cabine 3 places Extenso","Volume utile 3,3 m³"],1,"Courroie à remplacer à 180 000 km ou 10 ans","Entretien suivi, galerie de toit fournie."]
+];
+function mk(a){return {id:a[0],marque:a[1],modele:a[2],version:a[3],annee:a[4],km:a[5],carb:a[6],boite:a[7],ch:a[8],couleur:a[9],prix:a[10],type:a[11],img:"img/v-"+a[12]+".webp",portes:a[13],places:a[14],niv:a[15],extras:a[16],mains:a[17],distrib:a[18],note:a[19]};}
+/* ---------- stockage ---------- */
+var S={fav:[],cmp:[],dem:[],plus:[],modif:{},retire:[],suivi:[]};
+try{var raw=localStorage.getItem("gea-demo-v1");if(raw){var o=JSON.parse(raw);for(var k in S){if(o[k]!==undefined)S[k]=o[k];}}}catch(e){}
+function sauve(){try{localStorage.setItem("gea-demo-v1",JSON.stringify(S));}catch(e){}}
+function voitures(){
+  var l=BASE.map(mk).filter(function(v){return S.retire.indexOf(v.id)<0;}).map(function(v){var m=S.modif[v.id];if(m){for(var k in m)v[k]=m[k];}return v;});
+  var VRAIES=[1,2,3,4,5,6,7,8,11,16,25]; /* fiches qui ont déjà leur photo définitive : montrées en premier, en attendant les autres */
+  l.sort(function(a,b){var d=(VRAIES.indexOf(b.id)>=0)-(VRAIES.indexOf(a.id)>=0);return d||((b.id*11)%27-(a.id*11)%27);});
+  return S.plus.concat(l);
+}
+function v1(id){var l=voitures();for(var i=0;i<l.length;i++){if(String(l[i].id)===String(id))return l[i];}return null;}
+/* ---------- outils ---------- */
+function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function eur(n){return Number(n).toLocaleString("fr-FR")+" €";}
+function kms(n){return Number(n).toLocaleString("fr-FR")+" km";}
+function crit(v){return v.carb==="Diesel"?"Crit'Air 2":"Crit'Air 1";}
+function nom(v){return v.marque+" "+v.modele;}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(function(){t.hidden=true;},2600);}
+var MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+function dateFr(iso){var d=new Date(iso+"T12:00:00");return JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()];}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+/* ---------- état des pages ---------- */
+var E={f:{carb:"Tous",boite:"Toutes",type:"Tous",marque:"",budget:"",tri:"recent"},onglet:"infos",photo:0,
+  rep:{etape:1,pst:"",moteur:"",marqueA:"",plaque:"",marque:"",modele:"",annee:"",km:"",etat:"",nom:"",tel:"",ok:false,err:""},
+  fin:{id:"",apport:2000,duree:48,ok:false,nom:"",tel:""},
+  ess:{id:"",jour:"",heure:"",nom:"",tel:"",mois:0,ok:false,err:"",pris:{}},sv:{},
+  con:{nom:"",tel:"",msg:"",ok:false,err:""},
+  pat:{ouvert:false,code:"",err:"",edit:null,vue:"demandes"}};
+var PAGES=[["accueil","Accueil","La façade et les dernières arrivées"],["showroom","Showroom","Une voiture à la fois"],["voitures","Nos voitures","Tout le parc, filtres et tri"],["reprise","Reprise","Faire estimer ma voiture"],["financement","Financement","Calculer une mensualité"],["essai","Essai","Réserver un créneau"],["contact","Contact","Adresses et horaires"]];
+function route(){var h=(location.hash||"#accueil").slice(1);var m=h.match(/^voiture-(.+)$/);if(m)return {p:"voiture",id:m[1]};var ok=["accueil","showroom","voitures","reprise","financement","essai","contact","favoris","comparer","mentions","patron","suivi"];return {p:ok.indexOf(h)>=0?h:"accueil"};}
+function go(h){if(location.hash==="#"+h){rendre();window.scrollTo(0,0);}else{location.hash=h;}}
+/* ---------- morceaux ---------- */
+function carte(v){
+  var f=S.fav.indexOf(v.id)>=0,c=S.cmp.indexOf(v.id)>=0;
+  return '<article class="carte"><button class="ph" data-go="voiture-'+e(v.id)+'" aria-label="Voir la fiche '+e(nom(v))+'"><img src="'+e(v.img)+'" alt="'+e(nom(v)+" "+v.couleur)+'" loading="lazy"></button>'+
+  '<button class="coeur'+(f?" on":"")+'" data-act="fav" data-id="'+e(v.id)+'" aria-label="'+(f?"Retirer des favoris":"Ajouter aux favoris")+'" aria-pressed="'+f+'">'+ic("coeur")+'</button>'+
+  '<div class="in"><div class="nm" data-go="voiture-'+e(v.id)+'">'+e(nom(v))+'</div><div class="vs">'+e(v.version)+'</div>'+
+  '<div class="specs"><span>'+ic("cal")+v.annee+'</span><span>'+ic("km")+kms(v.km)+'</span><span>'+ic("carb")+e(v.carb)+'</span><span>'+ic("bte")+e(v.boite)+'</span></div>'+
+  '<div class="pied"><span class="prix">'+eur(v.prix)+'</span><span class="ex">Exemple</span></div>'+
+  '<div class="pied"><label class="cmp"><input type="checkbox" id="cmp'+e(v.id)+'" data-act="cmp" data-id="'+e(v.id)+'"'+(c?" checked":"")+'><span>Comparer</span></label><button class="b m" data-go="voiture-'+e(v.id)+'">Voir la fiche</button></div></div></article>';
+}
+function hero(img,titre,texte,court){return '<section class="hero'+(court?" court":"")+'" style="background-image:url(img/'+img+'.webp)"><div class="w"><h1>'+titre+'</h1>'+(texte?'<p>'+texte+'</p>':'')+'</div></section>';}
+function optsV(sel){return '<option value="">Je ne sais pas encore</option>'+voitures().map(function(v){return '<option value="'+e(v.id)+'"'+(String(sel)===String(v.id)?" selected":"")+'>'+e(nom(v)+" "+v.version+", "+eur(v.prix))+'</option>';}).join("");}
+function envoye(titre,lignes,sms,num){var x=num&&(S.suivi||[]).filter(function(y){return y.numero===num;})[0];return '<div class="envoye"><h3>'+titre+'</h3><div>'+lignes+'</div>'+(x?svCarte(x):'')+'<div class="sms"><small>'+(x?'SMS préparé pour le client (envoi réel à brancher)':'Aperçu du SMS reçu par le client')+'</small>'+e(sms)+'</div><p class="gris petit">'+(x?'Le garage la reçoit dans son espace patron. Gardez cette page : le statut change quand il la traite.':'Site d\'exemple : demande gardée sur ce téléphone, le serveur du garage n\'est pas joignable.')+'</p><div class="cta">'+(x?'<button class="b m" data-go="suivi">Mes demandes</button>':'')+'<button class="b m s" data-go="voitures">Voir les voitures</button></div></div>';}
+function demande(type,d){d.type=type;d.quand=new Date().toISOString();d.n=Date.now();S.dem.unshift(d);sauve();}
+/* ---------- pages ---------- */
+var P={};
+P.accueil=function(){
+  var l=voitures().slice(0,8);
+  return '<section class="hero" style="background-image:url(img/facade.webp)"><div class="w"><h1>Voitures d\'occasion<br>à Matougues</h1><p>Citadines, compactes, SUV et utilitaires, visibles sur le parc. Reprise de votre véhicule et essai sur rendez-vous.</p><div class="cta"><button class="b" data-go="voitures">Voir les voitures '+ic("fl")+'</button><button class="b s" data-act="appel">'+ic("tel")+'Appeler</button></div></div></section>'+
+  '<section class="p"><div class="w"><div class="h2b"><h2>Dernières arrivées</h2><div class="fl"><button data-act="rail" data-d="-1" aria-label="Précédent">'+ic("flg")+'</button><button data-act="rail" data-d="1" aria-label="Suivant">'+ic("fl")+'</button></div></div><div class="rail" id="rail">'+l.map(carte).join("")+'</div><div class="cta"><button class="b s" data-go="showroom">Le showroom, une voiture à la fois</button></div></div></section>'+
+  '<section class="p"><div class="w"><div class="h2b"><h2>Vos démarches en ligne</h2></div><div class="tuiles">'+
+  '<button class="tuile" data-go="reprise" style="background-image:url(img/remise-cles.webp)"><h3>Estimer ma reprise</h3><p>Trois étapes, votre demande part au garage. Réponse par téléphone.</p><span class="go">Commencer</span></button>'+
+  '<button class="tuile" data-go="financement" style="background-image:url(img/parking.webp)"><h3>Calculer une mensualité</h3><p>Réglez l\'apport et la durée, le montant se met à jour.</p><span class="go">Simuler</span></button>'+
+  '<button class="tuile" data-go="essai" style="background-image:url(img/interieur.webp)"><h3>Réserver un essai</h3><p>Choisissez la voiture, le jour et l\'heure.</p><span class="go">Réserver</span></button>'+
+  '</div></div></section>'+
+  '<section class="hero court" style="background-image:url(img/parking.webp)"><div class="w"><h2>'+voitures().length+' véhicules sur le parc</h2><p>Chaque fiche détaille la motorisation, les équipements et l\'historique d\'entretien.</p><div class="cta"><button class="b" data-go="voitures">Tout le parc '+ic("fl")+'</button><button class="b s" data-go="contact">'+ic("lieu")+'Venir au garage</button></div></div></section>';
+};
+P.showroom=function(){
+  var l=voitures().slice(0,6),marques=[];voitures().forEach(function(v){if(marques.indexOf(v.marque)<0)marques.push(v.marque);});marques.sort();
+  return '<section class="show"><div class="w"><div class="h2b" style="padding-top:22px;margin-bottom:0"><h1 style="font-size:clamp(28px,5vw,44px)">Le showroom</h1><div class="fl" style="align-items:center"><button data-act="dia" data-d="-1" aria-label="Voiture précédente">'+ic("flg")+'</button><span class="cpt" id="cpt">1 / '+l.length+'</span><button data-act="dia" data-d="1" aria-label="Voiture suivante">'+ic("fl")+'</button></div></div>'+
+  '<div class="rail" id="dias" tabindex="0">'+l.map(function(v){return '<div class="dia"><button class="img" data-go="voiture-'+e(v.id)+'" aria-label="Voir la fiche '+e(nom(v))+'"><img src="'+e(v.img)+'" alt="'+e(nom(v))+'"></button><div class="tx"><span class="ex">Exemple</span><div class="nm">'+e(nom(v))+'</div><p class="gris">'+e(v.version)+'<br>'+v.annee+', '+kms(v.km)+', '+e(v.carb)+', boîte '+e(v.boite.toLowerCase())+'</p><div class="prix">'+eur(v.prix)+'</div><div class="cta" style="margin-top:4px"><button class="b" data-go="voiture-'+e(v.id)+'">Voir la fiche '+ic("fl")+'</button><button class="b s" data-act="essai" data-id="'+e(v.id)+'">'+ic("cal")+'Essai</button></div></div></div>';}).join("")+'</div>'+
+  '<div class="vign" id="vign">'+l.map(function(v,i){return '<button data-act="vign" data-i="'+i+'" class="'+(i===0?"on":"")+'" aria-label="'+e(nom(v))+'"><img src="'+e(v.img)+'" alt=""></button>';}).join("")+'</div></div></section>'+
+  '<section class="p"><div class="w"><div class="h2b"><h2>Chercher une voiture</h2></div><div class="filtres"><div class="ligne">'+
+  '<label class="ch" for="sm">Marque<select id="sm"><option value="">Toutes les marques</option>'+marques.map(function(m){return '<option>'+e(m)+'</option>';}).join("")+'</select></label>'+
+  '<label class="ch" for="sb">Budget maximum<select id="sb"><option value="">Sans limite</option><option value="10000">10 000 €</option><option value="13000">13 000 €</option><option value="16000">16 000 €</option><option value="20000">20 000 €</option></select></label>'+
+  '<label class="ch" for="sc">Carburant<select id="sc"><option value="Tous">Tous</option><option>Essence</option><option>Diesel</option><option>Hybride</option></select></label>'+
+  '</div><button class="b bloc" data-act="chercher">Voir les résultats '+ic("fl")+'</button></div></div></section>';
+};
+function filtre(){
+  var f=E.f,l=voitures().filter(function(v){return (f.carb==="Tous"||v.carb===f.carb)&&(f.boite==="Toutes"||v.boite===f.boite)&&(f.type==="Tous"||v.type===f.type)&&(!f.marque||v.marque===f.marque)&&(!f.budget||v.prix<=Number(f.budget));});
+  var t={prixc:function(a,b){return a.prix-b.prix;},prixd:function(a,b){return b.prix-a.prix;},km:function(a,b){return a.km-b.km;},annee:function(a,b){return b.annee-a.annee;}}[f.tri];
+  if(t)l.sort(t);return l;
+}
+P.voitures=function(){
+  var f=E.f,l=filtre(),all=voitures(),marques=[],types=["Tous"];
+  all.forEach(function(v){if(marques.indexOf(v.marque)<0)marques.push(v.marque);if(types.indexOf(v.type)<0)types.push(v.type);});marques.sort();
+  function pa(cle,vals){return '<div class="past" role="group">'+vals.map(function(x){return '<button data-act="f" data-k="'+cle+'" data-v="'+e(x)+'" class="'+(f[cle]===x?"on":"")+'" aria-pressed="'+(f[cle]===x)+'">'+e(x)+'</button>';}).join("")+'</div>';}
+  return hero("parking","Nos voitures","",true)+'<section class="p"><div class="w"><div class="filtres">'+pa("carb",["Tous","Essence","Diesel","Hybride"])+pa("boite",["Toutes","Manuelle","Automatique"])+pa("type",types)+
+  '<div class="ligne"><label class="ch" for="fm">Marque<select id="fm" data-ch="marque"><option value="">Toutes les marques</option>'+marques.map(function(m){return '<option'+(f.marque===m?" selected":"")+'>'+e(m)+'</option>';}).join("")+'</select></label>'+
+  '<label class="ch" for="fb">Budget maximum<select id="fb" data-ch="budget">'+[["","Sans limite"],["10000","10 000 €"],["13000","13 000 €"],["16000","16 000 €"],["20000","20 000 €"]].map(function(o){return '<option value="'+o[0]+'"'+(f.budget===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label>'+
+  '<label class="ch" for="ft">Trier par<select id="ft" data-ch="tri">'+[["recent","Dernières arrivées"],["prixc","Prix croissant"],["prixd","Prix décroissant"],["km","Kilométrage le plus bas"],["annee","Les plus récentes"]].map(function(o){return '<option value="'+o[0]+'"'+(f.tri===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label></div></div>'+
+  '<div class="barre"><b>'+l.length+' véhicule'+(l.length>1?"s":"")+'</b><button class="lien" data-act="raz">Effacer les filtres</button></div>'+
+  (l.length?'<div class="grille">'+l.map(carte).join("")+'</div>':'<div class="vide">Aucun véhicule ne correspond à ces filtres. Élargissez le budget ou retirez un filtre.</div>')+'</div></section>';
+};
+P.voiture=function(r){
+  var v=v1(r.id);if(!v)return '<section class="p"><div class="w"><div class="vide">Ce véhicule n\'est plus sur le parc.<div class="cta" style="justify-content:center"><button class="b m" data-go="voitures">Voir les voitures</button></div></div></div></section>';
+  var ph=[v.img].concat(v.imgs||[]),n=E.photo%ph.length,o=E.onglet,eq=(EQ[v.niv]||EQ.M).concat(v.extras||[]),c;
+  var m=Math.round((v.prix-2000)/48);
+  if(o==="infos")c='<dl>'+[["Année",v.annee],["Kilométrage",kms(v.km)],["Carburant",v.carb],["Boîte",v.boite],["Puissance",v.ch+" ch"],["Couleur",v.couleur],["Carrosserie",v.type],["Portes et places",v.portes+" portes, "+v.places+" places"],["Vignette",crit(v)]].map(function(x){return '<div class="r"><dt>'+x[0]+'</dt><dd>'+e(x[1])+'</dd></div>';}).join("")+'</dl>';
+  else if(o==="equip")c='<ul>'+eq.map(function(x){return '<li>'+ic("ok")+'<span>'+e(x)+'</span></li>';}).join("")+'</ul>';
+  else if(o==="histo")c='<dl>'+[["Propriétaires",v.mains===1?"Première main":v.mains+" propriétaires"],["Origine","Véhicule français"],["Distribution",v.distrib],["Contrôle technique","Fait avant la vente, moins de 6 mois"],["Entretien",v.note]].map(function(x){return '<div class="r"><dt>'+x[0]+'</dt><dd>'+e(x[1])+'</dd></div>';}).join("")+'</dl>';
+  else c='<dl><div class="r"><dt>Prix affiché</dt><dd>'+eur(v.prix)+'</dd></div><div class="r"><dt>Exemple : apport 2 000 €, 48 mois</dt><dd>'+eur(m)+' par mois</dd></div></dl><p class="gris petit" style="padding:6px 0 12px">Mensualité indicative, simple division du reste à payer, sans organisme de crédit, non contractuelle.</p><button class="b m bloc" data-act="simu" data-id="'+e(v.id)+'" style="margin-bottom:12px">Régler l\'apport et la durée</button>';
+  var f=S.fav.indexOf(v.id)>=0;
+  return '<div class="w"><div class="fil"><button data-go="voitures">Nos voitures</button>'+ic("fl")+'<span style="color:var(--orange)">'+e(nom(v))+'</span></div><div class="fiche"><div><div class="gal"><img src="'+e(ph[n])+'" alt="'+e(nom(v))+', photo '+(n+1)+'">'+(ph.length>1?'<span class="n">'+(n+1)+' / '+ph.length+'</span><button class="av g" data-act="photo" data-d="-1" aria-label="Photo précédente">'+ic("flg")+'</button><button class="av d" data-act="photo" data-d="1" aria-label="Photo suivante">'+ic("fl")+'</button>':'')+'</div>'+
+  (ph.length>1?'<div class="vign">'+ph.map(function(p,i){return '<button data-act="photoi" data-i="'+i+'" class="'+(i===n?"on":"")+'" aria-label="Photo '+(i+1)+'"><img src="'+e(p)+'" alt=""></button>';}).join("")+'</div>':'')+'</div>'+
+  '<div><h1 style="font-size:clamp(32px,6vw,48px)">'+e(nom(v))+'</h1><p class="gris" style="margin:6px 0 8px">'+e(v.version)+'</p><div class="fprix"><span class="prix">'+eur(v.prix)+'</span><span class="fpx">Prix affiché<br>Demandez l’essai sur place</span></div><div class="pied" style="justify-content:flex-start;gap:12px"><span class="ex">Exemple</span><button class="lien" data-act="fav" data-id="'+e(v.id)+'">'+(f?"Retirer des favoris":"Ajouter aux favoris")+'</button></div>'+
+  '<div class="ong" role="tablist">'+[["infos","Infos"],["equip","Équipements"],["histo","Historique"],["finan","Financement"]].map(function(x){return '<button role="tab" aria-selected="'+(o===x[0])+'" data-act="ong" data-o="'+x[0]+'" class="'+(o===x[0]?"on":"")+'">'+x[1]+'</button>';}).join("")+'</div><div class="tab">'+c+'</div></div></div><div class="espace"></div></div>'+
+  '<div class="barreprix"><div class="in"><span class="prix">'+eur(v.prix)+'</span><button class="b" data-act="appel">'+ic("tel")+'<span>Appeler</span></button><button class="b" data-act="essai" data-id="'+e(v.id)+'">'+ic("cal")+'<span>Essai</span></button><button class="b" data-go="reprise">'+ic("rep")+'<span>Reprise</span></button></div></div>';
+};
+var CRENEAUX=["09:00","10:30","14:00","15:30","17:00"];
+function pris(j,h){var v=v1(E.ess.id),l=v?(E.ess.pris[j+"|"+v.id]||[]):[];return l.indexOf(h)>=0||(SRV.ok===false&&S.dem.some(function(d){return d.type==="Essai"&&d.jour===j&&d.heure===h;}));}
+/* ---------- serveur commun LDR (07/12) : les demandes partent vraiment chez le garage ---------- */
+var API=(function(){var q="";try{q=new URLSearchParams(location.search).get("api")||"";}catch(x){}return (q||"https://ldr-demos.curly-limit-eb7f.workers.dev")+"/api/grand-est";})();
+var SRV={ok:null};
+function api(ch,corps,code){var o={headers:{}};if(corps){o.method="POST";o.headers["content-type"]="application/json";o.body=JSON.stringify(corps);}if(code)o.headers.authorization="Bearer "+code;
+  if(window.AbortController){var c=new AbortController();o.signal=c.signal;setTimeout(function(){c.abort();},8000);}
+  return fetch(API+ch,o).then(function(r){return r.json().then(function(j){j._s=r.status;return j;},function(){return {_s:r.status,erreur:"json"};});});}
+try{api("/infos").then(function(j){SRV.ok=!!(j&&j.nom);},function(){SRV.ok=false;});}catch(x){SRV.ok=false;}
+function envoi(b,ch,corps,ok,ko){if(b){b.disabled=true;b.innerHTML="Envoi en cours…";}
+  if(SRV.ok===false){ok(null);return;}
+  api(ch,corps).then(function(j){if(j._s===200&&j.numero){SRV.ok=true;ok(j);}else{rendre();if(!(ko&&ko(j)))toast(j.message||"Envoi impossible, réessayez.");}},function(){SRV.ok=false;ok(null);});}
+function garde(j,genre,resume){S.suivi=(S.suivi||[]).filter(function(x){return x.numero!==j.numero;});S.suivi.unshift({numero:j.numero,cle:j.cle,genre:genre,resume:resume,quand:Date.now()});S.suivi=S.suivi.slice(0,12);sauve();}
+var STL={recue:"Reçue par le garage",rappele:"Le garage vous rappelle",fait:"Traitée",en_attente:"Reçue, en attente du garage",acceptee:"Confirmée par le garage",refusee:"Refusée",annulee:"Annulée"};
+function svHtml(j){if(!j)return '<p class="gris petit">Statut en cours de chargement…</p>';if(j.erreur)return '<p class="gris petit">Statut indisponible pour l\'instant, réessayez.</p>';
+  var et=j.type==="reservation"?["en_attente","acceptee"]:(j.etapes||["recue","rappele","fait"]),i=et.indexOf(j.statut),fin=j.statut==="refusee"||j.statut==="annulee";
+  return '<ol class="svl">'+et.map(function(x,k){return '<li class="'+(!fin&&k<=i?"ok":"")+(!fin&&k===i?" cur":"")+'"><i></i>'+(STL[x]||x)+'</li>';}).join("")+(fin?'<li class="ko"><i></i>'+STL[j.statut]+(j.motif?' : '+e(j.motif):'')+'</li>':'')+'</ol>';}
+function svCarte(x){return '<div class="svc" data-sv="'+e(x.numero)+'"><div class="svh"><span class="tp">'+e(x.genre)+'</span><b>N° '+e(x.numero)+'</b><button class="lien" data-act="svmaj" data-n="'+e(x.numero)+'">Actualiser</button></div>'+(x.resume?'<p class="petit gris">'+e(x.resume)+'</p>':'')+'<div class="svb">'+svHtml(E.sv[x.numero])+'</div></div>';}
+function svCharge(n){var x=(S.suivi||[]).filter(function(y){return y.numero===n;})[0];if(!x)return;
+  function pose(j){E.sv[n]=j;var el=document.querySelector('[data-sv="'+n+'"] .svb');if(el)el.innerHTML=svHtml(j);}
+  api("/suivi?numero="+encodeURIComponent(x.numero)+"&cle="+encodeURIComponent(x.cle)).then(function(j){pose(j._s===200?j:{erreur:1});},function(){pose({erreur:1});});}
+function tableOk(v){return v&&/^\d+$/.test(String(v.id))&&Number(v.id)>=1&&Number(v.id)<=26;}
+function essaiServeur(b){var q=E.ess,v=v1(q.id),quand=dateFr(q.jour)+" à "+q.heure.replace(":"," h ");b.disabled=true;b.innerHTML="Envoi en cours…";
+  function fini(j,resa){q.ok=true;q.num=j.numero;q.resa=resa;q.smsT=j.sms&&j.sms.texte;garde(j,"Essai",(v?nom(v)+", ":"")+quand);window.scrollTo(0,0);rendre();}
+  function local(){SRV.ok=false;q.ok=true;demande("Essai",{nom:q.nom,tel:q.tel,jour:q.jour,heure:q.heure,detail:(v?nom(v):"Véhicule à choisir sur place")+", "+quand});window.scrollTo(0,0);rendre();}
+  if(!tableOk(v)){envoi(null,"/demande",{genre:"essai",prenom:q.nom,tel:q.tel,detail:{voiture:v?nom(v):"À choisir sur place",jour:q.jour,heure:q.heure}},function(j){if(j)fini(j,false);else local();},function(j){if(j.erreur==="coord"){guide("f-et",j.message);return true;}});return;}
+  api("/bloquer",{jour:q.jour,service:q.heure,table:Number(v.id)}).then(function(j){
+    if(j._s===409){var k=q.jour+"|"+v.id;q.pris[k]=(q.pris[k]||[]).concat([q.heure]);q.heure="";rendre();guide("f-heure","Ce créneau vient d'être pris pour cette voiture, choisissez une autre heure");return;}
+    if(!j.jeton){rendre();toast(j.message||"Envoi impossible, réessayez.");return;}
+    SRV.ok=true;
+    api("/reserver",{jeton:j.jeton,heure:q.heure,personnes:1,prenom:q.nom,tel:q.tel,detail:{voiture:nom(v),version:v.version,prix:eur(v.prix)}}).then(function(k){
+      if(k.numero)fini(k,true);else{api("/liberer",{jeton:j.jeton});rendre();if(k.erreur==="coord")guide("f-et",k.message);else toast(k.message||"Envoi impossible, réessayez.");}},function(){rendre();toast("Connexion perdue, réessayez.");});
+  },local);}
+function chargePris(){var q=E.ess,v=v1(q.id);if(!q.jour||!tableOk(v)||SRV.ok===false)return;var k=q.jour+"|"+v.id;
+  Promise.all(CRENEAUX.map(function(h){return api("/dispo?jour="+q.jour+"&service="+encodeURIComponent(h)).then(function(j){var l=(j.prises||[]).concat(j.bloquees||[]);return l.indexOf(Number(v.id))>=0?h:null;},function(){return null;});}))
+  .then(function(l){q.pris[k]=l.filter(Boolean);if(q.heure&&q.pris[k].indexOf(q.heure)>=0)q.heure="";if(route().p==="essai"&&!q.ok){var y=window.scrollY;rendre();window.scrollTo(0,y);}});}
+P.suivi=function(){var l=S.suivi||[];return hero("remise-cles","Mes demandes","Le garage fait avancer vos demandes, vous voyez où elles en sont ici.",true)+'<section class="p"><div class="w form">'+(l.length?l.map(svCarte).join(""):'<div class="vide">Aucune demande envoyée depuis ce téléphone.<div class="cta" style="justify-content:center"><button class="b m" data-go="reprise">Faire estimer ma voiture</button></div></div>')+'</div></section>';};
+/* ---------- écrans utiles : composants habillés (07/12) ---------- */
+var IX={usr:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0"/>',msg:'<path d="M4 5h16v11H8l-4 4z"/>',car:'<path d="M5 11l1.6-4.5A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5m-13 0H3v-4a2 2 0 0 1 2-2zm2.5 6h9"/>',shd:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
+function ix(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IX[n]+'</svg>';}
+function fld(id,ico,lab,inp){return '<label class="fld" for="'+id+'" id="f-'+id+'"><span class="fi">'+ico+'</span><span class="fc"><small>'+lab+'</small>'+inp+'</span></label>';}
+function tag(t,k){return '<span class="tag">'+t+(k?'<button data-act="unset" data-k="'+k+'" aria-label="Retirer : '+t+'">'+ic("x")+'</button>':'')+'</span>';}
+function pills(k,cur,vals,id){return '<div class="pl" id="'+id+'">'+vals.map(function(x){var v=x[0],t=x[1]||x[0],s=x[2];var on=String(cur)===String(v);return '<button data-act="setv" data-k="'+k+'" data-v="'+e(v)+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+e(t)+(s?'<small>'+e(s)+'</small>':'')+'</button>';}).join("")+'</div>';}
+function vpick(k,sel,aucun){return '<div class="vpk" id="vpk-'+k.replace(".","-")+'">'+(aucun?'<button class="vpc nr'+(!sel?" on":"")+'" data-act="setv" data-k="'+k+'" data-v=""><span class="nrx">'+ix("car")+'</span><b>Je ne sais pas encore</b><small>Conseil sur place</small></button>':'')+voitures().map(function(v){var on=String(v.id)===String(sel);return '<button class="vpc'+(on?" on":"")+'" data-act="setv" data-k="'+k+'" data-v="'+e(v.id)+'" aria-pressed="'+on+'"><img src="'+e(v.img)+'" alt="" loading="lazy"><b>'+e(nom(v))+'</b><small>'+v.annee+', '+kms(v.km)+'</small><span class="mp">'+eur(v.prix)+'</span></button>';}).join("")+'</div>';}
+function recap(vis,sur,titre,tags,plaque){return '<div class="rcp"><div class="rv">'+vis+'</div><div class="rt"><small>'+sur+'</small><b>'+titre+'</b>'+(tags?'<div class="tags">'+tags+'</div>':'')+'</div>'+(plaque?'<div class="rp">'+plaque+'</div>':'')+'</div>';}
+function allerA(t){return '<div class="go"><p class="rass">'+ix("shd")+'<span>'+t[0]+'</span></p><button class="b bloc" data-act="'+t[1]+'"'+(t[2]?' data-s="'+t[2]+'"':'')+'>'+t[3]+' '+ic("fl")+'</button></div>';}
+function guide(id,msg){var el=document.getElementById(id);if(!el)return;el.classList.remove("manque");void el.offsetWidth;el.classList.add("manque");el.scrollIntoView({behavior:"smooth",block:"center"});var i=el.querySelector("input,textarea");if(i)setTimeout(function(){try{i.focus({preventScroll:true});}catch(x){}},350);toast(msg);}
+var MARQUES=[["Renault"],["Peugeot"],["Citroën"],["Dacia"],["Volkswagen"],["Toyota"],["Ford"],["Opel"],["Autre"]];
+var ANNEES=(function(){var a=[],y=new Date().getFullYear();for(var i=y;i>=y-15;i--)a.push([String(i)]);a.push(["Avant "+(y-15)]);return a;})();
+var KMS=[["Moins de 50 000 km","Moins de 50 000"],["50 000 à 100 000 km","50 à 100 000"],["100 000 à 150 000 km","100 à 150 000"],["Plus de 150 000 km","Plus de 150 000"]];
+var PLAQUES={"GE512AM":{marque:"Peugeot",modele:"208",version:"1.2 PureTech 100 Allure",annee:"2020",carb:"Essence",ch:"100 ch"},"FR408TK":{marque:"Renault",modele:"Clio V",version:"TCe 90 Intens",annee:"2021",carb:"Essence",ch:"90 ch"},"EZ271DS":{marque:"Dacia",modele:"Sandero Stepway",version:"TCe 90 Confort",annee:"2019",carb:"Essence",ch:"90 ch"},"FL733VW":{marque:"Volkswagen",modele:"Golf VII",version:"2.0 TDI 150 Carat",annee:"2018",carb:"Diesel",ch:"150 ch"}};
+function normP(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");}
+function formP(n){return n.length===7?n.slice(0,2)+"-"+n.slice(2,5)+"-"+n.slice(5):n;}
+function chercheP(){var r=E.rep,n=normP(r.plaque),f=PLAQUES[n];if(n.length<7){r.pst="";return false;}if(!f){r.pst="inconnue";return true;}r.plaque=formP(n);r.marque=f.marque;r.marqueA="";r.modele=f.modele;r.annee=f.annee;r.moteur=f.version+", "+f.carb.toLowerCase()+", "+f.ch;r.pst="ok";return true;}
+function plaqueFr(v){return '<span class="pfr"><i>F</i><span>'+(v?e(v.toUpperCase()):"AB-123-CD")+'</span><i></i></span>';}
+P.reprise=function(){
+  var r=E.rep,c,et='<ol class="etapes">'+["Votre voiture","Son état","Vos coordonnées"].map(function(t,i){return '<li class="'+(r.etape>=i+1||r.ok?"ok":"")+'"><i>'+(i+1)+'</i>'+t+'</li>';}).join("")+'</ol>';
+  var mq=r.marque==="Autre"?"":r.marque;
+  var tags=(r.marque?tag(e(r.marque==="Autre"?(r.marqueA||"Autre marque"):r.marque)+(r.modele?" "+e(r.modele):""),"rep.marque"):"")+(r.moteur?tag(e(r.moteur),"rep.moteur"):"")+(r.annee?tag(e(r.annee),"rep.annee"):"")+(r.km?tag(e(r.km),"rep.km"):"")+(r.etat?tag("État : "+e(r.etat.toLowerCase()),"rep.etat"):"");
+  var rc=recap(r.plaque?plaqueFr(r.plaque):'<img src="img/remise-cles.webp" alt="">',"Votre reprise",(r.marque||r.modele)?"Votre voiture":"Décrivez votre voiture",tags||'<span class="gris petit">Touchez les choix ci-dessous, ils s\'ajoutent ici.</span>','<span class="pq">Estimation gratuite</span>');
+  if(r.ok)c=envoye("Demande envoyée au garage",'<p><b>'+e((r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele)+'</b>, '+e(r.annee)+', '+e(r.km)+', état : '+e(r.etat.toLowerCase())+'.</p><p class="gris">Le garage vous rappelle au '+e(r.tel)+' pour vous donner une estimation. Aucun prix n\'est calculé automatiquement.</p>',"Grand Est Automobile : bonjour "+e(r.nom)+", nous avons bien reçu votre demande de reprise pour votre "+e(r.modele)+". Nous vous rappelons rapidement.");
+  if(r.ok&&r.num)c=envoye("Demande envoyée au garage",'<p><b>'+e((r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele)+'</b>'+(r.moteur?', '+e(r.moteur):'')+', '+e(r.annee)+', '+e(r.km)+', état : '+e(r.etat.toLowerCase())+'.</p>',r.smsT||"",r.num);
+  else if(r.ok);
+  else if(r.etape===1)c='<div class="boite"><div id="f-plq"><p class="q">Votre plaque <span class="gris">(remplit tout seul)</span></p><label class="plq" for="rp"><i>F</i><input type="text" id="rp" data-m="rep.plaque" value="'+e(r.plaque)+'" placeholder="AB-123-CD" maxlength="9" autocomplete="off" autocapitalize="characters" aria-label="Plaque d\'immatriculation"><i></i></label>'+
+    (r.pst==="ok"?'<div class="ptr ok">'+ic("ok")+'<span><b>'+e(r.marque+" "+r.modele)+', '+e(r.annee)+'</b><br>'+e(r.moteur)+'</span></div>':r.pst==="inconnue"?'<div class="ptr ko">Plaque non reconnue dans cette démo. Choisissez la marque ci-dessous, ou essayez une plaque d\'exemple.</div>':'')+
+    (r.pst==="ok"?'':'<p class="pex">Démo, essayez avec : '+Object.keys(PLAQUES).slice(0,3).map(function(k){return '<button data-act="pex" data-v="'+k+'">'+formP(k)+'</button>';}).join("")+'</p>')+'</div>'+
+    '<div id="f-marque"><p class="q">Marque</p>'+pills("rep.marque",r.marque,MARQUES,"pm")+(r.marque==="Autre"?fld("rma",ix("car"),"Quelle marque ?",'<input type="text" id="rma" data-m="rep.marqueA" value="'+e(r.marqueA||"")+'" placeholder="Skoda, Kia, Fiat…">'):'')+'</div>'+
+    fld("rmo",ix("car"),"Modèle",'<input type="text" id="rmo" data-m="rep.modele" value="'+e(r.modele)+'" placeholder="'+(mq==="Peugeot"?"208":mq==="Citroën"?"C3":mq==="Dacia"?"Sandero":mq==="Volkswagen"?"Polo":"Clio")+'">')+
+    '<div id="f-annee"><p class="q">Année</p>'+pills("rep.annee",r.annee,ANNEES,"pa")+'</div>'+
+    '<div id="f-km"><p class="q">Kilométrage</p>'+pills("rep.km",r.km,KMS,"pk")+'</div>'+allerA(["Gratuit et sans engagement. Le garage vous rappelle avec son estimation.","rep","2","Continuer"])+'</div>';
+  else if(r.etape===2)c='<div class="boite"><div id="f-etat"><p class="q">Dans quel état est votre voiture ?</p><div class="choix etat">'+[["Très bon","Rien à prévoir","★★★★"],["Bon","Petites traces d'usage","★★★"],["Moyen","Quelques frais à prévoir","★★"],["À réparer","Panne ou carrosserie","★"]].map(function(x){return '<button data-act="setv" data-k="rep.etat" data-v="'+x[0]+'" class="'+(r.etat===x[0]?"on":"")+'" aria-pressed="'+(r.etat===x[0])+'"><span class="st">'+x[2]+'</span>'+x[0]+'<small>'+x[1]+'</small></button>';}).join("")+'</div></div>'+allerA(["Dites-le simplement : le garage voit la voiture avant de donner un prix.","rep","3","Continuer"])+'<button class="lien" data-act="rep" data-s="1">'+ic("flg")+' Revenir à la voiture</button></div>';
+  else c='<div class="boite"><p class="q">Où le garage peut-il vous rappeler ?</p>'+fld("rn",ix("usr"),"Votre nom",'<input type="text" id="rn" data-m="rep.nom" value="'+e(r.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("rt",ic("tel"),"Votre téléphone",'<input type="tel" id="rt" data-m="rep.tel" value="'+e(r.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+allerA(["Votre numéro sert seulement au garage pour vous rappeler.","rep","4","Recevoir mon estimation"])+'<button class="lien" data-act="rep" data-s="2">'+ic("flg")+' Revenir à l\'état</button></div>';
+  return hero("remise-cles","Estimer ma reprise","Trois étapes, sans rien taper ou presque. Le garage vous rappelle avec une estimation.",true)+'<section class="p"><div class="w form">'+et+(r.ok||(!tags&&r.etape===1)?"":rc)+c+'</div></section>';
+};
+P.financement=function(){
+  var f=E.fin,v=v1(f.id)||voitures()[0];f.id=v.id;
+  var maxA=Math.min(10000,Math.floor(v.prix/500)*500);if(f.apport>maxA)f.apport=maxA;
+  var m=Math.round((v.prix-f.apport)/f.duree);
+  var rc=recap('<img src="'+e(v.img)+'" alt="">',"Votre simulation",e(nom(v)),tag("Prix "+eur(v.prix))+'<span class="tag" id="ta">Apport '+eur(f.apport)+'</span><span class="tag" id="td">'+f.duree+' mois</span>','<span class="prix" id="vm">'+eur(m)+'</span><span class="pm">par mois</span>');
+  return hero("parking","Simuler une mensualité","Choisissez une voiture, réglez l'apport et la durée.",true)+'<section class="p"><div class="w form">'+rc+'<div class="boite">'+
+  '<div id="f-v"><p class="q">La voiture</p>'+vpick("fin.id",v.id,false)+'</div>'+
+  '<div><p class="q">Apport <span class="val" id="va">'+eur(f.apport)+'</span></p><input type="range" id="fa" min="0" max="'+maxA+'" step="500" value="'+f.apport+'" aria-label="Apport"><div class="bornes"><span>0 €</span><span>'+eur(maxA)+'</span></div></div>'+
+  '<div><p class="q">Durée</p>'+pills("fin.duree",f.duree,[[12,"12 mois"],[24,"24 mois"],[36,"36 mois"],[48,"48 mois"],[60,"60 mois"],[72,"72 mois"]],"pd")+'</div>'+
+  '<p class="gris petit" id="vr">Reste à payer '+eur(v.prix-f.apport)+' sur '+f.duree+' mois. Simple division, sans organisme de crédit ni intérêts. Montant non contractuel, à confirmer avec le garage.</p>'+
+  (f.ok?envoye("Simulation envoyée au garage",'<p>'+e(nom(v))+' : apport '+eur(f.apport)+', '+f.duree+' mois, soit environ <b>'+eur(m)+' par mois</b>.</p>',f.smsT||"",f.num):'<p class="q">Pour que le garage vous rappelle</p>'+fld("fn",ix("usr"),"Votre nom",'<input type="text" id="fn" data-m="fin.nom" value="'+e(f.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("ft",ic("tel"),"Votre téléphone",'<input type="tel" id="ft" data-m="fin.tel" value="'+e(f.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+allerA(["Sans engagement : le garage vous explique les solutions possibles.","finok","","J'en parle au garage"]))+'</div></div></section>';
+};
+P.essai=function(){
+  var s=E.ess,c,v=v1(s.id);
+  if(s.ok&&s.num){c=envoye(s.resa?"Essai demandé":"Demande d'essai envoyée",'<p><b>'+dateFr(s.jour)+' à '+s.heure.replace(":"," h ")+'</b>'+(v?', '+e(nom(v)):'')+'.</p><p class="gris">'+(s.resa?'Ce créneau est gardé pour vous. Le garage confirme ici et par SMS.':'Le garage vous rappelle pour confirmer.')+' Rendez-vous 3 rue des Artisans à Matougues, avec votre permis.</p>',s.smsT||"",s.num);}
+  else if(s.ok){c=envoye("Essai réservé",'<p><b>'+dateFr(s.jour)+' à '+s.heure.replace(":"," h ")+'</b>'+(v?', '+e(nom(v)):'')+'.</p><p class="gris">Rendez-vous au garage, 3 rue des Artisans à Matougues. Pensez à votre permis de conduire.</p>',"Grand Est Automobile : bonjour "+e(s.nom)+", votre essai est noté "+dateFr(s.jour)+" à "+s.heure.replace(":"," h ")+" à Matougues. À bientôt.");}
+  else{
+    var auj=new Date();auj.setHours(12,0,0,0);var d0=new Date(auj.getFullYear(),auj.getMonth()+s.mois,1,12);var dec=(d0.getDay()+6)%7,nb=new Date(d0.getFullYear(),d0.getMonth()+1,0).getDate(),g="";
+    for(var i=0;i<dec;i++)g+="<i></i>";
+    for(var j=1;j<=nb;j++){var d=new Date(d0.getFullYear(),d0.getMonth(),j,12),k=iso(d),off=d<=auj||d.getDay()===0;g+='<button data-act="jour" data-j="'+k+'"'+(off?" disabled":"")+' class="'+(s.jour===k?"on":"")+'" aria-label="'+dateFr(k)+'">'+j+'</button>';}
+    var tags=(v?tag("Voiture choisie","ess.id"):tag("Voiture à choisir sur place"))+(s.jour?tag(e(dateFr(s.jour))+(s.heure?" à "+s.heure.replace(":"," h "):""),"ess.jour"):"");
+    c=recap(v?'<img src="'+e(v.img)+'" alt="">':'<img src="img/interieur.webp" alt="">',"Votre essai",v?e(nom(v)):"Essai au garage",tags,v?'<span class="prix">'+eur(v.prix)+'</span>':'<span class="pq">Essai gratuit</span>')+
+    '<div class="boite"><div id="f-v"><p class="q">La voiture à essayer</p>'+vpick("ess.id",s.id,true)+'</div>'+
+    '<div id="f-jour"><p class="q">Le jour</p><div class="cal"><div class="hd"><button data-act="mois" data-d="-1" aria-label="Mois précédent"'+(s.mois<=0?" disabled":"")+'>'+ic("flg")+'</button><span>'+MOIS[d0.getMonth()]+' '+d0.getFullYear()+'</span><button data-act="mois" data-d="1" aria-label="Mois suivant"'+(s.mois>=2?" disabled":"")+'>'+ic("fl")+'</button></div><div class="g"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>'+g+'</div></div></div>'+
+    '<div id="f-heure">'+(s.jour?'<p class="q">L\'heure, '+e(dateFr(s.jour))+'</p><div class="cren">'+CRENEAUX.map(function(h){var p=pris(s.jour,h);return '<button data-act="heure" data-h="'+h+'"'+(p?" disabled":"")+' class="'+(s.heure===h?"on":"")+'">'+h.replace(":"," h ")+'</button>';}).join("")+'</div>':'')+'</div>'+
+    '<p class="q">Pour vous confirmer par SMS</p>'+fld("en",ix("usr"),"Votre nom",'<input type="text" id="en" data-m="ess.nom" value="'+e(s.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("et",ic("tel"),"Votre téléphone",'<input type="tel" id="et" data-m="ess.tel" value="'+e(s.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+
+    allerA(["Essai gratuit et sans engagement. Pensez à votre permis de conduire.","essok","",s.jour&&s.heure?"Réserver l'essai":"Réserver l'essai"])+'</div>';
+  }
+  return hero("interieur","Réserver un essai","Choisissez la voiture, le jour et l'heure. Le garage confirme par SMS.",true)+'<section class="p"><div class="w form">'+c+'</div></section>';
+};
+P.contact=function(){
+  var c=E.con;
+  return hero("facade","Contact","Deux adresses en Champagne.",true)+'<section class="p"><div class="w"><div class="sites">'+
+  '<div class="site"><h3>Matougues</h3><p>3 rue des Artisans<br>51510 Matougues</p><p class="gris petit">Horaires <span class="aconf">à confirmer</span><br>Lundi au samedi, 9 h à 12 h et 14 h à 18 h</p><button class="b m" data-act="appel">'+ic("tel")+'Appeler</button></div>'+
+  '<div class="site"><h3>Joinville</h3><p>Adresse <span class="aconf">à confirmer</span></p><p class="gris petit">Horaires <span class="aconf">à confirmer</span></p><button class="b m s" data-act="appel">'+ic("tel")+'Appeler</button></div>'+
+  '<div class="site"><h3>Par téléphone</h3><p class="num">'+TEL+'</p><button class="b m s" data-act="copie">Copier le numéro</button></div></div>'+
+  '<div class="simu" style="margin-top:20px"><div class="plan"><svg viewBox="0 0 600 340" role="img" aria-label="Plan simplifié : Matougues, entre Châlons-en-Champagne et Épernay"><rect width="600" height="340" fill="#141414"/><path d="M0 250C120 215 210 235 300 200S480 150 600 165" stroke="#24405A" stroke-width="16" fill="none"/><path d="M0 120C150 135 260 150 330 150S500 120 600 90" stroke="#3A3A3A" stroke-width="10" fill="none"/><path d="M330 150V340M120 0l60 135" stroke="#2C2C2C" stroke-width="6" fill="none"/><circle cx="560" cy="100" r="7" fill="#A0A0A0"/><text x="548" y="78" fill="#A0A0A0" font-size="15" text-anchor="end" font-family="Barlow,Arial">Châlons-en-Champagne</text><circle cx="40" cy="125" r="7" fill="#A0A0A0"/><text x="52" y="108" fill="#A0A0A0" font-size="15" font-family="Barlow,Arial">Épernay</text><text x="300" y="262" fill="#4F7FA8" font-size="14" font-family="Barlow,Arial" font-style="italic">la Marne</text><path d="M330 150m0-34a16 16 0 0 1 16 16c0 12-16 26-16 26s-16-14-16-26a16 16 0 0 1 16-16z" fill="#FF6A00"/><circle cx="330" cy="132" r="5" fill="#fff"/><text x="354" y="128" fill="#fff" font-size="19" font-weight="700" font-family="Barlow Condensed,Arial">MATOUGUES</text><text x="354" y="146" fill="#A0A0A0" font-size="13" font-family="Barlow,Arial">3 rue des Artisans</text></svg></div>'+
+  (c.ok?envoye("Message envoyé au garage",'<p>Le garage vous rappelle au '+e(c.tel)+'.</p>',c.smsT||("Grand Est Automobile : bonjour "+c.nom+", nous avons bien reçu votre message et nous vous rappelons rapidement."),c.num):
+  '<div class="boite"><h3>Écrire au garage</h3><div id="f-mot"><p class="q">C\'est pour</p>'+pills("con.motif",c.motif||"",[["Une voiture"],["Une reprise"],["Un financement"],["Autre chose"]],"pmo")+'</div>'+fld("cn",ix("usr"),"Votre nom",'<input type="text" id="cn" data-m="con.nom" value="'+e(c.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("ct",ic("tel"),"Votre téléphone",'<input type="tel" id="ct" data-m="con.tel" value="'+e(c.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+fld("cm",ix("msg"),"Votre message",'<textarea id="cm" data-m="con.msg" placeholder="La voiture qui vous intéresse, votre question…">'+e(c.msg)+'</textarea>')+allerA(["Le garage vous rappelle. Vos coordonnées restent au garage.","conok","","Envoyer au garage"])+'</div>')+'</div></div></section>';
+};
+P.favoris=function(){
+  var l=voitures().filter(function(v){return S.fav.indexOf(v.id)>=0;});
+  return hero("parking","Mes favoris","",true)+'<section class="p"><div class="w">'+(l.length?'<div class="grille">'+l.map(carte).join("")+'</div>':'<div class="vide">Aucun favori pour l\'instant. Touchez le cœur sur une voiture pour la retrouver ici.<div class="cta" style="justify-content:center"><button class="b m" data-go="voitures">Voir les voitures</button></div></div>')+'</div></section>';
+};
+P.comparer=function(){
+  var l=voitures().filter(function(v){return S.cmp.indexOf(v.id)>=0;});
+  if(l.length<2)return hero("parking","Comparer","",true)+'<section class="p"><div class="w"><div class="vide">Cochez « Comparer » sur deux ou trois voitures pour les voir côte à côte.<div class="cta" style="justify-content:center"><button class="b m" data-go="voitures">Choisir des voitures</button></div></div></div></section>';
+  function lg(t,fn){return '<tr><th>'+t+'</th>'+l.map(function(v){return '<td>'+fn(v)+'</td>';}).join("")+'</tr>';}
+  return hero("parking","Comparer","",true)+'<section class="p"><div class="w"><div class="cmpt"><table><tbody>'+
+  lg("",function(v){return '<img src="'+e(v.img)+'" alt=""><b>'+e(nom(v))+'</b><br><span class="gris petit">'+e(v.version)+'</span>';})+lg("Prix",function(v){return '<b style="color:var(--orange)">'+eur(v.prix)+'</b>';})+lg("Année",function(v){return v.annee;})+lg("Kilométrage",function(v){return kms(v.km);})+lg("Carburant",function(v){return e(v.carb);})+lg("Boîte",function(v){return e(v.boite);})+lg("Puissance",function(v){return v.ch+" ch";})+lg("Carrosserie",function(v){return e(v.type);})+lg("Propriétaires",function(v){return v.mains;})+lg("Distribution",function(v){return e(v.distrib);})+
+  lg("",function(v){return '<button class="b m" data-go="voiture-'+e(v.id)+'">Voir la fiche</button><br><button class="lien r" data-act="cmpx" data-id="'+e(v.id)+'">Retirer</button>';})+'</tbody></table></div></div></section>';
+};
+P.mentions=function(){
+  return hero("facade","Mentions légales","",true)+'<section class="p"><div class="w"><div class="legal"><h3>Éditeur du site</h3><p>Grand Est Automobile, société par actions simplifiée. Siège : 3 rue des Artisans, 51510 Matougues.</p><p class="gris">Numéro SIREN, capital social et nom du responsable de la publication : <span class="aconf">à compléter par le garage</span></p><h3>Hébergement</h3><p class="gris">Nom et adresse de l\'hébergeur : <span class="aconf">à compléter à la mise en ligne</span></p><h3>Véhicules et prix</h3><p>Ce site est une démonstration. Les véhicules, les prix, les équipements et les historiques affichés sont des exemples et ne constituent pas une offre de vente.</p><h3>Simulation de mensualité</h3><p>Le montant affiché est une simple division du reste à payer par la durée. Ce n\'est pas une offre de crédit.</p><h3>Vos données</h3><p>Les demandes de reprise, d\'essai et de contact servent uniquement à vous rappeler. Dans cette démonstration, elles restent dans votre navigateur et ne sont transmises à personne.</p><h3>Réalisation</h3><p>Agence LDR.</p></div></div></section>';
+};
+P.patron=function(){
+  var p=E.pat;
+  if(!p.ouvert)return hero("facade","Espace patron","Réservé au garage.",true)+'<section class="p"><div class="w"><div class="boite" style="max-width:420px"><label class="ch" for="pc">Code d\'accès<input type="text" id="pc" data-m="pat.code" value="'+e(p.code)+'" inputmode="numeric" autocomplete="off" maxlength="4"></label>'+(p.err?'<p class="err">'+p.err+'</p>':'')+'<button class="b bloc" data-act="patin">Entrer</button></div></div></section>';
+  var c;
+  var GN={reprise:"Reprise",essai:"Essai",financement:"Financement",contact:"Contact"},PST={recue:"Reçue",rappele:"Rappelé",fait:"Traitée",en_attente:"À confirmer",acceptee:"Confirmé",refusee:"Refusée",annulee:"Annulée par le client"};
+  function dl(d){return Object.keys(d||{}).filter(function(k){return d[k]&&k!=="offres"&&k!=="rythme";}).map(function(k){return '<span>'+e(k.charAt(0).toUpperCase()+k.slice(1))+' : '+e(d[k])+'</span>';}).join("");}
+  if(p.vue==="demandes"&&p.srv){var D=p.data;
+    if(!D)c='<div class="vide">Chargement des demandes…</div>';
+    else{var items=D.dem.map(function(d){return {t:d.cree,h:'<div class="dem pd'+(d.statut==="fait"||d.statut==="annulee"||d.statut==="refusee"?" fait":"")+'"><div class="ph"><span class="tp">'+e(GN[d.genre]||d.genre)+'</span><span class="st s-'+e(d.statut)+'">'+(PST[d.statut]||d.statut)+'</span></div><b>'+e(d.prenom)+' · <a href="tel:'+e(d.tel)+'">'+e(d.tel)+'</a></b><div class="dd">'+dl(d.detail)+'</div><span class="gris petit">N° '+e(d.numero)+', reçue le '+dateFr(iso(new Date(d.cree)))+'</span>'+(d.statut==="annulee"||d.statut==="fait"||d.statut==="refusee"?'':'<div class="pa">'+(d.statut==="recue"?'<button class="b m" data-act="pst" data-n="'+e(d.numero)+'" data-s="rappele">'+ic("tel")+'Je le rappelle</button>':'')+'<button class="b m'+(d.statut==="recue"?" s":"")+'" data-act="pst" data-n="'+e(d.numero)+'" data-s="fait">'+ic("ok")+'Traitée</button><button class="lien r" data-act="pst" data-n="'+e(d.numero)+'" data-s="refusee">Refuser</button></div>')+'</div>'};})
+      .concat(D.resa.map(function(r){var nv=(D.noms||{})[r.table]||"";return {t:r.cree,h:'<div class="dem pd'+(r.statut!=="en_attente"?" fait":"")+'"><div class="ph"><span class="tp">Essai</span><span class="st s-'+e(r.statut)+'">'+(PST[r.statut]||r.statut)+'</span></div><b>'+e(r.prenom)+' · <a href="tel:'+e(r.tel)+'">'+e(r.tel)+'</a></b><div class="dd"><span>'+e(nv||(r.detail&&r.detail.voiture)||"")+'</span><span>'+dateFr(r.jour)+' à '+e(r.service.replace(":"," h "))+'</span></div><span class="gris petit">N° '+e(r.numero)+'</span>'+(r.statut==="en_attente"?'<div class="pa"><button class="b m" data-act="pdec" data-n="'+e(r.numero)+'" data-s="acceptee">'+ic("ok")+'Confirmer l\'essai</button><button class="lien r" data-act="pdec" data-n="'+e(r.numero)+'" data-s="refusee">Refuser</button></div>':'')+'</div>'};}))
+      .sort(function(a,b){return b.t-a.t;});
+      c='<div class="barre"><b>Demandes du site</b><button class="lien" data-act="prz">Actualiser</button></div>'+(items.length?items.map(function(x){return x.h;}).join(""):'<div class="vide">Aucune demande pour l\'instant. Faites une reprise, un essai ou un contact sur le site : elle arrive ici, sur tous les téléphones du garage.</div>');}}
+  else if(p.vue==="demandes"){c=S.dem.length?S.dem.map(function(d){var t=new Date(d.quand);return '<div class="dem'+(d.fait?" fait":"")+'"><span class="tp">'+e(d.type)+'</span><b>'+e(d.nom||"Client")+(d.tel?', '+e(d.tel):'')+'</b><span>'+e(d.detail)+'</span><span class="gris petit">Reçue le '+t.getDate()+' '+MOIS[t.getMonth()]+' à '+t.getHours()+' h '+("0"+t.getMinutes()).slice(-2)+'</span><div><button class="lien" data-act="demfait" data-n="'+d.n+'">'+(d.fait?"Remettre à traiter":"Marquer traitée")+'</button> <button class="lien r" data-act="demx" data-n="'+d.n+'">Supprimer</button></div></div>';}).join(""):'<div class="vide">Aucune demande pour l\'instant. Faites une demande de reprise, d\'essai ou de contact sur le site : elle arrive ici.</div>';}
+  else if(p.vue==="parc"){c='<button class="b m" data-act="vedit" data-id="new">Ajouter une voiture</button>'+voitures().map(function(v){return '<div class="lg"><img src="'+e(v.img)+'" alt=""><div><b>'+e(nom(v))+'</b><br><span class="gris petit">'+v.annee+', '+kms(v.km)+', '+eur(v.prix)+'</span></div><div class="a"><button class="lien" data-act="vedit" data-id="'+e(v.id)+'">Modifier</button><button class="lien r" data-act="vx" data-id="'+e(v.id)+'">Retirer</button></div></div>';}).join("");}
+  else{var v=p.edit==="new"?{marque:"",modele:"",version:"",annee:2020,km:"",carb:"Essence",boite:"Manuelle",ch:"",couleur:"",prix:"",type:"Citadine"}:v1(p.edit);
+    function ch(l,k,t){return '<label class="ch" for="pe'+k+'">'+l+'<input type="'+(t||"text")+'" id="pe'+k+'" data-pe="'+k+'" value="'+e(v[k])+'"></label>';}
+    function sl(l,k,o){return '<label class="ch" for="pe'+k+'">'+l+'<select id="pe'+k+'" data-pe="'+k+'">'+o.map(function(x){return '<option'+(v[k]===x?" selected":"")+'>'+x+'</option>';}).join("")+'</select></label>';}
+    c='<div class="boite"><h3>'+(p.edit==="new"?"Ajouter une voiture":"Modifier "+e(nom(v)))+'</h3><div class="deux">'+ch("Marque","marque")+ch("Modèle","modele")+ch("Version et moteur","version")+ch("Année","annee","number")+ch("Kilométrage","km","number")+ch("Puissance (ch)","ch","number")+sl("Carburant","carb",["Essence","Diesel","Hybride","Électrique"])+sl("Boîte","boite",["Manuelle","Automatique"])+sl("Carrosserie","type",["Citadine","Compacte","Break","SUV","Monospace","Utilitaire"])+ch("Couleur","couleur")+ch("Prix (€)","prix","number")+'<label class="ch" for="pephoto">Photo<input type="file" id="pephoto" accept="image/*" style="background:var(--bloc);color:var(--blanc)"></label></div>'+(p.err?'<p class="err">'+p.err+'</p>':'')+'<div class="deux"><button class="b s" data-act="pvue" data-v="parc">Annuler</button><button class="b" data-act="vsave">Enregistrer</button></div></div>';}
+  var nt=p.srv&&p.data?p.data.dem.filter(function(d){return d.statut==="recue";}).length+p.data.resa.filter(function(r){return r.statut==="en_attente";}).length:S.dem.filter(function(d){return !d.fait;}).length;
+  return hero("facade","Espace patron","",true)+'<section class="p"><div class="w"><div class="pat"><div class="past"><button data-act="pvue" data-v="demandes" class="'+(p.vue==="demandes"?"on":"")+'">Demandes ('+nt+' à traiter)</button><button data-act="pvue" data-v="parc" class="'+(p.vue!=="demandes"?"on":"")+'">Le parc ('+voitures().length+')</button><button data-act="patout">Fermer</button></div>'+c+'</div></div></section>';
+};
+function patCharge(){var p=E.pat;Promise.all([api("/patron/demandes",null,p.code),api("/patron/liste?depuis=2000-01-01",null,p.code),api("/infos")]).then(function(l){if(l[0]._s!==200){toast(l[0].message||"Code refusé");return;}p.data={dem:l[0].demandes||[],resa:(l[1].reservations||[]),noms:l[2].noms||{}};if(route().p==="patron"){var y=window.scrollY;rendre();window.scrollTo(0,y);}},function(){toast("Serveur injoignable");});}
+/* ---------- rendu ---------- */
+function rendre(){
+  var r=route();
+  $("#page").innerHTML=P[r.p](r);
+  $("#navpc").innerHTML=PAGES.filter(function(p){return p[0]!=="showroom";}).map(function(p){return '<button data-go="'+p[0]+'" class="'+(r.p===p[0]?"on":"")+'">'+p[1]+'</button>';}).join("")+'<button class="b m" data-act="appel" style="margin-left:8px;color:#fff">'+ic("tel")+'Appeler</button>';
+  $("#pied").innerHTML=PAGES.map(function(p){return '<button data-go="'+p[0]+'">'+p[1]+'</button>';}).join("")+'<button data-go="suivi">Mes demandes</button><button data-go="favoris">Favoris</button><button data-go="comparer">Comparer</button><button data-go="mentions">Mentions légales</button>';
+  var bb=$("#basbar"),fiche=r.p==="voiture";
+  bb.hidden=fiche;var IH='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',IV='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.5A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5m-13 0H3v-4a2 2 0 0 1 2-2zm2.5 6h9M7 14.5h.01M17 14.5h.01"/></svg>';
+  function tb(go,i,t){return '<button data-go="'+go+'" class="'+(r.p===go?"on":"")+'">'+i+'<span>'+t+'</span></button>';}
+  bb.innerHTML=tb("accueil",IH,"Accueil")+tb("voitures",IV,"Voitures")+tb("reprise",ic("rep"),"Reprise")+tb("essai",ic("cal"),"Essai")+'<button class="ap" data-act="appel">'+ic("tel")+'<span>Appeler</span></button>';
+  var old=$(".cmpbar");if(old)old.remove();
+  if(S.cmp.length>=2&&r.p!=="comparer"&&!fiche){var d=document.createElement("div");d.className="cmpbar";d.innerHTML='<button class="b m" data-go="comparer">Comparer '+S.cmp.length+' voitures</button>';document.body.appendChild(d);}
+  var n=$("#nfav");n.textContent=S.fav.length;n.hidden=!S.fav.length;
+  document.querySelector("footer").style.paddingBottom=fiche?"0":"76px";
+  if(r.p==="showroom")branchShow();
+  $$("[data-sv]").forEach(function(el){var n=el.getAttribute("data-sv");if(!E.sv[n])svCharge(n);});
+  $$(".vpk,#pa,#pd").forEach(function(k){var a=k.querySelector(".on");if(a)k.scrollLeft=Math.max(0,a.offsetLeft-k.offsetLeft-18);});
+}
+function branchShow(){var d=$("#dias");if(!d)return;d.addEventListener("scroll",function(){var i=Math.round(d.scrollLeft/d.clientWidth),n=d.children.length;$("#cpt").textContent=(i+1)+" / "+n;$$("#vign button").forEach(function(b,j){b.classList.toggle("on",j===i);});},{passive:true});
+  d.addEventListener("keydown",function(ev){if(ev.key==="ArrowRight")d.scrollBy({left:d.clientWidth,behavior:"smooth"});if(ev.key==="ArrowLeft")d.scrollBy({left:-d.clientWidth,behavior:"smooth"});});}
+function menu(ouvre){
+  var m=$("#menu"),r=route();
+  if(!ouvre){m.hidden=true;document.body.style.overflow="";return;}
+  m.innerHTML='<div class="hd"><span class="logo"><span><b>GRAND EST</b><i>AUTOMOBILE</i></span></span><button class="burger" data-act="menux" aria-label="Fermer le menu"><svg viewBox="0 0 30 30"><path d="M6 6l18 18M24 6L6 24"/></svg></button></div><ul>'+PAGES.map(function(p){return '<li><button data-go="'+p[0]+'" class="'+(r.p===p[0]?"on":"")+'">'+p[1]+'<small>'+p[2]+'</small></button></li>';}).join("")+'<li><button data-go="favoris">Favoris<small>'+S.fav.length+' voiture'+(S.fav.length>1?"s":"")+'</small></button></li></ul><div class="bas"><button class="b" data-act="appel">'+ic("tel")+'Appeler</button><button class="b s" data-go="essai">'+ic("cal")+'Essai</button></div>';
+  m.hidden=false;document.body.style.overflow="hidden";
+}
+function appel(ouvre){var f=$("#feuille");if(!ouvre){f.hidden=true;return;}
+  f.innerHTML='<div class="c"><h3>Appeler le garage</h3><p class="num">'+TEL+'</p><a class="b" href="tel:'+TEL.replace(/ /g,"")+'">'+ic("tel")+'Lancer l\'appel</a><button class="b s" data-act="copie">Copier le numéro</button><button class="lien" data-act="appelx" style="color:var(--gris)">Fermer</button></div>';f.hidden=false;}
+/* ---------- actions ---------- */
+function telOk(t){return /^0[67]\d{8}$/.test(String(t).replace(/[\s.\-]/g,""));}
+document.addEventListener("click",function(ev){
+  var g=ev.target.closest("[data-go]");
+  if(g){menu(false);appel(false);E.photo=0;E.onglet="infos";go(g.getAttribute("data-go"));return;}
+  if(ev.target.id==="feuille"){appel(false);return;}
+  var b=ev.target.closest("[data-act]");if(!b||b.tagName==="INPUT")return;
+  var a=b.getAttribute("data-act"),id=b.getAttribute("data-id"),i;
+  var V=id&&v1(id),vid=V?V.id:id;
+  switch(a){
+    case "menu":menu(true);break; case "menux":menu(false);break;
+    case "appel":menu(false);appel(true);break; case "appelx":appel(false);break;
+    case "copie":try{navigator.clipboard.writeText(TEL).then(function(){toast("Numéro copié");},function(){toast(TEL);});}catch(x){toast(TEL);}break;
+    case "fav":i=S.fav.indexOf(vid);if(i>=0){S.fav.splice(i,1);toast("Retiré des favoris");}else{S.fav.push(vid);toast("Ajouté aux favoris");}sauve();rendre();break;
+    case "cmpx":i=S.cmp.indexOf(vid);if(i>=0)S.cmp.splice(i,1);sauve();rendre();break;
+    case "rail":var rl=$("#rail");rl.scrollBy({left:Number(b.getAttribute("data-d"))*Math.min(rl.clientWidth,356),behavior:"smooth"});break;
+    case "dia":var dd=$("#dias");dd.scrollBy({left:Number(b.getAttribute("data-d"))*dd.clientWidth,behavior:"smooth"});break;
+    case "vign":var d2=$("#dias");d2.scrollTo({left:Number(b.getAttribute("data-i"))*d2.clientWidth,behavior:"smooth"});break;
+    case "chercher":E.f.marque=$("#sm").value;E.f.budget=$("#sb").value;E.f.carb=$("#sc").value;E.f.boite="Toutes";E.f.type="Tous";go("voitures");break;
+    case "f":E.f[b.getAttribute("data-k")]=b.getAttribute("data-v");rendre();break;
+    case "raz":E.f={carb:"Tous",boite:"Toutes",type:"Tous",marque:"",budget:"",tri:"recent"};rendre();break;
+    case "ong":E.onglet=b.getAttribute("data-o");rendre();break;
+    case "photo":E.photo=(E.photo+Number(b.getAttribute("data-d"))+30)%30;rendre();break;
+    case "photoi":E.photo=Number(b.getAttribute("data-i"));rendre();break;
+    case "essai":E.ess.id=vid;E.ess.ok=false;go("essai");break;
+    case "simu":E.fin.id=vid;E.fin.ok=false;go("financement");break;
+    case "svmaj":var nn=b.getAttribute("data-n");E.sv[nn]=null;var se=document.querySelector('[data-sv="'+nn+'"] .svb');if(se)se.innerHTML=svHtml(null);svCharge(nn);break;
+    case "pst":api("/patron/demande-statut",{numero:b.getAttribute("data-n"),statut:b.getAttribute("data-s")},E.pat.code).then(function(j){if(j.ok){toast("SMS prêt : "+(j.sms?j.sms.texte:""));patCharge();}else toast(j.message||"Impossible");},function(){toast("Connexion perdue");});break;
+    case "pdec":api("/patron/decision",{numero:b.getAttribute("data-n"),decision:b.getAttribute("data-s")},E.pat.code).then(function(j){if(j.ok){toast("SMS prêt : "+(j.sms?j.sms.texte:""));patCharge();}else toast(j.message||"Impossible");},function(){toast("Connexion perdue");});break;
+    case "prz":patCharge();break;
+    case "pex":E.rep.plaque=b.getAttribute("data-v");chercheP();rendre();break;
+    case "setv":if(b.getAttribute("data-k")==="rep.marque"||b.getAttribute("data-k")==="rep.annee"){E.rep.moteur="";if(E.rep.pst==="ok")E.rep.pst="";}var kk=b.getAttribute("data-k").split("."),vv=b.getAttribute("data-v");if(kk[0]==="fin"&&kk[1]==="duree")vv=Number(vv);E[kk[0]][kk[1]]=vv;if(kk[0]==="fin")E.fin.ok=false;if(kk[0]==="ess"){E.ess.heure="";}rendre();if(kk[0]==="ess")chargePris();break;
+    case "unset":var ku=b.getAttribute("data-k").split(".");E[ku[0]][ku[1]]="";if(ku[1]==="jour")E.ess.heure="";if(ku[1]==="marque"){E.rep.marqueA="";E.rep.modele="";E.rep.moteur="";E.rep.pst="";E.rep.plaque="";}if(ku[0]==="rep"&&ku[1]!=="etat"&&E.rep.etape>1)E.rep.etape=1;if(ku[1]==="etat"&&E.rep.etape>2)E.rep.etape=2;rendre();break;
+    case "rep":var s=Number(b.getAttribute("data-s")),r=E.rep,mq2=null;
+      if(s>r.etape){if(r.etape===1){if(!r.marque||(r.marque==="Autre"&&!(r.marqueA||"").trim()))mq2=[r.marque==="Autre"?"f-rma":"f-marque","Choisissez la marque"];else if(!r.modele.trim())mq2=["f-rmo","Indiquez le modèle"];else if(!r.annee)mq2=["f-annee","Choisissez l'année"];else if(!r.km)mq2=["f-km","Choisissez le kilométrage"];}
+        else if(r.etape===2&&!r.etat)mq2=["f-etat","Choisissez l'état"];
+        else if(r.etape===3){if(!r.nom.trim())mq2=["f-rn","Indiquez votre nom"];else if(!telOk(r.tel))mq2=["f-rt","Un portable en 06 ou 07"];}}
+      if(mq2){guide(mq2[0],mq2[1]);break;}
+      if(s===4){var vtr=(r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele,dtl=vtr+(r.moteur?" ("+r.moteur+")":"")+", "+r.annee+", "+r.km+", état "+r.etat.toLowerCase()+(r.plaque?", plaque "+r.plaque.toUpperCase():"");
+        envoi(b,"/demande",{genre:"reprise",prenom:r.nom,tel:r.tel,detail:{voiture:vtr,moteur:r.moteur||"",annee:r.annee,km:r.km,etat:r.etat,plaque:(r.plaque||"").toUpperCase()}},function(j){r.ok=true;if(j){r.num=j.numero;r.smsT=j.sms&&j.sms.texte;garde(j,"Reprise",dtl);}else demande("Reprise",{nom:r.nom,tel:r.tel,detail:dtl});rendre();window.scrollTo(0,0);},function(j){if(j.erreur==="coord"){guide("f-rt","Un portable en 06 ou 07, s'il vous plaît");return true;}});break;}
+      r.etape=s;
+      rendre();window.scrollTo(0,0);break;
+    case "finok":var F=E.fin,fv=v1(F.id),mm=Math.round((fv.prix-F.apport)/F.duree),fd=nom(fv)+" à "+eur(fv.prix)+", apport "+eur(F.apport)+", "+F.duree+" mois, soit "+eur(mm)+" par mois (indicatif)";
+      if(!F.nom.trim()){guide("f-fn","Indiquez votre nom");break;}if(!telOk(F.tel)){guide("f-ft","Un portable en 06 ou 07");break;}
+      envoi(b,"/demande",{genre:"financement",prenom:F.nom,tel:F.tel,detail:{voiture:nom(fv),prix:eur(fv.prix),apport:eur(F.apport),duree:F.duree+" mois",mensualite:eur(mm)+" (indicatif)"}},function(j){F.ok=true;if(j){F.num=j.numero;F.smsT=j.sms&&j.sms.texte;garde(j,"Financement",fd);}else demande("Financement",{nom:F.nom,tel:F.tel,detail:fd});rendre();},function(j){if(j.erreur==="coord"){guide("f-ft",j.message);return true;}});break;
+    case "mois":E.ess.mois=Math.max(0,Math.min(2,E.ess.mois+Number(b.getAttribute("data-d"))));rendre();break;
+    case "jour":E.ess.jour=b.getAttribute("data-j");E.ess.heure="";E.ess.err="";rendre();chargePris();break;
+    case "heure":E.ess.heure=b.getAttribute("data-h");E.ess.err="";rendre();break;
+    case "essok":var q=E.ess;if(!q.jour)guide("f-jour","Choisissez le jour");else if(!q.heure)guide("f-heure","Choisissez l'heure");else if(!q.nom.trim())guide("f-en","Indiquez votre nom");else if(!telOk(q.tel))guide("f-et","Un portable en 06 ou 07");else if(SRV.ok!==false){essaiServeur(b);}else{q.err="";q.ok=true;var ev2=v1(q.id);demande("Essai",{nom:q.nom,tel:q.tel,jour:q.jour,heure:q.heure,detail:(ev2?nom(ev2):"Véhicule à choisir sur place")+", "+dateFr(q.jour)+" à "+q.heure});window.scrollTo(0,0);rendre();}break;
+    case "conok":var c=E.con;if(!c.nom.trim())guide("f-cn","Indiquez votre nom");else if(!telOk(c.tel))guide("f-ct","Un portable en 06 ou 07");else if(!c.msg.trim())guide("f-cm","Écrivez votre message");else{var cd=(c.motif?c.motif+" : ":"")+c.msg;envoi(b,"/demande",{genre:"contact",prenom:c.nom,tel:c.tel,detail:{motif:c.motif||"",message:c.msg}},function(j){c.ok=true;if(j){c.num=j.numero;c.smsT=j.sms&&j.sms.texte;garde(j,"Contact",cd);}else demande("Contact",{nom:c.nom,tel:c.tel,detail:cd});rendre();},function(j){if(j.erreur==="coord"){guide("f-ct",j.message);return true;}});}break;
+    case "patin":var PP=E.pat;if(SRV.ok===false){if(PP.code==="1590"){PP.ouvert=true;PP.err="";}else PP.err="Code incorrect.";rendre();break;}
+      b.disabled=true;b.textContent="Vérification…";
+      api("/patron/tout",null,PP.code).then(function(j){if(j._s===200){PP.ouvert=true;PP.srv=true;PP.err="";PP.vue="demandes";rendre();patCharge();}else{PP.err=j._s===401?"Code incorrect.":(j.message||"Réessayez.");rendre();}},function(){SRV.ok=false;if(PP.code==="1590"){PP.ouvert=true;PP.err="";}else PP.err="Code incorrect.";rendre();});break;
+    case "patout":E.pat.ouvert=false;E.pat.srv=false;E.pat.data=null;E.pat.code="";rendre();break;
+    case "pvue":E.pat.vue=b.getAttribute("data-v");E.pat.err="";rendre();break;
+    case "demfait":S.dem.forEach(function(d){if(String(d.n)===b.getAttribute("data-n"))d.fait=!d.fait;});sauve();rendre();break;
+    case "demx":S.dem=S.dem.filter(function(d){return String(d.n)!==b.getAttribute("data-n");});sauve();rendre();break;
+    case "vedit":E.pat.vue="edit";E.pat.edit=id;E.pat.err="";rendre();window.scrollTo(0,0);break;
+    case "vx":if(b.getAttribute("data-sur")!=="1"){b.textContent="Confirmer";b.setAttribute("data-sur","1");break;}
+      S.plus=S.plus.filter(function(v){return String(v.id)!==String(id);});if(typeof vid==="number"&&S.retire.indexOf(vid)<0)S.retire.push(vid);S.fav=S.fav.filter(function(x){return x!==vid;});S.cmp=S.cmp.filter(function(x){return x!==vid;});sauve();toast("Voiture retirée du site");rendre();break;
+    case "vsave":enregistre();break;
+  }
+});
+function enregistre(){
+  var p=E.pat,d={};$$("[data-pe]").forEach(function(x){d[x.getAttribute("data-pe")]=x.value.trim();});
+  if(!d.marque||!d.modele||!d.prix||!d.km||!d.annee){p.err="Marque, modèle, année, kilométrage et prix sont obligatoires.";rendre();return;}
+  ["annee","km","ch","prix"].forEach(function(k){d[k]=Number(d[k])||0;});
+  var fi=$("#pephoto").files[0];
+  function fin(img){
+    if(p.edit==="new"){d.id="n"+Date.now();d.img=img||"img/parking.webp";d.portes=5;d.places=5;d.niv="M";d.extras=[];d.mains=1;d.distrib="À préciser";d.note="À préciser par le garage.";S.plus.unshift(d);}
+    else{if(img)d.img=img;var ex=S.plus.filter(function(v){return String(v.id)===String(p.edit);})[0];if(ex){for(var k in d)ex[k]=d[k];}else{var o=S.modif[p.edit]||{};for(var k2 in d)o[k2]=d[k2];S.modif[p.edit]=o;}}
+    sauve();p.vue="parc";p.err="";toast("Enregistré, visible sur le site");rendre();
+  }
+  if(!fi){fin(null);return;}
+  var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),w=Math.min(800,im.width);c.width=w;c.height=Math.round(im.height*w/im.width);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var u;try{u=c.toDataURL("image/jpeg",.78);}catch(x){u=null;}fin(u);};im.onerror=function(){fin(null);};im.src=rd.result;};rd.onerror=function(){fin(null);};rd.readAsDataURL(fi);
+}
+document.addEventListener("change",function(ev){
+  var t=ev.target,k;
+  if(t.getAttribute("data-act")==="cmp"){var V=v1(t.getAttribute("data-id")),id=V.id,i=S.cmp.indexOf(id);
+    if(t.checked){if(S.cmp.length>=3){t.checked=false;toast("Trois voitures au maximum");return;}S.cmp.push(id);}else if(i>=0)S.cmp.splice(i,1);sauve();rendre();return;}
+  if((k=t.getAttribute("data-ch"))){E.f[k]=t.value;rendre();return;}
+  if((k=t.getAttribute("data-ch2"))){var p=k.split(".");E[p[0]][p[1]]=t.value;if(p[0]==="fin")E.fin.ok=false;rendre();}
+});
+document.addEventListener("input",function(ev){
+  var t=ev.target,k=t.getAttribute("data-m");
+  if(k){var p=k.split(".");E[p[0]][p[1]]=t.value;if(t.id==="rp"){var av=E.rep.pst;if(chercheP()&&(E.rep.pst==="ok"||av!==E.rep.pst)){rendre();var ni=$("#rp");if(ni&&E.rep.pst!=="ok"){ni.focus();ni.setSelectionRange(ni.value.length,ni.value.length);}}else if(normP(t.value).length<7&&av){E.rep.pst="";rendre();var ni2=$("#rp");if(ni2){ni2.focus();ni2.setSelectionRange(ni2.value.length,ni2.value.length);}}}return;}
+  if(t.id==="fa"||t.id==="fd"){var f=E.fin,v=v1(f.id);if(t.id==="fa")f.apport=Number(t.value);else f.duree=Number(t.value);f.ok=false;
+    $("#va").textContent=eur(f.apport);$("#ta").textContent="Apport "+eur(f.apport);$("#vm").textContent=eur(Math.round((v.prix-f.apport)/f.duree));$("#vr").firstChild.textContent="Reste à payer "+eur(v.prix-f.apport)+" sur "+f.duree+" mois. Simple division, sans organisme de crédit ni intérêts. Montant non contractuel, à confirmer avec le garage.";}
+});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"){menu(false);appel(false);}});
+window.addEventListener("hashchange",function(){rendre();window.scrollTo(0,0);});
+rendre();
+})();
+</script>
+<style>.logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#lpbox{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px;border-radius:18px;background:rgba(11,11,11,.92);border:1px solid rgba(255,106,0,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);color:#fff;font:600 15px/1.2 Inter,system-ui,sans-serif;text-align:center}
+#lpbox.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#lpbox svg{width:84px;height:84px}#lpbox .bg{stroke:rgba(255,255,255,.15)}#lpbox .fg{stroke:#FF6A00;stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transform:rotate(-90deg);transform-origin:50% 50%}
+#lpbox.on .fg{transition:stroke-dashoffset .8s linear;stroke-dashoffset:0}#lpbox small{font-weight:400;color:#bbb;font-size:13px}</style>
+<div id="lpbox" aria-hidden="true"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36" fill="none" stroke-width="6"/><circle class="fg" cx="42" cy="42" r="36" fill="none" stroke-width="6"/><path d="M34 40v-5a8 8 0 0 1 16 0v5m-19 0h22v14H31z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Espace patron</span><small>Gardez le doigt appuyé</small></div>
+<script>(function(){var tm=null,t0=null,x0=0,y0=0,cur=null,fired=false,box=document.getElementById("lpbox");
+function stop(){if(t0){clearTimeout(t0);t0=null;}if(tm){clearTimeout(tm);tm=null;}box.classList.remove("on");cur=null;}
+document.addEventListener("pointerdown",function(ev){var l=ev.target.closest&&ev.target.closest(".logo");if(!l||ev.button>0)return;stop();fired=false;cur=l;x0=ev.clientX;y0=ev.clientY;
+ t0=setTimeout(function(){t0=null;void box.offsetWidth;box.classList.add("on");
+  tm=setTimeout(function(){tm=null;fired=true;box.classList.remove("on");cur=null;if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}location.hash="patron";},800);},200);},true);
+document.addEventListener("pointermove",function(ev){if(cur&&(Math.abs(ev.clientX-x0)>12||Math.abs(ev.clientY-y0)>12))stop();},true);
+["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,stop,true);});
+window.addEventListener("blur",stop);
+document.addEventListener("click",function(ev){if(fired&&ev.target.closest&&ev.target.closest(".logo")){ev.stopPropagation();ev.preventDefault();fired=false;}},true);
+document.addEventListener("contextmenu",function(ev){if(ev.target.closest&&ev.target.closest(".logo"))ev.preventDefault();},true);
+})();</script>
+
+</body>
+</html>
