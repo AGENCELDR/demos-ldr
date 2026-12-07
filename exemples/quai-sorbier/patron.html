@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Le Quai Sorbier · Espace patron</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F3EADB">
+<link rel="stylesheet" href="https://use.typekit.net/hyq6cev.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="matiere/papier.webp">
+<style>
+:root{--encre:#1F2A2D;--marne:#1D4E63;--terre:#B9552F;--creme:#F3EADB;--gris:#6B6A62;--d:"instrument-serif","Instrument Serif",Georgia,serif;--s:"dm-sans","DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0}[hidden]{display:none!important}
+body{min-height:100vh;font:400 15px/1.45 var(--s);color:var(--encre);background:#F3EADB url(matiere/papier.webp) 0 0/700px auto;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.w{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.top{position:sticky;top:0;z-index:5;background:rgba(243,234,219,.92) url(matiere/papier.webp) 0 0/700px auto;backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(60,44,24,.14)}
+.top .w{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{font:400 26px/1 var(--d)}.logo i{display:block;margin-top:3px;font:600 10px var(--s);letter-spacing:.26em;text-transform:uppercase;font-style:normal;color:var(--terre)}
+.direct{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--marne)}
+.direct b{width:9px;height:9px;border-radius:50%;background:#2E9B55;box-shadow:0 0 0 0 rgba(46,155,85,.6);animation:p 2s infinite}
+.direct.off b{background:#B9552F;animation:none}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(46,155,85,0)}}
+/* code */
+.code{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:24px 16px}
+.carte-code{width:min(100%,340px);text-align:center;padding:28px 22px 24px;border-radius:14px;background:#FFFBF3 url(matiere/papier.webp) 30% 40%/520px auto;box-shadow:0 18px 40px -16px rgba(40,28,14,.45),inset 0 0 0 1px rgba(185,85,47,.3),inset 0 0 0 6px #FFFBF3,inset 0 0 0 7px rgba(185,85,47,.45)}
+.carte-code h1{margin:4px 0 6px;font:400 34px/1 var(--d)}
+.carte-code p{margin:0 0 16px;color:var(--gris)}
+.points{display:flex;justify-content:center;gap:12px;margin:6px 0 16px}
+.points i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--marne);transition:background .15s}
+.points i.on{background:var(--marne)}
+.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pave button{height:56px;border:0;border-radius:10px;background:rgba(255,251,243,.9);box-shadow:inset 0 0 0 1px rgba(60,44,24,.16),0 2px 4px rgba(60,44,24,.08);font:500 22px var(--s)}
+.pave button:active{background:#EFE3D0}
+.err{min-height:20px;margin:10px 0 0;color:#9A2E1A;font-weight:600}
+/* tableau du service */
+.jours{display:flex;gap:8px;margin:16px -16px 0;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+.jours::-webkit-scrollbar{display:none}
+.jours button,.serv button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,251,243,.8);box-shadow:inset 0 0 0 1px rgba(60,44,24,.16);font-weight:600}
+.jours button[aria-pressed=true],.serv button[aria-pressed=true]{background:var(--marne);color:#fff;box-shadow:none}
+.serv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bilan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 6px}
+.bilan div{padding:12px 10px;border-radius:10px;text-align:center;background:rgba(255,251,243,.7);box-shadow:inset 0 0 0 1px rgba(60,44,24,.12)}
+.bilan b{display:block;font:400 32px/1 var(--d);color:var(--marne)}.bilan .att b{color:var(--terre)}
+.bilan span{font-size:12px;color:var(--gris)}
+h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
+.vide{padding:22px;border-radius:12px;text-align:center;color:var(--gris);background:rgba(255,251,243,.55);box-shadow:inset 0 0 0 1px dashed rgba(60,44,24,.2)}
+.resa{position:relative;margin:0 0 12px;padding:14px 14px 12px;border-radius:12px;background:#FFFBF3;box-shadow:0 10px 22px -14px rgba(40,28,14,.5),inset 0 0 0 1px rgba(60,44,24,.12)}
+.resa.st-en_attente{box-shadow:0 10px 22px -14px rgba(40,28,14,.5),inset 4px 0 0 var(--terre),inset 0 0 0 1px rgba(185,85,47,.3)}
+.resa.st-refusee,.resa.st-annulee{opacity:.62}
+.resa .l1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.resa .h{font:400 28px/1 var(--d)}
+.resa .tb{padding:4px 10px;border-radius:8px;background:rgba(29,78,99,.1);color:var(--marne);font-weight:700;font-size:13.5px;white-space:nowrap}
+.resa .qui{margin:6px 0 2px;font-weight:600;font-size:16px}
+.resa .det{color:var(--gris);font-size:13.5px}
+.resa .det a{color:var(--marne);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px;border-radius:8px;font-size:12.5px;font-weight:700}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-en_attente .pill{background:#FBEDE5;color:#A9472A}.st-acceptee .pill{background:#E4F2E8;color:#1F6B3A}
+.st-refusee .pill,.st-annulee .pill{background:#EEE9E1;color:#6B6A62}
+.nouv{position:absolute;top:-8px;right:12px;padding:3px 9px;border-radius:7px;background:var(--terre);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.act{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:12px}
+.act button{min-height:46px;border:0;border-radius:10px;font-weight:700;font-size:15px}
+.ok{background:linear-gradient(180deg,#2F8F52,#22713F);color:#fff;box-shadow:0 6px 14px -8px rgba(34,113,63,.8)}
+.non{background:rgba(255,251,243,.9);box-shadow:inset 0 0 0 1px rgba(154,46,26,.35);color:#9A2E1A}
+.motifs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.motifs button{min-height:40px;padding:0 12px;border:0;border-radius:9px;background:#FBEDE5;color:#7A2F15;font-weight:600;font-size:13.5px}
+.motifs .ret{background:none;text-decoration:underline;color:var(--gris)}
+.pied{margin-top:26px;text-align:center;font-size:12.5px;color:var(--gris)}
+.pied button{border:0;background:none;text-decoration:underline;color:var(--marne);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><div class="logo">Le Quai Sorbier<i>Espace patron</i></div><div class="direct" id="direct" hidden><b></b><span>En direct</span></div></div></header>
+
+<section class="code" id="ecran-code">
+ <div class="carte-code">
+  <h1>Bonjour</h1>
+  <p>Votre code pour voir les réservations.</p>
+  <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
+  <div class="pave" id="pave"></div>
+  <p class="err" id="err" role="alert"></p>
+ </div>
+</section>
+
+<main class="w" id="ecran-service" hidden>
+ <div class="jours" id="jours"></div>
+ <div class="serv" id="serv"><button type="button" data-s="midi" aria-pressed="false">Midi · 12 h à 14 h</button><button type="button" data-s="soir" aria-pressed="true">Soir · 19 h à 22 h</button></div>
+ <div class="bilan"><div class="att"><b id="n-att">0</b><span>à confirmer</span></div><div><b id="n-ok">0</b><span>confirmées</span></div><div><b id="n-couv">0</b><span>couverts</span></div></div>
+ <h2>À confirmer</h2><div id="l-att"></div>
+ <h2>Le service</h2><div id="l-ok"></div>
+ <p class="pied">Les demandes arrivent toutes seules, sans recharger. <button type="button" id="sortir">Fermer l'espace patron</button></p>
+</main>
+
+<script>
+(function () {
+  var URL0 = (window.LDR_SERVEUR || "https://ldr-reservations.curly-limit-eb7f.workers.dev") + "/api/quai-sorbier";
+  var d = document, $ = function (s) { return d.querySelector(s) };
+  var code = "", CODE = sessionStorage.getItem("qs-patron") || "", vus = {}, premier = true;
+  var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+  function iso(x) { return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0") }
+  function h(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] }) }
+  /* les 6 prochains jours d'ouverture (mardi au samedi) */
+  var J = [], dt = new Date(); while (J.length < 6) { if (dt.getDay() >= 2 && dt.getDay() <= 6) J.push(new Date(dt)); dt.setDate(dt.getDate() + 1) }
+  var choix = { jour: iso(J[0]), service: new Date().getHours() < 15 ? "midi" : "soir" };
+  $("#jours").innerHTML = J.map(function (x, i) { return '<button type="button" data-j="' + iso(x) + '" aria-pressed="' + (i === 0) + '">' + (iso(x) === iso(new Date()) ? "Aujourd’hui" : JOURS[x.getDay()] + " " + x.getDate()) + '</button>' }).join("");
+  d.querySelectorAll("#serv button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-s") === choix.service) });
+
+  /* pavé du code */
+  $("#pave").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, "", 0, "⌫"].map(function (k) { return k === "" ? "<span></span>" : '<button type="button" data-k="' + k + '" aria-label="' + (k === "⌫" ? "Effacer" : k) + '">' + k + '</button>' }).join("");
+  function points() { d.querySelectorAll("#points i").forEach(function (i, n) { i.classList.toggle("on", n < code.length) }) }
+  $("#pave").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return; var k = b.getAttribute("data-k");
+    if (k === "⌫") code = code.slice(0, -1); else if (code.length < 4) code += k;
+    $("#err").textContent = ""; points();
+    if (code.length === 4) { var c = code; setTimeout(function () { essayer(c) }, 120) }
+  });
+  function essayer(c) {
+    fetch(URL0 + "/patron/liste?depuis=" + iso(new Date()), { headers: { authorization: "Bearer " + c }, cache: "no-store" }).then(function (r) {
+      if (r.status === 401) { code = ""; points(); $("#err").textContent = "Ce n'est pas le bon code."; return }
+      return r.json().then(function (data) { CODE = c; sessionStorage.setItem("qs-patron", c); ouvrir(); afficher(data) });
+    }).catch(function () { code = ""; points(); $("#err").textContent = "Pas de connexion. Réessayez dans un instant." });
+  }
+  function ouvrir() { $("#ecran-code").hidden = true; $("#ecran-service").hidden = false; $("#direct").hidden = false; setInterval(charger, 6000) }
+  function charger() {
+    if (d.hidden || !CODE) return;
+    fetch(URL0 + "/patron/liste?depuis=" + iso(new Date()), { headers: { authorization: "Bearer " + CODE }, cache: "no-store" })
+      .then(function (r) { return r.json() }).then(function (x) { $("#direct").classList.remove("off"); afficher(x) })
+      .catch(function () { $("#direct").classList.add("off") });
+  }
+  var DATA = null;
+  function afficher(data) {
+    DATA = data || DATA; if (!DATA) return;
+    var l = (DATA.reservations || []).filter(function (r) { return r.jour === choix.jour && r.service === choix.service });
+    var att = l.filter(function (r) { return r.statut === "en_attente" }), ok = l.filter(function (r) { return r.statut !== "en_attente" });
+    $("#n-att").textContent = att.length; $("#n-ok").textContent = l.filter(function (r) { return r.statut === "acceptee" }).length;
+    $("#n-couv").textContent = l.filter(function (r) { return r.statut === "acceptee" || r.statut === "en_attente" }).reduce(function (a, r) { return a + (r.personnes || 0) }, 0);
+    $("#l-att").innerHTML = att.length ? att.map(carte).join("") : '<p class="vide">Rien à confirmer pour ce service.</p>';
+    $("#l-ok").innerHTML = ok.length ? ok.map(carte).join("") : '<p class="vide">Pas encore de réservation confirmée.</p>';
+    (DATA.reservations || []).forEach(function (r) { vus[r.numero] = 1 }); premier = false;
+  }
+  var MOTS = { en_attente: "À confirmer", acceptee: "Confirmée", refusee: "Refusée", annulee: "Annulée par le client" };
+  function carte(r) {
+    var tab = r.genre === "groupe" ? "Groupe · tables " + (r.tables || []).join(" + ") : "Table " + r.table;
+    var det = r.genre === "groupe" ? (r.detail && r.detail.formule ? h(r.detail.formule) : "Menus à voir avec le client") : (r.detail && r.detail.rythme ? h(r.detail.rythme) : "");
+    return '<article class="resa st-' + r.statut + '" data-n="' + h(r.numero) + '">' + (!premier && !vus[r.numero] ? '<span class="nouv">Nouvelle</span>' : '') +
+      '<div class="l1"><span class="h">' + h((r.heure || "").replace(/ \(.*/, "")) + '</span><span class="tb">' + h(tab) + '</span></div>' +
+      '<p class="qui">' + h(r.prenom) + ' · ' + r.personnes + (r.personnes > 1 ? " personnes" : " personne") + '</p>' +
+      '<p class="det"><a href="tel:' + h(String(r.tel).replace(/\s/g, "")) + '">' + h(String(r.tel).replace(/\s/g, "").replace(/(\d\d)(?=\d)/g, "$1 ")) + '</a>' + (det ? " · " + det : "") + ' · n° ' + h(r.numero) + '</p>' +
+      '<span class="pill"><i></i>' + MOTS[r.statut] + (r.motif ? " : " + h(r.motif) : "") + '</span>' +
+      (r.statut === "en_attente" ? '<div class="act"><button type="button" class="ok" data-a="acceptee">Accepter</button><button type="button" class="non" data-a="refus">Refuser</button></div>' : '') +
+      '</article>';
+  }
+  function decider(n, dec, motif) {
+    fetch(URL0 + "/patron/decision", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + CODE }, body: JSON.stringify({ numero: n, decision: dec, motif: motif || "" }) })
+      .then(charger).catch(function () { alerte("Pas de connexion, rien n'a été changé.") });
+  }
+  function alerte(t) { $("#direct").classList.add("off"); $("#direct span").textContent = t; setTimeout(function () { $("#direct span").textContent = "En direct" }, 4000) }
+  $("#ecran-service").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return; var a = b.closest(".resa"), n = a && a.getAttribute("data-n");
+    if (b.getAttribute("data-a") === "acceptee") { b.textContent = "C'est confirmé"; decider(n, "acceptee") }
+    else if (b.getAttribute("data-a") === "refus") {
+      var act = a.querySelector(".act"); act.outerHTML = '<div class="motifs">' + ["Complet ce service", "Fermeture exceptionnelle", "Table plus disponible"].map(function (m) { return '<button type="button" data-m="' + m + '">' + m + '</button>' }).join("") + '<button type="button" class="ret" data-m="">Annuler</button></div>';
+    } else if (b.hasAttribute("data-m")) { var m = b.getAttribute("data-m"); if (m) decider(n, "refusee", m); else afficher() }
+    else if (b.hasAttribute("data-j")) { d.querySelectorAll("#jours button").forEach(function (x) { x.setAttribute("aria-pressed", x === b) }); choix.jour = b.getAttribute("data-j"); afficher() }
+    else if (b.hasAttribute("data-s")) { d.querySelectorAll("#serv button").forEach(function (x) { x.setAttribute("aria-pressed", x === b) }); choix.service = b.getAttribute("data-s"); afficher() }
+    else if (b.id === "sortir") { sessionStorage.removeItem("qs-patron"); location.href = "index.html" }
+  });
+  if (CODE) essayer(CODE);
+})();
+</script>
+</body>
+</html>
