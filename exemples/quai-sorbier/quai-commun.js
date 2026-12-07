@@ -241,24 +241,27 @@
       q(".pr-f-t").textContent = (M.element || "") + " " + e.n;
       q(".pr-f-z").textContent = zone(e) + (e.places ? " · " + e.places + " " + (M.places || "places") : "");
       /* vitrine : la table choisie, vue sur le plan peint, en haut de la fiche */
-      if (C.fond) { var VU = q(".pr-f-vue"); if (!VU) { VU = document.createElement("div"); VU.className = "pr-f-vue"; VU.setAttribute("aria-hidden", "true"); VU.innerHTML = "<i></i>"; var H = q(".fiche-h"); H.parentNode.insertBefore(VU, H) }
-        VU.hidden = false; var w = VU.clientWidth || 340, h = VU.clientHeight || 130, z = 1.35, W = C.taille[0] * z, Hh = C.taille[1] * z;
-        var px = Math.max(Math.min(w / 2 - e.x * z, 0), w - W), py = Math.max(Math.min(h / 2 - e.y * z, 0), h - Hh);
-        VU.style.backgroundImage = "url(" + C.fond + ")"; VU.style.backgroundSize = W + "px " + Hh + "px"; VU.style.backgroundPosition = px + "px " + py + "px";
-        var I = VU.firstChild; I.style.left = (e.x * z + px) + "px"; I.style.top = (e.y * z + py) + "px" }
-      var A = q(".pr-f-a"); A.innerHTML = ""; (e.atouts && e.atouts.length ? e.atouts : [null]).forEach(function (a) { var s = document.createElement("span"); s.textContent = a ? C.atouts[a] : (M.sansAtout || ""); A.appendChild(s) });
+      /* vitrine : une vraie photo du coin de la salle + le mini-plan net avec la table repérée */
+      if (C.fond) { var VU = q(".pr-f-vue"); if (!VU) { VU = document.createElement("div"); VU.className = "pr-f-vue"; VU.setAttribute("aria-hidden", "true"); VU.innerHTML = "<img class='pr-f-ph' alt='' decoding='sync'><span class='pr-f-mini'><img alt='' src='" + C.fond + "'><i></i></span><b class='pr-f-leg'></b>"; var H = q(".fiche-h"); H.parentNode.insertBefore(VU, H) }
+        VU.hidden = false; var PZ = C.photosZone || {}, k = (e.atouts || []).filter(function (a) { return PZ[a] })[0], ph = PZ[k] || PZ.defaut;
+        var IM = VU.querySelector(".pr-f-ph"); if (ph) { IM.src = ph.src; IM.style.objectPosition = ph.pos || "50% 50%"; IM.hidden = false } else IM.hidden = true;
+        VU.querySelector(".pr-f-leg").textContent = ph && ph.leg ? ph.leg : zone(e);
+        var D = VU.querySelector(".pr-f-mini i"); D.style.left = (e.x / C.taille[0] * 100) + "%"; D.style.top = (e.y / C.taille[1] * 100) + "%" }
+      var A = q(".pr-f-a"); A.innerHTML = ""; var autres = (e.atouts || []).slice(1); A.hidden = !autres.length; autres.forEach(function (a) { var s = document.createElement("span"); s.textContent = a ? C.atouts[a] : (M.sansAtout || ""); A.appendChild(s) });
       /* nombre de personnes : jamais plus que les places */
       var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var max = e.places || 1, opts = []; for (var i = 1; i <= Math.min(max, 4); i++) opts.push(String(i)); if (max > 4) opts.push("5 à " + max);
         opts.forEach(function (o, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", i === Math.min(1, opts.length - 1) ? "true" : "false"); R.appendChild(b) }) }
       F.classList.add("pr-ouverte"); F.setAttribute("aria-hidden", "false"); if (V) V.classList.add("pr-on");
       setTimeout(function () { try { q(".pr-fermer").focus({ preventScroll: true }) } catch (x) {} }, 60);
     }
+    /* photos de la fiche chargées d'avance : elles s'affichent tout de suite au toucher */
+    if (C.photosZone) { var pre = function () { Object.keys(C.photosZone).forEach(function (k) { var i = new Image(); i.decoding = "async"; i.src = C.photosZone[k].src }) }; if (document.readyState === "complete") setTimeout(pre, 300); else window.addEventListener("load", function () { setTimeout(pre, 300) }) }
     var AUTO = false;
     root.querySelector(".pr-auto").addEventListener("click", function () {
       var big = E.filter(function (e) { return !pris[e.n] }).sort(function (a, b) { return b.places - a.places })[0]; if (!big) return;
       ouvrir(big); AUTO = true; choisi = null; maj();
       q(".pr-f-t").textContent = M.peuImporteTitre || "Peu importe la place"; q(".pr-f-z").textContent = M.peuImporteSous || "On vous propose la meilleure, surlignée sur le plan."; q(".pr-f-a").hidden = true; var VU0 = q(".pr-f-vue"); if (VU0) VU0.hidden = true;
-      var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var mx = Math.min(big.places || 2, 6); for (var i = 1; i <= mx; i++) { var b = document.createElement("button"); b.type = "button"; b.textContent = i; b.setAttribute("aria-pressed", i === 2 ? "true" : "false"); R.appendChild(b) } }
+      var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var mx = big.places || 2, op = []; for (var i = 1; i <= Math.min(mx, 4); i++) op.push(String(i)); if (mx > 4) op.push("5 à " + mx); op.forEach(function (o, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", i === 1 ? "true" : "false"); R.appendChild(b) }) }
     });
     function razVerif() { F.classList.remove("pr-verif-on"); var VZ = F.querySelector(".pr-verif"); if (VZ) VZ.innerHTML = "" }
     function fermer() { if (!(JET && JET.fait)) liberer(); JET = null; razVerif(); F.classList.remove("pr-ouverte"); F.setAttribute("aria-hidden", "true"); if (V) V.classList.remove("pr-on"); choisi = null; maj() }
@@ -432,6 +435,15 @@ var PLAN_QUAI_SORBIER = {
   cible: "#plan", fiche: "#fiche", voile: "#voile",
   /* le plan est le dessin validé (planche Réserver) : coordonnées en pixels du dessin (804 × 510) */
   fond: "matiere/plan-salle.webp",
+  /* la photo montrée en haut de la fiche, selon le premier atout de la table */
+  photosZone: {
+    cheminee: { src: "matiere/zone-cheminee.webp", leg: "Près de la cheminée" },
+    baie: { src: "matiere/zone-baie.webp", leg: "Face à la Marne" },
+    terrasse: { src: "matiere/zone-terrasse.webp", leg: "En terrasse, sur le quai" },
+    fond: { src: "matiere/zone-fond.webp", leg: "Au fond, au calme" },
+    groupe: { src: "matiere/zone-fond.webp", leg: "Au fond, les grandes tables" },
+    defaut: { src: "matiere/zone-salle.webp", leg: "Dans la salle" }
+  },
   echelle: 1, origine: [0, 0], taille: [804, 510],
   sieges: false,
   atouts: { baie: "Face à l'eau", terrasse: "Terrasse", cheminee: "Cheminée", fond: "Au calme", groupe: "Grandes tables", comptoir: "Comptoir" },
