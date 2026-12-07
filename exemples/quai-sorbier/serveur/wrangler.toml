@@ -1,0 +1,20 @@
+# Réservations LDR : un serveur commun pour les restaurants (plan de salle, groupes, espace patron).
+# Un même serveur sert plusieurs établissements : /api/<etablissement>/...  (chacun a son propre stockage).
+name = "ldr-reservations"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[durable_objects.bindings]]
+name = "SALLE"
+class_name = "Salle"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Salle"]
+
+[vars]
+# Sites autorisés à réserver (séparés par des virgules)
+SITE_ORIGINES = "https://agenceldr.github.io"
+# Établissements servis
+ETABLISSEMENTS = "quai-sorbier"
+# Secret à ajouter avec `wrangler secret put CODE_PATRON` (code de l'espace patron)
