@@ -113,11 +113,15 @@ section.p{padding-block:clamp(28px,5vw,52px)}
 .tuile .go{margin-top:10px;font-family:var(--titre);font-style:italic;font-weight:700;text-transform:uppercase;color:var(--orange);font-size:18px}
 /* pastilles et filtres */
 .past{display:flex;gap:8px;flex-wrap:wrap}
+.plusf{display:none;min-height:42px;border-radius:20px;border:1px dashed #555;background:transparent;color:#ddd;font-weight:700;font-size:14px;padding:0 16px;text-align:left}.plusf i{font-style:normal;color:var(--orange)}
+@media(max-width:979px){.plusf{display:block}.fplus{display:none}.fplus.on{display:grid;gap:8px}}
+.pvt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin:4px 0 -2px}
 .past button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--trait);background:var(--bloc);font-weight:600;font-size:15px}
 .past button.on{background:var(--orange);border-color:var(--orange)}
 .filtres{display:grid;gap:12px;background:var(--anthracite);border:1px solid var(--trait);border-radius:10px;padding:14px;margin-bottom:16px}
 .ligne{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
-select,input[type=text],input[type=tel],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;background:var(--blanc);color:#111;border:2px solid transparent;border-radius:6px;font:inherit;font-weight:500}
+select,input[type=text],input[type=tel],input[type=number],textarea{width:100%;min-height:48px;padding:10px 12px;background:linear-gradient(180deg,#1d1d1d,#141414);color:#fff;border:1.5px solid #383838;border-radius:10px;font:inherit;font-weight:500}
+select option{background:#1a1a1a;color:#fff}
 textarea{min-height:90px;resize:vertical}
 select:focus,input:focus,textarea:focus{border-color:var(--orange);outline:0}
 label.ch{display:grid;gap:5px;font-size:14px;font-weight:600;color:#DDD}
@@ -245,7 +249,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--orange);background:n
 #feuille{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
 #feuille .c{background:var(--anthracite);border:1px solid var(--trait);border-radius:16px 16px 0 0;width:100%;max-width:520px;padding:22px var(--gr) calc(22px + env(safe-area-inset-bottom,0px)) var(--gl);display:grid;gap:12px;text-align:center}
 @media(min-width:700px){#feuille{align-items:center}#feuille .c{border-radius:16px}}
-#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:var(--blanc);color:#111;font-weight:700;padding:10px 18px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
+#toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:95;background:var(--blanc);color:#111;font-weight:700;padding:10px 18px;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px);text-align:center}
 footer{border-top:1px solid var(--trait);background:var(--anthracite);margin-top:30px}
 footer .w{padding-block:24px 30px;display:grid;gap:14px}
 footer .l{display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -376,7 +380,7 @@ footer a{color:var(--gris);font-size:14px}
  .filtres .ligne select{min-height:40px;padding-inline:8px;font-size:13px;min-width:0;width:100%}
  .grille{gap:10px}
  .grille .carte{display:grid;grid-template-columns:42% 1fr;align-items:stretch}
- .grille .carte .ph{aspect-ratio:auto;height:100%;min-height:136px}
+ .grille .carte .ph{aspect-ratio:4/3;height:auto;min-height:0;align-self:center;margin:8px 0 8px 8px;width:calc(100% - 8px);border-radius:8px}
  .grille .carte .in{padding:10px 10px 10px 12px;gap:5px;align-content:center}
  .grille .carte .nm{font-size:19px;padding-right:0}
  .grille .carte .vs{font-size:12px;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -535,15 +539,14 @@ P.accueil=function(){
   '<section class="hero court" style="background-image:url(img/parking.webp)"><div class="w"><h2>'+voitures().length+' véhicules sur le parc</h2><p>Chaque fiche détaille la motorisation, les équipements et l\'historique d\'entretien.</p><div class="cta"><button class="b" data-go="voitures">Tout le parc '+ic("fl")+'</button><button class="b s" data-go="contact">'+ic("lieu")+'Venir au garage</button></div></div></section>';
 };
 P.showroom=function(){
+  var f=E.f;function sp(t,cle,vals){return '<div class="pvt">'+t+'</div><div class="past" role="group">'+vals.map(function(x){var on=(f[cle]||"")===x[0];return '<button data-act="f" data-k="'+cle+'" data-v="'+e(x[0])+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+e(x[1])+'</button>';}).join("")+'</div>';}
   var l=voitures().slice(0,6),marques=[];voitures().forEach(function(v){if(marques.indexOf(v.marque)<0)marques.push(v.marque);});marques.sort();
   return '<section class="show"><div class="w"><div class="h2b" style="padding-top:22px;margin-bottom:0"><h1 style="font-size:clamp(28px,5vw,44px)">Le showroom</h1><div class="fl" style="align-items:center"><button data-act="dia" data-d="-1" aria-label="Voiture précédente">'+ic("flg")+'</button><span class="cpt" id="cpt">1 / '+l.length+'</span><button data-act="dia" data-d="1" aria-label="Voiture suivante">'+ic("fl")+'</button></div></div>'+
   '<div class="rail" id="dias" tabindex="0">'+l.map(function(v){return '<div class="dia"><button class="img" data-go="voiture-'+e(v.id)+'" aria-label="Voir la fiche '+e(nom(v))+'"><img src="'+e(v.img)+'" alt="'+e(nom(v))+'"></button><div class="tx"><span class="ex">Exemple</span><div class="nm">'+e(nom(v))+'</div><p class="gris">'+e(v.version)+'<br>'+v.annee+', '+kms(v.km)+', '+e(v.carb)+', boîte '+e(v.boite.toLowerCase())+'</p><div class="prix">'+eur(v.prix)+'</div><div class="cta" style="margin-top:4px"><button class="b" data-go="voiture-'+e(v.id)+'">Voir la fiche '+ic("fl")+'</button><button class="b s" data-act="essai" data-id="'+e(v.id)+'">'+ic("cal")+'Essai</button></div></div></div>';}).join("")+'</div>'+
   '<div class="vign" id="vign">'+l.map(function(v,i){return '<button data-act="vign" data-i="'+i+'" class="'+(i===0?"on":"")+'" aria-label="'+e(nom(v))+'"><img src="'+e(v.img)+'" alt=""></button>';}).join("")+'</div></div></section>'+
-  '<section class="p"><div class="w"><div class="h2b"><h2>Chercher une voiture</h2></div><div class="filtres"><div class="ligne">'+
-  '<label class="ch" for="sm">Marque<select id="sm"><option value="">Toutes les marques</option>'+marques.map(function(m){return '<option>'+e(m)+'</option>';}).join("")+'</select></label>'+
-  '<label class="ch" for="sb">Budget maximum<select id="sb"><option value="">Sans limite</option><option value="10000">10 000 €</option><option value="13000">13 000 €</option><option value="16000">16 000 €</option><option value="20000">20 000 €</option></select></label>'+
-  '<label class="ch" for="sc">Carburant<select id="sc"><option value="Tous">Tous</option><option>Essence</option><option>Diesel</option><option>Hybride</option></select></label>'+
-  '</div><button class="b bloc" data-act="chercher">Voir les résultats '+ic("fl")+'</button></div></div></section>';
+  '<section class="p"><div class="w"><div class="h2b"><h2>Chercher une voiture</h2></div><div class="filtres">'+
+  sp("Marque","marque",[["","Toutes"]].concat(marques.map(function(m){return [m,m];})))+sp("Budget maximum","budget",[["","Sans limite"],["10000","10 000 €"],["13000","13 000 €"],["16000","16 000 €"],["20000","20 000 €"]])+sp("Carburant","carb",[["Tous","Tous"],["Essence","Essence"],["Diesel","Diesel"],["Hybride","Hybride"]])+
+  '</div><button class="b bloc" data-act="chercher">Voir '+(function(){var n=filtre().length;return n+' voiture'+(n>1?"s":"");})()+' '+ic("fl")+'</button></div></div></section>';
 };
 function filtre(){
   var f=E.f,l=voitures().filter(function(v){return (f.carb==="Tous"||v.carb===f.carb)&&(f.boite==="Toutes"||v.boite===f.boite)&&(f.type==="Tous"||v.type===f.type)&&(!f.marque||v.marque===f.marque)&&(!f.budget||v.prix<=Number(f.budget));});
@@ -553,11 +556,10 @@ function filtre(){
 P.voitures=function(){
   var f=E.f,l=filtre(),all=voitures(),marques=[],types=["Tous"];
   all.forEach(function(v){if(marques.indexOf(v.marque)<0)marques.push(v.marque);if(types.indexOf(v.type)<0)types.push(v.type);});marques.sort();
+  function pv(t,cle,vals){return '<div class="pvt">'+t+'</div><div class="past" role="group">'+vals.map(function(x){var on=(f[cle]||"")===x[0];return '<button data-act="f" data-k="'+cle+'" data-v="'+e(x[0])+'" class="'+(on?"on":"")+'" aria-pressed="'+on+'">'+e(x[1])+'</button>';}).join("")+'</div>';}
   function pa(cle,vals){return '<div class="past" role="group">'+vals.map(function(x){return '<button data-act="f" data-k="'+cle+'" data-v="'+e(x)+'" class="'+(f[cle]===x?"on":"")+'" aria-pressed="'+(f[cle]===x)+'">'+e(x)+'</button>';}).join("")+'</div>';}
   return hero("parking","Nos voitures","",true)+'<section class="p"><div class="w"><div class="filtres">'+pa("carb",["Tous","Essence","Diesel","Hybride"])+pa("boite",["Toutes","Manuelle","Automatique"])+pa("type",types)+
-  '<div class="ligne"><label class="ch" for="fm">Marque<select id="fm" data-ch="marque"><option value="">Toutes les marques</option>'+marques.map(function(m){return '<option'+(f.marque===m?" selected":"")+'>'+e(m)+'</option>';}).join("")+'</select></label>'+
-  '<label class="ch" for="fb">Budget maximum<select id="fb" data-ch="budget">'+[["","Sans limite"],["10000","10 000 €"],["13000","13 000 €"],["16000","16 000 €"],["20000","20 000 €"]].map(function(o){return '<option value="'+o[0]+'"'+(f.budget===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label>'+
-  '<label class="ch" for="ft">Trier par<select id="ft" data-ch="tri">'+[["recent","Dernières arrivées"],["prixc","Prix croissant"],["prixd","Prix décroissant"],["km","Kilométrage le plus bas"],["annee","Les plus récentes"]].map(function(o){return '<option value="'+o[0]+'"'+(f.tri===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("")+'</select></label></div></div>'+
+  '<button class="plusf" data-act="fplus" aria-expanded="'+!!E.fplus+'">'+(E.fplus?"Moins de filtres":"Marque, budget, tri")+(f.marque||f.budget||f.tri!=="recent"?' <i>'+[f.marque,f.budget?"max "+eur(+f.budget):"",f.tri!=="recent"?"trié":""].filter(Boolean).join(", ")+'</i>':'')+'</button><div class="fplus'+(E.fplus?" on":"")+'">'+pv("Marque","marque",[["","Toutes"]].concat(marques.map(function(m){return [m,m];})))+pv("Budget maximum","budget",[["","Sans limite"],["10000","10 000 €"],["13000","13 000 €"],["16000","16 000 €"],["20000","20 000 €"]])+pv("Trier par","tri",[["recent","Dernières arrivées"],["prixc","Prix croissant"],["prixd","Prix décroissant"],["km","Moins de km"],["annee","Plus récentes"]])+'</div></div>'+
   '<div class="barre"><b>'+l.length+' véhicule'+(l.length>1?"s":"")+'</b><button class="lien" data-act="raz">Effacer les filtres</button></div>'+
   (l.length?'<div class="grille">'+l.map(carte).join("")+'</div>':'<div class="vide">Aucun véhicule ne correspond à ces filtres. Élargissez le budget ou retirez un filtre.</div>')+'</div></section>';
 };
@@ -612,7 +614,7 @@ function essaiServeur(b){var q=E.ess,v=v1(q.id),quand=dateFr(q.jour)+" à "+q.he
 function chargePris(){var q=E.ess,v=v1(q.id);if(!q.jour||!tableOk(v)||SRV.ok===false)return;var k=q.jour+"|"+v.id;
   Promise.all(CRENEAUX.map(function(h){return api("/dispo?jour="+q.jour+"&service="+encodeURIComponent(h)).then(function(j){var l=(j.prises||[]).concat(j.bloquees||[]);return l.indexOf(Number(v.id))>=0?h:null;},function(){return null;});}))
   .then(function(l){q.pris[k]=l.filter(Boolean);if(q.heure&&q.pris[k].indexOf(q.heure)>=0)q.heure="";if(route().p==="essai"&&!q.ok){var y=window.scrollY;rendre();window.scrollTo(0,y);}});}
-P.suivi=function(){var l=S.suivi||[];return hero("remise-cles","Mes demandes","Le garage fait avancer vos demandes, vous voyez où elles en sont ici.",true)+'<section class="p"><div class="w form">'+(l.length?l.map(svCarte).join(""):'<div class="vide">Aucune demande envoyée depuis ce téléphone.<div class="cta" style="justify-content:center"><button class="b m" data-go="reprise">Faire estimer ma voiture</button></div></div>')+'</div></section>';};
+P.suivi=function(){var l=S.suivi||[];return hero("remise-cles","Mes demandes","Le garage fait avancer vos demandes, vous voyez où elles en sont ici.",true)+'<section class="p"><div class="w form">'+(l.length?l.map(svCarte).join(""):S.dem&&S.dem.length?'<p class="gris petit">Le serveur du garage n\'a pas répondu : ces demandes sont gardées sur ce téléphone. Le garage vous rappelle.</p>'+S.dem.map(function(d){return '<div class="svc"><div class="svh"><span class="tp">'+e(d.type)+'</span><b>'+(d.fait?"Traitée":"Reçue")+'</b></div><p class="petit gris">'+e(d.detail)+'</p></div>';}).join(""):'<div class="vide">Aucune demande envoyée depuis ce téléphone.<div class="cta" style="justify-content:center"><button class="b m" data-go="reprise">Faire estimer ma voiture</button></div></div>')+'</div></section>';};
 /* ---------- écrans utiles : composants habillés (07/12) ---------- */
 var IX={usr:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0"/>',msg:'<path d="M4 5h16v11H8l-4 4z"/>',car:'<path d="M5 11l1.6-4.5A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5m-13 0H3v-4a2 2 0 0 1 2-2zm2.5 6h9"/>',shd:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 function ix(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+IX[n]+'</svg>';}
@@ -637,7 +639,7 @@ P.reprise=function(){
   var tags=(r.marque?tag(e(r.marque==="Autre"?(r.marqueA||"Autre marque"):r.marque)+(r.modele?" "+e(r.modele):""),"rep.marque"):"")+(r.moteur?tag(e(r.moteur),"rep.moteur"):"")+(r.annee?tag(e(r.annee),"rep.annee"):"")+(r.km?tag(e(r.km),"rep.km"):"")+(r.etat?tag("État : "+e(r.etat.toLowerCase()),"rep.etat"):"");
   var rc=recap(r.plaque?plaqueFr(r.plaque):'<img src="img/remise-cles.webp" alt="">',"Votre reprise",(r.marque||r.modele)?"Votre voiture":"Décrivez votre voiture",tags||'<span class="gris petit">Touchez les choix ci-dessous, ils s\'ajoutent ici.</span>','<span class="pq">Estimation gratuite</span>');
   if(r.ok)c=envoye("Demande envoyée au garage",'<p><b>'+e((r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele)+'</b>, '+e(r.annee)+', '+e(r.km)+', état : '+e(r.etat.toLowerCase())+'.</p><p class="gris">Le garage vous rappelle au '+e(r.tel)+' pour vous donner une estimation. Aucun prix n\'est calculé automatiquement.</p>',"Grand Est Automobile : bonjour "+e(r.nom)+", nous avons bien reçu votre demande de reprise pour votre "+e(r.modele)+". Nous vous rappelons rapidement.");
-  if(r.ok&&r.num)c=envoye("Demande envoyée au garage",'<p><b>'+e((r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele)+'</b>'+(r.moteur?', '+e(r.moteur):'')+', '+e(r.annee)+', '+e(r.km)+', état : '+e(r.etat.toLowerCase())+'.</p>',r.smsT||"",r.num);
+  if(r.ok&&r.num)c=envoye("Demande envoyée au garage",'<p><b>'+e((r.marque==="Autre"?r.marqueA:r.marque)+" "+r.modele)+'</b>'+(r.moteur?', '+e(r.moteur):'')+', '+e(r.annee)+', '+e(r.km)+', état : '+e(r.etat.toLowerCase())+'.</p>',r.smsT||("Grand Est Automobile : bonjour "+r.nom+", nous avons bien reçu votre demande de reprise pour votre "+r.modele+". Nous vous rappelons rapidement."),r.num);
   else if(r.ok);
   else if(r.etape===1)c='<div class="boite"><div id="f-plq"><p class="q">Votre plaque <span class="gris">(remplit tout seul)</span></p><label class="plq" for="rp"><i>F</i><input type="text" id="rp" data-m="rep.plaque" value="'+e(r.plaque)+'" placeholder="AB-123-CD" maxlength="9" autocomplete="off" autocapitalize="characters" aria-label="Plaque d\'immatriculation"><i></i></label>'+
     (r.pst==="ok"?'<div class="ptr ok">'+ic("ok")+'<span><b>'+e(r.marque+" "+r.modele)+', '+e(r.annee)+'</b><br>'+e(r.moteur)+'</span></div>':r.pst==="inconnue"?'<div class="ptr ko">Plaque non reconnue dans cette démo. Choisissez la marque ci-dessous, ou essayez une plaque d\'exemple.</div>':'')+
@@ -660,7 +662,7 @@ P.financement=function(){
   '<div><p class="q">Apport <span class="val" id="va">'+eur(f.apport)+'</span></p><input type="range" id="fa" min="0" max="'+maxA+'" step="500" value="'+f.apport+'" aria-label="Apport"><div class="bornes"><span>0 €</span><span>'+eur(maxA)+'</span></div></div>'+
   '<div><p class="q">Durée</p>'+pills("fin.duree",f.duree,[[12,"12 mois"],[24,"24 mois"],[36,"36 mois"],[48,"48 mois"],[60,"60 mois"],[72,"72 mois"]],"pd")+'</div>'+
   '<p class="gris petit" id="vr">Reste à payer '+eur(v.prix-f.apport)+' sur '+f.duree+' mois. Simple division, sans organisme de crédit ni intérêts. Montant non contractuel, à confirmer avec le garage.</p>'+
-  (f.ok?envoye("Simulation envoyée au garage",'<p>'+e(nom(v))+' : apport '+eur(f.apport)+', '+f.duree+' mois, soit environ <b>'+eur(m)+' par mois</b>.</p>',f.smsT||"",f.num):'<p class="q">Pour que le garage vous rappelle</p>'+fld("fn",ix("usr"),"Votre nom",'<input type="text" id="fn" data-m="fin.nom" value="'+e(f.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("ft",ic("tel"),"Votre téléphone",'<input type="tel" id="ft" data-m="fin.tel" value="'+e(f.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+allerA(["Sans engagement : le garage vous explique les solutions possibles.","finok","","J'en parle au garage"]))+'</div></div></section>';
+  (f.ok?envoye("Simulation envoyée au garage",'<p>'+e(nom(v))+' : apport '+eur(f.apport)+', '+f.duree+' mois, soit environ <b>'+eur(m)+' par mois</b>.</p>',f.smsT||("Grand Est Automobile : bonjour "+f.nom+", nous avons bien reçu votre simulation pour la "+nom(v)+". Nous vous rappelons rapidement."),f.num):'<p class="q">Pour que le garage vous rappelle</p>'+fld("fn",ix("usr"),"Votre nom",'<input type="text" id="fn" data-m="fin.nom" value="'+e(f.nom)+'" autocomplete="name" placeholder="Prénom et nom">')+fld("ft",ic("tel"),"Votre téléphone",'<input type="tel" id="ft" data-m="fin.tel" value="'+e(f.tel)+'" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">')+allerA(["Sans engagement : le garage vous explique les solutions possibles.","finok","","J'en parle au garage"]))+'</div></div></section>';
 };
 P.essai=function(){
   var s=E.ess,c,v=v1(s.id);
@@ -717,7 +719,7 @@ P.patron=function(){
       .concat(D.resa.map(function(r){var nv=(D.noms||{})[r.table]||"";return {t:r.cree,h:'<div class="dem pd'+(r.statut!=="en_attente"?" fait":"")+'"><div class="ph"><span class="tp">Essai</span><span class="st s-'+e(r.statut)+'">'+(PST[r.statut]||r.statut)+'</span></div><b>'+e(r.prenom)+' · <a href="tel:'+e(r.tel)+'">'+e(r.tel)+'</a></b><div class="dd"><span>'+e(nv||(r.detail&&r.detail.voiture)||"")+'</span><span>'+dateFr(r.jour)+' à '+e(r.service.replace(":"," h "))+'</span></div><span class="gris petit">N° '+e(r.numero)+'</span>'+(r.statut==="en_attente"?'<div class="pa"><button class="b m" data-act="pdec" data-n="'+e(r.numero)+'" data-s="acceptee">'+ic("ok")+'Confirmer l\'essai</button><button class="lien r" data-act="pdec" data-n="'+e(r.numero)+'" data-s="refusee">Refuser</button></div>':'')+'</div>'};}))
       .sort(function(a,b){return b.t-a.t;});
       c='<div class="barre"><b>Demandes du site</b><button class="lien" data-act="prz">Actualiser</button></div>'+(items.length?items.map(function(x){return x.h;}).join(""):'<div class="vide">Aucune demande pour l\'instant. Faites une reprise, un essai ou un contact sur le site : elle arrive ici, sur tous les téléphones du garage.</div>');}}
-  else if(p.vue==="demandes"){c=S.dem.length?S.dem.map(function(d){var t=new Date(d.quand);return '<div class="dem'+(d.fait?" fait":"")+'"><span class="tp">'+e(d.type)+'</span><b>'+e(d.nom||"Client")+(d.tel?', '+e(d.tel):'')+'</b><span>'+e(d.detail)+'</span><span class="gris petit">Reçue le '+t.getDate()+' '+MOIS[t.getMonth()]+' à '+t.getHours()+' h '+("0"+t.getMinutes()).slice(-2)+'</span><div><button class="lien" data-act="demfait" data-n="'+d.n+'">'+(d.fait?"Remettre à traiter":"Marquer traitée")+'</button> <button class="lien r" data-act="demx" data-n="'+d.n+'">Supprimer</button></div></div>';}).join(""):'<div class="vide">Aucune demande pour l\'instant. Faites une demande de reprise, d\'essai ou de contact sur le site : elle arrive ici.</div>';}
+  else if(p.vue==="demandes"){c=S.dem.length?S.dem.map(function(d){var t=new Date(d.quand);return '<div class="dem pd'+(d.fait?" fait":"")+'"><div class="ph"><span class="tp">'+e(d.type)+'</span><span class="st s-'+(d.fait?"fait":"recue")+'">'+(d.fait?"Traitée":"À rappeler")+'</span></div><b>'+e(d.nom||"Client")+(d.tel?' · <a href="tel:'+e(d.tel)+'">'+e(d.tel)+'</a>':'')+'</b><div class="dd">'+e(d.detail)+'</div><span class="gris petit">Reçue le '+t.getDate()+' '+MOIS[t.getMonth()]+' à '+t.getHours()+' h '+("0"+t.getMinutes()).slice(-2)+'</span><div class="pa"><button class="b m'+(d.fait?" s":"")+'" data-act="demfait" data-n="'+d.n+'">'+ic(d.fait?"tel":"ok")+(d.fait?"Remettre à traiter":"Traitée")+'</button><button class="lien r" data-act="demx" data-n="'+d.n+'">Supprimer</button></div></div>';}).join(""):'<div class="vide">Aucune demande pour l\'instant. Faites une demande de reprise, d\'essai ou de contact sur le site : elle arrive ici.</div>';}
   else if(p.vue==="parc"){c='<button class="b m" data-act="vedit" data-id="new">Ajouter une voiture</button>'+voitures().map(function(v){return '<div class="lg"><img src="'+e(v.img)+'" alt=""><div><b>'+e(nom(v))+'</b><br><span class="gris petit">'+v.annee+', '+kms(v.km)+', '+eur(v.prix)+'</span></div><div class="a"><button class="lien" data-act="vedit" data-id="'+e(v.id)+'">Modifier</button><button class="lien r" data-act="vx" data-id="'+e(v.id)+'">Retirer</button></div></div>';}).join("");}
   else{var v=p.edit==="new"?{marque:"",modele:"",version:"",annee:2020,km:"",carb:"Essence",boite:"Manuelle",ch:"",couleur:"",prix:"",type:"Citadine"}:v1(p.edit);
     function ch(l,k,t){return '<label class="ch" for="pe'+k+'">'+l+'<input type="'+(t||"text")+'" id="pe'+k+'" data-pe="'+k+'" value="'+e(v[k])+'"></label>';}
@@ -738,7 +740,7 @@ function rendre(){
   function tb(go,i,t){return '<button data-go="'+go+'" class="'+(r.p===go?"on":"")+'">'+i+'<span>'+t+'</span></button>';}
   bb.innerHTML=tb("accueil",IH,"Accueil")+tb("voitures",IV,"Voitures")+tb("reprise",ic("rep"),"Reprise")+tb("essai",ic("cal"),"Essai")+'<button class="ap" data-act="appel">'+ic("tel")+'<span>Appeler</span></button>';
   var old=$(".cmpbar");if(old)old.remove();
-  if(S.cmp.length>=2&&r.p!=="comparer"&&!fiche){var d=document.createElement("div");d.className="cmpbar";d.innerHTML='<button class="b m" data-go="comparer">Comparer '+S.cmp.length+' voitures</button>';document.body.appendChild(d);}
+  if(S.cmp.length>=2&&["accueil","voitures","favoris","showroom"].indexOf(r.p)>=0){var d=document.createElement("div");d.className="cmpbar";d.innerHTML='<button class="b m" data-go="comparer">Comparer '+S.cmp.length+' voitures</button>';document.body.appendChild(d);}
   var n=$("#nfav");n.textContent=S.fav.length;n.hidden=!S.fav.length;
   document.querySelector("footer").style.paddingBottom=fiche?"0":"76px";
   if(r.p==="showroom")branchShow();
@@ -773,7 +775,8 @@ document.addEventListener("click",function(ev){
     case "rail":var rl=$("#rail");rl.scrollBy({left:Number(b.getAttribute("data-d"))*Math.min(rl.clientWidth,356),behavior:"smooth"});break;
     case "dia":var dd=$("#dias");dd.scrollBy({left:Number(b.getAttribute("data-d"))*dd.clientWidth,behavior:"smooth"});break;
     case "vign":var d2=$("#dias");d2.scrollTo({left:Number(b.getAttribute("data-i"))*d2.clientWidth,behavior:"smooth"});break;
-    case "chercher":E.f.marque=$("#sm").value;E.f.budget=$("#sb").value;E.f.carb=$("#sc").value;E.f.boite="Toutes";E.f.type="Tous";go("voitures");break;
+    case "chercher":go("voitures");break;
+    case "fplus":E.fplus=!E.fplus;rendre();break;
     case "f":E.f[b.getAttribute("data-k")]=b.getAttribute("data-v");rendre();break;
     case "raz":E.f={carb:"Tous",boite:"Toutes",type:"Tous",marque:"",budget:"",tri:"recent"};rendre();break;
     case "ong":E.onglet=b.getAttribute("data-o");rendre();break;
