@@ -361,8 +361,10 @@ export class Boutique extends DurableObject {
 
   // ---------- espace patron ----------
   async patron(chemin, req, url, b, ip) {
-    if (!this.limite("p:" + ip, 120)) return err("trop", "Trop d'essais.", 429);
-    if (!this.patronOk(req)) return err("code", "Code incorrect.", 401);
+    // seuls les codes faux comptent : un espace patron qui se rafraîchit souvent ne doit jamais se bloquer lui-même
+    const fen = Math.floor(this.now() / 3600e3) * 3600e3, rate = une(this.sql, "SELECT n, fen FROM limites WHERE cle=?", "p:" + ip);
+    if (rate && rate.fen === fen && rate.n >= 20) return err("trop", "Trop de codes faux : réessayez dans une heure.", 429);
+    if (!this.patronOk(req)) { this.limite("p:" + ip, 1e9); return err("code", "Code incorrect.", 401); }
     const R = this.R;
     if (chemin === "/patron/tout" && req.method === "GET") {
       return json({ etablissement: this.etab, nom: R.nom || "", modules: R.modules || [], depuis: this.now(),

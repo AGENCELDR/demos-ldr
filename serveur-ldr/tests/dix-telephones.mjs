@@ -86,5 +86,8 @@ await api(E, "/patron/bloquer-numero", { tel: "0655443322", raison: "abus" }, CO
 vrai((await api(E, "/demande", { genre: "devis", prenom: "X", tel: "0655443322" })).s === 403, "numéro bloqué par le patron refusé");
 await api(E, "/patron/bloquer-numero", { tel: "0655443322", debloquer: true }, CODE);
 vrai((await api(E, "/demande", { genre: "devis", prenom: "X", tel: "0655443322" })).s === 200, "débloqué, il peut de nouveau écrire");
+console.log("8. L'espace patron ne se bloque jamais lui-même");
+const n = await Promise.all(Array.from({ length: 150 }, () => api(E, "/patron/tout", undefined, CODE)));
+vrai(n.every(x => x.s === 200), "150 rafraîchissements avec le bon code : tous acceptés");
 console.log(`\n${ok} bons, ${ko} faux`);
 process.exit(ko ? 1 : 0);
