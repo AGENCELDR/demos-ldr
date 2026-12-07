@@ -204,6 +204,12 @@
       choisi = e; maj(); q(".pr-msg").textContent = ""; razVerif();
       q(".pr-f-t").textContent = (M.element || "") + " " + e.n;
       q(".pr-f-z").textContent = zone(e) + (e.places ? " · " + e.places + " " + (M.places || "places") : "");
+      /* vitrine : la table choisie, vue sur le plan peint, en haut de la fiche */
+      if (C.fond) { var VU = q(".pr-f-vue"); if (!VU) { VU = document.createElement("div"); VU.className = "pr-f-vue"; VU.setAttribute("aria-hidden", "true"); VU.innerHTML = "<i></i>"; var H = q(".fiche-h"); H.parentNode.insertBefore(VU, H) }
+        VU.hidden = false; var w = VU.clientWidth || 340, h = VU.clientHeight || 130, z = 1.35, W = C.taille[0] * z, Hh = C.taille[1] * z;
+        var px = Math.max(Math.min(w / 2 - e.x * z, 0), w - W), py = Math.max(Math.min(h / 2 - e.y * z, 0), h - Hh);
+        VU.style.backgroundImage = "url(" + C.fond + ")"; VU.style.backgroundSize = W + "px " + Hh + "px"; VU.style.backgroundPosition = px + "px " + py + "px";
+        var I = VU.firstChild; I.style.left = (e.x * z + px) + "px"; I.style.top = (e.y * z + py) + "px" }
       var A = q(".pr-f-a"); A.innerHTML = ""; (e.atouts && e.atouts.length ? e.atouts : [null]).forEach(function (a) { var s = document.createElement("span"); s.textContent = a ? C.atouts[a] : (M.sansAtout || ""); A.appendChild(s) });
       /* nombre de personnes : jamais plus que les places */
       var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var max = e.places || 1, opts = []; for (var i = 1; i <= Math.min(max, 4); i++) opts.push(String(i)); if (max > 4) opts.push("5 à " + max);
@@ -215,7 +221,7 @@
     root.querySelector(".pr-auto").addEventListener("click", function () {
       var big = E.filter(function (e) { return !pris[e.n] }).sort(function (a, b) { return b.places - a.places })[0]; if (!big) return;
       ouvrir(big); AUTO = true; choisi = null; maj();
-      q(".pr-f-t").textContent = M.peuImporteTitre || "Peu importe la place"; q(".pr-f-z").textContent = M.peuImporteSous || "On vous propose la meilleure, surlignée sur le plan."; q(".pr-f-a").hidden = true;
+      q(".pr-f-t").textContent = M.peuImporteTitre || "Peu importe la place"; q(".pr-f-z").textContent = M.peuImporteSous || "On vous propose la meilleure, surlignée sur le plan."; q(".pr-f-a").hidden = true; var VU0 = q(".pr-f-vue"); if (VU0) VU0.hidden = true;
       var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var mx = Math.min(big.places || 2, 6); for (var i = 1; i <= mx; i++) { var b = document.createElement("button"); b.type = "button"; b.textContent = i; b.setAttribute("aria-pressed", i === 2 ? "true" : "false"); R.appendChild(b) } }
     });
     function razVerif() { F.classList.remove("pr-verif-on"); var VZ = F.querySelector(".pr-verif"); if (VZ) VZ.innerHTML = "" }
