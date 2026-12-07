@@ -130,6 +130,42 @@
     /* éléments réservables */
     var E = C.elements, pris = {}, filtre = "", choisi = null;
     (C.prisAuDepart || []).forEach(function (n) { pris[n] = 1 });
+    /* ---------- serveur commun (réservations partagées entre tous les téléphones) ----------
+       C.serveur = { url, etab }. Sans serveur joignable, le plan reste en mode exemple dans ce téléphone. */
+    var SV = C.serveur && C.serveur.url ? C.serveur : null, CREN = null, JET = null, ENLIGNE = false;
+    function api(ch, corps) {
+      return fetch(SV.url + "/api/" + SV.etab + ch, corps ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(corps) } : { cache: "no-store" })
+        .then(function (r) { return r.json().then(function (d) { d._s = r.status; return d }) });
+    }
+    /* clientèle fictive de l'exemple : quelques tables prises, toujours les mêmes pour un même créneau */
+    function fictif(jour, service) {
+      var o = {}; if (!C.fictif) return o; var s = 0, k = jour + service; for (var i = 0; i < k.length; i++) s = (s * 31 + k.charCodeAt(i)) % 9973;
+      var nb = 3 + s % 3; for (var j = 0; j < nb; j++) { s = (s * 7919 + 13) % 9973; o[E[s % E.length].n] = 1 } return o;
+    }
+    function appliquer(d) {
+      Object.keys(pris).forEach(function (n) { delete pris[n] });
+      var f = fictif(CREN.jour, CREN.service); Object.keys(f).forEach(function (n) { pris[n] = 1 });
+      (d.prises || []).concat(d.bloquees || []).forEach(function (n) { pris[n] = 1 });
+      if (JET && JET.jour === CREN.jour && JET.service === CREN.service) delete pris[JET.n];
+      ENLIGNE = true; maj();
+    }
+    function charger() {
+      if (!SV || !CREN) return Promise.resolve();
+      return api("/dispo?jour=" + CREN.jour + "&service=" + CREN.service + (JET ? "&jeton=" + JET.j : "")).then(function (d) { if (d && d.prises) appliquer(d) }).catch(function () { ENLIGNE = false });
+    }
+    function creneau(jour, service) {
+      if (!jour || !service) return; if (CREN && CREN.jour === jour && CREN.service === service) return;
+      CREN = { jour: jour, service: service }; return charger();
+    }
+    function creneauFiche() {
+      var bj = F && F.querySelector(".pr-r-j [aria-pressed=true]"), bs = F && F.querySelector('.pr-rang[data-nom="service"] [aria-pressed=true]');
+      return { jour: bj && bj.getAttribute("data-iso"), service: bs && bs.getAttribute("data-v") };
+    }
+    function liberer() { if (SV && JET) { api("/liberer", { jeton: JET.j }).catch(function () {}); JET = null } }
+    function proche(e) {
+      return E.filter(function (x) { return !pris[x.n] && x.places >= Math.min(e.places, 4) }).sort(function (a, b) { return Math.hypot(a.x - e.x, a.y - e.y) - Math.hypot(b.x - e.x, b.y - e.y) })[0];
+    }
+    if (SV) { C.direct = null; setInterval(function () { if (!document.hidden) charger() }, 8000); w.addEventListener("pagehide", liberer) }
     E.forEach(function (e) {
       var g = el("g", { "class": "pr-e", tabindex: 0, role: "button" }); e.g = g;
       var cx = X(e.x), cy = Y(e.y), f = e.forme;
@@ -225,7 +261,7 @@
       var R = q(".pr-r-p"); if (R) { R.innerHTML = ""; var mx = Math.min(big.places || 2, 6); for (var i = 1; i <= mx; i++) { var b = document.createElement("button"); b.type = "button"; b.textContent = i; b.setAttribute("aria-pressed", i === 2 ? "true" : "false"); R.appendChild(b) } }
     });
     function razVerif() { F.classList.remove("pr-verif-on"); var VZ = F.querySelector(".pr-verif"); if (VZ) VZ.innerHTML = "" }
-    function fermer() { razVerif(); F.classList.remove("pr-ouverte"); F.setAttribute("aria-hidden", "true"); if (V) V.classList.remove("pr-on"); choisi = null; maj() }
+    function fermer() { if (!(JET && JET.fait)) liberer(); JET = null; razVerif(); F.classList.remove("pr-ouverte"); F.setAttribute("aria-hidden", "true"); if (V) V.classList.remove("pr-on"); choisi = null; maj() }
     q(".pr-fermer").addEventListener("click", fermer); if (V) V.addEventListener("click", fermer);
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && F.classList.contains("pr-ouverte")) fermer() });
     F.querySelectorAll(".pr-rang").forEach(function (r) { r.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (!b) return; r.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false") }); q(".pr-msg").textContent = "" }) });
@@ -238,11 +274,40 @@
       var x = {}; F.querySelectorAll(".pr-rang[data-nom]").forEach(function (r) { x[r.getAttribute("data-nom")] = v('.pr-rang[data-nom="' + r.getAttribute("data-nom") + '"]') });
       var txt = (C.message || function () { return "" })(choisi, v(".pr-r-j"), v(".pr-r-h"), v(".pr-r-p"), x);
       /* vérification du portable avant de confirmer (verif-tel.js), sauf si verif: false */
+      /* serveur : on bloque la table 10 minutes pour ce créneau, avant de demander les coordonnées */
+      var cr = creneauFiche();
+      if (SV && choisi && cr.jour && cr.service && !(JET && JET.n === choisi.n && JET.jour === cr.jour && JET.service === cr.service)) {
+        var bt = q(".pr-valider"); bt.disabled = true; var t0 = bt.textContent; bt.textContent = "Un instant…";
+        var de = choisi;
+        api("/bloquer", { jour: cr.jour, service: cr.service, table: de.n, ancien: JET && JET.j }).then(function (d) {
+          bt.disabled = false; bt.textContent = t0;
+          if (d._s === 409) {
+            CREN = cr; appliquer(d); var p = proche(de);
+            var m = q(".pr-msg"); m.innerHTML = ""; m.className = "pr-msg pr-msg-prise";
+            m.appendChild(document.createTextNode((M.element || "Table") + " " + de.n + " vient d'être réservée par quelqu'un d'autre. "));
+            if (p) { var b2 = document.createElement("button"); b2.type = "button"; b2.className = "pr-proche"; b2.textContent = "Prendre la " + (M.element || "table").toLowerCase() + " " + p.n + " juste à côté (" + p.places + " pl.)"; b2.addEventListener("click", function () { ouvrir(p) }); m.appendChild(b2) }
+            setTimeout(function () { try { m.scrollIntoView({ block: "nearest", behavior: "smooth" }) } catch (e) {} }, 50);
+            return;
+          }
+          if (d.jeton) { JET = { j: d.jeton, n: de.n, jour: cr.jour, service: cr.service }; ENLIGNE = true }
+          q(".pr-valider").click();
+        }).catch(function () { bt.disabled = false; bt.textContent = t0; ENLIGNE = false; JET = { j: "", n: de.n, jour: cr.jour, service: cr.service, local: true }; q(".pr-valider").click() });
+        return;
+      }
       if (w.VerifTel && C.verif !== false) {
         var VZ = F.querySelector(".pr-verif"); if (!VZ) { VZ = document.createElement("div"); VZ.className = "pr-verif"; q(".pr-msg").before(VZ) }
         F.classList.add("pr-verif-on"); q(".pr-msg").textContent = "";
+        var court = (C.court || function () { return "" })(choisi, v(".pr-r-j"), v(".pr-r-h"), v(".pr-r-p"), x);
         w.VerifTel.demander(VZ, { titre: M.verifTitre || "Pour confirmer, vos coordonnées", bouton: M.verifBouton || "Valider et réserver", commerce: C.commerce }, function (u) {
-          w.VerifTel.confirmation(VZ, { u: u, numero: w.VerifTel.numero(C.prefixe), commerce: C.commerce, statut: M.statut, annulation: C.annulation, resume: txt, court: (C.court || function () { return "" })(choisi, v(".pr-r-j"), v(".pr-r-h"), v(".pr-r-p"), x) }, fermer);
+          function local() { w.VerifTel.confirmation(VZ, { u: u, numero: w.VerifTel.numero(C.prefixe), commerce: C.commerce, statut: M.statut, annulation: C.annulation, resume: txt, court: court }, fermer) }
+          if (!SV || !JET || JET.local) return local();
+          api("/reserver", { jeton: JET.j, heure: v(".pr-r-h"), personnes: parseInt(v(".pr-r-p"), 10) || 2, prenom: u.prenom, tel: String(u.tel).replace(/\s/g, ""), email: u.email, offres: u.offres, rythme: x.rythme || "" }).then(function (d) {
+            if (d._s === 410) { JET = null; F.classList.remove("pr-verif-on"); VZ.innerHTML = ""; q(".pr-msg").textContent = d.message; charger(); return }
+            if (!d.numero) return local();
+            JET.fait = true; memoriser({ numero: d.numero, cle: d.cle, resume: txt, quand: Date.now() });
+            w.VerifTel.confirmation(VZ, { u: u, numero: d.numero, commerce: C.commerce, statut: M.statut, annulation: C.annulation, resume: txt, court: court, enLigne: true }, fermer);
+            suivre(VZ, d.numero, d.cle); charger();
+          }).catch(local);
         });
         return;
       }
@@ -254,6 +319,20 @@
       if (pris[e.n]) { if (nb > C.direct.min) delete pris[e.n] } else if (nb < C.direct.max) pris[e.n] = 1; maj();
     }, C.direct.ms || 5000);
     var GR = C.groupe ? groupe(C.groupe) : null;
+    function memoriser(r) { try { var k = "ldr-resas-" + (SV ? SV.etab : "x"), l = JSON.parse(localStorage.getItem(k) || "[]"); l.unshift(r); localStorage.setItem(k, JSON.stringify(l.slice(0, 10))) } catch (e) {} }
+    /* le client voit le statut changer tout seul quand le restaurant accepte ou refuse */
+    function suivre(Z, numero, cle) {
+      var S = Z.querySelector(".vt-statut"), demo = Z.querySelector(".vt-demo"); if (demo) demo.textContent = "Exemple : aucun SMS ni e-mail ne part. La réservation, elle, est vraiment enregistrée : la table est maintenant prise pour tout le monde.";
+      var mots = { en_attente: M.statut || "Envoyée au restaurant, en attente de confirmation", acceptee: "Confirmée par le restaurant. À bientôt !", refusee: "Refusée par le restaurant", annulee: "Annulée" };
+      var tic = setInterval(function () {
+        if (!document.body.contains(Z)) return clearInterval(tic);
+        api("/suivi?numero=" + encodeURIComponent(numero) + "&cle=" + encodeURIComponent(cle)).then(function (d) {
+          if (!d.statut || !S) return; S.className = "vt-statut vt-st-" + d.statut;
+          S.innerHTML = "<i></i>"; S.appendChild(document.createTextNode(mots[d.statut] + (d.motif ? " : " + d.motif : "")));
+          if (d.statut !== "en_attente") clearInterval(tic);
+        }).catch(function () {});
+      }, 5000);
+    }
     /* ---------- réservation de groupe (option, générique) ----------
        nombre + date -> éléments proposés sur le plan (ajustables) -> formules au choix -> demande écrite avec suivi */
     function groupe(G) {
@@ -309,12 +388,18 @@
         }
         P.innerHTML = html; lier();
         if (mode === "verif") w.VerifTel.demander(P.querySelector(".pr-gr-v"), { titre: "Vos coordonnées", bouton: G.motEnvoyer || "Valider et envoyer", commerce: C.commerce }, function (u) { T.u = u; montrer("fin") });
+        if (mode === "fin" && SV && T.u && !T.envoye) { T.envoye = true; var ji = (G.joursIso || [])[J.indexOf(T.jour || J[0])];
+          if (ji) api("/groupe", { jour: ji, service: G.service || "soir", tables: liste(), personnes: T.nb, prenom: T.u.prenom, tel: String(T.u.tel).replace(/\s/g, ""), email: T.u.email,
+            formule: (G.formules || []).map(function (x, i) { return T.rep && T.rep[i] ? T.rep[i] + " × " + x.nom : "" }).filter(Boolean).join(", ") }).then(function (d) {
+              if (d.numero) { memoriser({ numero: d.numero, cle: d.cle, resume: "Groupe de " + T.nb, quand: Date.now() }); var tt = P.querySelector(".pr-gr-h b"); if (tt) tt.textContent = (G.motNumero || "Votre demande n°") + " " + d.numero; charger() }
+              else if (d._s === 409) { var e2 = P.querySelector(".pr-gr-ecrit"); if (e2) e2.textContent = "Une des tables vient d'être prise par quelqu'un d'autre : le restaurant vous rappelle pour en proposer une autre." }
+            }).catch(function () {}) }
         if (mode === "fin" && w.VerifTel && T.u) { var Z2 = document.createElement("div"); P.querySelector(".pr-gr-ecrit").after(Z2);
           w.VerifTel.confirmation(Z2, { u: T.u, numero: T.num, commerce: C.commerce, annulation: G.annulation || C.annulation, statut: "Envoyée au " + (G.qui || "commerçant") + ", en attente de confirmation", resume: "Groupe de " + T.nb + " personnes, " + (T.jour || J[0]).toLowerCase() + ".", court: "Groupe de " + T.nb + ", " + (T.jour || J[0]).toLowerCase() + "." }, fermerG);
           Z2.querySelector(".vt-t").remove(); Z2.querySelector(".vt-statut").remove(); Z2.querySelector(".vt-s").remove(); var dup = P.querySelectorAll(".pr-gr-demo, .pr-gr-fin-btn"); dup.forEach(function (d) { d.remove() }) }
         if (mode !== "tables") setTimeout(function () { try { P.querySelector("button").focus({ preventScroll: true }) } catch (x) {} }, 60);
       }
-      function fermerG() { T.mode = ""; T.sel = {}; T.rep = null; P.className = "pr-gr"; P.setAttribute("aria-hidden", "true"); P.innerHTML = ""; root.classList.remove("pr-en-groupe"); maj() }
+      function fermerG() { T.envoye = false; T.mode = ""; T.sel = {}; T.rep = null; P.className = "pr-gr"; P.setAttribute("aria-hidden", "true"); P.innerHTML = ""; root.classList.remove("pr-en-groupe"); maj() }
       function lier() {
         P.querySelectorAll(".pr-gr-x").forEach(function (b) { b.addEventListener("click", fermerG) });
         var nb = P.querySelector(".pr-gr-nb"); if (nb) { nb.querySelector(".pr-gr-m").addEventListener("click", function () { T.nb = Math.max(G.min || 2, T.nb - 1); nb.querySelector("output").textContent = T.nb }); nb.querySelector(".pr-gr-p").addEventListener("click", function () { T.nb = Math.min(G.max || 60, T.nb + 1); nb.querySelector("output").textContent = T.nb }) }
@@ -337,7 +422,7 @@
       return T;
     }
     maj();
-    return { ouvrir: ouvrir, fermer: fermer, groupe: function () { if (GR) GR.ouvrir() } };
+    return { ouvrir: ouvrir, fermer: fermer, groupe: function () { if (GR) GR.ouvrir() }, creneau: creneau, enLigne: function () { return ENLIGNE } };
   }
   w.PlanResa = PlanResa;
 })(window);
@@ -397,6 +482,9 @@ var PLAN_QUAI_SORBIER = {
   court: function (e, jour, heure, pers) { return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure.replace(/ \(.*/, "") + ", " + pers + " pers." },
   prisAuDepart: [2, 5, 9, 14],
   direct: { min: 3, max: 6, ms: 6000 },
+  /* serveur commun des réservations (même serveur pour tous les restaurants LDR, une boîte par établissement) */
+  serveur: { url: (window.LDR_SERVEUR || "https://ldr-reservations.curly-limit-eb7f.workers.dev"), etab: "quai-sorbier" },
+  fictif: true,
   message: function (e, jour, heure, pers, x) {
     var r = x && x.service === "midi" && x.rythme === "Pressé" ? ", servi en 45 minutes" : "";
     return "Table " + e.n + ", " + jour.toLowerCase() + " à " + heure + ", " + pers + (pers === "1" ? " personne" : " personnes") + r + ".";
