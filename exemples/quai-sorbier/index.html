@@ -11,6 +11,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="preload" as="image" href="matiere/haut-rose-1000.webp" imagesrcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w" imagesizes="100vw">
+<link rel="preload" as="image" href="matiere/papier.webp">
+<link rel="preload" as="image" href="matiere/plan-salle.webp">
+<link rel="preload" as="image" href="matiere/ardoise.webp">
+<link rel="preload" as="image" href="matiere/eau-bande-1200.webp" media="(max-width:999px)">
+<link rel="preload" as="image" href="matiere/eau-bande.webp" media="(min-width:1000px)">
+<link rel="preload" as="image" href="matiere/olivier-branche.webp">
 <link rel="stylesheet" href="quai-base.css">
 <link rel="stylesheet" href="quai-composants.css">
 <link rel="stylesheet" href="quai-matiere.css">
@@ -69,13 +75,14 @@
 .evt p{margin-top:10px;font-size:16px;color:var(--gris);max-width:40ch}
 .evt .ph{position:relative;margin-top:20px;height:240px;
  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 100%) center/112% 128% no-repeat;mask:radial-gradient(closest-side,#000 62%,transparent 100%) center/112% 128% no-repeat}
-.evt .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 55%}
+.evt .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 78%}
 .evt .acts{margin-top:14px}
 .evt .olives{right:-18px;top:-30px;width:86px;height:132px;transform:rotate(28deg)}
 
 @media(min-width:900px){
  .haut{padding-top:0}
- .haut .photo2{order:-1;margin-top:0;height:min(27vw,400px);max-height:none}
+ .haut .photo2{order:-1;margin-top:0;height:min(30vw,440px);max-height:none}
+ .haut .photo2 img{object-position:50% 52%}
  .haut{display:flex;flex-direction:column}
  .haut .titre{max-width:1200px;margin:4px auto 0;padding:0 4vw;text-align:left;width:100%}
  .haut .sur{display:block;margin-bottom:6px}
@@ -86,14 +93,22 @@
  .salle2-g{grid-template-columns:minmax(0,1.55fr) minmax(0,.62fr);gap:44px;align-items:start}
  .cote{padding-top:56px}
  .jours{padding:30px 0 80px}
- .jours-g{grid-template-columns:1.2fr 1px .9fr;gap:52px;align-items:center}
+ .jours-g{grid-template-columns:1.2fr 1px .9fr;gap:52px;align-items:start}
  .jours-g .sep{align-self:stretch;background:linear-gradient(180deg,transparent,rgba(60,44,24,.25),transparent)}
  .cartes-j{margin:20px 0 0;padding:6px 0 10px;overflow:visible;display:grid;grid-template-columns:repeat(4,1fr)}
  .cartes-j .dechire{flex:auto}
- .jours .btn{width:auto;min-width:260px;margin:22px auto 0;display:flex}
+ .cartes-j .dechire:nth-child(3){transform:rotate(-.4deg)}.cartes-j .dechire:nth-child(4){transform:rotate(1.3deg)}
+ .jours .btn{width:auto;min-width:240px;margin:24px 0 0;display:inline-flex}
  .evt .ph{height:300px;margin-top:22px}
+ .plat{display:block!important;position:relative;margin:34px 0 0;height:270px}
+ .evt h2 em.bl{display:block}
 }
 @media(max-width:899px){.jours-g .sep{display:none}}
+@media(max-width:599px){.cartes-j{display:block;overflow:visible;margin:14px 0 0;padding:0}.cartes-j .dechire{display:block;transform:none!important;filter:none;margin:0}.cartes-j .p{display:grid;grid-template-columns:96px 1fr;column-gap:14px;align-items:center;min-height:0;padding:13px 2px;text-align:left;background:none;-webkit-mask:none;mask:none;border-bottom:1px solid rgba(60,44,24,.16)}.cartes-j b{grid-column:1;font-size:22px}.cartes-j small{grid-column:1}.cartes-j span{grid-column:2;grid-row:1/3;margin:0;font-size:15px}.jours .h{display:block}.jours .h::after{display:none}.jours .h em{display:block}.evt .olives{display:none}}
+.plat{display:none}
+.plat img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;-webkit-mask-image:radial-gradient(ellipse 70% 68% at 50% 50%,#000 55%,transparent 100%)!important;mask-image:radial-gradient(ellipse 70% 68% at 50% 50%,#000 55%,transparent 100%)!important}
+.plat figcaption{position:absolute;right:4%;bottom:6px;transform:rotate(-2deg)}
+.plat figcaption .p{display:block;padding:9px 16px;font-size:14px}
 @media(max-width:370px){.libres .p{font-size:13.5px;padding:8px 14px}.cartes-j .dechire{flex-basis:138px}}
 </style>
 </head>
@@ -122,11 +137,11 @@
 
 <section class="salle2" id="salle">
  <div class="w salle2-g">
-  <div class="monte">
-   <div class="entete"><h2>La salle, <em><span data-quand>ce soir</span>.</em></h2><p>Face à la baie, au coin de la cheminée ou sur la terrasse : touchez une table libre, elle est à vous.</p></div>
+  <div>
+   <div class="entete"><h2>La salle, <em><span data-quand>ce soir</span>.</em></h2><p>Face à la baie, au coin de la cheminée ou sur la terrasse : choisissez votre table sur le plan, on vous la garde.</p></div>
    <div id="plan" aria-labelledby="plan-t"><span id="plan-t" hidden>Plan de la salle</span></div>
   </div>
-  <aside class="cote monte" aria-label="Le menu du jour">
+  <aside class="cote" aria-label="Le menu du jour">
    <div class="ardoise2" role="img" aria-label="L'ardoise du jour">
     <div class="craie"><h3>Menu du jour<small id="jour">mardi</small></h3>
      <p><span>Entrée</span>Velouté de potimarron</p><hr><p><span>Plat</span>Suprême de volaille et risotto aux champignons</p><hr><p><span>Dessert</span>Tarte fine aux pommes</p></div>
@@ -140,21 +155,22 @@
 
 <section class="jours">
  <div class="w jours-g">
-  <div class="monte">
-   <h2 class="h">Les prochains <em>jours</em></h2>
+  <div>
+   <h2 class="h">Le plat du midi, <em>jour par jour</em></h2>
    <div class="cartes-j" id="cartes-j">
-    <div class="dechire"><div class="p"><b>Mercredi</b><span>Dos de poisson, légumes de saison</span></div></div>
+    <div class="dechire"><div class="p"><b>Mercredi</b><span>Dos de merlu, poireaux fondants</span></div></div>
     <div class="dechire"><div class="p"><b>Jeudi</b><span>Échine de porc confite, purée maison</span></div></div>
-    <div class="dechire"><div class="p"><b>Vendredi</b><span>Pièce du boucher, accompagnement du moment</span></div></div>
-    <div class="dechire"><div class="p"><b>Samedi</b><span>Suggestion du chef</span></div></div>
+    <div class="dechire"><div class="p"><b>Vendredi</b><span>Pavé de cabillaud, risotto au citron</span></div></div>
+    <div class="dechire"><div class="p"><b>Samedi</b><span>Joue de bœuf braisée, purée maison</span></div></div>
    </div>
    <a class="btn" href="reserver.html?service=midi">Réserver ce midi</a>
+   <figure class="plat"><img src="matiere/plat-raie-800.webp" srcset="matiere/plat-raie-800.webp 800w, matiere/plat-raie-1400.webp 1400w" sizes="40vw" decoding="async" alt="Aile de raie au beurre blanc, quinoa au curcuma" width="800" height="533"><figcaption class="dechire"><span class="p">Le mardi : aile de raie, beurre blanc</span></figcaption></figure>
   </div>
   <span class="sep" aria-hidden="true"></span>
-  <div class="evt monte">
-   <h2>Un espace modulable <em>pour vos événements.</em></h2>
-   <p>Anniversaire, repas de famille, équipe : le fond de la salle, surélevé et au calme, est fait pour les tablées. Trois menus de groupe au choix, tout est écrit.</p>
-   <div class="ph"><img src="matiere/evenement-800.webp" srcset="matiere/evenement-800.webp 800w, matiere/evenement-1400.webp 1400w" sizes="(min-width:900px) 40vw, 100vw" loading="lazy" alt="Une table dressée pour un repas de fête, bouquet de roses au centre" width="800" height="533"></div>
+  <div class="evt">
+   <h2>Vos fêtes, <em class="bl">au fond de la salle.</em></h2>
+   <p>Anniversaire, repas de famille, sortie d’équipe : au fond de la salle, un espace surélevé et calme, avec une grande table pour 12. Vous choisissez votre menu de groupe avant de venir : le jour J, tout est prêt.</p>
+   <div class="ph"><img src="matiere/evenement-800.webp" srcset="matiere/evenement-800.webp 800w, matiere/evenement-1400.webp 1400w" sizes="(min-width:900px) 40vw, 100vw" decoding="async" alt="Une table dressée pour un repas de fête, bouquet de roses au centre" width="800" height="533"></div>
    <div class="acts"><button class="btn s" type="button" data-groupe>Réserver pour un groupe</button><a class="lien" href="groupes.html">Groupes et événements</a></div>
    <span class="olives" aria-hidden="true"></span>
   </div>
@@ -165,7 +181,7 @@
 <footer class="pied2">
  <span class="eau-bande" aria-hidden="true"></span>
  <a class="logo" href="index.html">Le Quai Sorbier<i>Restaurant</i></a>
- <p class="infos">7 quai des Sorbiers, 51000 Châlons-en-Champagne<br>Du mardi au samedi, 12 h à 14 h et 19 h à 22 h</p>
+ <p class="infos">7 quai des Sorbiers,<br>51000 Châlons&#8209;en&#8209;Champagne<br>Du mardi au samedi, 12 h à 14 h et 19 h à 22 h</p>
  <nav aria-label="Pages du site"><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a><a href="mentions.html">Mentions légales</a></nav>
  <p class="bas2"><span>Exemple · restaurant et données fictifs</span><span>Site réalisé et géré par Agence LDR</span></p>
  <p class="ldr-veux"><a href="https://agence-lelderetour.systeme.io/e8a3647b?modele=Le%20Quai%20Sorbier#devis" target="_blank" rel="noopener">Ce modèle vous plaît&#8239;? <b>Je veux ce site</b> <span aria-hidden="true">→</span></a></p>
@@ -196,7 +212,7 @@
 (function () {
   var Z = document.getElementById("cartes-j"); if (!Z) return;
   var J = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-  var P = { 2: "Filet de truite, beurre blanc", 3: "Dos de poisson, légumes de saison", 4: "Échine de porc confite, purée maison", 5: "Pièce du boucher, accompagnement du moment", 6: "Suggestion du chef" };
+  var P = { 2: "Aile de raie, beurre blanc", 3: "Dos de merlu, poireaux fondants", 4: "Échine de porc confite, purée maison", 5: "Pavé de cabillaud, risotto au citron", 6: "Joue de bœuf braisée, purée maison" };
   var d = new Date(), out = [];
   while (out.length < 4) { d.setDate(d.getDate() + 1); var j = d.getDay(); if (j >= 2 && j <= 6) out.push('<div class="dechire"><div class="p"><b>' + J[j] + '</b><small>' + d.getDate() + ' ' + ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][d.getMonth()] + '</small><span>' + P[j] + '</span></div></div>') }
   Z.innerHTML = out.join("");

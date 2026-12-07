@@ -112,3 +112,11 @@ h1 em,h2 em{font-style:italic;color:var(--marne)}
  .links{gap:30px}
  .pr-filtres{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
 }
+
+/* tout est visible tout de suite : aucune apparition au défilement (règle Lilian 07/12) */
+.js .monte{opacity:1!important;transform:none!important;transition:none!important}
+
+/* contrôle 07/12 : filtres sur une ligne au PC, liens alignés */
+@media(min-width:900px){.pr-filtres{gap:5px!important}.pr-filtres button{font-size:13px!important;padding:0 10px!important;height:36px}}
+.pr-peint .pr-auto,.pr-auto{text-align:left;width:auto}
+.pr-3d-lien span{display:inline-block;margin-left:6px;text-decoration:none}
