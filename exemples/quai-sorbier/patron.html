@@ -94,9 +94,10 @@ h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
  <p class="pied">Les demandes arrivent toutes seules, sans recharger. <button type="button" id="sortir">Fermer l'espace patron</button></p>
 </main>
 
+<script src="quai-serveur.js"></script>
 <script>
 (function () {
-  var URL0 = (window.LDR_SERVEUR || "https://ldr-reservations.curly-limit-eb7f.workers.dev") + "/api/quai-sorbier";
+  var URL0 = window.LDR_SERVEUR + "/api/quai-sorbier";
   var d = document, $ = function (s) { return d.querySelector(s) };
   var code = "", CODE = sessionStorage.getItem("qs-patron") || "", vus = {}, premier = true;
   var JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];

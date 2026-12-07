@@ -483,7 +483,7 @@ var PLAN_QUAI_SORBIER = {
   prisAuDepart: [2, 5, 9, 14],
   direct: { min: 3, max: 6, ms: 6000 },
   /* serveur commun des réservations (même serveur pour tous les restaurants LDR, une boîte par établissement) */
-  serveur: { url: (window.LDR_SERVEUR || "https://ldr-reservations.curly-limit-eb7f.workers.dev"), etab: "quai-sorbier" },
+  serveur: { url: window.LDR_SERVEUR, etab: "quai-sorbier" },
   fictif: true,
   message: function (e, jour, heure, pers, x) {
     var r = x && x.service === "midi" && x.rythme === "Pressé" ? ", servi en 45 minutes" : "";
