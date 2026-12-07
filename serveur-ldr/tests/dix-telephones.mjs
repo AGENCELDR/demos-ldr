@@ -74,5 +74,17 @@ vrai(r2.j.sms.texte.includes("Renault Clio, dim. 13 déc. midi"), "SMS en franç
 const li = await api(E, "/patron/liste", undefined, CODE);
 vrai(li.j.reservations.some(r => r.detail.permis === "oui"), "le détail libre arrive chez le patron");
 vrai((await api(E, "/infos")).j.noms["1"] === "Renault Clio", "les noms des « tables » sont donnés au site");
+console.log("7. Photos, numéro bloqué, une demande par numéro et par jour");
+const px = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+const ph = await api(E, "/demande", { genre: "devis", prenom: "Paul", tel: "0699887766", photos: [px, px] });
+vrai(ph.s === 200, "demande avec 2 photos reçue");
+const img = await fetch(`${B}/api/${E}/patron/photo?numero=${ph.j.numero}&i=1`, { headers: { authorization: "Bearer " + CODE } });
+vrai(img.status === 200 && img.headers.get("content-type") === "image/png", "le patron voit la photo");
+vrai((await fetch(`${B}/api/${E}/patron/photo?numero=${ph.j.numero}&i=1`)).status === 401, "photo invisible sans le code");
+vrai((await api(E, "/demande", { genre: "devis", prenom: "Paul", tel: "06 99 88 77 66" })).s === 429, "une seule demande par portable et par 24 h");
+await api(E, "/patron/bloquer-numero", { tel: "0655443322", raison: "abus" }, CODE);
+vrai((await api(E, "/demande", { genre: "devis", prenom: "X", tel: "0655443322" })).s === 403, "numéro bloqué par le patron refusé");
+await api(E, "/patron/bloquer-numero", { tel: "0655443322", debloquer: true }, CODE);
+vrai((await api(E, "/demande", { genre: "devis", prenom: "X", tel: "0655443322" })).s === 200, "débloqué, il peut de nouveau écrire");
 console.log(`\n${ok} bons, ${ko} faux`);
 process.exit(ko ? 1 : 0);

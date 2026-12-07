@@ -69,6 +69,8 @@ export class Boutique extends DurableObject {
         email TEXT, note TEXT, st TEXT, motif TEXT, cree INTEGER, maj INTEGER);
       CREATE TABLE IF NOT EXISTS dem(num TEXT PRIMARY KEY, cle TEXT, genre TEXT, prenom TEXT, tel TEXT, email TEXT, detail TEXT,
         st TEXT, motif TEXT, cree INTEGER, maj INTEGER);
+      CREATE TABLE IF NOT EXISTS photo(num TEXT, i INTEGER, type TEXT, data BLOB, PRIMARY KEY(num, i));
+      CREATE TABLE IF NOT EXISTS numbloque(tel TEXT PRIMARY KEY, raison TEXT, cree INTEGER);
       CREATE TABLE IF NOT EXISTS limites(cle TEXT PRIMARY KEY, n INTEGER, fen INTEGER);
       CREATE TABLE IF NOT EXISTS journal(t INTEGER, quoi TEXT);`);
   }
@@ -88,6 +90,7 @@ export class Boutique extends DurableObject {
     this.sql.exec("DELETE FROM resa WHERE cree<?", lim);
     this.sql.exec("DELETE FROM cmd WHERE cree<?", lim);
     this.sql.exec("DELETE FROM dem WHERE cree<?", lim);
+    this.sql.exec("DELETE FROM photo WHERE num NOT IN (SELECT num FROM dem)");
     this.sql.exec("DELETE FROM journal WHERE t<?", t - 7 * 864e5);
   }
   limite(cle, max) {
@@ -111,6 +114,10 @@ export class Boutique extends DurableObject {
     }
     return p + alea(3).toUpperCase();
   }
+  // numéro bloqué par le patron : plus de demande en ligne depuis ce portable
+  telNorm(t) { return String(t || "").replace(/\D/g, "") }
+  bloqueTel(tel) { return !!une(this.sql, "SELECT 1 FROM numbloque WHERE tel=?", this.telNorm(tel)) }
+  refusBloque() { return err("numero", `Ce numéro ne peut plus envoyer de demande en ligne. Appelez ${this.R.nom || "l'établissement"}.`, 403) }
   noter(quoi) { this.sql.exec("INSERT INTO journal(t,quoi) VALUES(?,?)", this.now(), quoi) }
   // SMS : le texte est toujours rendu au site (aperçu à l'écran sur les démos). Envoi réel seulement si un prestataire est branché.
   sms(tel, texte) {
@@ -175,6 +182,7 @@ export class Boutique extends DurableObject {
       if (!bl) return err("expire", "Le temps de réservation est écoulé : la table a été relâchée. Choisissez-la à nouveau.", 410);
       const prenom = txt(b.prenom, 40), tel = txt(b.tel, 20), email = txt(b.email, 80);
       if (!prenom || !telOk(tel)) return err("coord", "Prénom et portable requis.");
+      if (this.bloqueTel(tel)) return this.refusBloque();
       const num = this.numero(), cle = alea(12), t = this.now();
       this.sql.exec(`INSERT INTO resa(num,cle,genre,jour,service,heure,tabl,tables,pers,prenom,tel,email,detail,st,motif,cree,maj)
         VALUES(?,?,'table',?,?,?,?,'[]',?,?,?,?,?,'en_attente','',?,?)`,
@@ -194,6 +202,7 @@ export class Boutique extends DurableObject {
       if (deja.length) return err("prise", "Une des tables vient d'être prise.", 409, Object.assign({ deja }, o));
       const prenom = txt(b.prenom, 40), tel = txt(b.tel, 20);
       if (!prenom || !telOk(tel)) return err("coord", "Prénom et portable requis.");
+      if (this.bloqueTel(tel)) return this.refusBloque();
       const num = this.numero(), cle = alea(12), t = this.now();
       this.sql.exec(`INSERT INTO resa(num,cle,genre,jour,service,heure,tabl,tables,pers,prenom,tel,email,detail,st,motif,cree,maj)
         VALUES(?,?,'groupe',?,?,?,0,?,?,?,?,?,?,'en_attente','',?,?)`,
@@ -237,6 +246,7 @@ export class Boutique extends DurableObject {
       if (!this.limite("c:" + ip, 15)) return err("trop", "Trop de commandes depuis cet appareil, appelez l'établissement.", 429);
       const prenom = txt(b.prenom, 40), tel = txt(b.tel, 20);
       if (!prenom || !telOk(tel)) return err("coord", "Prénom et portable requis.");
+      if (this.bloqueTel(tel)) return this.refusBloque();
       const cat = new Map(this.catalogue().map(a => [a.id, a]));
       const voulus = new Map();
       for (const x of Array.isArray(b.articles) ? b.articles.slice(0, 40) : []) {
@@ -275,6 +285,7 @@ export class Boutique extends DurableObject {
   demGenres() { return this.R.demandes?.genres || null }
   vueDem(r, complet) {
     const o = { type: "demande", numero: r.num, genre: r.genre, statut: r.st, motif: r.motif || "", etapes: this.demStatuts(), cree: r.cree, maj: r.maj };
+    o.photos = une(this.sql, "SELECT COUNT(*) n FROM photo WHERE num=?", r.num)?.n || 0;
     if (complet) Object.assign(o, { prenom: r.prenom, tel: r.tel, email: r.email, detail: JSON.parse(r.detail || "{}") });
     return o;
   }
@@ -285,10 +296,26 @@ export class Boutique extends DurableObject {
       if (!genre || (g && !g.includes(genre))) return err("genre", "Type de demande inconnu.");
       const prenom = txt(b.prenom, 40), tel = txt(b.tel, 20);
       if (!prenom || !telOk(tel)) return err("coord", "Prénom et portable requis.");
+      if (this.bloqueTel(tel)) return this.refusBloque();
       if (b.detail && JSON.stringify(b.detail).length > 2048) return err("detail", "Demande trop longue.");
+      const max24 = +(this.R.demandes?.par_numero_24h || 0);
+      if (max24) {
+        const n24 = [...this.sql.exec("SELECT tel FROM dem WHERE cree>? AND st<>'annulee'", this.now() - 864e5)].filter(r => this.telNorm(r.tel) === this.telNorm(tel)).length;
+        if (n24 >= max24) return err("deja", "Vous avez déjà envoyé une demande aujourd'hui : elle est bien reçue. Pour une urgence, appelez directement.", 429);
+      }
+      // photos jointes (3 au plus, ~900 px, envoyées en data:image/jpeg|webp;base64 par le site, 600 Ko max chacune)
+      const photos = [];
+      for (const p of (Array.isArray(b.photos) ? b.photos : []).slice(0, +(this.R.demandes?.photos_max ?? 3))) {
+        const m = /^data:(image\/(?:jpeg|webp|png));base64,([A-Za-z0-9+/=]+)$/.exec(String(p || ""));
+        if (!m) return err("photo", "Une photo n'a pas pu être lue. Réessayez avec une autre.");
+        const bin = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0));
+        if (bin.length > 600 * 1024) return err("photo", "Une photo est trop lourde.");
+        photos.push({ type: m[1], bin });
+      }
       const num = this.numero(), cle = alea(12), t = this.now(), st = this.demStatuts()[0];
       this.sql.exec("INSERT INTO dem(num,cle,genre,prenom,tel,email,detail,st,motif,cree,maj) VALUES(?,?,?,?,?,?,?,?,'',?,?)",
         num, cle, genre, prenom, tel, txt(b.email, 80), JSON.stringify(libre(b.detail)), st, t, t);
+      photos.forEach((p, i) => this.sql.exec("INSERT INTO photo(num,i,type,data) VALUES(?,?,?,?)", num, i, p.type, p.bin.buffer));
       this.noter("dem " + num);
       return json({ numero: num, cle, statut: st, sms: this.sms(tel, `${this.R.nom || ""} : demande ${num} reçue. Nous vous rappelons très vite.`) });
     }
@@ -390,7 +417,20 @@ export class Boutique extends DurableObject {
         return json(Object.assign({ ok: true, id: a.id }, this.stockDe(a)));
       }
     }
+    if (chemin === "/patron/numeros" && req.method === "GET") return json({ bloques: [...this.sql.exec("SELECT * FROM numbloque ORDER BY cree DESC")] });
+    if (chemin === "/patron/bloquer-numero" && req.method === "POST") {
+      const tel = this.telNorm(b.tel);
+      if (!/^0\d{9}$/.test(tel)) return err("tel", "Numéro invalide.");
+      if (b.debloquer) this.sql.exec("DELETE FROM numbloque WHERE tel=?", tel);
+      else this.sql.exec("INSERT OR REPLACE INTO numbloque(tel,raison,cree) VALUES(?,?,?)", tel, txt(b.raison, 120), this.now());
+      return json({ ok: true, tel, bloque: !b.debloquer });
+    }
     if (R.modules?.includes("demandes")) {
+      if (chemin === "/patron/photo" && req.method === "GET") {
+        const p = une(this.sql, "SELECT type, data FROM photo WHERE num=? AND i=?", url.searchParams.get("numero") || "", +url.searchParams.get("i") || 0);
+        if (!p) return err("introuvable", "Photo introuvable.", 404);
+        return new Response(p.data, { headers: { "content-type": p.type, "cache-control": "private, no-store" } });
+      }
       if (chemin === "/patron/demandes" && req.method === "GET") {
         return json({ demandes: [...this.sql.exec("SELECT * FROM dem ORDER BY cree DESC LIMIT 200")].map(r => this.vueDem(r, true)) });
       }
@@ -407,7 +447,7 @@ export class Boutique extends DurableObject {
     }
     // démo seulement : tout remettre à zéro avant un rendez-vous
     if (chemin === "/patron/remise-a-zero" && req.method === "POST" && R.demo) {
-      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
+      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "photo", "numbloque", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
       return json({ ok: true });
     }
     return err("route", "Adresse inconnue.", 404);
