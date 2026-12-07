@@ -4,15 +4,61 @@
   "demo": true,
   "sans_limites": true,
   "prefixe": "EB",
-  "modules": ["reservations", "commandes"],
-  "origines": ["*"],
-  "reservations": { "services": ["midi", "soir"], "tables": 10 },
+  "modules": [
+    "reservations",
+    "commandes",
+    "demandes"
+  ],
+  "origines": [
+    "*"
+  ],
+  "reservations": {
+    "services": [
+      "midi",
+      "soir"
+    ],
+    "tables": 10,
+    "noms": {
+      "1": "Renault Clio"
+    }
+  },
   "commandes": {
-    "statuts": ["recue", "acceptee", "prete", "remise"],
+    "statuts": [
+      "recue",
+      "acceptee",
+      "prete",
+      "remise"
+    ],
     "catalogue": [
-      { "id": "tarte", "nom": "Tarte du jour", "prix": 4.5, "stock": 3 },
-      { "id": "pain", "nom": "Pain", "prix": 1.2 }
+      {
+        "id": "tarte",
+        "nom": "Tarte du jour",
+        "prix": 4.5,
+        "stock": 3
+      },
+      {
+        "id": "pain",
+        "nom": "Pain",
+        "prix": 1.2
+      }
     ]
   },
-  "sms": { "actif": false }
+  "sms": {
+    "actif": false
+  },
+  "demandes": {
+    "genres": [
+      "devis",
+      "reprise"
+    ],
+    "statuts": [
+      "recue",
+      "rappele",
+      "devis_envoye",
+      "fait"
+    ],
+    "mots": {
+      "rappele": "traitée, nous vous avons rappelé"
+    }
+  }
 }

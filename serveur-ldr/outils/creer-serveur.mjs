@@ -20,8 +20,8 @@ function verifier(c, f) {
   const faute = m => { console.error(`✗ ${f} : ${m}`); process.exit(1); };
   if (!/^[a-z0-9-]{2,40}$/.test(c.id || "")) faute("« id » doit être en minuscules, sans espace ni accent (ex. quai-sorbier)");
   if (!c.nom) faute("« nom » manque");
-  const ok = ["reservations", "commandes"];
-  if (!Array.isArray(c.modules) || !c.modules.length || c.modules.some(m => !ok.includes(m))) faute("« modules » : reservations et/ou commandes");
+  const ok = ["reservations", "commandes", "demandes"];
+  if (!Array.isArray(c.modules) || !c.modules.length || c.modules.some(m => !ok.includes(m))) faute("« modules » : reservations, commandes, demandes");
   if (c.modules.includes("commandes")) {
     const cat = c.commandes?.catalogue;
     if (!Array.isArray(cat) || !cat.length) faute("« commandes.catalogue » vide");

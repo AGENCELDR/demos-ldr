@@ -20,6 +20,8 @@ const txt = (s, n) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").trim().
 const jourOk = j => /^\d{4}-\d{2}-\d{2}$/.test(j || "");
 const telOk = t => /^0[67]\d{8}$/.test(String(t || "").replace(/[\s.]/g, ""));
 const une = (sql, q, ...a) => [...sql.exec(q, ...a)][0];
+// petit JSON libre envoyé par le site (2 Ko max), sinon objet vide
+const libre = d => { if (!d || typeof d !== "object" || Array.isArray(d)) return {}; const t = JSON.stringify(d); return t.length <= 2048 ? JSON.parse(t) : {}; };
 
 export default {
   async fetch(req, env) {
@@ -65,6 +67,8 @@ export class Boutique extends DurableObject {
       CREATE TABLE IF NOT EXISTS stock(id TEXT PRIMARY KEY, reste INTEGER, epuise INTEGER DEFAULT 0, maj INTEGER);
       CREATE TABLE IF NOT EXISTS cmd(num TEXT PRIMARY KEY, cle TEXT, articles TEXT, total REAL, retrait TEXT, prenom TEXT, tel TEXT,
         email TEXT, note TEXT, st TEXT, motif TEXT, cree INTEGER, maj INTEGER);
+      CREATE TABLE IF NOT EXISTS dem(num TEXT PRIMARY KEY, cle TEXT, genre TEXT, prenom TEXT, tel TEXT, email TEXT, detail TEXT,
+        st TEXT, motif TEXT, cree INTEGER, maj INTEGER);
       CREATE TABLE IF NOT EXISTS limites(cle TEXT PRIMARY KEY, n INTEGER, fen INTEGER);
       CREATE TABLE IF NOT EXISTS journal(t INTEGER, quoi TEXT);`);
   }
@@ -83,6 +87,7 @@ export class Boutique extends DurableObject {
     const lim = t - jours * 864e5;
     this.sql.exec("DELETE FROM resa WHERE cree<?", lim);
     this.sql.exec("DELETE FROM cmd WHERE cree<?", lim);
+    this.sql.exec("DELETE FROM dem WHERE cree<?", lim);
     this.sql.exec("DELETE FROM journal WHERE t<?", t - 7 * 864e5);
   }
   limite(cle, max) {
@@ -102,7 +107,7 @@ export class Boutique extends DurableObject {
     const p = (this.R.prefixe || "LDR") + "-";
     for (let i = 0; i < 30; i++) {
       const n = p + String(1000 + Math.floor(Math.random() * 9000));
-      if (!une(this.sql, "SELECT 1 FROM resa WHERE num=? UNION SELECT 1 FROM cmd WHERE num=?", n, n)) return n;
+      if (!une(this.sql, "SELECT 1 FROM resa WHERE num=? UNION SELECT 1 FROM cmd WHERE num=? UNION SELECT 1 FROM dem WHERE num=?", n, n, n)) return n;
     }
     return p + alea(3).toUpperCase();
   }
@@ -166,7 +171,7 @@ export class Boutique extends DurableObject {
       this.sql.exec(`INSERT INTO resa(num,cle,genre,jour,service,heure,tabl,tables,pers,prenom,tel,email,detail,st,motif,cree,maj)
         VALUES(?,?,'table',?,?,?,?,'[]',?,?,?,?,?,'en_attente','',?,?)`,
         num, cle, bl.jour, bl.service, txt(b.heure, 30), bl.tabl, Math.max(1, Math.min(30, +b.personnes || 2)), prenom, tel, email,
-        JSON.stringify({ rythme: txt(b.rythme, 40), offres: !!b.offres }), t, t);
+        JSON.stringify(Object.assign(libre(b.detail), { rythme: txt(b.rythme, 40), offres: !!b.offres })), t, t);
       this.sql.exec("DELETE FROM blocage WHERE jeton=?", bl.jeton);
       this.noter("resa " + num);
       return json({ numero: num, cle, statut: "en_attente", sms: this.sms(tel, `${this.R.nom || ""} : demande ${num} reçue (table ${bl.tabl}, ${bl.jour} ${bl.service}). Vous recevrez la confirmation ici.`) });
@@ -185,7 +190,7 @@ export class Boutique extends DurableObject {
       this.sql.exec(`INSERT INTO resa(num,cle,genre,jour,service,heure,tabl,tables,pers,prenom,tel,email,detail,st,motif,cree,maj)
         VALUES(?,?,'groupe',?,?,?,0,?,?,?,?,?,?,'en_attente','',?,?)`,
         num, cle, jour, service, txt(b.heure, 30), JSON.stringify(tables), Math.max(1, Math.min(80, +b.personnes || 8)), prenom, tel, txt(b.email, 80),
-        JSON.stringify({ formule: txt(b.formule, 80), note: txt(b.note, 300) }), t, t);
+        JSON.stringify(Object.assign(libre(b.detail), { formule: txt(b.formule, 80), note: txt(b.note, 300) })), t, t);
       this.noter("groupe " + num);
       return json({ numero: num, cle, statut: "en_attente", sms: this.sms(tel, `${this.R.nom || ""} : demande de groupe ${num} reçue. Nous revenons vers vous très vite.`) });
     }
@@ -257,6 +262,31 @@ export class Boutique extends DurableObject {
     return null;
   }
 
+  // ---------- module demandes (devis, reprise, rappel… : ni créneau ni stock) ----------
+  demStatuts() { return this.R.demandes?.statuts || ["recue", "rappele", "fait"] }
+  demGenres() { return this.R.demandes?.genres || null }
+  vueDem(r, complet) {
+    const o = { type: "demande", numero: r.num, genre: r.genre, statut: r.st, motif: r.motif || "", etapes: this.demStatuts(), cree: r.cree, maj: r.maj };
+    if (complet) Object.assign(o, { prenom: r.prenom, tel: r.tel, email: r.email, detail: JSON.parse(r.detail || "{}") });
+    return o;
+  }
+  async demandes(chemin, req, url, b, ip) {
+    if (chemin === "/demande" && req.method === "POST") {
+      if (!this.limite("d:" + ip, 10)) return err("trop", "Trop de demandes depuis cet appareil, appelez l'établissement.", 429);
+      const genre = txt(b.genre, 30), g = this.demGenres();
+      if (!genre || (g && !g.includes(genre))) return err("genre", "Type de demande inconnu.");
+      const prenom = txt(b.prenom, 40), tel = txt(b.tel, 20);
+      if (!prenom || !telOk(tel)) return err("coord", "Prénom et portable requis.");
+      if (b.detail && JSON.stringify(b.detail).length > 2048) return err("detail", "Demande trop longue.");
+      const num = this.numero(), cle = alea(12), t = this.now(), st = this.demStatuts()[0];
+      this.sql.exec("INSERT INTO dem(num,cle,genre,prenom,tel,email,detail,st,motif,cree,maj) VALUES(?,?,?,?,?,?,?,?,'',?,?)",
+        num, cle, genre, prenom, tel, txt(b.email, 80), JSON.stringify(libre(b.detail)), st, t, t);
+      this.noter("dem " + num);
+      return json({ numero: num, cle, statut: st, sms: this.sms(tel, `${this.R.nom || ""} : demande ${num} reçue. Nous vous rappelons très vite.`) });
+    }
+    return null;
+  }
+
   // ---------- suivi et annulation (réservation ou commande, le client voit le statut que le patron a mis) ----------
   async communs(chemin, req, url, b) {
     if (chemin === "/suivi" && req.method === "GET") {
@@ -265,6 +295,8 @@ export class Boutique extends DurableObject {
       if (r) return json(this.vueResa(r));
       const k = une(this.sql, "SELECT * FROM cmd WHERE num=? AND cle=?", n, c);
       if (k) return json(this.vueCmd(k));
+      const d = une(this.sql, "SELECT * FROM dem WHERE num=? AND cle=?", n, c);
+      if (d) return json(this.vueDem(d));
       return err("introuvable", "Introuvable.", 404);
     }
     if (chemin === "/annuler" && req.method === "POST") {
@@ -279,6 +311,12 @@ export class Boutique extends DurableObject {
         if (k.st !== this.cmdStatuts()[0]) return err("tard", "Votre commande est déjà en préparation : appelez l'établissement pour l'annuler.", 409);
         this.rendreStock(JSON.parse(k.articles || "[]"));
         this.sql.exec("UPDATE cmd SET st='annulee', motif='Annulée par le client', maj=? WHERE num=?", this.now(), k.num);
+        return json({ ok: true, statut: "annulee" });
+      }
+      const d = une(this.sql, "SELECT * FROM dem WHERE num=? AND cle=?", n, c);
+      if (d) {
+        if (d.st !== this.demStatuts()[0]) return err("tard", "Votre demande est déjà traitée : appelez l'établissement.", 409);
+        this.sql.exec("UPDATE dem SET st='annulee', motif='Annulée par le client', maj=? WHERE num=?", this.now(), d.num);
         return json({ ok: true, statut: "annulee" });
       }
       return err("introuvable", "Introuvable.", 404);
@@ -344,9 +382,24 @@ export class Boutique extends DurableObject {
         return json(Object.assign({ ok: true, id: a.id }, this.stockDe(a)));
       }
     }
+    if (R.modules?.includes("demandes")) {
+      if (chemin === "/patron/demandes" && req.method === "GET") {
+        return json({ demandes: [...this.sql.exec("SELECT * FROM dem ORDER BY cree DESC LIMIT 200")].map(r => this.vueDem(r, true)) });
+      }
+      if (chemin === "/patron/demande-statut" && req.method === "POST") {
+        const st = String(b.statut || "");
+        if (!this.demStatuts().includes(st) && st !== "refusee") return err("statut", "Statut invalide.");
+        const d = une(this.sql, "SELECT * FROM dem WHERE num=?", String(b.numero || ""));
+        if (!d) return err("introuvable", "Demande introuvable.", 404);
+        if (d.st === "annulee") return err("close", "Cette demande a été annulée par le client.", 409);
+        this.sql.exec("UPDATE dem SET st=?, motif=?, maj=? WHERE num=?", st, txt(b.motif, 160), this.now(), d.num);
+        const mot = (R.demandes?.mots || {})[st] || (st === "refusee" ? "refusée" + (b.motif ? " : " + txt(b.motif, 100) : "") : st.replace(/_/g, " "));
+        return json({ ok: true, sms: this.sms(d.tel, `${R.nom || ""} : demande ${d.num} ${mot}.`) });
+      }
+    }
     // démo seulement : tout remettre à zéro avant un rendez-vous
     if (chemin === "/patron/remise-a-zero" && req.method === "POST" && R.demo) {
-      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
+      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
       return json({ ok: true });
     }
     return err("route", "Adresse inconnue.", 404);
@@ -361,11 +414,13 @@ export class Boutique extends DurableObject {
     let b = {};
     if (req.method === "POST") { try { b = await req.json(); } catch (_) { return err("json", "Demande illisible."); } }
     const mods = this.R.modules || [];
-    if (chemin === "/infos" && req.method === "GET") return json({ nom: this.R.nom || "", modules: mods, demo: !!this.R.demo });
+    if (chemin === "/infos" && req.method === "GET") return json({ nom: this.R.nom || "", modules: mods, demo: !!this.R.demo,
+      services: this.R.reservations?.services, noms: this.R.reservations?.noms || {}, etapes: { commandes: mods.includes("commandes") ? this.cmdStatuts() : undefined, demandes: mods.includes("demandes") ? this.demStatuts() : undefined } });
     if (chemin.startsWith("/patron/")) return this.patron(chemin, req, url, b, ip);
     let r = null;
     if (mods.includes("reservations")) r = await this.reservations(chemin, req, url, b, ip);
     if (!r && mods.includes("commandes")) r = await this.commandes(chemin, req, url, b, ip);
+    if (!r && mods.includes("demandes")) r = await this.demandes(chemin, req, url, b, ip);
     if (!r) r = await this.communs(chemin, req, url, b);
     return r || err("route", "Adresse inconnue.", 404);
   }

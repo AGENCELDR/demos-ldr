@@ -60,5 +60,18 @@ const q = await api("quai-sorbier", "/bloquer", { jour: "2026-12-12", service: "
 vrai(q.s === 200, "table 4 libre au Quai Sorbier : chaque client a sa propre boîte");
 vrai((await api("quai-sorbier", "/catalogue")).s === 404, "pas de module commandes au Quai Sorbier");
 vrai((await api("inconnu", "/dispo?jour=2026-12-12&service=soir")).s === 404, "établissement inconnu refusé");
+console.log("6. Demandes (devis, reprise) et détail libre");
+const dm = await api(E, "/demande", { genre: "reprise", prenom: "Marc", tel: "0611223344", detail: { voiture: "Clio 4", km: 82000 } });
+vrai(dm.s === 200 && dm.j.statut === "recue", "demande de reprise reçue");
+vrai((await api(E, "/demande", { genre: "inconnu", prenom: "Marc", tel: "0611223344" })).s === 400, "type de demande inconnu refusé");
+const pd = await api(E, "/patron/demande-statut", { numero: dm.j.numero, statut: "rappele" }, CODE);
+vrai(pd.j.sms.texte.includes("nous vous avons rappelé"), "SMS du patron avec le mot réglé");
+s = await api(E, `/suivi?numero=${dm.j.numero}&cle=${dm.j.cle}`);
+vrai(s.j.statut === "rappele" && s.j.etapes.includes("devis_envoye"), "le client voit l'étape de sa demande");
+const b2 = await api(E, "/bloquer", { jour: "2026-12-13", service: "midi", table: 1 });
+await api(E, "/reserver", { jeton: b2.j.jeton, prenom: "Léa", tel: "0612121212", detail: { permis: "oui" } });
+const li = await api(E, "/patron/liste", undefined, CODE);
+vrai(li.j.reservations.some(r => r.detail.permis === "oui"), "le détail libre arrive chez le patron");
+vrai((await api(E, "/infos")).j.noms["1"] === "Renault Clio", "les noms des « tables » sont donnés au site");
 console.log(`\n${ok} bons, ${ko} faux`);
 process.exit(ko ? 1 : 0);
