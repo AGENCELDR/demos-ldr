@@ -138,6 +138,14 @@ export class Boutique extends DurableObject {
     if (complet) Object.assign(o, { prenom: r.prenom, tel: r.tel, email: r.email, detail: JSON.parse(r.detail || "{}") });
     return o;
   }
+  // « Renault Clio, lun. 8 déc. à 10:00 » ou « table 4, sam. 12 déc. soir »
+  quoi(tabl, jour, service) {
+    const nom = (this.R.reservations?.noms || {})[String(tabl)] || (tabl ? "table " + tabl : "");
+    let d = jour;
+    try { d = new Intl.DateTimeFormat("fr-FR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(jour + "T12:00:00Z")); } catch (_) {}
+    const quand = /^\d{1,2}:\d{2}$/.test(service || "") ? `${d} à ${service}` : `${d} ${service || ""}`.trim();
+    return [nom, quand].filter(Boolean).join(", ");
+  }
   nbTables() { return +(this.R.reservations?.tables || 499) }
 
   async reservations(chemin, req, url, b, ip) {
@@ -174,7 +182,7 @@ export class Boutique extends DurableObject {
         JSON.stringify(Object.assign(libre(b.detail), { rythme: txt(b.rythme, 40), offres: !!b.offres })), t, t);
       this.sql.exec("DELETE FROM blocage WHERE jeton=?", bl.jeton);
       this.noter("resa " + num);
-      return json({ numero: num, cle, statut: "en_attente", sms: this.sms(tel, `${this.R.nom || ""} : demande ${num} reçue (table ${bl.tabl}, ${bl.jour} ${bl.service}). Vous recevrez la confirmation ici.`) });
+      return json({ numero: num, cle, statut: "en_attente", sms: this.sms(tel, `${this.R.nom || ""} : demande ${num} reçue (${this.quoi(bl.tabl, bl.jour, bl.service)}). Vous recevrez la confirmation ici.`) });
     }
     if (chemin === "/groupe" && req.method === "POST") {
       if (!this.limite("g:" + ip, 6)) return err("trop", "Trop de demandes depuis cet appareil, appelez l'établissement.", 429);
@@ -343,10 +351,10 @@ export class Boutique extends DurableObject {
       if (chemin === "/patron/decision" && req.method === "POST") {
         const st = b.decision === "acceptee" ? "acceptee" : b.decision === "refusee" ? "refusee" : null;
         if (!st) return err("decision", "Décision invalide.");
-        const r = une(this.sql, "SELECT num, tel FROM resa WHERE num=?", String(b.numero || ""));
+        const r = une(this.sql, "SELECT num, tel, tabl, jour, service FROM resa WHERE num=?", String(b.numero || ""));
         if (!r) return err("introuvable", "Réservation introuvable.", 404);
         this.sql.exec("UPDATE resa SET st=?, motif=?, maj=? WHERE num=?", st, txt(b.motif, 160), this.now(), r.num);
-        return json({ ok: true, sms: this.sms(r.tel, `${R.nom || ""} : réservation ${r.num} ${st === "acceptee" ? "confirmée, à bientôt !" : "refusée" + (b.motif ? " : " + txt(b.motif, 100) : ".")}`) });
+        return json({ ok: true, sms: this.sms(r.tel, `${R.nom || ""} : réservation ${r.num} (${this.quoi(r.tabl, r.jour, r.service)}) ${st === "acceptee" ? "confirmée, à bientôt !" : "refusée" + (b.motif ? " : " + txt(b.motif, 100) : ".")}`) });
       }
       if (chemin === "/patron/fermer" && req.method === "POST") {
         const { jour, service } = b, tabl = +b.table;

@@ -69,7 +69,8 @@ vrai(pd.j.sms.texte.includes("nous vous avons rappelé"), "SMS du patron avec le
 s = await api(E, `/suivi?numero=${dm.j.numero}&cle=${dm.j.cle}`);
 vrai(s.j.statut === "rappele" && s.j.etapes.includes("devis_envoye"), "le client voit l'étape de sa demande");
 const b2 = await api(E, "/bloquer", { jour: "2026-12-13", service: "midi", table: 1 });
-await api(E, "/reserver", { jeton: b2.j.jeton, prenom: "Léa", tel: "0612121212", detail: { permis: "oui" } });
+const r2 = await api(E, "/reserver", { jeton: b2.j.jeton, prenom: "Léa", tel: "0612121212", detail: { permis: "oui" } });
+vrai(r2.j.sms.texte.includes("Renault Clio, dim. 13 déc. midi"), "SMS en français avec le nom : " + r2.j.sms.texte);
 const li = await api(E, "/patron/liste", undefined, CODE);
 vrai(li.j.reservations.some(r => r.detail.permis === "oui"), "le détail libre arrive chez le patron");
 vrai((await api(E, "/infos")).j.noms["1"] === "Renault Clio", "les noms des « tables » sont donnés au site");
