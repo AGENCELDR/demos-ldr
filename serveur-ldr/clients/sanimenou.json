@@ -1,0 +1,38 @@
+{
+  "id": "sanimenou",
+  "nom": "Sanimenou",
+  "demo": true,
+  "prefixe": "S",
+  "modules": [
+    "demandes"
+  ],
+  "origines": [
+    "https://agenceldr.github.io"
+  ],
+  "sms": {
+    "actif": false
+  },
+  "demandes": {
+    "genres": [
+      "fuite",
+      "panne",
+      "devis",
+      "entretien"
+    ],
+    "statuts": [
+      "recue",
+      "vue",
+      "rappele",
+      "passage_fixe",
+      "fait"
+    ],
+    "mots": {
+      "vue": "a bien été vue par Sanimenou",
+      "rappele": "traitée, nous vous avons rappelé",
+      "passage_fixe": "passage fixé",
+      "fait": "terminée, merci"
+    },
+    "par_numero_24h": 1,
+    "photos_max": 3
+  }
+}
