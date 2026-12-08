@@ -10,6 +10,9 @@ Un seul code pour tous les clients. Ce qui change d'un client à l'autre tient d
 - **SMS** : le texte est préparé et montré à l'écran. L'envoi réel attend le choix d'un prestataire (payant à l'unité).
 - Données personnelles effacées toutes seules : 60 jours (réglable), 2 jours sur une démo.
 
+## Démo au nom d'un VRAI commerce (pas encore client) : `"vrai_commerce": true`
+Fermée par défaut : toute réservation, commande ou demande reçoit 423 « Ceci est une démonstration préparée par Agence LDR, ce n'est pas le site officiel… rien ne lui est envoyé ». Ainsi aucune vraie demande d'un vrai client n'arrive chez nous. Lilian l'ouvre seulement en rendez-vous : `POST patron/rendez-vous {minutes: 120}` (0 = refermer). `GET infos` dit `ouverte` pour afficher le bandeau.
+
 ## Une commande par serveur
 - Toutes les démos sur un seul serveur, `ldr-demos`, avec une boîte séparée par site :
   `node outils/creer-serveur.mjs demos --deployer`

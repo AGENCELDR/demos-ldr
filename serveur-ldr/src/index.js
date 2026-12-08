@@ -120,6 +120,7 @@ export class Boutique extends DurableObject {
   telNorm(t) { return String(t || "").replace(/\D/g, "") }
   bloqueTel(tel) { return !!une(this.sql, "SELECT 1 FROM numbloque WHERE tel=?", this.telNorm(tel)) }
   refusBloque() { return err("numero", `Ce numéro ne peut plus envoyer de demande en ligne. Appelez ${this.R.nom || "l'établissement"}.`, 403) }
+  rdvOuvert() { return +(une(this.sql, "SELECT v FROM kv WHERE k='rdv'")?.v || 0) > this.now() }
   noter(quoi) { this.sql.exec("INSERT INTO journal(t,quoi) VALUES(?,?)", this.now(), quoi) }
   // SMS : le texte est toujours rendu au site (aperçu à l'écran sur les démos). Envoi réel seulement si un prestataire est branché.
   sms(tel, texte) {
@@ -504,6 +505,11 @@ export class Boutique extends DurableObject {
         return json(Object.assign({ ok: true, id: a.id }, this.stockDe(a)));
       }
     }
+    if (chemin === "/patron/rendez-vous" && req.method === "POST") {
+      const min = Math.max(0, Math.min(120, Math.floor(+b.minutes || 0)));
+      this.sql.exec("INSERT OR REPLACE INTO kv(k,v) VALUES('rdv',?)", String(min ? this.now() + min * 60e3 : 0));
+      return json({ ok: true, ouverte: !!min, jusqua: min ? this.now() + min * 60e3 : 0 });
+    }
     if (chemin === "/patron/numeros" && req.method === "GET") return json({ bloques: [...this.sql.exec("SELECT * FROM numbloque ORDER BY cree DESC")] });
     if (chemin === "/patron/bloquer-numero" && req.method === "POST") {
       const tel = this.telNorm(b.tel);
@@ -553,7 +559,13 @@ export class Boutique extends DurableObject {
     let b = {};
     if (req.method === "POST") { try { b = await req.json(); } catch (_) { return err("json", "Demande illisible."); } }
     const mods = this.R.modules || [];
+    // démo au nom d'un vrai commerce : fermée par défaut, pour qu'aucune vraie demande d'un vrai client n'arrive chez nous.
+    // Lilian l'ouvre seulement en rendez-vous (espace patron → patron/rendez-vous), pour 2 h au plus.
+    const ecrit = req.method === "POST" && ["/bloquer", "/reserver", "/groupe", "/commander", "/demande"].includes(chemin);
+    if (ecrit && this.R.vrai_commerce && !this.rdvOuvert())
+      return err("demo_fermee", `Ceci est une démonstration préparée par Agence LDR, ce n'est pas le site officiel de ${this.R.nom || "ce commerce"}. Rien ne lui est envoyé : pour le joindre, contactez-le directement.`, 423);
     if (chemin === "/infos" && req.method === "GET") return json({ nom: this.R.nom || "", modules: mods, demo: !!this.R.demo,
+      vrai_commerce: !!this.R.vrai_commerce, ouverte: !this.R.vrai_commerce || this.rdvOuvert(),
       services: this.R.reservations?.services, noms: this.R.reservations?.noms || {}, etapes: { commandes: mods.includes("commandes") ? this.cmdStatuts() : undefined, demandes: mods.includes("demandes") ? this.demStatuts() : undefined } });
     if (chemin.startsWith("/patron/")) return this.patron(chemin, req, url, b, ip);
     let r = null;

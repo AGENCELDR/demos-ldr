@@ -67,5 +67,6 @@
  },
  "sms": {
   "actif": false
- }
+ },
+ "vrai_commerce": true
 }
