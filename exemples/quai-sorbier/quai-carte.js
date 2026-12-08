@@ -203,6 +203,8 @@
 
   /* ---------- lancement : base tout de suite, puis la carte du patron ---------- */
   rendre();
+  var PQ = new URLSearchParams(location.search).get("plat");
+  if (PQ && PLATS[PQ]) setTimeout(function () { var el = d.querySelector('.pl[data-id="' + PQ + '"]'); if (el) el.scrollIntoView({ block: "center" }); fiche(PQ) }, 250);
   function charger() {
     if (!window.LDR_SERVEUR || !window.fetch) return;
     var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort() }, 6000);

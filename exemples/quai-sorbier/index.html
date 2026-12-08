@@ -127,6 +127,8 @@
 .plat img{background:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbAC7DBKwNK58ly/uEQ4U2PqRAAD+kX7pFDHnJTAb2hdPPf9/FNyR3V8VNu7zVl1ccCuWSrCwkN9hYB0RaxFZI0JFvqNZYnPcRtEvpGT/jOXXJxFTRHiH2+S65JD7A6C6WpcDQ08kxXp22iRrOmL+Xmly59T76ypdkqqghrnNBlthEZFJr0AA) center/cover}
 #plan .pr-peint,#plan svg.pr-peint{background:url(data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAABQBACdASoYAA8APu1iqU2ppaOiMAgBMB2JbACdLwAVf+cHBS9lJRIwg3AAAPqQDe6D69DR1frjosKdlXuDNaF68BU9GsW7vpMgvkE8bWezfUNoglwLwepEkkzb67oQ8rew1hFMbRnRUECRxOH5JVbnf54Nz+stqiN4Lh5ShtPn7a0OvtorSwsYr8BgzXA0lbYt1+6qksO1QzW1SLlR81jOx3uu2oBxyAoo6Q/BWVISD+Mfte7YcAAA) center/100% 100%}
 </style>
+<link rel="stylesheet" href="quai-accueil3.css">
+<link rel="stylesheet" href="quai-densite.css">
 </head>
 <body>
 
@@ -139,14 +141,22 @@
 </header>
 
 <main>
-<section class="haut" id="accueil">
- <div class="titre">
-  <p class="sur">Restaurant · Châlons-en-Champagne</p>
-  <h1>Votre table <em>au bord de l’eau.</em></h1>
-  <a class="libres dechire" href="#salle"><span class="p"><i aria-hidden="true"></i><span><b id="nb-libres">Des tables libres ce soir</b><span class="v">, </span><span id="nb-baie">dont plusieurs face à l’eau</span>.</span><span class="go">Choisir ma table<s aria-hidden="true">→</s></span></span></a>
+<section class="haut haut3" id="accueil">
+ <div class="photo3">
+  <img src="matiere/haut-rose-1000.webp" srcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-2354.webp 2354w" sizes="100vw" alt="Deux verres de rosé sur une table, face à la rivière, sous la glycine" fetchpriority="high" width="1000" height="668">
+  <div class="titre3"><p class="sur3">Au bord de la Marne · Châlons</p><h1>Votre table <em>au bord de l’eau.</em></h1></div>
  </div>
- <div class="photo2"><img src="matiere/haut-rose-1000.webp" srcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-2354.webp 2354w" sizes="100vw" alt="Deux verres de rosé sur une table, face à la rivière, sous la glycine" fetchpriority="high" width="1000" height="668"></div>
- <span class="olivier o1" aria-hidden="true"></span><span class="olivier o2" aria-hidden="true"></span>
+ <div class="w sous3">
+  <p class="auj"><i aria-hidden="true"></i><b id="auj-e">Ouvert ce soir</b><span id="auj-h">19 h à 22 h</span><span class="auj-a">7 quai des Sorbiers</span></p>
+  <a class="libres dechire" href="#salle"><span class="p"><i aria-hidden="true"></i><span><b id="nb-libres">Des tables libres ce soir</b><span class="v">, </span><span id="nb-baie">dont plusieurs face à l’eau</span>.</span><span class="go">Choisir ma table<s aria-hidden="true">→</s></span></span></a>
+  <nav class="hub" aria-label="Le restaurant">
+   <a href="la-carte.html"><img src="plats/onglet-c.webp" alt="" width="360" height="360"><span><b>La carte</b><small>Plats de saison</small></span></a>
+   <a href="menu-du-midi.html"><img src="plats/veloute-c.webp" alt="" width="360" height="360"><span><b>Menu du midi</b><small>Servi en 45 min</small></span></a>
+   <a href="groupes.html"><img src="matiere/zone-fond.webp" alt="" width="360" height="360"><span><b>Groupes</b><small>Fêtes, équipes</small></span></a>
+   <a href="infos.html"><img src="matiere/zone-terrasse.webp" alt="" width="360" height="360"><span><b>Venir</b><small>Accès, horaires</small></span></a>
+  </nav>
+ </div>
+ <span class="olivier o1" aria-hidden="true"></span>
 </section>
 
 <span class="eau-bande" aria-hidden="true"></span>
@@ -166,6 +176,15 @@
    <div class="etiq dechire e2"><div class="p"><b>Pressé ?</b><span>Servi en 45 minutes, café compris.</span></div></div>
    <a class="lien" href="menu-du-midi.html">Tout le menu du midi</a>
   </aside>
+ </div>
+</section>
+
+<section class="carte-a" id="la-carte">
+ <div class="w">
+  <div class="ent"><h2>La carte, <em>au fil du marché</em></h2><a class="lien" href="la-carte.html">Toute la carte</a></div>
+  <a class="sugg-a" id="sugg-a" href="la-carte.html" hidden></a>
+  <div class="rail" id="rail-a" role="list"></div>
+  <a class="btn voir-c" href="la-carte.html">Voir toute la carte <span aria-hidden="true">→</span></a>
  </div>
 </section>
 
@@ -222,6 +241,7 @@
 <p class="message" id="message" role="status" aria-live="polite"></p>
 
 <script src="quai-serveur.js"></script>
+<script src="quai-carte-donnees.js"></script>
 <script src="quai-commun.js"></script>
 <script src="quai-pages.js"></script>
 <script src="quai-patron-acces.js"></script>
@@ -245,5 +265,6 @@
   }).catch(function () { });
 })();
 </script>
+<script src="quai-accueil3.js"></script>
 </body>
 </html>
