@@ -160,7 +160,7 @@
   <aside class="cote" aria-label="Le menu du jour">
    <div class="ardoise2" role="img" aria-label="L'ardoise du jour">
     <div class="craie"><h3>Menu du jour<small id="jour">mardi</small></h3>
-     <p><span>Entrée</span>Velouté de potimarron</p><hr><p><span>Plat</span>Suprême de volaille et risotto aux champignons</p><hr><p><span>Dessert</span>Tarte fine aux pommes</p></div>
+     <p><span>Entrée</span>Velouté de potimarron</p><hr><p><span>Plat</span><b id="ardoise-plat" style="font-weight:inherit">Aile de raie, beurre blanc</b></p><hr><p><span>Dessert</span>Tarte fine aux pommes</p></div>
    </div>
    <div class="etiq dechire e1"><div class="p"><b>Ouvert le midi</b><span>du mardi au samedi, de 12 h à 14 h</span></div></div>
    <div class="etiq dechire e2"><div class="p"><b>Pressé ?</b><span>Servi en 45 minutes, café compris.</span></div></div>
@@ -234,6 +234,15 @@
   var d = new Date(), out = [];
   while (out.length < 4) { d.setDate(d.getDate() + 1); var j = d.getDay(); if (j >= 2 && j <= 6) out.push('<div class="dechire"><div class="p"><b>' + J[j] + '</b><small>' + d.getDate() + ' ' + ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."][d.getMonth()] + '</small><span>' + P[j] + '</span></div></div>') }
   Z.innerHTML = out.join("");
+  /* le plat du midi vient de l'espace patron (serveur commun) quand il l'a posé ; sinon le plat prévu du jour */
+  var A = document.getElementById("ardoise-plat"), t = new Date(); if (!(t.getDay() >= 2 && t.getDay() <= 6) || t.getHours() >= 14) { do { t.setDate(t.getDate() + 1) } while (!(t.getDay() >= 2 && t.getDay() <= 6)) }
+  function iso(x) { return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0") }
+  if (A) A.textContent = P[t.getDay()];
+  if (window.LDR_SERVEUR && window.fetch) fetch(window.LDR_SERVEUR + "/api/quai-sorbier/carte", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null }).then(function (c) {
+    var M = c && c.midi; if (!M) return;
+    if (A && M[iso(t)]) A.textContent = M[iso(t)].plat;
+    var x = new Date(), k = 0; [].forEach.call(Z.querySelectorAll(".p"), function (p) { do { x.setDate(x.getDate() + 1) } while (!(x.getDay() >= 2 && x.getDay() <= 6)); var m = M[iso(x)]; if (m) p.querySelector("span").textContent = m.plat });
+  }).catch(function () { });
 })();
 </script>
 </body>

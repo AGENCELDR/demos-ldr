@@ -70,6 +70,57 @@ h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
 .motifs .ret{background:none;text-decoration:underline;color:var(--gris)}
 .pied{margin-top:26px;text-align:center;font-size:12.5px;color:var(--gris)}
 .pied button{border:0;background:none;text-decoration:underline;color:var(--marne);font-weight:600}
+/* onglets réservations / carte */
+.vues{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px;padding:5px;border-radius:14px;background:rgba(255,251,243,.7);box-shadow:inset 0 0 0 1px rgba(60,44,24,.14)}
+.vues button{min-height:48px;border:0;border-radius:10px;background:none;font-weight:700;font-size:15.5px;color:var(--gris)}
+.vues button[aria-pressed=true]{background:var(--marne);color:#fff;box-shadow:0 8px 16px -10px rgba(30,75,87,.9)}
+/* ma carte */
+.pc-int{margin:14px 0 4px;font-size:14px;color:var(--gris)}
+.pc-int a{color:var(--marne);font-weight:700}
+.pc-bloc{margin:0 0 14px;padding:16px;border-radius:14px;background:#FFFBF3;box-shadow:0 10px 22px -14px rgba(40,28,14,.5),inset 0 0 0 1px rgba(60,44,24,.12)}
+.pc-bloc.chef{box-shadow:0 10px 22px -14px rgba(40,28,14,.5),inset 4px 0 0 var(--terre),inset 0 0 0 1px rgba(185,85,47,.3)}
+.pc-lab{display:block;margin:12px 0 6px;font:700 11.5px var(--s);letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.pc-in{width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(60,44,24,.18);font:500 16px var(--s);color:var(--encre)}
+.pc-in:focus{outline:0;box-shadow:inset 0 0 0 2px var(--marne)}
+textarea.pc-in{min-height:70px;resize:vertical}
+.pc-l2{display:grid;grid-template-columns:1fr;gap:0}.pc-l2 .pc-prix{max-width:150px}
+.pc-prix{position:relative}.pc-prix .pc-in{padding-right:30px;font:400 22px var(--d)}.pc-prix::after{content:"€";position:absolute;right:12px;bottom:12px;font-weight:700;color:var(--gris)}
+.pc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pc-pills button{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(255,251,243,.9);box-shadow:inset 0 0 0 1.5px rgba(60,44,24,.16);font-weight:600;font-size:14px}
+.pc-pills button[aria-pressed=true]{background:var(--marne);color:#fff;box-shadow:none}
+.pc-go{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:linear-gradient(180deg,#C96440,#A9472A);color:#fff;font-weight:700;font-size:16px;box-shadow:0 10px 20px -12px rgba(169,71,42,.9)}
+.pc-go.bleu{background:var(--marne)}
+.pc-photo{display:flex;align-items:center;gap:12px;margin-top:12px}
+.pc-photo img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#e9dfcf}
+.pc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:rgba(30,75,87,.08);color:var(--marne);font-weight:700;font-size:14px}
+.pc-btn.rouge{background:#FBEDE5;color:#9A2E1A}
+.pc-sugg{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(60,44,24,.1)}
+.pc-sansph{display:grid;place-items:center;width:64px;height:64px;border-radius:10px;background:#EFE6D8;font-size:11px;font-weight:600;color:var(--gris);text-align:center}
+.pc-sugg img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#e9dfcf}
+.pc-sugg b{display:block;font:400 20px/1.1 var(--d)}.pc-sugg span{font-size:13px;color:var(--gris)}
+.pc-midi{display:grid;grid-template-columns:1fr 96px;gap:6px 8px;align-items:center;padding:10px 0;border-top:1px solid rgba(60,44,24,.1)}.pc-midi>b{grid-column:1/3}
+.pc-midi:first-of-type{border-top:0}
+.pc-midi b{font:400 19px/1.05 var(--d)}.pc-midi b small{display:inline;margin-left:4px;font:600 11.5px var(--s);color:var(--gris)}
+.pc-midi .pc-in{min-height:44px;font-size:15px}
+.pc-midi .pc-prix .pc-in{font-size:19px}.pc-midi .pc-prix::after{bottom:11px}
+.pc-cat{margin:22px 0 8px;font:400 28px/1 var(--d)}
+.pc-plat{display:grid;grid-template-columns:68px 1fr;gap:12px;margin:0 0 10px;padding:12px;border-radius:14px;background:#FFFBF3;box-shadow:0 8px 18px -14px rgba(40,28,14,.5),inset 0 0 0 1px rgba(60,44,24,.12)}
+.pc-plat.ep{background:#F3EEE6}
+.pc-plat.cache{opacity:.6}
+.pc-plat>img{width:68px;height:68px;border-radius:10px;object-fit:cover}
+.pc-plat .nm{font:400 21px/1.1 var(--d)}
+.pc-plat .r1{display:grid;grid-template-columns:104px 1fr;gap:8px;margin-top:8px;align-items:center}
+.pc-plat .pc-in{min-height:44px}
+.pc-plat .r2{grid-column:1/3;display:flex;flex-wrap:wrap;gap:8px}.pc-plat .r2 .pc-btn{flex:1 1 auto;padding:0 10px;font-size:13.5px}
+.bascule{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(60,44,24,.16);font-weight:700;font-size:14px}
+.bascule i{position:relative;width:38px;height:22px;border-radius:22px;background:#2F8F52;transition:background .2s}
+.bascule i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s;transform:translateX(16px)}.bascule{color:#1F6B3A}
+.bascule[aria-pressed=true]{color:#9A2E1A;box-shadow:inset 0 0 0 1.5px rgba(154,46,26,.4)}
+.bascule[aria-pressed=true] i{background:#B9552F}.bascule[aria-pressed=true] i::after{transform:none}
+.pc-ok{position:fixed;left:50%;bottom:22px;z-index:30;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--encre);color:#fff;font-weight:600;font-size:14.5px;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:.25s;max-width:calc(100vw - 32px)}
+.pc-ok.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.pc-ok svg{flex:none;width:18px;height:18px;color:#7FD49B}
+.pc-ok.err svg{color:#FFB27A}
 </style>
 </head>
 <body>
@@ -78,7 +129,7 @@ h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
 <section class="code" id="ecran-code">
  <div class="carte-code">
   <h1>Bonjour</h1>
-  <p>Votre code pour voir les réservations.</p>
+  <p>Votre code pour gérer vos réservations et votre carte.</p>
   <div class="points" id="points"><i></i><i></i><i></i><i></i></div>
   <div class="pave" id="pave"></div>
   <p class="err" id="err" role="alert"></p>
@@ -86,15 +137,21 @@ h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
 </section>
 
 <main class="w" id="ecran-service" hidden>
+ <div class="vues" role="group" aria-label="Que voulez-vous gérer"><button type="button" data-vue="resa" aria-pressed="true">Réservations</button><button type="button" data-vue="carte" aria-pressed="false">Ma carte</button></div>
+ <div id="v-resa">
  <div class="jours" id="jours"></div>
  <div class="serv" id="serv"><button type="button" data-s="midi" aria-pressed="false">Midi · 12 h à 14 h</button><button type="button" data-s="soir" aria-pressed="true">Soir · 19 h à 22 h</button></div>
  <div class="bilan"><div class="att"><b id="n-att">0</b><span>à confirmer</span></div><div><b id="n-ok">0</b><span>confirmées</span></div><div><b id="n-couv">0</b><span>couverts</span></div></div>
  <h2>À confirmer</h2><div id="l-att"></div>
  <h2>Le service</h2><div id="l-ok"></div>
+ </div>
+ <div id="v-carte" hidden></div>
  <p class="pied">Les demandes arrivent toutes seules, sans recharger. <button type="button" id="sortir">Fermer l'espace patron</button></p>
 </main>
 
 <script src="quai-serveur.js"></script>
+<script src="quai-carte-donnees.js"></script>
+<script src="quai-patron-carte.js"></script>
 <script>
 (function () {
   var URL0 = window.LDR_SERVEUR + "/api/quai-sorbier";
@@ -124,7 +181,7 @@ h2{margin:22px 0 8px;font:400 26px/1.1 var(--d)}
       return r.json().then(function (data) { CODE = c; sessionStorage.setItem("qs-patron", c); ouvrir(); afficher(data) });
     }).catch(function () { code = ""; points(); $("#err").textContent = "Pas de connexion. Réessayez dans un instant." });
   }
-  function ouvrir() { $("#ecran-code").hidden = true; $("#ecran-service").hidden = false; $("#direct").hidden = false; setInterval(charger, 6000) }
+  function ouvrir() { $("#ecran-code").hidden = true; $("#ecran-service").hidden = false; $("#direct").hidden = false; setInterval(charger, 6000); d.dispatchEvent(new CustomEvent("qs-patron", { detail: CODE })) }
   function charger() {
     if (d.hidden || !CODE) return;
     fetch(URL0 + "/patron/liste?depuis=" + iso(new Date()), { headers: { authorization: "Bearer " + CODE }, cache: "no-store" })
