@@ -23,6 +23,7 @@ La mise en ligne se fait depuis le PC de Lilian, avec son OK. Ne touche jamais a
 ## Routes (toujours `/api/<client>/…`, en JSON)
 Réservations (identiques au Quai Sorbier) : `GET dispo?jour=&service=[&jeton=]`, `POST bloquer`, `POST liberer`, `POST reserver`, `POST groupe`.
 Demandes (devis, reprise, rappel…) : `POST demande {genre, prenom, tel, email?, detail ≤2 Ko, photos?: [data:image/…;base64 ×3, 600 Ko max]}` ; réglages `demandes.genres`, `statuts`, `mots`, `par_numero_24h`, `photos_max`.
+Carte (le patron change sa carte, la carte de base reste dans le site) : `GET carte` (cache 10 s) → `{maj, plats:{id:{prix?,epuise?,variante?,photo?,cache?}}, suggestions:[{id,titre,mot,prix?,photo?,jusqua}], midi:{AAAA-MM-JJ:{plat,prix?}}}`, `GET carte-photo?c=` ; patron `POST patron/carte` (fusion champ par champ, null efface ; photo = data:image webp/jpeg 600 Ko max ; suggestions = liste complète remplacée).
 Commandes : `GET catalogue`, `POST commander {articles:[{id,qte}], prenom, tel, retrait?, note?}`.
 Communs : `GET infos`, `GET suivi?numero=&cle=`, `POST annuler {numero, cle}`.
 Patron (`Authorization: Bearer <code>`) : `GET patron/tout`, `GET patron/liste?depuis=`, `POST patron/decision`, `POST patron/fermer`, `GET patron/commandes`, `POST patron/statut {numero, statut, motif?}`, `POST patron/stock {id, reste?|epuise?}`, `GET patron/demandes`, `POST patron/demande-statut`, `GET patron/photo?numero=&i=`, `GET patron/numeros`, `POST patron/bloquer-numero {tel, raison?, debloquer?}`, et sur une démo seulement `POST patron/remise-a-zero`.

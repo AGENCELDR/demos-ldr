@@ -7,7 +7,8 @@
   "modules": [
     "reservations",
     "commandes",
-    "demandes"
+    "demandes",
+    "carte"
   ],
   "origines": [
     "*"

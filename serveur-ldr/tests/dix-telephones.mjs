@@ -89,5 +89,18 @@ vrai((await api(E, "/demande", { genre: "devis", prenom: "X", tel: "0655443322" 
 console.log("8. L'espace patron ne se bloque jamais lui-même");
 const n = await Promise.all(Array.from({ length: 150 }, () => api(E, "/patron/tout", undefined, CODE)));
 vrai(n.every(x => x.s === 200), "150 rafraîchissements avec le bon code : tous acceptés");
+console.log("9. Carte gérée par le patron");
+const jpg = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";
+let ca = await api(E, "/patron/carte", { plats: { "raie": { prix: 24, epuise: true, photo: jpg } }, suggestions: [{ id: "s1", titre: "Saint-Jacques", mot: "arrivage", prix: 28, jusqua: Date.now() + 3600e3 }, { titre: "Vieille", jusqua: Date.now() - 1000 }], midi: { "2026-12-12": { plat: "Joue de bœuf", prix: 16 } } }, CODE);
+vrai(ca.s === 200, "le patron change prix, rupture, photo, suggestion et plat du midi");
+ca = await api(E, "/carte");
+vrai(ca.j.plats.raie.prix === 24 && ca.j.plats.raie.epuise === true, "tout le monde voit le nouveau prix et « épuisé »");
+vrai(ca.j.suggestions.length === 1 && ca.j.suggestions[0].titre === "Saint-Jacques", "la suggestion passée a disparu toute seule");
+vrai(ca.j.midi["2026-12-12"].plat === "Joue de bœuf", "plat du midi affiché");
+vrai((await fetch(B + ca.j.plats.raie.photo)).headers.get("content-type") === "image/jpeg", "la photo du plat est servie");
+await api(E, "/patron/carte", { plats: { "raie": { epuise: null } } }, CODE);
+ca = await api(E, "/carte");
+vrai(ca.j.plats.raie.epuise === undefined && ca.j.plats.raie.prix === 24, "null efface un seul champ, le reste est gardé");
+vrai((await api(E, "/patron/carte", { plats: { raie: { prix: 1 } } })).s === 401, "carte non modifiable sans le code");
 console.log(`\n${ok} bons, ${ko} faux`);
 process.exit(ko ? 1 : 0);

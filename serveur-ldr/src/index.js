@@ -71,6 +71,8 @@ export class Boutique extends DurableObject {
         st TEXT, motif TEXT, cree INTEGER, maj INTEGER);
       CREATE TABLE IF NOT EXISTS photo(num TEXT, i INTEGER, type TEXT, data BLOB, PRIMARY KEY(num, i));
       CREATE TABLE IF NOT EXISTS numbloque(tel TEXT PRIMARY KEY, raison TEXT, cree INTEGER);
+      CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);
+      CREATE TABLE IF NOT EXISTS cphoto(c TEXT PRIMARY KEY, type TEXT, data BLOB, maj INTEGER);
       CREATE TABLE IF NOT EXISTS limites(cle TEXT PRIMARY KEY, n INTEGER, fen INTEGER);
       CREATE TABLE IF NOT EXISTS journal(t INTEGER, quoi TEXT);`);
   }
@@ -322,6 +324,89 @@ export class Boutique extends DurableObject {
     return null;
   }
 
+  // ---------- module carte : ce que le patron change sur sa carte (la carte de base reste dans le site) ----------
+  // { maj, plats:{<id>:{prix?, epuise?, variante?, photo?, cache?}}, suggestions:[{id, titre, mot, prix?, photo?, jusqua}], midi:{<AAAA-MM-JJ>:{plat, prix?}} }
+  carteLire() {
+    let c; try { c = JSON.parse(une(this.sql, "SELECT v FROM kv WHERE k='carte'")?.v || "{}"); } catch (_) { c = {}; }
+    c.plats = c.plats || {}; c.suggestions = c.suggestions || []; c.midi = c.midi || {}; c.maj = c.maj || 0;
+    return c;
+  }
+  carteVue() {
+    const c = this.carteLire(), t = this.now();
+    c.suggestions = c.suggestions.filter(s => !s.jusqua || s.jusqua > t);   // une suggestion disparaît seule après « jusqua »
+    return c;
+  }
+  async cartePhoto(cle, v) {
+    const m = /^data:(image\/(?:jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(v || ""));
+    if (!m) throw new Error("La photo doit être une image webp ou jpeg.");
+    const bin = Uint8Array.from(atob(m[2]), c => c.charCodeAt(0));
+    if (bin.length > 600 * 1024) throw new Error("La photo est trop lourde (600 Ko max).");
+    const t = this.now();
+    this.sql.exec("INSERT OR REPLACE INTO cphoto(c,type,data,maj) VALUES(?,?,?,?)", cle, m[1], bin.buffer, t);
+    return `/api/${this.etab}/carte-photo?c=${encodeURIComponent(cle)}&v=${t}`;
+  }
+  async carteEcrire(b) {
+    const c = this.carteLire(), idOk = id => /^[a-z0-9_-]{1,40}$/i.test(id);
+    const champs = { prix: v => v == null ? v : Math.round(+v * 100) / 100, epuise: v => !!v, variante: v => txt(v, 80), cache: v => !!v };
+    if (b.plats && typeof b.plats === "object") {
+      for (const [id, o] of Object.entries(b.plats)) {
+        if (!idOk(id)) throw new Error("Identifiant de plat invalide : " + id);
+        if (o === null) { delete c.plats[id]; this.sql.exec("DELETE FROM cphoto WHERE c=?", "p:" + id); continue; }
+        const cur = c.plats[id] || {};
+        for (const [k, v] of Object.entries(o || {})) {
+          if (k === "photo") {
+            if (v === null) { delete cur.photo; this.sql.exec("DELETE FROM cphoto WHERE c=?", "p:" + id); }
+            else cur.photo = await this.cartePhoto("p:" + id, v);
+          } else if (champs[k]) { if (v === null) delete cur[k]; else cur[k] = champs[k](v); }
+        }
+        if (Object.keys(cur).length) c.plats[id] = cur; else delete c.plats[id];
+      }
+      if (Object.keys(c.plats).length > 300) throw new Error("Trop de plats modifiés.");
+    }
+    if (Array.isArray(b.suggestions)) {
+      const garde = new Set(), l = [];
+      for (const [i, s] of b.suggestions.slice(0, 20).entries()) {
+        const id = idOk(String(s.id || "")) ? String(s.id) : "s" + this.now().toString(36) + i;
+        const o = { id, titre: txt(s.titre, 80), mot: txt(s.mot, 200), jusqua: +s.jusqua || 0 };
+        if (!o.titre) throw new Error("Une suggestion a besoin d'un titre.");
+        if (s.prix != null) o.prix = Math.round(+s.prix * 100) / 100;
+        const ancienne = c.suggestions.find(x => x.id === id);
+        if (typeof s.photo === "string" && s.photo.startsWith("data:")) o.photo = await this.cartePhoto("s:" + id, s.photo);
+        else if (s.photo !== null && ancienne?.photo) o.photo = ancienne.photo;
+        garde.add("s:" + id); l.push(o);
+      }
+      for (const r of [...this.sql.exec("SELECT c FROM cphoto WHERE c LIKE 's:%'")]) if (!garde.has(r.c)) this.sql.exec("DELETE FROM cphoto WHERE c=?", r.c);
+      c.suggestions = l;
+    }
+    if (b.midi && typeof b.midi === "object") {
+      for (const [j, o] of Object.entries(b.midi)) {
+        if (!jourOk(j)) throw new Error("Jour invalide : " + j);
+        if (o === null) delete c.midi[j];
+        else { const m = { plat: txt(o.plat, 120) }; if (o.prix != null) m.prix = Math.round(+o.prix * 100) / 100; if (m.plat) c.midi[j] = m; }
+      }
+      const hier = new Date(this.now() - 864e5).toISOString().slice(0, 10);
+      for (const j of Object.keys(c.midi)) if (j < hier) delete c.midi[j];
+    }
+    c.maj = this.now();
+    const t = JSON.stringify(c);
+    if (t.length > 96 * 1024) throw new Error("La carte modifiée est trop grande.");
+    this.sql.exec("INSERT OR REPLACE INTO kv(k,v) VALUES('carte',?)", t);
+    return c;
+  }
+  async carte(chemin, req, url) {
+    if (chemin === "/carte" && req.method === "GET") {
+      const r = json(this.carteVue());
+      r.headers.set("cache-control", "public, max-age=10");
+      return r;
+    }
+    if (chemin === "/carte-photo" && req.method === "GET") {
+      const p = une(this.sql, "SELECT type, data FROM cphoto WHERE c=?", url.searchParams.get("c") || "");
+      if (!p) return err("introuvable", "Photo introuvable.", 404);
+      return new Response(p.data, { headers: { "content-type": p.type, "cache-control": "public, max-age=31536000, immutable" } });
+    }
+    return null;
+  }
+
   // ---------- suivi et annulation (réservation ou commande, le client voit le statut que le patron a mis) ----------
   async communs(chemin, req, url, b) {
     if (chemin === "/suivi" && req.method === "GET") {
@@ -427,6 +512,10 @@ export class Boutique extends DurableObject {
       else this.sql.exec("INSERT OR REPLACE INTO numbloque(tel,raison,cree) VALUES(?,?,?)", tel, txt(b.raison, 120), this.now());
       return json({ ok: true, tel, bloque: !b.debloquer });
     }
+    if (R.modules?.includes("carte") && chemin === "/patron/carte" && req.method === "POST") {
+      try { return json(Object.assign({ ok: true }, await this.carteEcrire(b))); }
+      catch (e) { return err("carte", e.message || "Carte invalide."); }
+    }
     if (R.modules?.includes("demandes")) {
       if (chemin === "/patron/photo" && req.method === "GET") {
         const p = une(this.sql, "SELECT type, data FROM photo WHERE num=? AND i=?", url.searchParams.get("numero") || "", +url.searchParams.get("i") || 0);
@@ -449,7 +538,7 @@ export class Boutique extends DurableObject {
     }
     // démo seulement : tout remettre à zéro avant un rendez-vous
     if (chemin === "/patron/remise-a-zero" && req.method === "POST" && R.demo) {
-      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "photo", "numbloque", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
+      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "photo", "numbloque", "kv", "cphoto", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
       return json({ ok: true });
     }
     return err("route", "Adresse inconnue.", 404);
@@ -470,6 +559,7 @@ export class Boutique extends DurableObject {
     let r = null;
     if (mods.includes("reservations")) r = await this.reservations(chemin, req, url, b, ip);
     if (!r && mods.includes("commandes")) r = await this.commandes(chemin, req, url, b, ip);
+    if (!r && mods.includes("carte")) r = await this.carte(chemin, req, url);
     if (!r && mods.includes("demandes")) r = await this.demandes(chemin, req, url, b, ip);
     if (!r) r = await this.communs(chemin, req, url, b);
     return r || err("route", "Adresse inconnue.", 404);
