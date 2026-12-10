@@ -1,13 +1,15 @@
-/* Accueil (08/12) : grande photo avec le titre dessus, état du jour, raccourcis, extrait de la carte. */
+/* Accueil : photo avec le titre, état du jour, raccourcis, extrait de la carte.
+   Téléphone : titre posé sur la photo. PC : titre sur le papier à gauche, photo entière à droite. */
 .haut3{padding:0;overflow:hidden}
-.photo3{position:relative;height:min(78vw,430px);overflow:hidden;background:#6f7a5a url(matiere/haut-rose-1000.webp) center/cover}
+.tete3{position:relative}
+.photo3{position:relative;height:min(78vw,430px);overflow:hidden;background:#6f7a5a url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdOUDZABG+Df62vlEFaetJo6Q4AOHU5ZhKzD84WV3SFd4YW/phiDJqGYMzVzIIxHvcL3UC9ZWgoANGUITorO0U+/QxjaPRxLX2/49Jv2NvnSSG7cZv8dC6kNCqmwI8M7LOEY3eanXVgfPWjQfkMKCt9jHG3F/t8hr63nndJvJNLcbbKiFlHUgnPtqff/4AAA==) center/cover}
 .photo3 img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.04);animation:respire 16s ease-out forwards}
 .photo3::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,40,48,0) 38%,rgba(18,40,48,.72) 100%)}
 .titre3{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--gx) 18px;color:#fff}
 .sur3{font:600 11px var(--s);letter-spacing:.18em;text-transform:uppercase;color:#FFD9BE;text-shadow:0 1px 6px rgba(0,0,0,.4)}
-.haut3 h1{margin-top:4px;color:#fff;font-size:clamp(38px,10.4vw,96px);line-height:.98;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.haut3 h1{margin-top:4px;color:#fff;font-size:clamp(38px,10.4vw,60px);line-height:.98;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .haut3 h1 em{display:block;color:#fff;opacity:.96}
-.sous3{position:relative;z-index:2;padding-top:12px;padding-bottom:40px}
+.sous3{position:relative;z-index:2;padding:12px var(--gx) 40px}
 .auj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14.5px;color:var(--gris)}
 .auj i{flex:none;width:9px;height:9px;border-radius:50%;background:#3E8E55;box-shadow:0 0 0 3px rgba(62,142,85,.18)}
 .auj.ferme i{background:#B9552F;box-shadow:0 0 0 3px rgba(185,85,47,.18)}
@@ -20,8 +22,9 @@
 .hub a:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(185,85,47,.4),0 12px 20px -14px rgba(40,28,14,.7)}
 .hub img{flex:none;width:50px;height:50px;border-radius:9px;object-fit:cover}
 .hub b{display:block;font:400 19px/1.05 var(--d);color:var(--encre)}
-.hub small{display:block;margin-top:2px;font-size:12.5px;color:var(--gris)}
-.haut3 .olivier.o1{right:-38px;top:auto;bottom:-20px;width:110px;height:66px;transform:rotate(-18deg) scaleX(-1);opacity:.85}
+.hub small{display:block;margin-top:2px;font-size:12.5px;color:var(--gris);white-space:nowrap}
+.sugg-a[hidden]{display:none}
+@media(max-width:370px){.sur3{letter-spacing:.14em}.hub a{gap:8px;padding-right:6px}.hub img{width:44px;height:44px}.hub b{font-size:17.5px}.hub small{font-size:12px}.auj{font-size:14px}}
 
 /* extrait de la carte */
 .plaque{display:inline-flex;align-items:baseline;flex:none;padding:7px 12px 6px;border-radius:9px;background:linear-gradient(180deg,#24576A,#173F4F);color:#fff;font:400 22px/1 var(--d);letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(0,0,0,.2),0 6px 12px -6px rgba(20,50,64,.7)}
@@ -51,12 +54,23 @@
 .pa.ep .plaque{background:#B9B3A8;box-shadow:none}
 .voir-c{display:flex;width:100%;margin-top:8px}
 @media(min-width:900px){
- .photo3{height:min(44vw,600px)}
- .titre3{max-width:1200px;margin:0 auto;padding:0 4vw 40px}
- .sous3{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;align-items:center;padding-top:22px;padding-bottom:10px}
- .auj{grid-column:1/-1;font-size:15.5px}
- .haut3 .libres{margin-top:0}
- .hub{margin-top:0}
+ .haut3{--bord:max(4vw,calc((100vw - 1200px)/2 + 4vw));display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);grid-template-rows:1fr auto auto;column-gap:0}
+ .tete3,.sous3{display:contents}
+ .photo3{grid-column:2;grid-row:1/3;height:min(44vw,620px);border-radius:0 0 0 22px}
+ .photo3::after{display:none}
+ .photo3 img{object-position:50% 50%}
+ .titre3{position:static;grid-column:1;grid-row:1;align-self:end;padding:40px 40px 0 var(--bord);color:var(--encre)}
+ .sur3{color:var(--terre);text-shadow:none;font-size:12px}
+ .haut3 h1{margin-top:10px;color:var(--encre);text-shadow:none;font-size:clamp(46px,4.7vw,74px)}
+ .haut3 h1 em{color:var(--marne);opacity:1;white-space:nowrap}
+ .gauche3{grid-column:1;grid-row:2;align-self:start;padding:22px 40px 44px var(--bord)}
+ .auj{font-size:15.5px}
+ .haut3 .libres{margin-top:18px}
+ .haut3 .libres .p{flex-wrap:wrap;row-gap:10px}.haut3 .libres .p>span:not(.go){flex:1 1 230px}
+ .hub{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(4,1fr);gap:16px;width:100%;max-width:1200px;margin:26px auto 0;padding:0 4vw 46px}
+ .hub a{min-height:84px;padding:10px 14px 10px 10px;gap:14px}
+ .hub img{width:64px;height:64px}
+ .hub b{font-size:23px}.hub small{font-size:14px}
  .carte-a{padding:56px 0 60px}
  .carte-a .rail{margin:20px 0 0;padding:2px 0 10px;display:grid;grid-template-columns:repeat(7,1fr);overflow:visible}
  .pa{width:auto}
@@ -67,3 +81,4 @@
 .sugg-a[hidden]{display:none}
 .hub small{white-space:nowrap}
 @media(max-width:370px){.hub a{gap:8px;padding-right:6px}.hub img{width:44px;height:44px}.hub b{font-size:17.5px}.hub small{font-size:12px}.auj{font-size:14px}}
+

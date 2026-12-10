@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="https://use.typekit.net/hyq6cev.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="preload" as="image" href="matiere/haut-rose-1000.webp" imagesrcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-2354.webp 2354w" imagesizes="100vw">
+<link rel="preload" as="image" href="matiere/haut-rose-1200.webp" imagesrcset="matiere/haut-rose-1200.webp 1200w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-3200.webp 3200w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" href="matiere/papier.webp">
 <link rel="preload" as="image" href="matiere/plan-salle.webp">
 <link rel="preload" as="image" href="matiere/ardoise.webp">
-<link rel="preload" as="image" href="matiere/eau-bande-1200.webp" media="(max-width:999px)">
-<link rel="preload" as="image" href="matiere/eau-bande.webp" media="(min-width:1000px)">
+<link rel="preload" as="image" href="matiere/eau-photo-1600.webp" media="(max-width:999px)">
+<link rel="preload" as="image" href="matiere/eau-photo-3200.webp" media="(min-width:1000px)">
 <link rel="preload" as="image" href="matiere/olivier-branche.webp">
 <link rel="stylesheet" href="quai-base.css">
 <link rel="stylesheet" href="quai-composants.css">
@@ -142,13 +142,15 @@
 
 <main>
 <section class="haut haut3" id="accueil">
- <div class="photo3">
-  <img src="matiere/haut-rose-1000.webp" srcset="matiere/haut-rose-1000.webp 1000w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-2354.webp 2354w" sizes="100vw" alt="Deux verres de rosé sur une table, face à la rivière, sous la glycine" fetchpriority="high" width="1000" height="668">
-  <div class="titre3"><p class="sur3">Au bord de la Marne · Châlons</p><h1>Votre table <em>au bord de l’eau.</em></h1></div>
+ <div class="tete3">
+  <div class="photo3"><img src="matiere/haut-rose-1200.webp" srcset="matiere/haut-rose-1200.webp 1200w, matiere/haut-rose-2000.webp 2000w, matiere/haut-rose-3200.webp 3200w" sizes="100vw" alt="Deux verres de rosé sur une table, face à la rivière, sous la glycine" fetchpriority="high" width="1200" height="801"></div>
+  <div class="titre3"><p class="sur3">Restaurant <span>au bord de la Marne</span> · Châlons</p><h1>Votre table <em>au bord de l’eau.</em></h1></div>
  </div>
- <div class="w sous3">
-  <p class="auj"><i aria-hidden="true"></i><b id="auj-e">Ouvert ce soir</b><span id="auj-h">19 h à 22 h</span><span class="auj-a">7 quai des Sorbiers</span></p>
-  <a class="libres dechire" href="#salle"><span class="p"><i aria-hidden="true"></i><span><b id="nb-libres">Des tables libres ce soir</b><span class="v">, </span><span id="nb-baie">dont plusieurs face à l’eau</span>.</span><span class="go">Choisir ma table<s aria-hidden="true">→</s></span></span></a>
+ <div class="sous3">
+  <div class="gauche3">
+   <p class="auj"><i aria-hidden="true"></i><b id="auj-e">Ouvert ce soir</b><span id="auj-h">19 h à 22 h</span><span class="auj-a">7 quai des Sorbiers</span></p>
+   <a class="libres dechire" href="#salle"><span class="p"><i aria-hidden="true"></i><span><b id="nb-libres">Des tables libres ce soir</b><span class="v">, </span><span id="nb-baie">dont plusieurs face à l’eau</span>.</span><span class="go">Choisir ma table<s aria-hidden="true">→</s></span></span></a>
+  </div>
   <nav class="hub" aria-label="Le restaurant">
    <a href="la-carte.html"><img src="plats/onglet-c.webp" alt="" width="360" height="360"><span><b>La carte</b><small>Plats de saison</small></span></a>
    <a href="menu-du-midi.html"><img src="plats/veloute-c.webp" alt="" width="360" height="360"><span><b>Menu du midi</b><small>Servi en 45 min</small></span></a>
@@ -156,7 +158,6 @@
    <a href="infos.html"><img src="matiere/zone-terrasse.webp" alt="" width="360" height="360"><span><b>Venir</b><small>Accès, horaires</small></span></a>
   </nav>
  </div>
- <span class="olivier o1" aria-hidden="true"></span>
 </section>
 
 <span class="eau-bande" aria-hidden="true"></span>
