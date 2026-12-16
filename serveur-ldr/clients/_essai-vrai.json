@@ -1,0 +1,20 @@
+{
+  "id": "essai-vrai",
+  "nom": "Plombier réel d'essai",
+  "demo": true,
+  "vrai_commerce": true,
+  "sans_limites": true,
+  "prefixe": "EV",
+  "modules": [
+    "demandes"
+  ],
+  "origines": [
+    "*"
+  ],
+  "demandes": {
+    "statuts": [
+      "recue",
+      "fait"
+    ]
+  }
+}

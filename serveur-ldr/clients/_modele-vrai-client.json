@@ -1,0 +1,15 @@
+{
+  "id": "nom-du-client",
+  "nom": "Nom affiché du commerce",
+  "demo": false,
+  "prefixe": "NC",
+  "conservation_jours": 60,
+  "modules": ["reservations", "commandes"],
+  "origines": ["https://www.site-du-client.fr"],
+  "reservations": { "services": ["midi", "soir"], "tables": 12 },
+  "commandes": {
+    "statuts": ["recue", "acceptee", "prete", "remise"],
+    "catalogue": [ { "id": "article-1", "nom": "Article (prix du client, jamais inventé)", "prix": null, "stock": null } ]
+  },
+  "sms": { "actif": false }
+}

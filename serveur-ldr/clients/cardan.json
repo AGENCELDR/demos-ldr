@@ -1,0 +1,75 @@
+{
+  "id": "cardan",
+  "nom": "CARDAN",
+  "demo": true,
+  "prefixe": "CA",
+  "modules": [
+    "reservations",
+    "demandes"
+  ],
+  "origines": [
+    "https://agenceldr.github.io"
+  ],
+  "reservations": {
+    "services": [
+      "09:00",
+      "10:00",
+      "11:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "18:30"
+    ],
+    "tables": 102,
+    "noms": {
+      "1": "Berline noire",
+      "2": "Compacte 5 portes",
+      "3": "SUV familial",
+      "4": "Opel Corsa",
+      "5": "Renault Clio",
+      "6": "Fiat 500",
+      "7": "Volkswagen Golf",
+      "8": "Volkswagen ID.3",
+      "9": "Renault Mégane",
+      "10": "Peugeot 308",
+      "11": "Opel Mokka",
+      "12": "Dacia Duster",
+      "13": "Kia EV6",
+      "14": "Nissan Qashqai",
+      "15": "Škoda Enyaq",
+      "16": "Ford Puma",
+      "17": "Volkswagen ID.4",
+      "18": "Tesla Model 3",
+      "19": "Mercedes-Benz Classe C",
+      "20": "Škoda Octavia Combi",
+      "21": "Citroën Berlingo",
+      "22": "Toyota Proace City",
+      "23": "Fiat E-Doblo",
+      "101": "Pont 1 (atelier)",
+      "102": "Pont 2 (atelier)"
+    }
+  },
+  "demandes": {
+    "genres": [
+      "devis",
+      "reprise",
+      "alerte"
+    ],
+    "statuts": [
+      "recue",
+      "rappele",
+      "proposition",
+      "fait"
+    ],
+    "mots": {
+      "rappele": "est en cours : le garage vous a appelé",
+      "proposition": "est prête : le garage vous a fait son prix",
+      "fait": "est terminée, merci de votre confiance !"
+    }
+  },
+  "sms": {
+    "actif": false
+  }
+}
