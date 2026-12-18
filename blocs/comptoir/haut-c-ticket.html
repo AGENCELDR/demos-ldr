@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haut C · Le ticket · Bloc Comptoir LDR</title>
+<link rel="preload" as="image" href="img/sacs-tel.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/sacs-pc.webp" media="(min-width: 761px)">
+<link rel="stylesheet" href="https://use.typekit.net/tuh8vvn.css">
+<style>
+/* ===== Ambiance ===== */
+:root{
+  --titre:"gimlet-display",Georgia,serif;
+  --texte:"effra",system-ui,sans-serif;
+  --ticket:"dico-mono",ui-monospace,monospace;
+  --ardoise:#22262a;
+  --craie:#f2efe8;
+  --action:#e0a526;        /* jaune moutarde, couleur franche */
+  --action-fonce:#c38b12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--texte);background:var(--ardoise);color:var(--craie);font-size:17px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.exemple{background:#14171a;color:#c9cdd1;font-size:12.5px;text-align:center;padding:6px 12px}
+.exemple b{color:#fff}
+
+.tete{position:absolute;left:0;right:0;top:30px;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-family:var(--titre);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.01em}
+.logo small{display:block;font-family:var(--ticket);font-weight:400;font-size:11.5px;letter-spacing:.08em;color:#c8c4ba;margin-top:5px}
+.nav{display:none;gap:26px;font-size:15.5px;font-weight:500}
+.nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:var(--action)}
+.menu-btn{width:46px;height:46px;border-radius:50%;background:rgba(34,38,42,.6);backdrop-filter:blur(6px);display:grid;place-items:center}
+.menu-btn svg{width:22px;height:22px}
+
+.haut{position:relative;overflow:hidden;background:linear-gradient(rgba(24,27,30,.72),rgba(24,27,30,.72)),#22262a url(img/ardoise.webp) center/cover}
+.titre{position:relative;z-index:2;padding:96px 20px 18px}
+h1{font-family:var(--titre);font-weight:800;font-size:36px;line-height:1.02;letter-spacing:-.015em;max-width:13ch}
+h1 span{color:var(--action)}
+.sous{margin-top:10px;color:#d6d3cb;font-size:16.5px;max-width:34ch}
+.scene{position:relative}
+.scene picture img{display:block;width:100%;height:auto;aspect-ratio:1400/1203;object-fit:cover}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(34,38,42,.55) 0%,rgba(34,38,42,0) 18%,rgba(34,38,42,0) 70%,rgba(34,38,42,.85) 100%)}
+.sachet{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:rgba(242,239,232,.95);color:#22262a;border-radius:999px;padding:6px 12px 6px 6px;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap}
+.sachet i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--action);color:#22262a;display:grid;place-items:center;font-size:19px;font-weight:700}
+.sachet small{font-family:var(--ticket);font-size:13px;color:#555}
+
+/* Ticket de caisse */
+.ticket{position:relative;z-index:4;margin:-60px 14px 0;background:#fbfaf6;color:#1f2226;font-family:var(--ticket);font-size:14.5px;padding:18px 18px 16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/16px 100% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;}
+.ticket-haut{text-align:center;border-bottom:1.5px dashed #b9b6ad;padding-bottom:10px;margin-bottom:10px}
+.ticket-haut b{font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:.02em}
+.ticket-haut div{font-size:12.5px;color:#6b6a65;margin-top:2px}
+.lignes{min-height:44px}
+.ligne{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.vide{color:#8a877f;font-size:13.5px;padding:8px 0;text-align:center}
+.moins{width:24px;height:24px;border-radius:6px;border:1.5px solid #c9c6bd;font-size:15px;line-height:1;margin-right:8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #b9b6ad;margin-top:10px;padding-top:10px;font-weight:800;font-size:17px}
+.total span:last-child{font-size:22px;background:#1f2226;color:#fbfaf6;padding:2px 10px;border-radius:6px}
+.creneaux{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto;scrollbar-width:none}
+.creneau{flex:0 0 auto;border:1.5px solid #c9c6bd;border-radius:999px;padding:8px 12px;font-family:var(--ticket);font-size:13.5px}
+.creneau.choisi{background:#1f2226;color:#fbfaf6;border-color:#1f2226}
+.valider{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border-radius:12px;background:var(--action);color:#1f2226;font-family:var(--texte);font-weight:700;font-size:17px}
+.valider:active{background:var(--action-fonce)}
+.repere{display:flex;flex-wrap:wrap;gap:8px 16px;padding:22px 20px 30px;font-size:14.5px;color:#b9b6ad}
+.repere .ouvert{color:#8fd19e;font-weight:600}
+
+.signature{padding:22px 20px 40px;text-align:center;font-size:13px;color:#9a9890}
+.signature a{text-decoration:underline}
+
+@media (min-width:761px){
+  .tete{padding:22px 44px}.nav{display:flex}.menu-btn{display:none}
+  .haut{min-height:calc(100vh - 30px);display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;align-content:start}
+  .titre{grid-column:1;padding:118px 36px 0 44px}
+  h1{font-size:54px;max-width:11ch}
+  .sous{font-size:18px;max-width:28ch;margin-top:14px}
+  .scene{position:absolute;top:0;bottom:0;right:0;left:40%}
+  .scene picture,.scene picture img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .scene picture img{object-position:75% 50%}
+  .scene::before{background:linear-gradient(90deg,rgba(24,27,30,.9) 0%,rgba(34,38,42,0) 12%),linear-gradient(180deg,rgba(34,38,42,.6) 0%,rgba(34,38,42,0) 20%,rgba(34,38,42,0) 75%,rgba(34,38,42,.7) 100%)}
+  .ticket{grid-column:1;width:auto;margin:26px 36px 70px 44px;font-size:15px;align-self:start}
+  .repere{position:absolute;z-index:3;left:44px;bottom:24px;padding:0}
+}
+@media (max-width:370px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
+
+<header class="tete">
+  <a class="logo" href="#">Pain &amp; Ficelle<small>BOULANGERIE · N°12</small></a>
+  <nav class="nav"><a href="#">La carte</a><a href="#">Commander</a><a href="#">Pour les pros</a><a href="#">Nous trouver</a></nav>
+  <button class="menu-btn" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</header>
+
+<section class="haut">
+  <div class="titre"><h1>Commandé ce soir, <span>emballé demain</span> à&nbsp;7&nbsp;h.</h1>
+    <p class="sous">Choisissez ce soir, en trente secondes. Votre sac vous attend au comptoir, sans faire la queue.</p></div>
+  <div class="scene">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/sacs-tel.webp">
+      <img src="img/sacs-pc.webp" alt="Pain aux graines, boule de campagne et baguette dans leur sac kraft" fetchpriority="high">
+    </picture>
+    <button class="sachet" style="--x:22%;--y:70%" data-pc="-20%,72%" data-tel="20%,74%" data-nom="Pain aux graines" data-prix="3.90" hidden-tel><i>+</i>Graines <small>3,90 €</small></button>
+    <button class="sachet" style="--x:30%;--y:60%" data-pc="40%,76%" data-tel="30%,55%" data-nom="Boule de campagne" data-prix="4.50"><i>+</i>Campagne <small>4,50 €</small></button>
+    <button class="sachet" style="--x:78%;--y:60%" data-pc="86%,64%" data-tel="77%,48%" data-nom="Baguette tradition" data-prix="1.30"><i>+</i>Tradition <small>1,30 €</small></button>
+  </div>
+
+  <div class="ticket" aria-live="polite">
+    <div class="ticket-haut"><b>VOTRE TICKET</b><div>Retrait au comptoir, payé sur place</div></div>
+    <div class="lignes" id="lignes"><div class="vide">Touchez un sac pour l'ajouter</div></div>
+    <div class="total"><span>TOTAL</span><span id="total">0,00 €</span></div>
+    <div class="creneaux" id="creneaux"><button class="creneau choisi">7 h</button><button class="creneau">8 h</button><button class="creneau">9 h</button><button class="creneau">12 h</button><button class="creneau">17 h</button></div>
+    <button class="valider" id="valider">Valider pour 7 h demain</button>
+  </div>
+
+  <div class="repere"><span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span>12 rue de la Ficelle</span></div>
+</section>
+
+<footer class="signature">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></footer>
+
+<script>
+const pc=matchMedia('(min-width:761px)');
+const sachets=[...document.querySelectorAll('.sachet')];
+function place(){sachets.forEach(e=>{const [x,y]=(pc.matches?e.dataset.pc:e.dataset.tel).split(',');e.style.setProperty('--x',x);e.style.setProperty('--y',y);
+  e.style.display=e.hasAttribute('hidden-tel')?'none':'';});}
+place();pc.addEventListener('change',place);
+const panier={};
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+function rendre(){
+  const L=document.getElementById('lignes');const cles=Object.keys(panier).filter(k=>panier[k].q>0);let t=0;
+  L.innerHTML=cles.length?'':'<div class="vide">Touchez un sac pour l\'ajouter</div>';
+  cles.forEach(k=>{const a=panier[k];t+=a.q*a.p;const d=document.createElement('div');d.className='ligne';
+    d.innerHTML=`<span><button class="moins" aria-label="Retirer">−</button>${a.q} × ${k}</span><span>${eur(a.q*a.p)}</span>`;
+    d.querySelector('.moins').onclick=()=>{a.q--;rendre();};L.appendChild(d);});
+  document.getElementById('total').textContent=eur(t);
+}
+sachets.forEach(e=>e.addEventListener('click',()=>{const k=e.dataset.nom;panier[k]=panier[k]||{q:0,p:parseFloat(e.dataset.prix)};panier[k].q++;rendre();
+  e.querySelector('i').textContent='✓';setTimeout(()=>e.querySelector('i').textContent='+',700);}));
+document.querySelectorAll('.creneau').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.creneau').forEach(x=>x.classList.remove('choisi'));c.classList.add('choisi');
+  document.getElementById('valider').textContent='Valider pour '+c.textContent+' demain';}));
+</script>
+</body>
+</html>

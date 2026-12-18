@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haut A · Sortie du four · Bloc Comptoir LDR</title>
+<link rel="preload" as="image" href="img/fournil-tel.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/fournil-pc.webp" media="(min-width: 761px)">
+<link rel="stylesheet" href="https://use.typekit.net/tuh8vvn.css">
+<style>
+/* ===== Ambiance (le seul endroit à changer pour un autre client) ===== */
+:root{
+  --titre:"warbler-display",Georgia,serif;
+  --texte:"proxima-nova",system-ui,sans-serif;
+  --nuit:#1b120c;          /* fond chaud du four */
+  --creme:#f6ead8;
+  --croute:#c98a4b;
+  --action:#c2410c;        /* bouton : une seule couleur franche */
+  --action-fonce:#9a3412;
+  --plaque:#f3e4c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--texte);background:var(--nuit);color:var(--creme);font-size:17px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+
+.exemple{background:#0f0a06;color:#d9c3a3;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.02em}
+.exemple b{color:#f1d9b5}
+
+/* En-tête */
+.tete{position:absolute;inset:auto 0 auto 0;top:30px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2b07a,#a8682f 70%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;font-family:var(--titre);font-size:19px;color:#2a1608}
+.logo span{font-family:var(--titre);font-size:21px;line-height:1}
+.logo small{display:block;font-family:var(--texte);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#e3c9a3;margin-top:3px}
+.nav{display:none;gap:28px;font-size:15.5px;font-weight:500}
+.nav a{opacity:.9;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--croute)}
+.menu-btn{width:46px;height:46px;border-radius:50%;background:rgba(27,18,12,.55);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--creme)}
+.menu-btn svg{width:22px;height:22px}
+
+/* Haut de page */
+.haut{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.haut picture,.haut picture img{position:absolute;inset:0;width:100%;height:100%}
+.haut picture img{object-fit:cover;object-position:50% 70%}
+.haut::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(27,18,12,.8) 0%,rgba(27,18,12,.15) 22%,rgba(27,18,12,.1) 34%,rgba(27,18,12,.7) 52%,rgba(27,18,12,.9) 70%,#1b120c 100%)}
+.contenu{position:relative;z-index:2;padding:0 20px 22px}
+.fournee{display:inline-flex;align-items:center;gap:10px;background:rgba(27,18,12,.72);backdrop-filter:blur(8px);border:1px solid rgba(233,190,140,.35);border-radius:999px;padding:8px 14px 8px 10px;font-size:14.5px;margin-bottom:14px}
+.fournee .feu{width:10px;height:10px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 9px rgba(255,138,61,0)}100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}}
+.fournee b{font-weight:600;color:#ffd2a8}
+h1{font-family:var(--titre);font-weight:400;font-size:42px;line-height:1.02;letter-spacing:-.01em;max-width:12ch}
+h1 em{font-style:italic;color:#f7c48e}
+.sous{margin-top:12px;font-size:17px;color:#ead7bd;max-width:34ch}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:17px}
+.btn-plein{background:var(--action);color:#fff;box-shadow:0 8px 22px rgba(194,65,12,.35)}
+.btn-plein:active{background:var(--action-fonce)}
+.btn-ligne{background:rgba(246,234,216,.1);border:1.5px solid rgba(246,234,216,.45);color:var(--creme)}
+
+/* Plaques de prix : le pain du jour */
+.etal{position:relative;z-index:2;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 20px;scrollbar-width:none}
+.etal::-webkit-scrollbar{display:none}
+.pain{scroll-snap-align:start;flex:0 0 auto;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#f6e9d2,#ead6b3);color:#2a1608;border-radius:16px;padding:10px 12px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.pain img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.pain .nom{font-size:14.5px;font-weight:600;line-height:1.15}
+.pain .etat{font-size:12.5px;color:#7a5532}
+.prix{font-family:var(--texte);font-weight:700;font-size:19px;background:#2a1608;color:#f6e3c4;border-radius:10px;padding:4px 9px 3px;margin-left:4px;white-space:nowrap}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--action);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.infos{position:relative;z-index:2;display:flex;gap:16px;flex-wrap:wrap;padding:0 20px 26px;font-size:14.5px;color:#dcc4a3}
+.infos span{display:inline-flex;align-items:center;gap:6px}
+.infos .ouvert{color:#9fe0a5;font-weight:600}
+
+/* Sac flottant */
+.sac{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;background:#fff7ea;color:#2a1608;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.sac.vu{display:flex}
+.sac b{font-family:var(--texte);font-size:21px;font-weight:700}
+.sac .btn{min-height:48px}
+
+.signature{padding:26px 20px 90px;text-align:center;font-size:13px;color:#b89a78;background:var(--nuit)}
+.signature a{text-decoration:underline}
+
+@media (min-width:761px){
+  .tete{padding:22px 48px}
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .haut{min-height:calc(100vh - 30px)}
+  .haut picture img{object-position:50% 60%}
+  .haut::after{background:
+    linear-gradient(90deg,rgba(27,18,12,.92) 0%,rgba(27,18,12,.7) 30%,rgba(27,18,12,.05) 58%,rgba(27,18,12,0) 100%),
+    linear-gradient(180deg,rgba(27,18,12,.55) 0%,rgba(27,18,12,0) 22%,rgba(27,18,12,0) 70%,rgba(27,18,12,.9) 100%)}
+  .contenu{padding:0 48px 30px;max-width:720px}
+  h1{font-size:76px}
+  .sous{font-size:20px}
+  .etal{padding:6px 48px 26px;overflow:visible}
+  .pain{padding:12px 14px 12px 12px}
+  .pain img{width:56px;height:56px}
+  .infos{padding:0 48px 34px;font-size:15.5px}
+  .sac{left:auto;right:28px;bottom:28px;width:380px}
+}
+@media (max-width:370px){ h1{font-size:37px} .btn{padding:0 16px} }
+</style>
+</head>
+<body>
+<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
+
+<header class="tete">
+  <a class="logo" href="#"><i>M</i><span>Maison Blé<small>Boulangerie · depuis 1987</small></span></a>
+  <nav class="nav"><a href="#">La carte</a><a href="#">Commander</a><a href="#">Gâteaux sur commande</a><a href="#">Nous trouver</a></nav>
+  <button class="menu-btn" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</header>
+
+<section class="haut">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/fournil-tel.webp">
+    <img src="img/fournil-pc.webp" alt="Pain de campagne posé sur la pelle, à la sortie du four" fetchpriority="high">
+  </picture>
+
+  <div class="contenu">
+    <div class="fournee"><span class="feu"></span><span>Prochaine fournée à <b id="heure">11&nbsp;h&nbsp;30</b> : pain de campagne</span></div>
+    <h1>Votre pain, <em>encore chaud</em>, mis de côté.</h1>
+    <p class="sous">Réservez en deux appuis. On le garde au chaud jusqu'à votre passage.</p>
+    <div class="actions">
+      <a class="btn btn-plein" href="#">Réserver mon pain</a>
+      <a class="btn btn-ligne" href="#">Voir la carte</a>
+    </div>
+  </div>
+
+  <div class="etal" aria-label="Le pain du jour">
+    <div class="pain"><img src="img/fournil-tel.webp" alt=""><div><div class="nom">Pain de campagne</div><div class="etat">800 g · au levain</div></div><span class="prix">4,20 €</span><button class="plus" data-nom="Pain de campagne" data-prix="4.20" aria-label="Ajouter le pain de campagne">+</button></div>
+    <div class="pain"><img src="img/sacs-tel.webp" alt=""><div><div class="nom">Baguette tradition</div><div class="etat">Toutes les 2 h</div></div><span class="prix">1,30 €</span><button class="plus" data-nom="Baguette tradition" data-prix="1.30" aria-label="Ajouter une baguette">+</button></div>
+    <div class="pain"><img src="img/croissants.webp" alt=""><div><div class="nom">Croissant au beurre</div><div class="etat">Jusqu'à 11 h</div></div><span class="prix">1,20 €</span><button class="plus" data-nom="Croissant" data-prix="1.20" aria-label="Ajouter un croissant">+</button></div>
+  </div>
+
+  <div class="infos">
+    <span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span>12 rue du Four, Sainte-Exemple</span>
+  </div>
+</section>
+
+<div class="sac" id="sac"><div><div style="font-size:13px;color:#7a5532">Mon pain mis de côté</div><b id="total">0,00 €</b> <span id="nb" style="font-size:14px;color:#7a5532"></span></div><a class="btn btn-plein" href="#">Choisir l'heure</a></div>
+
+<footer class="signature">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></footer>
+
+<script>
+let n=0,t=0;
+document.querySelectorAll('.plus').forEach(b=>b.addEventListener('click',()=>{
+  n++;t+=parseFloat(b.dataset.prix);
+  document.getElementById('total').textContent=t.toFixed(2).replace('.',',')+' €';
+  document.getElementById('nb').textContent='· '+n+(n>1?' articles':' article');
+  document.getElementById('sac').classList.add('vu');
+  b.textContent='✓';setTimeout(()=>b.textContent='+',700);
+}));
+</script>
+</body>
+</html>
