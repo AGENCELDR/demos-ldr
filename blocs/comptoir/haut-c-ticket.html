@@ -25,6 +25,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .exemple{background:#14171a;color:#c9cdd1;font-size:12.5px;text-align:center;padding:6px 12px}
 .exemple b{color:#fff}
+.exemple .patron{color:var(--action)}
+@media(max-width:760px){.exemple .patron,.exemple .sep{display:none}}
 
 .tete{position:absolute;left:0;right:0;top:30px;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
 .logo{font-family:var(--titre);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.01em}
@@ -42,9 +44,18 @@ h1 span{color:var(--action)}
 .scene{position:relative}
 .scene picture img{display:block;width:100%;height:auto;aspect-ratio:1400/1203;object-fit:cover}
 .scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(34,38,42,.55) 0%,rgba(34,38,42,0) 18%,rgba(34,38,42,0) 70%,rgba(34,38,42,.85) 100%)}
-.sachet{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;background:rgba(242,239,232,.95);color:#22262a;border-radius:999px;padding:6px 12px 6px 6px;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.4);white-space:nowrap}
-.sachet i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--action);color:#22262a;display:grid;place-items:center;font-size:19px;font-weight:700}
-.sachet small{font-family:var(--ticket);font-size:13px;color:#555}
+.sachet{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r,-3deg));display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 10px;text-align:left;color:#2a1a0c;
+  padding:8px 8px 8px 20px;border-radius:4px 10px 10px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),linear-gradient(180deg,#e6caa0,#cfa772);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);white-space:nowrap;transition:transform .15s}
+.sachet::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#5b3f24;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.sachet::after{content:"";position:absolute;left:-26px;top:50%;width:30px;height:1.5px;background:#b48a55;transform:rotate(-12deg);transform-origin:right}
+.sachet b{font-family:var(--titre);font-weight:800;font-size:15px;line-height:1.1}
+.sachet .px{font-family:var(--ticket);font-weight:700;font-size:15px}
+.sachet .stock{grid-column:1;font-family:var(--ticket);font-size:12px;color:#7a2e0e;font-weight:700}
+.sachet .stock.ok{color:#4b3a24;font-weight:400}
+.sachet i{grid-row:1/3;grid-column:2;font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--action);color:#22262a;display:grid;place-items:center;font-size:22px;font-weight:700}
+.sachet:active{transform:translate(-50%,-50%) rotate(var(--r,-3deg)) scale(.95)}
+.sachet.epuise{filter:grayscale(.8);opacity:.75}
+.sachet.epuise i{background:#8a857a}
 
 /* Ticket de caisse */
 .ticket{position:relative;z-index:4;margin:-60px 14px 0;background:#fbfaf6;color:#1f2226;font-family:var(--ticket);font-size:14.5px;padding:18px 18px 16px;
@@ -52,8 +63,14 @@ h1 span{color:var(--action)}
   -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/16px 100% repeat-x;
   mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;}
 .ticket-haut{text-align:center;border-bottom:1.5px dashed #b9b6ad;padding-bottom:10px;margin-bottom:10px}
+.sceau{width:40px;height:40px;margin:0 auto 6px;border-radius:50%;border:2px solid #1f2226;display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:13px;letter-spacing:-.02em}
 .ticket-haut b{font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:.02em}
 .ticket-haut div{font-size:12.5px;color:#6b6a65;margin-top:2px}
+.ticket-haut .sceau{color:#1f2226;margin-top:0}
+.fait{display:none;text-align:center;padding:10px 0 4px}
+.fait b{display:block;font-family:var(--titre);font-weight:800;font-size:20px}
+.ticket.valide .fait{display:block}
+.ticket.valide .creneaux,.ticket.valide .valider,.ticket.valide .moins{display:none}
 .lignes{min-height:44px}
 .ligne{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 .vide{color:#8a877f;font-size:13.5px;padding:8px 0;text-align:center}
@@ -88,7 +105,7 @@ h1 span{color:var(--action)}
 </style>
 </head>
 <body>
-<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
+<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive<span class="sep"> · </span><span class="patron">Côté patron : les commandes de demain, connues avant d'allumer le four.</span></div>
 
 <header class="tete">
   <a class="logo" href="#">Pain &amp; Ficelle<small>BOULANGERIE · N°12</small></a>
@@ -104,17 +121,18 @@ h1 span{color:var(--action)}
       <source media="(max-width:760px)" srcset="img/sacs-tel.webp">
       <img src="img/sacs-pc.webp" alt="Pain aux graines, boule de campagne et baguette dans leur sac kraft" fetchpriority="high">
     </picture>
-    <button class="sachet" style="--x:22%;--y:70%" data-pc="-20%,72%" data-tel="20%,74%" data-nom="Pain aux graines" data-prix="3.90" hidden-tel><i>+</i>Graines <small>3,90 €</small></button>
-    <button class="sachet" style="--x:30%;--y:60%" data-pc="40%,76%" data-tel="30%,55%" data-nom="Boule de campagne" data-prix="4.50"><i>+</i>Campagne <small>4,50 €</small></button>
-    <button class="sachet" style="--x:78%;--y:60%" data-pc="86%,64%" data-tel="77%,48%" data-nom="Baguette tradition" data-prix="1.30"><i>+</i>Tradition <small>1,30 €</small></button>
+    
+    <button class="sachet" style="--r:-4deg" data-pc="40%,76%" data-tel="31%,64%" data-nom="Boule de campagne" data-prix="4.50" data-stock="4"><b>Campagne</b><i>+</i><span class="stock"></span></button>
+    <button class="sachet" style="--r:3deg" data-pc="86%,64%" data-tel="73%,36%" data-nom="Baguette tradition" data-prix="1.30" data-stock="23"><b>Tradition</b><i>+</i><span class="stock"></span></button>
   </div>
 
   <div class="ticket" aria-live="polite">
-    <div class="ticket-haut"><b>VOTRE TICKET</b><div>Retrait au comptoir, payé sur place</div></div>
-    <div class="lignes" id="lignes"><div class="vide">Touchez un sac pour l'ajouter</div></div>
+    <div class="ticket-haut"><div class="sceau">P&amp;F</div><b>PAIN &amp; FICELLE</b><div>12 rue de la Ficelle · Retrait n° <span id="num">047</span></div><div>Payé sur place, au comptoir</div></div>
+    <div class="lignes" id="lignes"><div class="vide">Touchez une étiquette pour l'ajouter</div></div>
     <div class="total"><span>TOTAL</span><span id="total">0,00 €</span></div>
     <div class="creneaux" id="creneaux"><button class="creneau choisi">7 h</button><button class="creneau">8 h</button><button class="creneau">9 h</button><button class="creneau">12 h</button><button class="creneau">17 h</button></div>
     <button class="valider" id="valider">Valider pour 7 h demain</button>
+    <div class="fait"><b>C'est noté, n° 047 ✓</b><span id="fait-h">Prêt demain à 7 h, au comptoir.</span></div>
   </div>
 
   <div class="repere"><span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span>12 rue de la Ficelle</span></div>
@@ -125,23 +143,34 @@ h1 span{color:var(--action)}
 <script>
 const pc=matchMedia('(min-width:761px)');
 const sachets=[...document.querySelectorAll('.sachet')];
-function place(){sachets.forEach(e=>{const [x,y]=(pc.matches?e.dataset.pc:e.dataset.tel).split(',');e.style.setProperty('--x',x);e.style.setProperty('--y',y);
-  e.style.display=e.hasAttribute('hidden-tel')?'none':'';});}
+function place(){sachets.forEach(e=>{const [x,y]=(pc.matches?e.dataset.pc:e.dataset.tel).split(',');e.style.setProperty('--x',x);e.style.setProperty('--y',y);});}
 place();pc.addEventListener('change',place);
-const panier={};
 const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const panier={};
+function etiquette(e){const st=+e.dataset.stock;const s=e.querySelector('.stock');
+  e.classList.toggle('epuise',st<=0);
+  s.className='stock'+(st>5?' ok':'');
+  s.textContent=st<=0?'Épuisé pour demain':(st<=5?'Plus que '+st+' · '+eur(+e.dataset.prix):eur(+e.dataset.prix)+' · '+st+' dispo');
+  e.querySelector('i').textContent=st<=0?'×':'+';}
+sachets.forEach(etiquette);
 function rendre(){
   const L=document.getElementById('lignes');const cles=Object.keys(panier).filter(k=>panier[k].q>0);let t=0;
-  L.innerHTML=cles.length?'':'<div class="vide">Touchez un sac pour l\'ajouter</div>';
+  L.innerHTML=cles.length?'':'<div class="vide">Touchez une étiquette pour l\'ajouter</div>';
   cles.forEach(k=>{const a=panier[k];t+=a.q*a.p;const d=document.createElement('div');d.className='ligne';
     d.innerHTML=`<span><button class="moins" aria-label="Retirer">−</button>${a.q} × ${k}</span><span>${eur(a.q*a.p)}</span>`;
-    d.querySelector('.moins').onclick=()=>{a.q--;rendre();};L.appendChild(d);});
+    d.querySelector('.moins').onclick=()=>{a.q--;a.el.dataset.stock=+a.el.dataset.stock+1;etiquette(a.el);rendre();};L.appendChild(d);});
   document.getElementById('total').textContent=eur(t);
 }
-sachets.forEach(e=>e.addEventListener('click',()=>{const k=e.dataset.nom;panier[k]=panier[k]||{q:0,p:parseFloat(e.dataset.prix)};panier[k].q++;rendre();
-  e.querySelector('i').textContent='✓';setTimeout(()=>e.querySelector('i').textContent='+',700);}));
-document.querySelectorAll('.creneau').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.creneau').forEach(x=>x.classList.remove('choisi'));c.classList.add('choisi');
-  document.getElementById('valider').textContent='Valider pour '+c.textContent+' demain';}));
+sachets.forEach(e=>e.addEventListener('click',()=>{if(+e.dataset.stock<=0)return;const k=e.dataset.nom;
+  panier[k]=panier[k]||{q:0,p:parseFloat(e.dataset.prix),el:e};panier[k].q++;e.dataset.stock=+e.dataset.stock-1;etiquette(e);rendre();
+  const i=e.querySelector('i');i.textContent='✓';setTimeout(()=>{if(+e.dataset.stock>0)i.textContent='+'},700);}));
+let heure='7 h';
+document.querySelectorAll('.creneau').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.creneau').forEach(x=>x.classList.remove('choisi'));c.classList.add('choisi');heure=c.textContent;
+  document.getElementById('valider').textContent='Valider pour '+heure+' demain';}));
+document.getElementById('valider').addEventListener('click',()=>{
+  if(!Object.values(panier).some(a=>a.q>0)){document.getElementById('lignes').innerHTML='<div class="vide" style="color:#7a2e0e">Ajoutez d\'abord un pain</div>';return;}
+  document.getElementById('fait-h').textContent='Prêt demain à '+heure+', au comptoir.';
+  document.querySelector('.ticket').classList.add('valide');});
 </script>
 </body>
 </html>
