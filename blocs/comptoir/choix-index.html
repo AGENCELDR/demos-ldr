@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blocs Comptoir : 3 hauts de page</title>
+<meta name="claude:search" content="Page de choix entre trois hauts de page de boulangerie fictive, montrés sur téléphone et sur ordinateur. On compare les trois idées et on en choisit une pour la bibliothèque de blocs. Fond nuit, accents or, captures en grand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0f17;--ink:#efe9dc;--or:#d9b25f;--doux:#a9a395}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1d2233 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header,section,footer{max-width:1240px;margin:0 auto;padding:0 18px}
+header{padding-top:38px;padding-bottom:10px}
+.marque{color:var(--or);font-weight:600;font-size:14px}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:10px 0 12px}
+.intro{color:var(--doux);max-width:62ch;margin:0}
+.idee{padding-top:44px;padding-bottom:10px;border-bottom:1px solid #262b3a}
+.idee h2{font-family:"Playfair Display",Georgia,serif;font-size:32px;margin:0 0 6px}
+.idee h2 b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--or);color:#151208;font-size:22px;margin-right:10px;vertical-align:4px}
+.idee p{margin:0 0 6px;max-width:70ch}
+.idee .plus{color:var(--doux);font-size:15px}
+.ecrans{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0 26px}
+.ecrans figure{margin:0}
+.ecrans img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+figcaption{font-size:13px;color:var(--doux);margin-top:8px}
+.essai{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--or);color:#151208;font-weight:600;text-decoration:none;margin-bottom:28px}
+.bilan{padding-top:36px;padding-bottom:50px}
+.bilan h2{font-family:"Playfair Display",Georgia,serif;font-size:30px;margin:0 0 12px}
+.bilan li{margin:6px 0}
+@media(max-width:760px){.ecrans{grid-template-columns:minmax(0,1fr)}.ecrans figure:first-child{max-width:330px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marque">Agence LDR · bibliothèque de blocs · Comptoir</div>
+  <h1>Trois hauts de page de boulangerie. Lequel devient notre modèle ?</h1>
+  <p class="intro">Chaque haut est fini, sur téléphone et sur ordinateur, avec ses boutons qui marchent. Les trois boulangeries sont fictives. Photos Adobe Stock gratuites, polices Adobe Fonts. Les noms, prix et adresses sont des exemples à remplacer.</p>
+</header>
+
+<section class="idee">
+  <h2><b>C+</b>Le ticket, en site complet</h2>
+  <p>Ta C devient un thème entier : la carte de demain (8 produits, prix sur étiquette kraft, stock qui baisse), les avis, « Nous trouver » avec plan à la craie et ouvert/fermé en direct, le pied de page signé LDR. Tout ce qu'on ajoute depuis la carte tombe sur le même ticket. Une barre « Mon ticket » suit le client quand il descend.</p>
+  <p class="plus">Avis marqués « avis d'exemple » : chez un vrai client, ce sont ses avis Google.</p>
+  <div class="ecrans">
+    <figure><img src="captures/site-c-tel.jpg" alt="Thème C complet sur téléphone"><figcaption>Téléphone 390 px, page entière</figcaption></figure>
+    <figure><img src="captures/site-c-pc-carte.jpg" alt="La carte sur ordinateur"><figcaption>La carte, ordinateur 1440 px</figcaption><img src="captures/site-c-pc-trouver.jpg" alt="Nous trouver sur ordinateur" style="margin-top:14px"><figcaption>Nous trouver, ordinateur 1440 px</figcaption></figure>
+  </div>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/site-c.html">Essayer le thème C complet</a>
+</section>
+
+<section class="idee">
+  <h2><b>A</b>Sortie du four</h2>
+  <p>Le pain chaud en grand, la prochaine fournée annoncée en direct, et le pain du jour sur des plaques avec le prix bien visible. On touche le +, le sac apparaît en bas.</p>
+  <p class="plus">Ambiance : nuit chaude, titre élégant. Pour : boulangerie artisanale, fournil visible.</p>
+  <div class="ecrans">
+    <figure><img src="captures/a-fournil-tel.jpg" alt="Haut A sur téléphone"><figcaption>Téléphone 390 px</figcaption></figure>
+    <figure><img src="captures/a-fournil-pc.jpg" alt="Haut A sur ordinateur"><figcaption>Ordinateur 1440 px</figcaption></figure>
+  </div>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/haut-a-fournil.html">Essayer A sur mon téléphone</a>
+</section>
+
+<section class="idee">
+  <h2><b>B</b>La vitrine</h2>
+  <p>La vraie vitrine en photo, avec des étiquettes kraft posées sur les viennoiseries. On touche une étiquette, elle est mise de côté et le compteur du sac monte.</p>
+  <p class="plus">Ambiance : papier crème, vert boutique. Pour : pâtisserie, boulangerie avec une belle vitrine.</p>
+  <div class="ecrans">
+    <figure><img src="captures/b-vitrine-tel.jpg" alt="Haut B sur téléphone"><figcaption>Téléphone 390 px</figcaption></figure>
+    <figure><img src="captures/b-vitrine-pc.jpg" alt="Haut B sur ordinateur"><figcaption>Ordinateur 1440 px</figcaption></figure>
+  </div>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/haut-b-vitrine.html">Essayer B sur mon téléphone</a>
+</section>
+
+<section class="idee">
+  <h2><b>C</b>Le ticket</h2>
+  <p>Les pains dans leur sac kraft sur l'ardoise. On touche un sac, il s'imprime sur un vrai ticket de caisse avec le total. On choisit l'heure et on valide. On peut retirer avec le −.</p>
+  <p class="plus">Ambiance : ardoise, moutarde, ticket. Pour : commande la veille, snack, boulangerie de passage.</p>
+  <div class="ecrans">
+    <figure><img src="captures/c-ticket-tel.jpg" alt="Haut C sur téléphone"><figcaption>Téléphone 390 px</figcaption></figure>
+    <figure><img src="captures/c-ticket-pc.jpg" alt="Haut C sur ordinateur"><figcaption>Ordinateur 1440 px</figcaption></figure>
+  </div>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/haut-c-ticket.html">Essayer C sur mon téléphone</a>
+</section>
+
+<section class="bilan">
+  <h2>Ce qu'on fait après ton choix</h2>
+  <ul>
+    <li>Le haut choisi devient le premier bloc de la bibliothèque. Les deux autres y restent comme variantes.</li>
+    <li>Fait pour la C : la carte, les avis, nous trouver, le pied de page. Suite : la même carte et le même pied avec l'ambiance A et B, puis l'usage « Table » (restaurant).</li>
+    <li>Pour changer de client, on change un seul fichier : photos, couleurs, polices, textes.</li>
+  </ul>
+  <p class="plus" style="color:var(--doux)">Les liens « Essayer » sont des aperçus internes à l'agence, à ne pas envoyer à un client.</p>
+</section>
+</body>
+</html>
