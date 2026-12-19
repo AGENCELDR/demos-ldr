@@ -40,16 +40,34 @@ figcaption{font-size:13px;color:var(--doux);margin-top:8px}
 </header>
 
 <section class="idee">
-  <h2><b>C++</b>Le ticket, poussé plus loin</h2>
-  <p>Tout ce qu'avait la C, plus : on touche une photo et la fiche s'ouvre en grand (poids, ingrédients, combien de temps ça se garde, allergènes). Chaque ligne s'imprime sur le ticket, la commande validée reçoit un tampon « RÉSERVÉ » et un numéro. Appui long sur le logo, code 1590 : le patron voit les commandes de demain, le montant réservé, et règle son stock en − / +. Le site se met à jour tout de suite.</p>
-  <p class="plus">Pour : commande la veille, snack, boulangerie de passage. Ambiance ardoise, moutarde, ticket.</p>
+  <h2><b>C++</b>Le ticket, après audit</h2>
+  <p>Refait après tes remarques. On peut maintenant retirer partout : sous chaque produit de la carte apparaît « − 2 pris + », chaque ligne du ticket a son −, et un bouton « Vider le ticket ». Le client suit sa commande sur son ticket (reçue, prête, retirée) : quand le patron touche « Prête », le client le voit.</p>
+  <p class="plus">L'espace patron est entièrement refait, façon appli de caisse : la fournée de demain (ce qu'il faut sortir du four, heure par heure), les commandes par heure de retrait avec un seul bouton « Prête », la vitrine (stock en − / +, « marquer épuisé »), le mot du boulanger affiché en haut du site, les heures de retrait qu'on peut fermer, et un interrupteur pour fermer les commandes. Ce que le patron ne doit pas toucher (couleurs, pages, nouveaux produits) est verrouillé, avec « Demander à l'agence ».</p>
   <div class="ecrans">
     <figure><img src="captures/site-c-tel.jpg" alt="Site complet sur téléphone"><figcaption>Téléphone 390 px, page entière</figcaption></figure>
-    <figure><img src="captures/site-c-pc-carte.jpg" alt="La carte sur ordinateur"><figcaption>La carte, ordinateur 1440 px</figcaption>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px"><div><img src="captures/site-c-tel-fiche.jpg" alt="Fiche produit"><figcaption>Fiche produit</figcaption></div><div><img src="captures/site-c-tel-patron.jpg" alt="Espace patron"><figcaption>Espace patron (caché)</figcaption></div></div>
-      <img src="captures/site-c-pc-trouver.jpg" alt="Nous trouver sur ordinateur" style="margin-top:14px"><figcaption>Nous trouver, ordinateur</figcaption></figure>
+    <figure><img src="captures/site-c-pc-patron.jpg" alt="Espace patron sur ordinateur"><figcaption>Espace patron, ordinateur : la fournée de demain</figcaption>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+        <div><img src="captures/site-c-tel-patron.jpg" alt="Espace patron téléphone"><figcaption>Patron, téléphone</figcaption></div>
+        <div><img src="captures/site-c-tel-patron-cmds.jpg" alt="Commandes"><figcaption>Commandes par heure</figcaption></div>
+        <div><img src="captures/site-c-tel-moins.jpg" alt="Retirer un produit"><figcaption>Le − sous chaque produit</figcaption></div>
+        <div><img src="captures/site-c-tel-suivi.jpg" alt="Suivi client"><figcaption>Le client voit « prête »</figcaption></div>
+      </div>
+      <img src="captures/site-c-pc-carte.jpg" alt="La carte sur ordinateur" style="margin-top:14px"><figcaption>La carte, ordinateur</figcaption></figure>
   </div>
-  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/site-c.html">Essayer la C++</a>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/site-c.html">Essayer la C++ (logo appuyé, puis 1590)</a>
+</section>
+
+<section class="bilan">
+  <h2>Audit de la C++ : ce qui clochait</h2>
+  <ul>
+    <li><b>On ne pouvait pas retirer depuis la carte.</b> Corrigé : « − 2 pris + » sous chaque produit, − sur le ticket, « Vider le ticket ».</li>
+    <li><b>L'espace patron faisait formulaire, pas logiciel.</b> Refait : une phrase du jour, 3 chiffres, la fournée de demain, les commandes à faire avancer d'un geste, la vitrine, le mot du boulanger.</li>
+    <li><b>Le client ne savait pas où en était sa commande.</b> Corrigé : suivi reçue, prête, retirée sur son ticket.</li>
+    <li><b>Sur téléphone, le ticket vide prenait un écran avant la carte.</b> Corrigé : vide, il se réduit ; les heures et le bouton n'apparaissent qu'au premier produit.</li>
+    <li><b>L'appui long sur le logo pouvait rater.</b> Repris sur la version qui marchait 10 fois sur 10 : une boîte avec cadenas se remplit, ça s'annule si le doigt glisse.</li>
+    <li><b>Le bouton « Itinéraire » cherchait « boulangerie » au hasard.</b> Corrigé : il vise l'adresse.</li>
+    <li><b>Reste à faire chez un vrai client :</b> le serveur commun (aujourd'hui, commandes et stock restent sur l'appareil de démonstration), son vrai plan et ses vrais avis Google.</li>
+  </ul>
 </section>
 
 <section class="idee">
@@ -76,16 +94,6 @@ figcaption{font-size:13px;color:var(--doux);margin-top:8px}
   <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/haut-a-fournil.html">Essayer A sur mon téléphone</a>
 </section>
 
-<section class="idee">
-  <h2><b>B</b>La vitrine (mise de côté)</h2>
-  <p>La vraie vitrine en photo, avec des étiquettes kraft posées sur les viennoiseries. On touche une étiquette, elle est mise de côté et le compteur du sac monte.</p>
-  <p class="plus">Ambiance : papier crème, vert boutique. Pour : pâtisserie, boulangerie avec une belle vitrine.</p>
-  <div class="ecrans">
-    <figure><img src="captures/b-vitrine-tel.jpg" alt="Haut B sur téléphone"><figcaption>Téléphone 390 px</figcaption></figure>
-    <figure><img src="captures/b-vitrine-pc.jpg" alt="Haut B sur ordinateur"><figcaption>Ordinateur 1440 px</figcaption></figure>
-  </div>
-  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/comptoir/haut-b-vitrine.html">Essayer B sur mon téléphone</a>
-</section>
 
 <section class="idee">
   <h2><b>C</b>Le ticket (le haut seul, première version)</h2>
