@@ -41,8 +41,22 @@ def charte(base_img):
                  + '<a class="lpx lpx-lien" href="#formules"><small>À partir de</small><b>490 €</b></a></div>')
 
     # formules : le grand prix sur une plaque, le bouton « formule du dessus » en aluminium
-    s = remplace(s, '<div class="prixgeant"><span class="p" id="prix">2 390 €</span>',
-                 '<div class="prixgeant"><span class="lpx lpx-g"><span class="p" id="prix">2 390 €</span></span>')
+    # le prix passe sous les onglets (colonne de gauche) : au PC il ne déborde plus sur le haut de page,
+    # au téléphone l'ordre ne change pas
+    s = remplace(s, '<button aria-pressed="false" data-f="4"><b>Signature</b><small>Sur mesure</small></button>\n   </div>\n  </div>\n  <div>\n'
+                    '   <div class="prixgeant"><span class="p" id="prix">2 390 €</span><small id="prixnote">paiement unique</small></div>\n'
+                    '   <div class="niveau" id="niveau" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n',
+                 '<button aria-pressed="false" data-f="4"><b>Signature</b><small>Sur mesure</small></button>\n   </div>\n'
+                 '   <div class="prixgeant"><span class="lpx lpx-g"><span class="p" id="prix">2 390 €</span></span><small id="prixnote">paiement unique</small></div>\n'
+                 '   <div class="niveau" id="niveau" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n  </div>\n  <div>\n')
+    # sous les formules : le bouton devis, tout de suite après le prix et ce qui est inclus
+    s = remplace(s, '290 €/an</b></div>\n  </div>\n </div>\n</section>',
+                 '290 €/an</b></div>\n   <div class="sw-devis">' + bouton('lbt-c', 'Demander mon devis', 'href="https://www.agence-ldr.fr/5897fccc"')
+                 + '</div>\n  </div>\n </div>\n</section>')
+    # trois phrases plus justes
+    s = remplace(s, "'Tout le Vitrine, et en plus'", "'Tout le site Vitrine, et en plus'")
+    s = remplace(s, "'Un formulaire relié à vous'", "'Un formulaire relié à vos e-mails'", 2)
+    s = remplace(s, "L\\'appli du salon", "Le planning du salon")
     s = remplace(s, '<button type="button" id="suiteb"></button>',
                  '<button type="button" id="suiteb" class="lbt lbt-a"><span class="om"></span><span class="co">'
                  '<span id="suitebt"></span><span class="pt">' + FLECHE + '</span></span></button>')
@@ -52,6 +66,11 @@ def charte(base_img):
     # carte QR : le bouton qui agit
     s = remplace(s, '<a class="cb" href="https://agenceldr.github.io/demos-ldr/exemples/carte-qr-ldr/" target="_blank" rel="noopener">Ouvrir la carte en grand <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>',
                  bouton('lbt-c', 'Ouvrir la carte en grand', 'href="https://agenceldr.github.io/demos-ldr/exemples/carte-qr-ldr/" target="_blank" rel="noopener"'))
+
+    # carte QR : sa propre photo (avant, la même photo que le haut « Restaurant »), version téléphone recadrée
+    s = remplace(s, '<div class="cf"><img loading="lazy" decoding="async" src="https://agenceldr.github.io/demos-ldr/images-ldr/site-web-v2/monde-quai-sorbier.webp" alt=""></div>',
+                 '<div class="cf"><picture><source media="(max-width:899px)" srcset="' + base_img + '/cqr-table-soir-tel.webp">'
+                 '<img decoding="async" src="' + base_img + '/cqr-table-soir.webp" alt=""></picture></div>')
 
     # titre de 8 mots au plus (règle de la charte)
     s = remplace(s, "<h2>Vous parlez de votre métier. <em>On s'occupe du reste.</em></h2>",
