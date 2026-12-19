@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Blé · Thème Comptoir « Sortie du four » · LDR</title>
+<link rel="preload" as="image" href="img/fournil-tel.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/fournil-pc.webp" media="(min-width: 761px)">
+<link rel="stylesheet" href="https://use.typekit.net/tuh8vvn.css">
+<style>
+/* ===== Ambiance (le seul endroit à changer pour un autre client) ===== */
+:root{
+  --titre:"warbler-display",Georgia,serif;
+  --texte:"proxima-nova",system-ui,sans-serif;
+  --nuit:#1b120c;          /* fond chaud du four */
+  --creme:#f6ead8;
+  --croute:#c98a4b;
+  --action:#c2410c;        /* bouton : une seule couleur franche */
+  --action-fonce:#9a3412;
+  --plaque:#f3e4c9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--texte);background:var(--nuit);color:var(--creme);font-size:17px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+
+.exemple{background:#0f0a06;color:#d9c3a3;font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.02em}
+.exemple b{color:#f1d9b5}
+
+/* En-tête */
+.tete{position:absolute;inset:auto 0 auto 0;top:30px;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo i{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e2b07a,#a8682f 70%);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.4);display:grid;place-items:center;font-style:normal;font-family:var(--titre);font-size:19px;color:#2a1608}
+.logo span{font-family:var(--titre);font-size:21px;line-height:1}
+.logo small{display:block;font-family:var(--texte);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#e3c9a3;margin-top:3px}
+.nav{display:none;gap:28px;font-size:15.5px;font-weight:500}
+.nav a{opacity:.9;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--croute)}
+.menu-btn{width:46px;height:46px;border-radius:50%;background:rgba(27,18,12,.55);backdrop-filter:blur(6px);display:grid;place-items:center;color:var(--creme)}
+.menu-btn svg{width:22px;height:22px}
+
+/* Haut de page */
+.haut{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.haut picture,.haut picture img{position:absolute;inset:0;width:100%;height:100%}
+.haut picture img{object-fit:cover;object-position:50% 70%}
+.haut::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(27,18,12,.8) 0%,rgba(27,18,12,.15) 22%,rgba(27,18,12,.1) 34%,rgba(27,18,12,.7) 52%,rgba(27,18,12,.9) 70%,#1b120c 100%)}
+.contenu{position:relative;z-index:2;padding:0 20px 22px}
+.fournee{display:inline-flex;align-items:center;gap:10px;background:rgba(27,18,12,.72);backdrop-filter:blur(8px);border:1px solid rgba(233,190,140,.35);border-radius:999px;padding:8px 14px 8px 10px;font-size:14.5px;margin-bottom:14px}
+.fournee .feu{width:10px;height:10px;border-radius:50%;background:#ff8a3d;box-shadow:0 0 0 0 rgba(255,138,61,.7);animation:pouls 2s infinite}
+@keyframes pouls{70%{box-shadow:0 0 0 9px rgba(255,138,61,0)}100%{box-shadow:0 0 0 0 rgba(255,138,61,0)}}
+.fournee b{font-weight:600;color:#ffd2a8}
+h1{font-family:var(--titre);font-weight:400;font-size:42px;line-height:1.02;letter-spacing:-.01em;max-width:12ch}
+h1 em{font-style:italic;color:#f7c48e}
+.sous{margin-top:12px;font-size:17px;color:#ead7bd;max-width:34ch}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:17px}
+.btn-plein{background:var(--action);color:#fff;box-shadow:0 8px 22px rgba(194,65,12,.35)}
+.btn-plein:active{background:var(--action-fonce)}
+.btn-ligne{background:rgba(246,234,216,.1);border:1.5px solid rgba(246,234,216,.45);color:var(--creme)}
+
+/* Plaques de prix : le pain du jour */
+.etal{position:relative;z-index:2;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 20px;scrollbar-width:none}
+.etal::-webkit-scrollbar{display:none}
+.pain{scroll-snap-align:start;flex:0 0 auto;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#f6e9d2,#ead6b3);color:#2a1608;border-radius:16px;padding:10px 12px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.pain img{width:46px;height:46px;border-radius:12px;object-fit:cover}
+.pain .nom{font-size:14.5px;font-weight:600;line-height:1.15}
+.pain .etat{font-size:12.5px;color:#7a5532}
+.prix{font-family:var(--texte);font-weight:700;font-size:19px;background:#2a1608;color:#f6e3c4;border-radius:10px;padding:4px 9px 3px;margin-left:4px;white-space:nowrap}
+.plus{width:36px;height:36px;border-radius:50%;background:var(--action);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center}
+.infos{position:relative;z-index:2;display:flex;gap:16px;flex-wrap:wrap;padding:0 20px 26px;font-size:14.5px;color:#dcc4a3}
+.infos span{display:inline-flex;align-items:center;gap:6px}
+.infos .ouvert{color:#9fe0a5;font-weight:600}
+
+/* Sac flottant */
+.sac{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;align-items:center;justify-content:space-between;gap:12px;background:#fff7ea;color:#2a1608;border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.sac.vu{display:flex}
+.sac b{font-family:var(--texte);font-size:21px;font-weight:700}
+.sac .btn{min-height:48px}
+
+.signature{padding:26px 20px 90px;text-align:center;font-size:13px;color:#b89a78;background:var(--nuit)}
+.signature a{text-decoration:underline}
+
+@media (min-width:761px){
+  .tete{padding:22px 48px}
+  .nav{display:flex}
+  .menu-btn{display:none}
+  .haut{min-height:calc(100vh - 30px)}
+  .haut picture img{object-position:50% 60%}
+  .haut::after{background:
+    linear-gradient(90deg,rgba(27,18,12,.92) 0%,rgba(27,18,12,.7) 30%,rgba(27,18,12,.05) 58%,rgba(27,18,12,0) 100%),
+    linear-gradient(180deg,rgba(27,18,12,.55) 0%,rgba(27,18,12,0) 22%,rgba(27,18,12,0) 70%,rgba(27,18,12,.9) 100%)}
+  .contenu{padding:0 48px 30px;max-width:720px}
+  h1{font-size:76px}
+  .sous{font-size:20px}
+  .etal{padding:6px 48px 26px;overflow:visible}
+  .pain{padding:12px 14px 12px 12px}
+  .pain img{width:56px;height:56px}
+  .infos{padding:0 48px 34px;font-size:15.5px}
+  .sac{left:auto;right:28px;bottom:28px;width:380px}
+}
+@media (max-width:370px){ h1{font-size:37px} .btn{padding:0 16px} }
+
+/* ===== Blocs sous le haut (ambiance A) ===== */
+.bloc{position:relative;padding:46px 16px 42px;background:radial-gradient(120% 70% at 50% 0%,rgba(201,138,75,.16),rgba(27,18,12,0) 60%),linear-gradient(rgba(27,18,12,.9),rgba(27,18,12,.94)),#1b120c url(img/fournil-pc.webp) center/cover}
+.bloc-in{max-width:1180px;margin:0 auto}
+.surtitre{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#e3b47e;font-weight:600}
+.bloc h2{font-family:var(--titre);font-weight:400;font-size:36px;line-height:1.02;margin:6px 0 6px}
+.bloc h2 em{font-style:italic;color:#f7c48e}
+.bloc .chapo{color:#dcc4a3;font-size:16px;max-width:46ch;margin-bottom:18px}
+.filet{display:flex;align-items:center;gap:10px;color:#a8682f;margin:4px 0 12px}.filet::before,.filet::after{content:"";height:1px;flex:0 0 46px;background:currentColor}
+.onglets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+.onglets::-webkit-scrollbar{display:none}
+.onglet{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:12px;background:rgba(246,234,216,.08);border:1.5px solid rgba(246,234,216,.25);color:var(--creme);font-size:15px;font-weight:600}
+.onglet.actif{background:var(--plaque);color:#2a1608;border-color:var(--plaque)}
+.liste{display:grid;gap:10px}
+.art{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;gap:12px;background:linear-gradient(180deg,#f6e9d2,#ead6b3);color:#2a1608;border-radius:16px;padding:8px 10px 8px 8px;box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.art[hidden]{display:none}
+.art .ph{position:relative;width:92px;height:76px;border-radius:12px;overflow:hidden;cursor:zoom-in;padding:0}
+.art .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.art .ph::after{content:"";position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:rgba(27,18,12,.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M16 16l4 4'/%3E%3C/svg%3E") center/13px no-repeat}
+.art .nom{font-weight:700;font-size:16px;line-height:1.15}
+.art .desc{font-size:13.5px;color:#6e4a29;line-height:1.3;margin-top:2px}
+.art .etat{font-size:12.5px;font-weight:700;color:#a3330c;margin-top:4px}
+.art .etat.ok{color:#5c7a3a}
+.art .droite{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.art .prix{margin:0}
+.art .plus{width:44px;height:44px;font-size:24px}
+.art.epuise{filter:grayscale(.7);opacity:.7}.art.epuise .plus{background:#8a7a68}
+
+/* Fiche produit */
+.fiche{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(12,8,5,.65)}
+.fiche.ouvert{display:flex}
+.fiche-in{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fbf3e6;color:#2a1608;border-radius:20px 20px 0 0;animation:monte .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.fiche-in>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fiche .fermer{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(27,18,12,.65);color:#fff;font-size:24px}
+.fiche-corps{padding:18px 18px 20px}
+.fiche h3{font-family:var(--titre);font-weight:400;font-size:30px;line-height:1.05}
+.fiche-prix{display:flex;align-items:center;gap:10px;margin:10px 0 12px}
+#fi-s{font-size:14px;font-weight:700;color:#a3330c}#fi-s.ok{color:#5c7a3a}
+.fiche p.d{font-size:16px;margin-bottom:12px}
+.tech{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:14px}
+.tech td{padding:8px 0;border-top:1px solid #e6d6bb;vertical-align:top}
+.tech td:first-child{color:#8a6a48;width:40%}
+.allerg{display:flex;flex-wrap:wrap;gap:6px}
+.allerg span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f0dcbc;color:#5a3d16}
+.fiche .btn{width:100%}
+@media(min-width:761px){.fiche{align-items:center}.fiche-in{border-radius:20px;display:grid;grid-template-columns:1fr 1fr;max-width:920px}.fiche-in>img{height:100%;aspect-ratio:auto}.fiche-corps{padding:28px}}
+
+/* Panneau « mon pain mis de côté » */
+.panneau{position:fixed;inset:0;z-index:55;display:none;align-items:flex-end;justify-content:center;background:rgba(12,8,5,.6)}
+.panneau.ouvert{display:flex}
+.panneau-in{width:100%;max-width:480px;background:#fbf3e6;color:#2a1608;border-radius:20px 20px 0 0;padding:18px 18px 20px;animation:monte .3s;max-height:90vh;overflow:auto}
+.panneau h3{font-family:var(--titre);font-weight:400;font-size:28px;display:flex;justify-content:space-between;align-items:center}
+.panneau h3 button{width:44px;height:44px;border-radius:50%;background:#efe1c8;font-family:var(--texte);font-size:26px;line-height:1;color:#2a1608}
+.pl{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e6d6bb}
+.pl img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.pl .n{flex:1;font-weight:600;line-height:1.2}.pl .n small{display:block;color:#8a6a48;font-weight:400}
+.pl .q{display:flex;align-items:center;gap:6px}
+.pl .q button{width:40px;height:40px;border-radius:10px;background:#efe1c8;font-size:20px;font-weight:700;color:#2a1608}
+.pl .q b{min-width:22px;text-align:center}
+.p-vide{color:#8a6a48;padding:14px 0}
+.p-tot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font-weight:700}
+.p-tot .prix{font-size:22px}
+.heures{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding-bottom:2px}
+.heure{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;background:#efe1c8;color:#2a1608;font-weight:600}
+.heure.choisi{background:#2a1608;color:#f6e3c4}
+.panneau .btn{width:100%;margin-top:12px}
+.ok-res{display:none;text-align:center;padding:10px 0 4px}
+.ok-res .rond{width:64px;height:64px;margin:6px auto 10px;border-radius:50%;background:#5c7a3a;color:#fff;display:grid;place-items:center;font-size:32px}
+.ok-res b{display:block;font-family:var(--titre);font-weight:400;font-size:26px}
+.panneau.fini .ok-res{display:block}.panneau.fini .avant{display:none}
+
+/* Avis */
+.avis{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px}
+.avis::-webkit-scrollbar{display:none}
+.avi{flex:0 0 84%;scroll-snap-align:start;background:rgba(246,234,216,.07);border:1px solid rgba(233,190,140,.28);border-radius:18px;padding:18px;backdrop-filter:blur(4px)}
+.avi .guil{font-family:var(--titre);font-size:54px;line-height:.6;color:#c98a4b;display:block;height:24px}
+.avi p{font-family:var(--titre);font-size:19px;line-height:1.3;color:#f6ead8;margin:4px 0 12px}
+.avi footer{display:flex;justify-content:space-between;font-size:13.5px;color:#cdb08b}
+.etoiles{color:#f2b766;letter-spacing:2px}
+.note{display:flex;align-items:center;gap:12px;margin:14px 0 18px}.note big{font-family:var(--titre);font-size:48px;line-height:1}.note small{display:block;color:#cdb08b;font-size:13.5px}
+.mention{font-size:12.5px;color:#a88d6c;margin-top:12px}
+
+/* Nous trouver */
+.trouver{display:grid;gap:14px}
+.plan{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#f3e4c9;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.horaires{background:linear-gradient(180deg,#f6e9d2,#ead6b3);color:#2a1608;border-radius:18px;padding:16px 16px 12px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.horaires h3{font-family:var(--titre);font-weight:400;font-size:24px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.etat-o{font-family:var(--texte);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#dfeccf;color:#3f5e22}
+.etat-o.ferme{background:#f6d9cc;color:#8b2c12}
+.jour{display:flex;justify-content:space-between;padding:6px 10px;margin:0 -10px;border-radius:10px;font-size:15.5px}
+.jour.auj{background:#2a1608;color:#f6e3c4;font-weight:700}
+.jour .f{color:#9b7f60}
+.boutons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.boutons .btn{width:100%}
+.adr{font-size:16.5px}.adr small{display:block;color:#cdb08b;font-size:14px}
+
+/* Pied */
+.pied{background:linear-gradient(rgba(15,10,6,.92),rgba(15,10,6,.95)),#0f0a06 url(img/fournil-pc.webp) center 70%/cover;padding:38px 20px 100px;color:#d9c3a3;font-size:14.5px}
+.pied-in{max-width:1180px;margin:0 auto}
+.pied-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}
+.pied-cols>div:first-child{grid-column:1/-1}
+.pied h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a8865f;margin-bottom:8px;font-weight:600}
+.pied a{display:block;padding:5px 0}
+.bas{margin-top:26px;padding-top:16px;border-top:1px solid rgba(233,190,140,.18);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px;color:#a8865f}
+.bas a{display:inline;padding:0;text-decoration:underline}.bas .ldr{color:var(--creme)}
+dialog.info{margin:auto;max-width:360px;width:calc(100% - 40px);border:0;border-radius:16px;padding:22px;background:#fbf3e6;color:#2a1608}
+dialog.info::backdrop{background:rgba(0,0,0,.6)}
+dialog.info h3{font-family:var(--titre);font-weight:400;font-size:24px;margin-bottom:8px}
+dialog.info p{margin-bottom:16px}dialog.info .btn{width:100%}
+
+/* Menu téléphone */
+.tiroir{position:fixed;inset:0;z-index:50;background:rgba(27,18,12,.97);display:none;flex-direction:column;padding:84px 28px 28px;gap:4px}
+.tiroir.ouvert{display:flex}
+.tiroir a{font-family:var(--titre);font-size:32px;padding:10px 0;border-bottom:1px solid rgba(233,190,140,.18)}
+.tiroir .fermer{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(246,234,216,.1);color:var(--creme);font-size:26px}
+.tiroir .tel{margin-top:auto;font-family:var(--texte);font-size:17px;color:#f7c48e;border:0}
+
+/* Espace patron caché */
+.logo{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.anneau{position:absolute;left:-6px;top:50%;width:50px;height:50px;margin-top:-25px;opacity:0;transition:opacity .15s;pointer-events:none}
+.anneau.vu{opacity:1}
+.anneau circle{fill:none;stroke:#ffb36b;stroke-width:3.5;stroke-dasharray:139;stroke-dashoffset:139;transform:rotate(-90deg);transform-origin:center}
+.patron-ecran{position:fixed;inset:0;z-index:70;display:none;background:#f7efe2;color:#2a1608;overflow:auto}
+.patron-ecran.ouvert{display:block}
+.code{max-width:320px;margin:0 auto;padding:70px 20px;text-align:center}
+.code h3{font-family:var(--titre);font-weight:400;font-size:30px}
+.code p{color:#8a6a48;margin:6px 0 18px}
+.points{display:flex;justify-content:center;gap:12px;margin-bottom:22px}
+.points i{width:14px;height:14px;border-radius:50%;border:2px solid #2a1608}.points i.on{background:#2a1608}
+.points.faux{animation:secoue .35s}@keyframes secoue{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pave{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pave button{min-height:62px;border-radius:14px;background:#fff;font-size:22px;font-weight:600;color:#2a1608;box-shadow:0 2px 0 #e3d5bf}
+.tableau{max-width:860px;margin:0 auto;padding:20px 16px 40px;display:none}
+.patron-ecran.entre .code{display:none}.patron-ecran.entre .tableau{display:block}
+.tab-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.tab-tete h3{font-family:var(--titre);font-weight:400;font-size:28px}
+.tab-tete button{min-height:44px;padding:0 16px;border-radius:12px;background:#2a1608;color:#fff;font-weight:600}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.chiffres div{background:#fff;border-radius:14px;padding:12px;box-shadow:0 2px 0 #e3d5bf}
+.chiffres b{display:block;font-size:24px}.chiffres span{font-size:13px;color:#8a6a48}
+.tableau h4{font-family:var(--titre);font-weight:400;font-size:22px;margin:18px 0 8px}
+.ligne-stock{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;margin-bottom:8px;box-shadow:0 2px 0 #e3d5bf}
+.ligne-stock img{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.ligne-stock .n{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.2}.ligne-stock .n small{display:block;font-weight:400;color:#8a6a48;font-size:12.5px}
+.ligne-stock .ctl{display:flex;align-items:center;gap:6px}
+.ligne-stock .ctl button{width:44px;height:44px;border-radius:12px;background:#f3e8d6;font-size:22px;font-weight:700;color:#2a1608}
+.ligne-stock .ctl b{min-width:30px;text-align:center;font-size:18px}
+.fournee-p{display:flex;gap:8px;flex-wrap:wrap}
+.fournee-p button{min-height:44px;padding:0 14px;border-radius:12px;background:#fff;box-shadow:0 2px 0 #e3d5bf;font-weight:600;color:#2a1608}
+.fournee-p button.choisi{background:#2a1608;color:#f6e3c4}
+.cmd{background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:8px;box-shadow:0 2px 0 #e3d5bf;font-size:14.5px}
+.vide-p{color:#8a6a48;font-size:14.5px;padding:8px 2px}
+
+@media (min-width:761px){
+  .bloc{padding:76px 48px 66px}
+  .bloc h2{font-size:52px}
+  .onglets{margin:0 0 20px;padding:0}
+  .liste{grid-template-columns:1fr 1fr;gap:14px 18px}
+  .art{grid-template-columns:120px minmax(0,1fr) auto;padding:10px 14px 10px 10px}
+  .art .ph{width:120px;height:96px}
+  .avis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0;overflow:visible}
+  .trouver{grid-template-columns:1.25fr 1fr;align-items:start;gap:22px}.trouver .plan{grid-row:1/4}
+  .pied{padding:46px 48px 40px}.pied-cols{grid-template-columns:1.4fr 1fr 1fr 1fr}.pied-cols>div:first-child{grid-column:auto}
+  .panneau{align-items:center}.panneau-in{border-radius:20px}
+}
+</style>
+</head>
+<body>
+<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
+
+<header class="tete">
+  <a class="logo" id="logo" href="#"><i>M</i><span>Maison Blé<small>Boulangerie · depuis 1987</small></span><svg class="anneau" id="anneau" viewBox="0 0 50 50"><circle cx="25" cy="25" r="22"/></svg></a>
+  <nav class="nav"><a href="#carte">La carte</a><a href="#" data-sac>Mon pain</a><a href="#avis">Avis</a><a href="#trouver">Nous trouver</a></nav>
+  <button class="menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</header>
+
+<section class="haut">
+  <picture>
+    <source media="(max-width:760px)" srcset="img/fournil-tel.webp">
+    <img src="img/fournil-pc.webp" alt="Pain de campagne posé sur la pelle, à la sortie du four" fetchpriority="high">
+  </picture>
+
+  <div class="contenu">
+    <div class="fournee"><span class="feu"></span><span id="fournee-txt">Prochaine fournée à <b id="heure">11&nbsp;h&nbsp;30</b> : pain de campagne</span></div>
+    <h1>Votre pain, <em>encore chaud</em>, mis de côté.</h1>
+    <p class="sous">Réservez en deux appuis. On le garde au chaud jusqu'à votre passage.</p>
+    <div class="actions">
+      <a class="btn btn-plein" href="#carte">Réserver mon pain</a>
+      <a class="btn btn-ligne" href="#trouver">Nous trouver</a>
+    </div>
+  </div>
+
+  <div class="etal" aria-label="Le pain du jour">
+    <div class="pain"><img src="img/fournil-tel.webp" alt=""><div><div class="nom">Pain de campagne</div><div class="etat" data-e="Pain de campagne">800 g · au levain</div></div><span class="prix">4,20 €</span><button class="plus" data-nom="Pain de campagne" data-prix="4.20" aria-label="Ajouter le pain de campagne">+</button></div>
+    <div class="pain"><img src="img/sacs-tel.webp" alt=""><div><div class="nom">Baguette tradition</div><div class="etat">Toutes les 2 h</div></div><span class="prix">1,30 €</span><button class="plus" data-nom="Baguette tradition" data-prix="1.30" aria-label="Ajouter une baguette">+</button></div>
+    <div class="pain"><img src="img/croissants.webp" alt=""><div><div class="nom">Croissant au beurre</div><div class="etat">Jusqu'à 11 h</div></div><span class="prix">1,20 €</span><button class="plus" data-nom="Croissant au beurre" data-prix="1.20" aria-label="Ajouter un croissant">+</button></div>
+  </div>
+
+  <div class="infos">
+    <span class="ouvert" id="ouv">● Ouvert</span><span>6 h 30 – 19 h 30</span><span>12 rue du Four</span>
+  </div>
+</section>
+
+<div class="sac" id="sac"><div><div style="font-size:13px;color:#7a5532">Mon pain mis de côté</div><b id="total">0,00 €</b> <span id="nb" style="font-size:14px;color:#7a5532"></span></div><button class="btn btn-plein" data-sac>Choisir l'heure</button></div>
+
+
+<section class="bloc" id="carte"><div class="bloc-in">
+  <div class="surtitre">Sorti du four ce matin</div><h2>La carte <em>du jour</em></h2>
+  <p class="chapo">Ce qu'il reste, en direct. Touchez + pour le mettre de côté, on vous le garde au chaud.</p>
+  <div class="onglets"><button class="onglet actif" data-f="tout">Tout</button><button class="onglet" data-f="pains">Pains</button><button class="onglet" data-f="viennoiseries">Viennoiseries</button><button class="onglet" data-f="patisseries">Pâtisseries</button><button class="onglet" data-f="snacking">Snacking</button></div>
+  <div class="liste"><article class="art" data-cat="pains" data-nom="Pain de campagne"><button class="ph" aria-label="Voir la fiche : Pain de campagne"><img src="img/fournil-tel.webp" alt="Pain de campagne"></button>
+<div><div class="nom">Pain de campagne</div><div class="desc">Au levain, cuit sur sole. 800 g.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">4,20 €</span><button class="plus" data-nom="Pain de campagne" data-prix="4.20" data-stock="5" aria-label="Ajouter : Pain de campagne">+</button></div></article><article class="art" data-cat="pains" data-nom="Baguette tradition"><button class="ph" aria-label="Voir la fiche : Baguette tradition"><img src="img/p-cereales.webp" alt="Baguette tradition"></button>
+<div><div class="nom">Baguette tradition</div><div class="desc">Pétrie à la main, toutes les 2 h.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">1,30 €</span><button class="plus" data-nom="Baguette tradition" data-prix="1.30" data-stock="30" aria-label="Ajouter : Baguette tradition">+</button></div></article><article class="art" data-cat="pains" data-nom="Pain de seigle"><button class="ph" aria-label="Voir la fiche : Pain de seigle"><img src="img/p-seigle.webp" alt="Pain de seigle"></button>
+<div><div class="nom">Pain de seigle</div><div class="desc">Dense, légèrement acidulé.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">3,80 €</span><button class="plus" data-nom="Pain de seigle" data-prix="3.80" data-stock="6" aria-label="Ajouter : Pain de seigle">+</button></div></article><article class="art" data-cat="viennoiseries" data-nom="Croissant au beurre"><button class="ph" aria-label="Voir la fiche : Croissant au beurre"><img src="img/p-croissants2.webp" alt="Croissant au beurre"></button>
+<div><div class="nom">Croissant au beurre</div><div class="desc">Beurre AOP, feuilleté maison.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">1,20 €</span><button class="plus" data-nom="Croissant au beurre" data-prix="1.20" data-stock="22" aria-label="Ajouter : Croissant au beurre">+</button></div></article><article class="art" data-cat="viennoiseries" data-nom="Pain au chocolat"><button class="ph" aria-label="Voir la fiche : Pain au chocolat"><img src="img/p-painchoc.webp" alt="Pain au chocolat"></button>
+<div><div class="nom">Pain au chocolat</div><div class="desc">Deux barres de chocolat noir.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">1,35 €</span><button class="plus" data-nom="Pain au chocolat" data-prix="1.35" data-stock="4" aria-label="Ajouter : Pain au chocolat">+</button></div></article><article class="art" data-cat="patisseries" data-nom="Éclair au chocolat"><button class="ph" aria-label="Voir la fiche : Éclair au chocolat"><img src="img/p-eclair.webp" alt="Éclair au chocolat"></button>
+<div><div class="nom">Éclair au chocolat</div><div class="desc">Crème pâtissière au cacao.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">2,90 €</span><button class="plus" data-nom="Éclair au chocolat" data-prix="2.90" data-stock="8" aria-label="Ajouter : Éclair au chocolat">+</button></div></article><article class="art" data-cat="patisseries" data-nom="Tartelette aux fruits"><button class="ph" aria-label="Voir la fiche : Tartelette aux fruits"><img src="img/p-tartelette.webp" alt="Tartelette aux fruits"></button>
+<div><div class="nom">Tartelette aux fruits</div><div class="desc">Fruits de saison, crème vanille.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">3,60 €</span><button class="plus" data-nom="Tartelette aux fruits" data-prix="3.60" data-stock="3" aria-label="Ajouter : Tartelette aux fruits">+</button></div></article><article class="art" data-cat="snacking" data-nom="Jambon-beurre"><button class="ph" aria-label="Voir la fiche : Jambon-beurre"><img src="img/p-jambon.webp" alt="Jambon-beurre"></button>
+<div><div class="nom">Jambon-beurre</div><div class="desc">Sur tradition, jambon à l'os.</div><div class="etat"></div></div>
+<div class="droite"><span class="prix">4,20 €</span><button class="plus" data-nom="Jambon-beurre" data-prix="4.20" data-stock="10" aria-label="Ajouter : Jambon-beurre">+</button></div></article></div>
+</div></section>
+
+<section class="bloc" id="avis"><div class="bloc-in">
+  <div class="surtitre">Ce qu'on dit de nous</div><h2>Le pain <em>du quartier</em></h2>
+  <div class="note"><big>4,9</big><div><span class="etoiles">★★★★★</span><small>Note Google du commerce</small></div></div>
+  <div class="avis">
+    <article class="avi"><span class="guil">“</span><p>Je réserve ma campagne le matin, elle m'attend encore tiède à midi. Un vrai luxe.</p><footer><span>Sophie</span><span class="etoiles">★★★★★</span></footer></article>
+    <article class="avi"><span class="guil">“</span><p>On voit quand sort la prochaine fournée. Je passe pile au bon moment.</p><footer><span>Julien</span><span class="etoiles">★★★★★</span></footer></article>
+    <article class="avi"><span class="guil">“</span><p>Les croissants du dimanche partent vite, maintenant je les mets de côté la veille.</p><footer><span>Nadia</span><span class="etoiles">★★★★★</span></footer></article>
+  </div>
+  <p class="mention">Avis d'exemple · sur votre site, ce sont vos vrais avis Google qui s'affichent.</p>
+</div></section>
+
+<section class="bloc" id="trouver"><div class="bloc-in">
+  <div class="surtitre">Au coin de la rue</div><h2>Nous <em>trouver</em></h2>
+  <div class="trouver">
+    <div class="plan" aria-label="Plan du quartier"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="300" fill="#f3e4c9"/>
+      <g fill="#e8d3ae" stroke="#cfae7c" stroke-width="1"><rect x="16" y="14" width="112" height="140" rx="8"/><rect x="172" y="14" width="96" height="62" rx="8"/><rect x="304" y="14" width="86" height="140" rx="8"/><rect x="16" y="200" width="112" height="86" rx="8"/><rect x="172" y="200" width="96" height="86" rx="8"/><rect x="304" y="200" width="86" height="86" rx="8"/></g>
+      <rect x="172" y="98" width="96" height="56" rx="8" fill="#d9e2bf" stroke="#b5c08f"/>
+      <g fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"><path d="M-10 177H410"/><path d="M150 -10V310"/><path d="M286 -10V310"/></g>
+      <g font-family="proxima-nova,system-ui,sans-serif" font-size="11" font-weight="600" fill="#8a6a48" letter-spacing="1.5"><text x="20" y="181">RUE DU FOUR</text><text x="154" y="40" transform="rotate(90 154 40)">RUE DES MOULINS</text><text x="190" y="130" font-size="10">Jardin</text><text x="196" y="246" font-size="10">Parking</text></g>
+      <g transform="translate(232 177)"><circle r="30" fill="#c2410c" opacity=".18"/><path d="M0 14C-10 2-14-4-14-10a14 14 0 0 1 28 0c0 6-4 12-14 24z" fill="#c2410c" transform="translate(0 -12)"/><circle cy="-22" r="5" fill="#fff"/></g>
+    </svg></div>
+    <p class="adr">12 rue du Four<small>Face au jardin · parking juste derrière</small></p>
+    <div class="horaires" id="horaires"><h3>Horaires <span class="etat-o" id="etat">Ouvert</span></h3></div>
+    <div class="boutons"><a class="btn btn-plein" href="https://www.google.com/maps/search/?api=1&amp;query=boulangerie" target="_blank" rel="noopener">Itinéraire</a><a class="btn btn-ligne" href="tel:+33749232632">Appeler</a></div>
+  </div>
+</div></section>
+
+<footer class="pied"><div class="pied-in">
+  <a class="logo" href="#"><i>M</i><span>Maison Blé<small>Boulangerie · depuis 1987</small></span></a>
+  <div class="pied-cols">
+    <div><h4>La maison</h4><p>Trois générations au fournil. Pain au levain cuit sur sole, viennoiseries au beurre AOP.</p></div>
+    <div><h4>Commander</h4><a href="#carte">La carte du jour</a><a href="#" data-sac>Mon pain mis de côté</a></div>
+    <div><h4>Venir</h4><a href="#trouver">12 rue du Four</a><a href="tel:+33749232632">07 49 23 26 32</a></div>
+    <div><h4>Infos</h4><a href="#" data-info="Mentions légales">Mentions légales</a><a href="#" data-info="Conditions de vente">Conditions de vente</a><a href="#" data-info="Allergènes">Allergènes</a></div>
+  </div>
+  <div class="bas"><span>© Maison Blé · boulangerie fictive</span><span class="ldr">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></span></div>
+</div></footer>
+
+<div class="panneau" id="panneau" role="dialog" aria-modal="true"><div class="panneau-in">
+  <div class="avant"><h3>Mon pain mis de côté <button id="p-x" aria-label="Fermer">×</button></h3>
+    <div id="p-lignes"></div>
+    <div class="p-tot"><span>Total, payé au comptoir</span><span class="prix" id="p-total">0,00 €</span></div>
+    <div style="font-weight:600;margin-top:10px">Je passe à</div>
+    <div class="heures" id="heures"></div>
+    <button class="btn btn-plein" id="p-ok">Le garder pour 11 h</button></div>
+  <div class="ok-res"><div class="rond">✓</div><b id="ok-t">C'est au chaud !</b><p id="ok-h" style="margin:6px 0 14px">On vous le garde jusqu'à 11 h.</p><button class="btn btn-ligne" id="ok-x" style="color:#2a1608;border-color:#cdb08b;width:100%">Fermer</button></div>
+</div></div>
+
+<div class="fiche" id="fiche" role="dialog" aria-modal="true"><div class="fiche-in"><button class="fermer" id="fiche-x" aria-label="Fermer">×</button><img id="fi-img" alt=""><div class="fiche-corps">
+  <h3 id="fi-n"></h3><div class="fiche-prix"><span class="prix" id="fi-p"></span><span id="fi-s"></span></div><p class="d" id="fi-d"></p>
+  <table class="tech"><tr><td>Poids</td><td id="fi-poids"></td></tr><tr><td>Ingrédients</td><td id="fi-ing"></td></tr><tr><td>Se garde</td><td id="fi-garde"></td></tr><tr><td>Allergènes</td><td><div class="allerg" id="fi-al"></div></td></tr></table>
+  <button class="btn btn-plein" id="fi-add">Mettre de côté</button></div></div></div>
+
+<div class="patron-ecran" id="patron" role="dialog" aria-modal="true">
+  <div class="code"><h3>Espace patron</h3><p>Code à 4 chiffres</p><div class="points" id="points"><i></i><i></i><i></i><i></i></div>
+    <div class="pave" id="pave"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button data-k="x">×</button><button>0</button><button data-k="r">←</button></div></div>
+  <div class="tableau">
+    <div class="tab-tete"><h3>Aujourd'hui au fournil</h3><button id="p-sortir">Fermer</button></div>
+    <div class="chiffres"><div><b id="p-cmd">0</b><span>pains réservés</span></div><div><b id="p-ca">0 €</b><span>mis de côté</span></div><div><b id="p-ep">0</b><span>épuisés</span></div></div>
+    <h4>Prochaine fournée</h4><div class="fournee-p" id="p-fournee"></div>
+    <h4>Mis de côté</h4><div id="p-liste"></div>
+    <h4>Ce qu'il reste</h4><div id="p-stock"></div>
+  </div>
+</div>
+
+<dialog class="info" id="info"><h3 id="info-t"></h3><p>Sur le site d'un vrai client, cette page est rédigée avec lui et livrée avec le site. Ici, c'est un exemple de l'Agence LDR.</p><button class="btn btn-plein" id="info-f">Fermer</button></dialog>
+<div class="tiroir" id="tiroir"><button class="fermer" id="fermer" aria-label="Fermer">×</button><a href="#carte">La carte</a><a href="#" data-sac>Mon pain</a><a href="#avis">Avis</a><a href="#trouver">Nous trouver</a><a class="tel" href="tel:+33749232632">07 49 23 26 32</a></div>
+
+<script>
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+const plus=[...document.querySelectorAll('.plus')];
+const STOCK0={'Pain de campagne':5,'Baguette tradition':30,'Croissant au beurre':22};
+const stock={};plus.forEach(b=>{const k=b.dataset.nom;if(!(k in stock))stock[k]=b.dataset.stock?+b.dataset.stock:STOCK0[k];});
+const PRIX={};plus.forEach(b=>PRIX[b.dataset.nom]=+b.dataset.prix);
+const IMG={};document.querySelectorAll('.art').forEach(a=>IMG[a.dataset.nom]=a.querySelector('img').src);
+const INFOS={
+ 'Pain de campagne':['800 g','Farine de blé, seigle, levain naturel, sel','5 jours dans un torchon','Gluten'],
+ 'Baguette tradition':['250 g','Farine Label Rouge, eau, levain, sel','2 jours','Gluten'],
+ 'Pain de seigle':['500 g','Farine de seigle, levain, sel','1 semaine','Gluten'],
+ 'Croissant au beurre':['60 g','Farine, beurre AOP, sucre, œufs, levure','Le jour même','Gluten,Lait,Œufs'],
+ 'Pain au chocolat':['70 g','Farine, beurre AOP, chocolat noir 58 %','Le jour même','Gluten,Lait,Œufs,Soja'],
+ 'Éclair au chocolat':['90 g','Pâte à choux, crème pâtissière au cacao','24 h au frais','Gluten,Lait,Œufs'],
+ 'Tartelette aux fruits':['110 g','Pâte sablée, crème vanille, fruits de saison','24 h au frais','Gluten,Lait,Œufs,Fruits à coque'],
+ 'Jambon-beurre':['230 g','Baguette tradition, jambon à l\'os, beurre doux','Dans la journée','Gluten,Lait']};
+const CLE='mb-demo';const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))||{}}catch(e){return{}}};const ecrire=o=>localStorage.setItem(CLE,JSON.stringify(o));
+const memo=lire();if(memo.stock)Object.keys(memo.stock).forEach(k=>{if(k in stock)stock[k]=memo.stock[k];});
+const garderStock=()=>{const o=lire();o.stock=stock;ecrire(o);};
+const panier={};
+function etats(){plus.forEach(b=>{const k=b.dataset.nom,st=stock[k];b.textContent=st<=0?'×':'+';b.disabled=st<=0;b.style.opacity=st<=0?.55:1;
+   const art=b.closest('.art');if(art){art.classList.toggle('epuise',st<=0);const e=art.querySelector('.etat');e.className='etat'+(st>5?' ok':'');e.textContent=st<=0?'Épuisé pour aujourd\'hui':(st<=5?'Plus que '+st:st+' disponibles');}});
+  const e=document.querySelector('[data-e="Pain de campagne"]');if(e)e.textContent=stock['Pain de campagne']<=0?'Épuisé, prochaine fournée':(stock['Pain de campagne']<=5?'Plus que '+stock['Pain de campagne']+' · au levain':'800 g · au levain');}
+etats();
+function totaux(){let n=0,t=0;Object.keys(panier).forEach(k=>{n+=panier[k];t+=panier[k]*PRIX[k];});return[n,t];}
+function majSac(){const [n,t]=totaux();document.getElementById('total').textContent=eur(t);document.getElementById('nb').textContent=n?'· '+n+(n>1?' articles':' article'):'';
+  document.getElementById('sac').classList.toggle('vu',n>0&&!document.getElementById('panneau').classList.contains('ouvert'));}
+function ajouter(k){if(stock[k]<=0)return false;panier[k]=(panier[k]||0)+1;stock[k]--;garderStock();etats();majSac();majFiche();lignes();return true;}
+plus.forEach(b=>b.addEventListener('click',()=>{if(ajouter(b.dataset.nom)){b.textContent='✓';setTimeout(etats,700);}}));
+/* panneau */
+const pan=document.getElementById('panneau');let heureR='11 h';
+function creneaux(){const h=new Date().getHours();let L=[];for(let x=Math.max(7,h+1);x<=19;x++)L.push(x+' h');if(!L.length)L=['Demain 7 h','Demain 8 h','Demain 9 h'];if(!L.includes(heureR))heureR=L[0];
+  document.getElementById('heures').innerHTML=L.map(x=>`<button class="heure${x===heureR?' choisi':''}">${x}</button>`).join('');
+  document.querySelectorAll('.heure').forEach(b=>b.onclick=()=>{heureR=b.textContent;creneaux();});document.getElementById('p-ok').textContent='Le garder pour '+heureR;}
+function lignes(){const P=document.getElementById('p-lignes');const ks=Object.keys(panier).filter(k=>panier[k]>0);
+  P.innerHTML=ks.length?'':'<div class="p-vide">Rien pour l\'instant. Touchez + sur un pain de la carte.</div>';
+  ks.forEach(k=>{const d=document.createElement('div');d.className='pl';d.innerHTML=`<img src="${IMG[k]}" alt=""><div class="n">${k}<small>${eur(PRIX[k])} pièce</small></div><div class="q"><button aria-label="Retirer">−</button><b>${panier[k]}</b><button aria-label="Ajouter">+</button></div>`;
+    const [m,p]=d.querySelectorAll('button');m.onclick=()=>{panier[k]--;stock[k]++;garderStock();etats();lignes();majSac();};p.onclick=()=>ajouter(k);P.appendChild(d);});
+  document.getElementById('p-total').textContent=eur(totaux()[1]);}
+function ouvrirPan(){pan.classList.remove('fini');lignes();creneaux();pan.classList.add('ouvert');majSac();}
+document.querySelectorAll('[data-sac]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();tir.classList.remove('ouvert');ouvrirPan();}));
+const fermerPan=()=>{pan.classList.remove('ouvert');if(pan.classList.contains('fini')){Object.keys(panier).forEach(k=>delete panier[k]);}majSac();};
+document.getElementById('p-x').onclick=fermerPan;document.getElementById('ok-x').onclick=fermerPan;pan.addEventListener('click',e=>{if(e.target===pan)fermerPan();});
+document.getElementById('p-ok').onclick=()=>{const [n,t]=totaux();if(!n){document.getElementById('p-lignes').innerHTML='<div class="p-vide" style="color:#a3330c">Ajoutez d\'abord un pain.</div>';return;}
+  const o=lire();o.cmds=o.cmds||[];o.cmds.push({h:heureR,l:Object.keys(panier).filter(k=>panier[k]>0).map(k=>panier[k]+' × '+k),t});o.stock=stock;ecrire(o);
+  document.getElementById('ok-h').textContent='On vous le garde jusqu\'à '+heureR+'. Vous payez au comptoir.';pan.classList.add('fini');};
+/* fiche */
+const fiche=document.getElementById('fiche');let fNom=null;
+function majFiche(){if(!fNom)return;const st=stock[fNom],s=document.getElementById('fi-s');s.textContent=st<=0?'Épuisé pour aujourd\'hui':(st<=5?'Plus que '+st:st+' disponibles');s.className=st>5?'ok':'';
+  const b=document.getElementById('fi-add');b.textContent=st<=0?'Épuisé':'Mettre de côté · '+eur(PRIX[fNom]);b.disabled=st<=0;b.style.opacity=st<=0?.5:1;}
+document.querySelectorAll('.art .ph').forEach(ph=>ph.addEventListener('click',()=>{const a=ph.closest('.art');fNom=a.dataset.nom;const I=INFOS[fNom];
+  document.getElementById('fi-img').src=IMG[fNom];document.getElementById('fi-n').textContent=fNom;document.getElementById('fi-p').textContent=eur(PRIX[fNom]);
+  document.getElementById('fi-d').textContent=a.querySelector('.desc').textContent;document.getElementById('fi-poids').textContent=I[0];document.getElementById('fi-ing').textContent=I[1];document.getElementById('fi-garde').textContent=I[2];
+  document.getElementById('fi-al').innerHTML=I[3].split(',').map(x=>`<span>${x}</span>`).join('');majFiche();fiche.classList.add('ouvert');}));
+document.getElementById('fiche-x').onclick=()=>fiche.classList.remove('ouvert');fiche.addEventListener('click',e=>{if(e.target===fiche)fiche.classList.remove('ouvert');});
+document.getElementById('fi-add').onclick=()=>ajouter(fNom);
+/* onglets */
+document.querySelectorAll('.onglet').forEach(o=>o.addEventListener('click',()=>{document.querySelectorAll('.onglet').forEach(x=>x.classList.remove('actif'));o.classList.add('actif');const f=o.dataset.f;document.querySelectorAll('.art').forEach(a=>a.hidden=!(f==='tout'||a.dataset.cat===f));}));
+/* fournée : réglée par le patron, sinon horaires de cuisson */
+const CUISSONS=[[6.5,'baguette tradition'],[9,'pain de campagne'],[11.5,'pain de campagne'],[16,'baguette tradition'],[17.5,'croissants du goûter']];
+const fmt=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+'\u00a0h'+(m?'\u00a0'+String(m).padStart(2,'0'):'');};
+function fournee(){const o=lire();const now=new Date(),hh=now.getHours()+now.getMinutes()/60;let f=o.fournee;
+  if(!f){const c=CUISSONS.find(c=>c[0]>hh);f=c?{h:c[0],q:c[1]}:{h:CUISSONS[0][0],q:CUISSONS[0][1],demain:1};}
+  document.getElementById('fournee-txt').innerHTML=(f.demain?'Première fournée demain à ':'Prochaine fournée à ')+'<b>'+fmt(f.h)+'</b> : '+f.q;}
+fournee();
+/* horaires */
+const H=[['Lundi',null],['Mardi',[6.5,19.5]],['Mercredi',[6.5,19.5]],['Jeudi',[6.5,19.5]],['Vendredi',[6.5,19.5]],['Samedi',[6.5,19.5]],['Dimanche',[7,13]]];
+const now=new Date(),auj=(now.getDay()+6)%7,hh=now.getHours()+now.getMinutes()/60;const box=document.getElementById('horaires');
+H.forEach(([j,p],i)=>{const d=document.createElement('div');d.className='jour'+(i===auj?' auj':'');d.innerHTML=`<span>${j}</span><span class="${p?'':'f'}">${p?fmt(p[0]).replace(/\u00a0/g,' ')+' – '+fmt(p[1]).replace(/\u00a0/g,' '):'Fermé'}</span>`;box.appendChild(d);});
+const pj=H[auj][1],ouvert=pj&&hh>=pj[0]&&hh<pj[1];const et=document.getElementById('etat');et.textContent=ouvert?'Ouvert':'Fermé';et.classList.toggle('ferme',!ouvert);
+const ouv=document.getElementById('ouv');ouv.textContent=ouvert?'● Ouvert':'● Fermé';ouv.style.color=ouvert?'#9fe0a5':'#f0a58f';
+/* infos, menu */
+const dlg=document.getElementById('info');document.querySelectorAll('[data-info]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById('info-t').textContent=a.dataset.info;dlg.showModal();}));document.getElementById('info-f').onclick=()=>dlg.close();
+const tir=document.getElementById('tiroir');document.getElementById('menu').onclick=()=>tir.classList.add('ouvert');document.getElementById('fermer').onclick=()=>tir.classList.remove('ouvert');tir.querySelectorAll('a[href^="#"]:not([data-sac])').forEach(a=>a.addEventListener('click',()=>tir.classList.remove('ouvert')));
+/* espace patron : appui long sur le logo puis 1590 */
+const logo=document.getElementById('logo'),an=document.getElementById('anneau'),cer=an.querySelector('circle');let t0=null,raf=null,long=false;
+function stop(){cancelAnimationFrame(raf);t0=null;an.classList.remove('vu');cer.style.strokeDashoffset=139;}
+function tic(t){if(t0===null)t0=t;const p=Math.min(1,(t-t0)/1200);cer.style.strokeDashoffset=139*(1-p);if(p>=1){long=true;stop();ouvrirP();return;}raf=requestAnimationFrame(tic);}
+logo.addEventListener('pointerdown',()=>{long=false;an.classList.add('vu');raf=requestAnimationFrame(tic);});['pointerup','pointerleave','pointercancel'].forEach(e=>logo.addEventListener(e,stop));
+logo.addEventListener('click',e=>{e.preventDefault();if(!long)scrollTo({top:0,behavior:'smooth'});});logo.addEventListener('contextmenu',e=>e.preventDefault());
+const pat=document.getElementById('patron');let saisie='';const pts=()=>document.querySelectorAll('#points i').forEach((p,i)=>p.classList.toggle('on',i<saisie.length));
+function ouvrirP(){saisie='';pts();pat.classList.remove('entre');pat.classList.add('ouvert');}
+document.querySelectorAll('#pave button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;if(k==='x'){pat.classList.remove('ouvert');return;}if(k==='r'){saisie=saisie.slice(0,-1);pts();return;}
+  if(saisie.length<4)saisie+=b.textContent;pts();if(saisie.length===4){if(saisie==='1590'){pat.classList.add('entre');tableau();}else{const P=document.getElementById('points');P.classList.add('faux');setTimeout(()=>{P.classList.remove('faux');saisie='';pts();},400);}}}));
+document.getElementById('p-sortir').onclick=()=>pat.classList.remove('ouvert');
+function tableau(){const o=lire(),c=o.cmds||[];document.getElementById('p-cmd').textContent=c.reduce((s,x)=>s+x.l.reduce((a,l)=>a+parseInt(l),0),0);
+  document.getElementById('p-ca').textContent=eur(c.reduce((s,x)=>s+x.t,0)).replace(',00','');document.getElementById('p-ep').textContent=Object.values(stock).filter(v=>v<=0).length;
+  document.getElementById('p-liste').innerHTML=c.length?c.slice().reverse().map(x=>`<div class="cmd"><b>${x.h}</b> — ${x.l.join(', ')} · <b>${eur(x.t)}</b></div>`).join(''):'<div class="vide-p">Rien de mis de côté pour l\'instant. Réservez un pain sur le site pour le voir arriver ici.</div>';
+  const F=document.getElementById('p-fournee');const choix=[[9,'pain de campagne'],[11.5,'pain de campagne'],[16,'baguette tradition'],[17.5,'croissants du goûter']];const cur=(o.fournee||{}).h;
+  F.innerHTML=choix.map(([h,q])=>`<button class="${cur===h?'choisi':''}" data-h="${h}" data-q="${q}">${fmt(h).replace(/\u00a0/g,' ')} · ${q}</button>`).join('');
+  F.querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=lire();o.fournee={h:+b.dataset.h,q:b.dataset.q};ecrire(o);fournee();tableau();});
+  const S=document.getElementById('p-stock');S.innerHTML='';Object.keys(stock).forEach(k=>{const d=document.createElement('div');d.className='ligne-stock';
+    d.innerHTML=`<img src="${IMG[k]||''}" alt=""><div class="n">${k}<small>${stock[k]<=0?'Affiché « épuisé »':'En vente'}</small></div><div class="ctl"><button aria-label="Moins">−</button><b>${stock[k]}</b><button aria-label="Plus">+</button></div>`;
+    const [m,p]=d.querySelectorAll('button');m.onclick=()=>{if(stock[k]>0){stock[k]--;garderStock();etats();tableau();}};p.onclick=()=>{stock[k]++;garderStock();etats();tableau();};S.appendChild(d);});}
+</script>
+</body>
+</html>
