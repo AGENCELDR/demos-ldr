@@ -469,15 +469,63 @@ dialog.info p{font-size:15px;color:#5d4a37;margin-bottom:8px}
   .resa .form>.cote-plan{grid-column:2;grid-row:3/span 14}
 }
 @media(max-width:370px){.jr b{font-size:33px}.hr-b{font-size:20px}.couv .cb{min-height:78px}.resa .champs{gap:8px}.couverts[data-n="3"] img{width:50px}}
-.resa .suivi{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 6px 12px}
-.resa .suivi span{position:relative;max-width:none;padding:34px 2px 0;border-radius:0;background:none;font:700 13.5px var(--texte);color:#8a7356}
-.resa .suivi span::before{content:"";position:absolute;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#b08d4a url(img/t-laiton.webp) center/cover;box-shadow:inset 0 0 0 1.5px rgba(93,68,24,.9),0 2px 3px rgba(0,0,0,.3);z-index:1}
-.resa .suivi span::after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2.5px;background:#cdbf9f}
-.resa .suivi span:first-child::after{display:none}
-.resa .suivi span.ok{background:none;color:var(--encre)}
-.resa .suivi span.ok::before{background:#2f6f4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7L10 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 2px 3px rgba(0,0,0,.3)}
-.resa .suivi span.ok::after{background:#2f6f4f}
+.carton .suivi{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:20px 6px 12px}
+.carton .suivi span{position:relative;max-width:none;padding:34px 2px 0;border-radius:0;background:none;font:700 13.5px var(--texte);color:#8a7356}
+.carton .suivi span::before{content:"";position:absolute;top:0;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#b08d4a url(img/t-laiton.webp) center/cover;box-shadow:inset 0 0 0 1.5px rgba(93,68,24,.9),0 2px 3px rgba(0,0,0,.3);z-index:1}
+.carton .suivi span::after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2.5px;background:#cdbf9f}
+.carton .suivi span:first-child::after{display:none}
+.carton .suivi span.ok{background:none;color:var(--encre)}
+.carton .suivi span.ok::before{background:#2f6f4f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7L10 17l-5-5'/%3E%3C/svg%3E") center/15px no-repeat;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.carton .suivi span.ok::after{background:#2f6f4f}
 .carton h3{text-wrap:balance}
+
+/* ===== La carte et la note (19/12) : même charte que le carnet ===== */
+.menu{padding:9px;border-radius:16px;background:#24150c url(img/t-noyer.webp) center/cover;box-shadow:0 26px 54px rgba(0,0,0,.5),inset 0 0 0 1px rgba(201,161,90,.5)}
+.menu::before{inset:16px;border:1.5px solid rgba(58,42,28,.55);border-radius:3px;box-shadow:inset 0 0 0 3px #f5eddc00,inset 0 0 0 4px rgba(58,42,28,.25);z-index:1}
+.menu{isolation:isolate}
+.menu>*{position:relative;z-index:2}
+.menu::after{content:"";position:absolute;inset:9px;border-radius:8px;background:#f5eddc url(img/t-papier.webp) center/cover;box-shadow:0 1px 7px rgba(0,0,0,.45);z-index:0}
+.menu-t{text-align:center;padding:30px 18px 6px}
+.menu-t small{display:block;font:700 12px var(--texte);letter-spacing:.16em;text-transform:uppercase;color:#8a6a3c}
+.menu-t b{display:block;margin-top:5px;font:400 27px/1.05 var(--titre)}
+.menu-t i{display:block;width:120px;height:12px;margin:10px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' fill='none' stroke='%23b3261e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 6h40M76 6h40'/%3E%3Cpath d='M60 1.5l4.5 4.5-4.5 4.5L55.500 6z' fill='%23b3261e'/%3E%3C/svg%3E") center/contain no-repeat}
+.formule{margin:14px 20px 12px;width:calc(100% - 40px);padding:16px 14px 16px 16px;border-radius:5px;background:linear-gradient(rgba(14,18,17,.6),rgba(14,18,17,.6)),#1d2422 url(img/t-ardoise.webp) center/cover;box-shadow:0 0 0 5px #5b3d22,0 0 0 6px #2d1c0e,0 9px 16px rgba(30,18,8,.4);color:#f2ecdc}
+.formule b{font:400 23px/1.05 var(--titre);color:#fbf6e8;text-shadow:0 0 1px rgba(255,255,255,.5)}
+.formule small{display:block;margin-top:5px;font-size:14px;line-height:1.35;color:#ebe5d4}
+.formule .px,.plaque{background:var(--vert);color:#fbf3df;border-radius:6px;padding:6px 10px;font:700 17px/1.1 var(--titre);letter-spacing:.01em;white-space:nowrap;box-shadow:inset 0 0 0 2px var(--vert),inset 0 0 0 3.2px rgba(251,243,223,.8),inset 0 12px 10px -8px rgba(255,255,255,.22),0 2px 4px rgba(20,10,4,.35)}
+.formule .px{background:var(--action);box-shadow:inset 0 0 0 2px var(--action),inset 0 0 0 3.2px rgba(251,243,223,.85),inset 0 12px 10px -8px rgba(255,255,255,.22),0 2px 4px rgba(0,0,0,.4);font-size:19px;padding:8px 11px}
+.onglets{margin:6px 20px 0;gap:2px;padding:0;border-bottom:1.5px solid rgba(58,42,28,.25)}
+.onglets .chip{flex:1 0 auto;min-height:48px;padding:0 9px;border:0;border-radius:0;background:none;font:400 19px var(--titre);color:#5a4634}
+.onglets .chip.actif{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none' fill='none' stroke='%23b3261e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M3 5c14-3 30 2 47 0s34-3 47 1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 8.500c20-2 50-1 70-2' vector-effect='non-scaling-stroke' opacity='.55'/%3E%3C/svg%3E") center bottom 5px/calc(100% - 14px) 9px no-repeat;color:var(--action)}
+.menu-g{padding:0 20px}
+.plat{grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:15px 0;border-bottom:1px solid rgba(58,42,28,.2);align-items:start}
+.plat .ph{grid-row:1/3;align-self:center}
+.plat .dr{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;min-height:46px}
+.plat .ph{width:104px;height:88px;border-radius:2px;padding:4px 4px 4px;background:#fffdf7;box-shadow:0 1px 0 #d6cbb4,0 6px 10px rgba(40,24,10,.3);transform:rotate(-2deg);overflow:visible}
+.plat:nth-child(even) .ph{transform:rotate(1.6deg)}
+.plat .ph img{border-radius:1px}
+.plat .ph i{right:8px;bottom:8px}
+.plat .nm{font-size:20px}
+.plat .ds{font-size:14.5px;color:#5c4a38}
+.plus,.plat .pas .p,.pl-l .pas .p,.feuille .pas .p{background:var(--action);color:#fff;box-shadow:0 2px 0 #6f140f,0 4px 8px rgba(0,0,0,.22);border-radius:10px}
+.plat .pas button,.pl-l .pas button,.feuille .pas button{background:#fffdf7;box-shadow:0 2px 0 #cdbf9f,0 4px 8px rgba(0,0,0,.16);border-radius:10px}
+.plat .pas .p,.pl-l .pas .p,.feuille .pas .p{background:var(--action);box-shadow:0 2px 0 #6f140f,0 4px 8px rgba(0,0,0,.22)}
+.plat .ep-tag{background:none;border:1.5px solid var(--action);color:var(--action);border-radius:4px;transform:rotate(-3deg);font:700 12px var(--texte);letter-spacing:.06em;text-transform:uppercase;padding:1px 7px}
+.emp-note{margin:12px 20px 16px;font-size:14px;color:#5c4a38}
+#panier .feuille{background:#f5eddc url(img/t-papier.webp) center/cover;box-shadow:0 -10px 40px rgba(0,0,0,.45)}
+.pan-t{padding:20px 18px 10px;border-bottom:1.5px solid rgba(58,42,28,.22)}
+.pan-t h3 small{display:block;font:700 12px var(--texte);letter-spacing:.16em;text-transform:uppercase;color:#8a6a3c;margin-bottom:3px}
+.pan-t .fermer{background:#fffdf7;border-radius:10px;box-shadow:0 2px 0 #cdbf9f,0 4px 8px rgba(0,0,0,.16)}
+.pl-l{gap:13px;padding:13px 18px;border-bottom:1px solid rgba(58,42,28,.18)}
+.pl-l img{width:58px;height:50px;border-radius:1px;border:3px solid #fffdf7;box-shadow:0 1px 0 #d6cbb4,0 4px 7px rgba(40,24,10,.28);transform:rotate(-2deg);box-sizing:content-box}
+.pl-l .n{font:400 18px/1.15 var(--titre)}.pl-l .n small{font:500 13.5px var(--texte);margin-top:2px}
+.pan-b{padding:6px 18px 0}
+.tot{margin:2px 0 14px;padding-top:12px;border-top:3px double rgba(58,42,28,.5);font:400 19px var(--titre)}
+.tot .plaque{font-size:22px;padding:8px 12px}
+.pan-b .heures{margin-bottom:14px}
+.emp-fait .carton{border-radius:8px;background:none}
+@media(min-width:761px){.menu-g{padding:0 26px}.formule{margin:16px 26px 12px;width:calc(100% - 52px)}.onglets{margin:6px 26px 0}.onglets .chip{flex:0 0 auto;padding:0 16px}.emp-note{margin:12px 26px 18px}}
+@media(max-width:370px){.plat{grid-template-columns:88px minmax(0,1fr);gap:4px 11px}.plat .ph{width:88px;height:76px}.menu-g{padding:0 16px}.formule{margin:14px 16px 12px;width:calc(100% - 32px)}.onglets{margin:6px 14px 0}.onglets .chip{padding:0 6px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -547,6 +595,7 @@ dialog.info p{font-size:15px;color:#5d4a37;margin-bottom:8px}
   <h2>Ce qu'on cuisine <em>cette semaine</em></h2>
   <p class="intro">Tout est fait ici, avec des produits du marché d'à côté. Envie de manger chez vous ? Ajoutez vos plats, on les prépare à emporter.</p>
   <div class="menu">
+    <div class="menu-t"><small>Chez Lucette · bistrot depuis 1962</small><b>La carte de la semaine</b><i></i></div>
     <button class="formule" type="button" id="formule"><span><b>Formule du midi</b><small>Entrée + plat, ou plat + dessert · du mardi au vendredi</small></span><span class="px">19,50 €</span></button>
     <div class="onglets" id="onglets"><button class="chip actif" data-f="tout">Tout</button><button class="chip" data-f="entree">Entrées</button><button class="chip" data-f="plat">Plats</button><button class="chip" data-f="dessert">Desserts</button></div>
     <div class="menu-g" id="plats"></div>
@@ -613,13 +662,13 @@ dialog.info p{font-size:15px;color:#5d4a37;margin-bottom:8px}
 
 <!-- panier à emporter -->
 <div class="voile" id="panier"><div class="feuille" role="dialog" aria-label="Mon panier à emporter">
-  <div class="pan-t"><h3>À emporter</h3><button class="fermer" data-ferme aria-label="Fermer">×</button></div>
+  <div class="pan-t"><h3><small>La note</small>À emporter</h3><button class="fermer" data-ferme aria-label="Fermer">×</button></div>
   <div id="pan-l"></div>
   <div class="pan-b" id="pan-b">
     <div style="text-align:right"><button class="vider" id="vider" type="button">Vider le panier</button></div>
     <div class="tot"><span>Total, payé sur place</span><span class="plaque" id="pan-t">0,00 €</span></div>
-    <div style="font-weight:700;margin-bottom:8px">Je passe le chercher à</div>
-    <div class="chips" id="emp-h"></div>
+    <div style="font:400 19px var(--titre);margin-bottom:4px">Je passe le chercher à</div>
+    <div class="heures" id="emp-h"></div>
     <button class="btn plein" id="emp-ok" style="width:100%">Commander pour 19 h 30</button>
   </div>
   <div class="emp-fait" id="emp-fait">
@@ -826,7 +875,7 @@ function rendrePanier(){
   const bc=document.getElementById('b-c');const nv=n?String(n):'';if(bc.textContent!==nv){bc.textContent=nv;const B=document.getElementById('barre');B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');}
   majBarre();}
 let empH='19 h 30';
-function rendreEmpH(){const E=document.getElementById('emp-h');E.innerHTML='';['19 h','19 h 30','20 h','20 h 30','21 h'].forEach(h=>{const b=document.createElement('button');b.className='chip'+(h===empH?' actif':'');b.textContent=h;b.onclick=()=>{empH=h;rendreEmpH();};E.appendChild(b);});document.getElementById('emp-ok').textContent='Commander pour '+empH;}
+function rendreEmpH(){const E=document.getElementById('emp-h');E.innerHTML='';['19 h','19 h 30','20 h','20 h 30','21 h'].forEach(h=>{const b=document.createElement('button');b.type='button';b.className='hr-b'+(h===empH?' actif trace':'');b.setAttribute('aria-pressed',h===empH);b.innerHTML='<span>'+h.replace(/ /g,'&nbsp;')+(h===empH?'<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M13 28C10 13 36 4 58 5c23 1 33 10 31 22-2 13-22 19-46 18C23 44 8 38 10 24c2-9 15-16 33-18"/></svg>':'')+'</span>';b.onclick=()=>{empH=h;rendreEmpH();};E.appendChild(b);});document.getElementById('emp-ok').textContent='Commander pour '+empH;}
 rendreEmpH();
 document.getElementById('vider').onclick=()=>{panier={};rendrePanier();};
 document.getElementById('emp-ok').onclick=()=>{if(!Object.keys(panier).length)return;D=lire();const n=++D.dernier;D.emp.push({n,items:{...panier},h:empH,nom:'Vous',st:'recue'});MOI.emp=n;ecrire(D);panier={};rendrePanier();suiviEmp();};
@@ -881,7 +930,7 @@ document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>{const x=INFO[
 document.getElementById('i-f').onclick=()=>document.getElementById('info').close();
 document.getElementById('plan').onclick=()=>document.getElementById('itin').click();
 /* suivi en direct (le patron change un statut, le client le voit) */
-function rafraichir(){const avant=JSON.stringify(D);D=lire();if(JSON.stringify(D)!==avant){appliquerSite();suiviEmp();}}
+function rafraichir(){const n=lire();if(JSON.stringify(n)!==JSON.stringify(D)){D=n;appliquerSite();suiviEmp();if(document.getElementById('ep').classList.contains('entre'))tout();}}
 setInterval(rafraichir,2500);addEventListener('storage',e=>{if(e.key===CLE)rafraichir();});
 
 /* ===== appui long sur le logo ===== */

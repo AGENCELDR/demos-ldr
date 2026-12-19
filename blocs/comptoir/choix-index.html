@@ -18,10 +18,11 @@ h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(32px,5vw,50px);l
 .intro{color:var(--doux);max-width:62ch;margin:0}
 .idee{padding-top:44px;padding-bottom:10px;border-bottom:1px solid #262b3a}
 .idee h2{font-family:"Playfair Display",Georgia,serif;font-size:32px;margin:0 0 6px}
-.idee h2 b{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--or);color:#151208;font-size:22px;margin-right:10px;vertical-align:4px}
+.idee h2 b{display:inline-grid;place-items:center;min-width:42px;padding:0 12px;box-sizing:border-box;white-space:nowrap;height:42px;border-radius:21px;background:var(--or);color:#151208;font-size:22px;margin-right:10px;vertical-align:4px}
 .idee p{margin:0 0 6px;max-width:70ch}
 .idee .plus{color:var(--doux);font-size:15px}
 .ecrans{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start;margin:18px 0 26px}
+.avap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:8px 0 22px}.avap.q{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.avap figure{margin:0;min-width:0}.avap img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .ecrans figure{margin:0}
 .ecrans img{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 figcaption{font-size:13px;color:var(--doux);margin-top:8px}
@@ -39,17 +40,26 @@ figcaption{font-size:13px;color:var(--doux);margin-top:8px}
   <p class="intro">Chaque haut est fini, sur téléphone et sur ordinateur, avec ses boutons qui marchent. Les boulangeries et le bistrot sont fictifs. Photos Adobe Stock gratuites, polices Adobe Fonts. Les noms, prix et adresses sont des exemples à remplacer.</p>
 </header>
 <section class="idee">
-  <h2><b>19/12, 19 h 25 · Table</b>La partie « réserver », refaite en vraies matières</h2>
-  <p>Votre remarque était juste. Mise à côté des planches Nocturne, la réservation de Table ressemblait à un kit d'appli : des pastilles plates sur un fond beige, un plan en schéma, trois styles mélangés (pastilles noires, boutons rouges, cadres en pointillés) et aucune matière. Tout le soin était parti dans le haut de page.</p>
-  <p class="plus">Ce qui change : la réservation devient un vrai carnet posé sur le noyer. Les jours sont des feuilles d'éphéméride, l'heure choisie est entourée au crayon rouge, les couverts se posent sur la nappe vichy, et la salle est vue d'en haut avec ses carreaux de ciment, ses tables en marbre, sa banquette en cuir et son comptoir. Une table libre est éclairée, une table prise a ses clients assis, la vôtre est cerclée de rouge. Le patron voit la même salle. Charte écrite pour le thème : deux polices, sept matières, une seule couleur pour agir et pour choisir (le rouge), des jetons de laiton pour les étapes. Photos : Adobe Stock, gratuites. Testé à 390, 360 et sur ordinateur, 11 points sur 11.</p>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:8px 0 18px">
-    <figure style="margin:0"><img src="captures/t-resa-avant.jpg" alt="Réservation avant"><figcaption>Avant : pastilles et schéma</figcaption></figure>
-    <figure style="margin:0"><img src="captures/t-resa-apres.jpg" alt="Réservation après"><figcaption>Après : le carnet, la nappe, la salle</figcaption></figure>
+  <h2><b>19/12, 19 h 25 · Table</b>Réserver, la carte et la note, refaites en vraies matières</h2>
+  <p>Mise à côté des planches Nocturne, la partie utile de Table ressemblait à un kit d'appli : des pastilles plates sur un fond beige, un plan en schéma, trois styles mélangés (pastilles noires, boutons rouges, cadres en pointillés) et aucune matière. Tout le soin était parti dans le haut de page.</p>
+  <p class="plus">Réserver : un vrai carnet posé sur le noyer. Les jours sont des feuilles d'éphéméride, l'heure choisie est entourée au crayon rouge, les couverts se posent sur la nappe vichy, et la salle est vue d'en haut avec ses carreaux de ciment, ses tables en marbre, sa banquette en cuir et son comptoir. Une table libre est éclairée, une table prise a ses clients assis, la vôtre est cerclée de rouge. Le patron voit la même salle.</p>
+  <div class="avap">
+    <figure style="margin:0"><img src="captures/t-resa-avant.jpg" alt="Réservation avant"><figcaption>Réserver, avant : pastilles et schéma</figcaption></figure>
+    <figure style="margin:0"><img src="captures/t-resa-apres.jpg" alt="Réservation après"><figcaption>Réserver, après : le carnet, la nappe, la salle</figcaption></figure>
     <figure style="margin:0"><img src="captures/t-salle-apres.jpg" alt="La salle vue d'en haut"><figcaption>La salle de près : libre, prise, la vôtre</figcaption>
       <img src="captures/t-resa-apres-pc.jpg" alt="Réservation sur ordinateur" style="margin-top:14px"><figcaption>Sur ordinateur</figcaption></figure>
   </div>
-  <p class="plus">Pas encore à ce niveau : la carte, le panier à emporter et l'espace patron de Table. Le thème artisan est écrit mais je ne le montre pas tant que ce niveau n'est pas le bon.</p>
-  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/table/site-table.html#reserver">Essayer la nouvelle réservation</a>
+  <p class="plus">La carte : une feuille imprimée dans son cadre en noyer. La formule est écrite sur l'ardoise, les prix sont des plaques émaillées, les photos des plats sont des tirages posés de travers, les rubriques se soulignent au crayon rouge, « épuisé » est un coup de tampon. La note à emporter suit : même papier, même plaque pour le total, heure entourée au crayon.</p>
+  <div class="avap q">
+    <figure style="margin:0"><img src="captures/t-carte-avant.jpg" alt="La carte avant"><figcaption>La carte, avant</figcaption></figure>
+    <figure style="margin:0"><img src="captures/t-carte-apres.jpg" alt="La carte après"><figcaption>La carte, après</figcaption></figure>
+    <figure style="margin:0"><img src="captures/t-note-avant.jpg" alt="La note avant"><figcaption>La note, avant</figcaption></figure>
+    <figure style="margin:0"><img src="captures/t-note-apres.jpg" alt="La note après"><figcaption>La note, après</figcaption></figure>
+  </div>
+  <p class="plus">Charte écrite pour le thème : deux polices, sept matières, une seule couleur pour agir et pour choisir (le rouge), des jetons de laiton pour les étapes, les prix sur plaque émaillée. Photos : Adobe Stock, gratuites. Testé à 390, 360 et sur ordinateur : réservation 11 points sur 11, carte et note 8 sur 8. Corrigé au passage : dans l'espace patron, un bouton touché après quelques secondes d'attente pouvait ne pas s'enregistrer (Table et C++).</p>
+  <p class="plus">Pas encore à ce niveau : l'espace patron de Table. Le thème artisan est écrit mais je ne le montre pas tant que ce niveau n'est pas le bon.</p>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/table/site-table.html#reserver">Essayer la réservation</a>
+  <a class="essai" href="https://raw.githack.com/AGENCELDR/demos-ldr/claude/project-thread-z7d6mu/blocs/table/site-table.html#carte" style="margin-left:10px">Essayer la carte</a>
 </section>
 
 <section class="idee">

@@ -800,7 +800,7 @@ function dessiner(){
     g.innerHTML=`<div class="ep-cren"><span>RETRAIT ${h.toUpperCase()}</span><span>${l.length} commande${l.length>1?'s':''}</span></div><div class="ep-liste"></div>`;const Lz=g.querySelector('.ep-liste');
     l.forEach(c=>{const d=document.createElement('div');d.className='co '+c.s;const lab={recue:'Prête',prete:'Retirée',retiree:'Retirée ✓'}[c.s];
       d.innerHTML=`<div class="t">N° ${c.n}<small>${c.p}</small>${c.ex?'<span class="ex">exemple</span>':''}</div><div class="m">${eur(c.t)}</div><div class="l">${Object.keys(c.items).map(k=>c.items[k]+' × '+k).join('<br>')}</div><div class="act"><button>${lab}</button></div>`;
-      d.querySelector('button').onclick=()=>{if(c.s==='recue'){c.s='prete';toast('N° '+c.n+' : le client voit « prête »');}else if(c.s==='prete'){c.s='retiree';toast('N° '+c.n+' retirée');}else{c.s='recue';}ecrire(D);dessiner();suivi();};Lz.appendChild(d);});C.appendChild(g);});
+      d.querySelector('button').onclick=()=>{c=D.cmds.find(x=>x.n===c.n)||c;if(c.s==='recue'){c.s='prete';toast('N° '+c.n+' : le client voit « prête »');}else if(c.s==='prete'){c.s='retiree';toast('N° '+c.n+' retirée');}else{c.s='recue';}ecrire(D);dessiner();suivi();};Lz.appendChild(d);});C.appendChild(g);});
   /* vitrine */
   const V=document.getElementById('ep-vitrine');V.innerHTML='';
   Object.keys(stock).forEach(k=>{const st=stock[k];const d=document.createElement('div');d.className='vi';
