@@ -87,6 +87,8 @@ h1 span{color:var(--action)}
 
 .signature{padding:22px 20px 40px;text-align:center;font-size:13px;color:#9a9890}
 .signature a{text-decoration:underline}
+.pied .bas .ldr a{display:inline-block;padding:13px 4px;margin:-13px 0}
+.tete .logo{min-height:44px}
 
 @media (min-width:761px){
   .tete{padding:22px 44px}.nav{display:flex}.menu-btn{display:none}
@@ -210,12 +212,12 @@ dialog.info .btn{width:100%;border:0}
 .fiche .btn{width:100%;border:0}
 @media(min-width:761px){.fiche{align-items:center}.fiche-in{border-radius:18px;display:grid;grid-template-columns:1fr 1fr;max-width:920px}.fiche-in>img{height:100%;aspect-ratio:auto}.fiche-corps{padding:26px}}
 
-.dans{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 4px 0;padding:6px 6px 6px 12px;border-radius:12px;background:rgba(251,250,246,.96);color:#1f2226;font-size:13.5px;font-weight:600;animation:imprime .3s}
+.dans{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 4px 0;padding:6px 6px 6px 12px;border-radius:12px;border:1.5px solid rgba(224,165,38,.6);background:rgba(20,23,26,.78);color:var(--craie);font-size:13.5px;font-weight:600;animation:imprime .3s}
 .dans[hidden]{display:none}
 @media(max-width:760px){.dans>span{display:none}.dans{padding:4px}.dans .st{width:100%;justify-content:space-between}.dans .st b::after{content:" pris";font-family:var(--texte);font-size:13px;font-weight:600}}
 .dans .st{display:flex;align-items:center;gap:4px}
-.dans .st button{width:40px;height:40px;border-radius:10px;background:#efece6;font-size:22px;font-weight:700;line-height:1}
-.dans .st .p{background:var(--action)}
+.dans .st button{width:44px;height:40px;border-radius:9px;background:rgba(242,239,232,.14);color:var(--craie);font-size:22px;font-weight:700;line-height:1}
+.dans .st .p{background:var(--action);color:#1f2226}
 .dans .st b{min-width:22px;text-align:center;font-family:var(--ticket);font-size:17px}
 .vider{display:none;margin:6px auto 0;font-family:var(--texte);font-size:13.5px;font-weight:600;color:#7a2e0e;text-decoration:underline;padding:6px 10px}
 .ticket:not(.vide-t):not(.valide) .vider{display:block}
@@ -366,18 +368,26 @@ dialog.info .btn{width:100%;border:0}
 .pied .logo{color:var(--craie)}
 .pied-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}.pied-cols>div:first-child{grid-column:1/-1}
 .pied h4{font-family:var(--ticket);font-weight:400;font-size:12px;letter-spacing:.1em;color:#8f8c84;margin-bottom:8px}
-.pied a{display:block;padding:5px 0}
+.pied a{display:flex;align-items:center;min-height:44px;padding:0}
+.repere{text-decoration:none}.repere .adr{text-decoration:underline;text-underline-offset:3px}
+.plan{cursor:pointer}
+.carte .desc{cursor:pointer}
 .pied .bas{margin-top:26px;padding-top:16px;border-top:1px solid #2d3236;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px;color:#8f8c84}
 .pied .bas a{display:inline;padding:0;text-decoration:underline}
 .pied .ldr{color:var(--craie)}
 
 /* Barre du ticket (suit le client) */
-.barre{visibility:hidden;opacity:0;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;padding:8px 8px 8px 16px;border-radius:14px;background:#fbfaf6;color:#1f2226;box-shadow:0 14px 34px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .25s}
+.barre{visibility:hidden;opacity:0;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 8px 8px 10px;border:1.5px solid rgba(224,165,38,.55);border-radius:16px;background:linear-gradient(rgba(27,30,34,.9),rgba(27,30,34,.94)),#22262a url(img/ardoise.webp) center/cover;color:var(--craie);box-shadow:0 16px 36px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .25s,box-shadow .15s;cursor:pointer;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
 .barre.vue{transform:none;visibility:visible;opacity:1}
-.barre .btn{white-space:nowrap}
-.barre .info{font-family:var(--ticket);font-size:14px;line-height:1.25}
-.barre .info b{font-size:17px}
-.barre .btn{min-height:44px;padding:0 16px;font-size:15px}
+.barre:active{transform:scale(.98)}
+.barre:focus-visible{outline:3px solid var(--action);outline-offset:3px}
+.barre .sac-i{position:relative;flex:none;width:46px;height:46px;border-radius:10px;background:#c9a77a url(img/sacs-tel.webp) center 40%/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.barre .sac-i em{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--action);color:#1f2226;font:700 13px/24px var(--texte);font-style:normal;text-align:center;box-shadow:0 0 0 2px #22262a}
+.barre .info{flex:1;min-width:0;font-family:var(--ticket);font-size:13px;line-height:1.25;color:#cfc9bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre .info b{display:block;font-size:19px;color:var(--craie)}
+.barre .voir{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:10px;background:var(--action);color:#1f2226;font:700 15px var(--texte);white-space:nowrap}
+.barre.hop .sac-i{animation:hop .35s}
+@keyframes hop{40%{transform:translateY(-5px) rotate(-4deg)}}
 
 @media (min-width:761px){
   .bloc{padding:72px 44px 64px}
@@ -429,7 +439,7 @@ dialog.info .btn{width:100%;border:0}
     <div class="fait"><b>C'est noté, n° 047 ✓</b><span id="fait-h">Prêt demain à 7 h, au comptoir.</span></div>
   </div>
 
-  <div class="repere"><span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span>12 rue de la Ficelle</span></div>
+  <a class="repere" href="#trouver" aria-label="Horaires et adresse"><span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span class="adr">12 rue de la Ficelle ›</span></a>
 </section>
 
 
@@ -519,7 +529,7 @@ dialog.info .btn{width:100%;border:0}
   <div class="bas"><span>© Pain &amp; Ficelle · boulangerie fictive</span><span class="ldr">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></span></div>
 </div></footer>
 
-<div class="barre" id="barre" aria-live="polite"><div class="info"><span id="b-n">0 article</span><br><b id="b-t">0,00 €</b></div><a class="btn plein" href="#commander">Mon ticket</a></div>
+<button type="button" class="barre" id="barre" aria-live="polite" aria-label="Ouvrir mon ticket"><span class="sac-i"><em id="b-c">0</em></span><span class="info"><span id="b-n">0 article</span><b id="b-t">0,00 €</b></span><span class="voir">Voir mon ticket <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
 
 <dialog class="info" id="info"><h3 id="info-t"></h3><p>Sur le site d'un vrai client, cette page est rédigée avec lui et livrée avec le site. Ici, c'est un exemple de l'Agence LDR.</p><button class="btn plein" id="info-f">Fermer</button></dialog>
 
@@ -619,8 +629,8 @@ function rendre(){
     d.innerHTML=`<span><button class="moins" aria-label="Retirer">−</button>${a.q} × ${k}</span><span>${eur(a.q*a.p)}</span>`;
     d.querySelector('.moins').onclick=()=>{a.q--;stock[k]++;tout();rendre();};L.appendChild(d);});
   document.getElementById('total').textContent=eur(t);
-  document.getElementById('b-n').textContent=n+(n>1?' articles':' article')+' · '+heure;
-  document.getElementById('b-t').textContent=eur(t);majBarre();
+  document.getElementById('b-n').textContent=n+(n>1?' articles':' article');
+  document.getElementById('b-t').textContent=eur(t);const bc=document.getElementById('b-c');if(bc.textContent!=String(n)){bc.textContent=n;const B=document.getElementById('barre');B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');}majBarre();
 }
 produits.forEach(e=>e.addEventListener('click',()=>{const k=e.dataset.nom;if(stock[k]<=0)return;
   document.querySelector('.ticket').classList.remove('valide');
@@ -633,6 +643,7 @@ document.getElementById('valider').addEventListener('click',()=>{
   if(!Object.values(panier).some(a=>a.q>0)){document.getElementById('lignes').innerHTML='<div class="vide" style="color:#7a2e0e">Ajoutez d\'abord un pain</div>';return;}
   document.getElementById('fait-h').textContent='Prêt demain à '+heure+', au comptoir.';
   document.querySelector('.ticket').classList.add('valide');majBarre();});
+document.getElementById('barre').addEventListener('click',()=>{document.getElementById('commander').scrollIntoView({behavior:'smooth',block:'start'});});
 /* barre du ticket : visible quand le panier n'est pas vide et que le ticket est hors écran */
 let ticketVu=true;
 new IntersectionObserver(es=>{ticketVu=es[0].isIntersecting;majBarre();},{threshold:.15}).observe(document.querySelector('.ticket'));
@@ -669,6 +680,8 @@ let ficheNom=null;const fiche=document.getElementById('fiche');
 function majFiche(){if(!ficheNom)return;const st=stock[ficheNom];const s=document.getElementById('fi-s');
   s.textContent=st<=0?'Épuisé pour demain':(st<=5?'Plus que '+st+' pour demain':st+' disponibles');s.className=st>5?'ok':'';
   const b=document.getElementById('fi-add');b.textContent=st<=0?'Épuisé':'Ajouter au ticket · '+document.getElementById('fi-p').textContent;b.disabled=st<=0;b.style.opacity=st<=0?.5:1;}
+document.querySelectorAll('.carte .desc').forEach(d=>d.addEventListener('click',()=>d.closest('.carte').querySelector('.photo').click()));
+document.querySelector('.plan').addEventListener('click',()=>document.querySelector('#trouver a.btn.plein').click());
 document.querySelectorAll('.carte .photo').forEach(ph=>ph.addEventListener('click',()=>{const c=ph.closest('.carte');const e=c.querySelector('.produit');const n=e.dataset.nom;const I=INFOS[n];ficheNom=n;
   document.getElementById('fi-img').src=ph.querySelector('img').src;document.getElementById('fi-img').alt=n;
   document.getElementById('fi-n').textContent=n;document.getElementById('fi-p').textContent=eur(+e.dataset.prix);
