@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pain &amp; Ficelle · univers « Le fournil » · exemple Agence LDR</title>
+<link rel="preload" as="image" href="img/four-tel.webp" media="(max-width:899px)">
+<link rel="preload" as="image" href="img/four.webp" media="(min-width:900px)">
+<link rel="stylesheet" href="https://use.typekit.net/hdb1crk.css">
+<link rel="stylesheet" href="https://use.typekit.net/tuh8vvn.css">
+<style>
+/* CHARTE DE L'UNIVERS « LE FOURNIL »
+   Objet : la bouche du four. Forme signature : la voûte (four, niches, blason).
+   Matières : feu, pierre noircie, farine en l'air, kraft, ficelle.
+   Polices : trajan-pro-3 (enseigne, capitales), ivypresto-display (titres), al-fresco (un seul mot écrit à la main), proxima-nova (texte).
+   Couleurs : suie #0c0806, pierre #1b130e, farine #f6ecdc, kraft #c9a06c, braise #e2581a (action, une seule). */
+:root{--suie:#0c0806;--pierre:#1b130e;--farine:#f6ecdc;--kraft:#c9a06c;--kraftf:#8a6238;--braise:#e2581a;--braisef:#b8400c;
+--ens:"trajan-pro-3",serif;--tit:"ivypresto-display",serif;--main:"al-fresco",cursive;--txt:"proxima-nova",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--suie);color:var(--farine);font-family:var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+.demo{position:relative;z-index:9;background:#000;color:#cbb89c;font-size:12px;letter-spacing:.04em;text-align:center;padding:6px 10px}
+.demo b{color:var(--farine);font-weight:600}
+
+/* ---------- LE HAUT : une scène, pas une photo ---------- */
+.haut{position:relative;height:716px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(90% 46% at 50% 48%,#170b06 0,#0a0605 60%,#070504 100%)}
+.haut>*{position:absolute}
+.four{z-index:1;left:50%;top:108px;width:600px;transform:translateX(-50%);
+ -webkit-mask:radial-gradient(50% 52% at 50% 50%,#000 74%,transparent 100%);mask:radial-gradient(50% 52% at 50% 50%,#000 74%,transparent 100%)}
+.lueur{z-index:2;inset:0;pointer-events:none;mix-blend-mode:screen;
+ background:radial-gradient(46% 26% at 50% 50%,rgba(255,120,30,.34),transparent 70%);animation:feu 3.6s ease-in-out infinite}
+@keyframes feu{0%,100%{opacity:.75}35%{opacity:1}60%{opacity:.6}80%{opacity:.92}}
+.ble{z-index:3;width:250px;filter:saturate(.9) brightness(.95) drop-shadow(0 8px 14px rgba(0,0,0,.6));
+ -webkit-mask:linear-gradient(90deg,#000 55%,transparent 96%);mask:linear-gradient(90deg,#000 55%,transparent 96%)}
+.ble.g{left:-128px;top:26px;transform:rotate(-14deg)}
+.ble.d{right:-128px;top:26px;transform:scaleX(-1) rotate(-14deg)}
+.sol{z-index:4;left:0;right:0;bottom:0;height:372px;pointer-events:none;
+ background:linear-gradient(180deg,transparent 0,rgba(12,8,6,.86) 30%,var(--suie) 58%)}
+.pain{z-index:5;filter:drop-shadow(0 18px 16px rgba(0,0,0,.75)) drop-shadow(0 0 22px rgba(255,110,20,.18))}
+.pain.boule{width:214px;left:-92px;top:300px;transform:rotate(-6deg)}
+.pain.sac{width:128px;right:-52px;top:212px;transform:rotate(7deg)}
+.pain.crois{display:none}
+.pain.bag{display:none}
+.farine{z-index:6;pointer-events:none;opacity:.4;-webkit-mask:radial-gradient(48% 46% at 50% 50%,#000 30%,transparent 100%);mask:radial-gradient(48% 46% at 50% 50%,#000 30%,transparent 100%)}
+.farine.a{width:520px;left:-250px;top:330px}
+.farine.b{width:480px;right:-260px;top:380px;opacity:.28;transform:scaleX(-1)}
+.nav{z-index:8;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 14px}
+.nav .ouv{font-size:12px;letter-spacing:.06em;color:#e7d6ba;display:flex;gap:7px;align-items:center}
+.nav .ouv i{width:8px;height:8px;border-radius:50%;background:#7fd08a;box-shadow:0 0 8px #7fd08a}
+.nav .liens{display:none}
+.menu{font-family:var(--ens);font-size:12px;letter-spacing:.2em;color:#2a1a0c;padding:11px 14px 10px 22px;min-height:44px;
+ background:url(img/kraft.webp) center/cover;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);position:relative}
+.menu:before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#1b130e}
+.marque{z-index:7;left:0;right:0;top:44px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.blason{width:70px;height:77px;color:var(--farine);margin:0 auto 6px;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.8))}
+.blason .f{stroke-width:.7;opacity:.75}
+.ens{font-family:var(--ens);font-weight:600;font-size:27px;letter-spacing:.14em;line-height:1;padding-left:.14em;white-space:nowrap}
+.ens em{font-family:var(--tit);font-style:italic;font-weight:400;color:var(--braise);letter-spacing:0;margin:0 .06em;font-size:1.12em}
+.sous{margin-top:9px;font-family:var(--ens);font-size:9.5px;letter-spacing:.34em;color:#d9c3a0;display:flex;justify-content:center;align-items:center;gap:9px;white-space:nowrap}
+.sous:before,.sous:after{content:"";height:1px;width:26px;background:linear-gradient(90deg,transparent,#d9c3a0)}
+.sous:after{transform:scaleX(-1)}
+.accroche{z-index:8;left:0;right:0;bottom:22px;text-align:center;padding:0 18px}
+.sur{font-family:var(--ens);font-weight:600;font-size:10.5px;letter-spacing:.26em;color:#f0dfc2;padding-left:.26em;text-shadow:0 1px 8px #000,0 0 18px #000}
+h1{font-family:var(--tit);font-weight:400;font-size:46px;line-height:.98;letter-spacing:.01em;margin-top:6px;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+h1 span{display:block;font-family:var(--main);font-size:52px;line-height:.82;color:var(--braise);transform:rotate(-3deg);margin-top:2px;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.ruban{position:relative;display:inline-block;margin-top:16px;padding:9px 26px 8px;font-family:var(--ens);font-weight:600;font-size:11.5px;line-height:1.45;letter-spacing:.13em;color:#24160a;
+ background:url(img/kraft.webp) center/cover;clip-path:polygon(0 0,100% 0,calc(100% - 11px) 50%,100% 100%,0 100%,11px 50%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.ruban b{display:block;font-weight:600}
+.agir{display:flex;gap:10px;justify-content:center;align-items:stretch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;background:var(--braise);color:#fff8ee;font-weight:700;font-size:17px;letter-spacing:.01em;text-decoration:none;
+ border-radius:4px 14px 4px 14px;box-shadow:0 10px 24px rgba(226,88,26,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+.btn:active{background:var(--braisef);transform:translateY(1px)}
+.btn2{display:inline-flex;align-items:center;min-height:54px;padding:0 16px;font-family:var(--ens);font-size:12px;letter-spacing:.18em;text-decoration:none;color:var(--farine);
+ border:1px solid rgba(201,160,108,.7);border-radius:14px 4px 14px 4px;background:rgba(12,8,6,.55)}
+.statut{margin-top:12px;font-size:13px;color:#d9c3a0}.statut b{color:var(--farine);font-weight:600}
+
+/* ---------- LES PROMESSES : une ficelle tendue ---------- */
+.fil{position:relative;background:var(--suie);padding:4px 14px 22px}
+.fil ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px dashed rgba(201,160,108,.5);border-bottom:1px dashed rgba(201,160,108,.5)}
+.fil li{padding:13px 8px 12px;text-align:center;font-family:var(--ens);font-size:10.5px;letter-spacing:.14em;line-height:1.5;color:#e7d6ba}
+.fil li b{display:block;font-family:var(--tit);font-weight:400;font-style:italic;font-size:21px;letter-spacing:0;color:var(--farine);line-height:1.1;margin-bottom:3px}
+.fil li:nth-child(odd){border-right:1px dashed rgba(201,160,108,.5)}.fil li:nth-child(-n+2){border-bottom:1px dashed rgba(201,160,108,.5)}
+
+/* ---------- LA FOURNÉE : chaque pain dans sa voûte ---------- */
+.fournee{position:relative;padding:26px 12px 96px;background:
+ radial-gradient(90% 40% at 50% 0,rgba(226,88,26,.16),transparent 70%),
+ linear-gradient(rgba(12,8,6,.86),rgba(12,8,6,.93)),url(img/ardoise.webp) center/900px}
+.fournee header{text-align:center;margin-bottom:20px}
+.fournee h2{font-family:var(--ens);font-weight:600;font-size:22px;letter-spacing:.2em;padding-left:.2em}
+.fournee h2 em{display:block;font-family:var(--main);font-style:normal;font-size:34px;letter-spacing:0;color:var(--braise);line-height:.7;transform:rotate(-3deg);margin-bottom:4px}
+.fournee header p{margin-top:8px;font-size:14px;color:#d9c3a0}
+.rang{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.niche{position:relative;text-align:center}
+.voute{position:relative;display:block;width:100%;height:158px;border-radius:50% 50% 5px 5px/58% 58% 5px 5px;
+ background:radial-gradient(95% 70% at 50% 104%,rgba(255,132,36,.95),rgba(190,66,12,.55) 40%,rgba(27,19,14,.92) 80%),#1b130e;
+ box-shadow:inset 0 0 0 1px rgba(201,160,108,.55),inset 0 0 0 5px #0c0806,inset 0 0 0 6px rgba(201,160,108,.22),0 12px 22px rgba(0,0,0,.5)}
+.voute img{position:absolute;left:50%;bottom:8px;width:86%;transform:translateX(-50%);filter:drop-shadow(0 10px 8px rgba(0,0,0,.7))}
+.n-croissant .voute img{width:66%;bottom:6px}.n-boule .voute img{width:72%}.n-tartelette .voute img{width:70%}.n-tourte .voute img{width:80%}
+.n-baguette .voute img{width:90%;bottom:24px;transform:translateX(-50%) rotate(-14deg)}.n-jambon .voute img{width:96%;bottom:14px}.n-cereales .voute img{width:92%;bottom:10px}
+.voute:active img{transform:translateX(-50%) scale(.96)}
+.num{position:absolute;top:22px;left:0;right:0;font-family:var(--ens);font-size:9px;letter-spacing:.3em;color:rgba(246,236,220,.6)}
+.niche h3{min-height:32px;display:flex;align-items:center;justify-content:center;margin-top:10px;font-family:var(--ens);font-weight:600;font-size:12px;letter-spacing:.1em;line-height:1.3}
+.det{font-family:var(--tit);font-style:italic;font-size:14.5px;color:#d9c3a0;margin-top:1px}
+.etiq{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px auto 0;max-width:176px;padding:4px 4px 4px 18px;min-height:46px;color:#24160a;
+ background:url(img/kraft.webp) center/cover;clip-path:polygon(13px 0,100% 0,100% 100%,13px 100%,0 50%);position:relative;filter:drop-shadow(0 5px 6px rgba(0,0,0,.5))}
+.etiq:before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#1b130e}
+.prix{font-family:var(--tit);font-weight:600;font-size:21px;white-space:nowrap}
+.pm{display:flex;align-items:center}
+.pm button{width:38px;height:38px;font-size:22px;font-weight:700;line-height:1;border-radius:3px 9px 3px 9px}
+.plus{background:var(--braise);color:#fff8ee}.moins{color:#24160a;display:none}.q{display:none;min-width:18px;font-weight:700;font-size:15px}
+.niche.a .moins,.niche.a .q{display:block}.niche.a .etiq{padding-left:14px}.niche.a .prix{font-size:17px}
+.niche.a .voute{box-shadow:inset 0 0 0 2px var(--braise),inset 0 0 0 5px #0c0806,inset 0 0 0 6px rgba(201,160,108,.22),0 12px 22px rgba(0,0,0,.5)}
+.n-tourte{grid-column:1/-1}.n-tourte .voute{height:176px;border-radius:50% 50% 5px 5px/74% 74% 5px 5px}.n-tourte .voute img{width:52%}
+.retrait{margin-top:26px;padding:16px 14px 14px;text-align:center;border:1px solid rgba(201,160,108,.55);outline:1px solid rgba(201,160,108,.22);outline-offset:4px;background:rgba(12,8,6,.6)}
+.retrait h4{font-family:var(--ens);font-weight:600;font-size:12px;letter-spacing:.24em}
+.retrait .h{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.retrait .h button{min-width:54px;min-height:44px;padding:0 10px;font-family:var(--tit);font-size:19px;color:var(--farine);border:1px solid rgba(201,160,108,.6);border-radius:22px 22px 3px 3px}
+.retrait .h button.on{background:var(--braise);border-color:var(--braise);color:#fff8ee;font-weight:600}
+.retrait p{margin-top:10px;font-size:13.5px;color:#d9c3a0}
+.sign{text-align:center;padding:0 12px 96px;margin-top:-72px;position:relative;font-size:12px;color:#9c8a70}.sign a{color:#d9c3a0;display:inline-block;padding:14px 10px}
+
+/* ---------- LE SAC : barre kraft, cliquable en entier ---------- */
+.sacbar{position:fixed;z-index:20;left:8px;right:8px;bottom:8px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;min-height:60px;color:#24160a;text-align:left;
+ background:url(img/kraft.webp) center/cover;border-radius:5px 16px 5px 16px;box-shadow:0 14px 30px rgba(0,0,0,.7),inset 0 0 0 1px rgba(60,36,14,.35);transform:translateY(140%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1.2),visibility 0s .28s}
+.sacbar.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1.2)}
+.sacbar .t{flex:1;font-family:var(--ens);font-weight:600;font-size:11px;letter-spacing:.14em;line-height:1.35}
+.sacbar .t b{display:block;font-family:var(--tit);font-size:20px;letter-spacing:0}
+.sacbar .tot{background:#1b130e;color:var(--farine);font-family:var(--tit);font-weight:600;font-size:20px;padding:7px 10px;border-radius:3px;white-space:nowrap}
+.sacbar .go{background:var(--braise);color:#fff8ee;font-weight:700;font-size:15px;padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:3px 11px 3px 11px}
+.sacbar.saut .tot{animation:saut .3s}@keyframes saut{40%{transform:scale(1.18) rotate(-3deg)}}
+.voile{position:fixed;inset:0;z-index:30;background:rgba(6,4,3,.93);display:none;align-items:flex-end;justify-content:center}
+.voile.on{display:flex}
+.ticket{width:min(100%,440px);max-height:88vh;overflow:auto;color:#24160a;background:url(img/kraft.webp) center/420px;padding:22px 18px 18px;border-radius:14px 14px 0 0;
+ -webkit-mask:radial-gradient(7px at 7px 0,transparent 98%,#000) -7px 0/14px 100%;mask:radial-gradient(7px at 7px 0,transparent 98%,#000) -7px 0/14px 100%;border-radius:0}
+.ticket h5{font-family:var(--ens);font-weight:600;font-size:15px;letter-spacing:.2em;text-align:center;padding-top:6px}
+.ticket .l{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(36,22,10,.45);font-size:16px}
+.ticket .l span{flex:1}.ticket .l b{font-family:var(--tit);font-size:18px;white-space:nowrap}
+.ticket .l button{width:44px;height:44px;font-size:22px;font-weight:700;border:1px solid rgba(36,22,10,.5);border-radius:3px 9px 3px 9px}
+.ticket .l i{font-style:normal;font-weight:700;min-width:16px;text-align:center}
+.ticket .tt{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-family:var(--ens);font-weight:600;letter-spacing:.2em;font-size:13px}
+.ticket .tt b{background:#1b130e;color:var(--farine);font-family:var(--tit);font-size:24px;letter-spacing:0;padding:6px 12px;border-radius:3px}
+.ticket .btn{width:100%;margin-top:14px}
+.ticket .bas{display:flex;justify-content:space-between;margin-top:6px}
+.ticket .bas button{min-height:44px;font-size:14px;text-decoration:underline}
+.ticket .ok{text-align:center;padding:10px 0 4px}
+.ticket .ok .tampon{display:inline-block;margin:10px 0 12px;padding:8px 16px;border:3px double var(--braisef);color:var(--braisef);font-family:var(--ens);font-weight:600;letter-spacing:.2em;font-size:14px;transform:rotate(-5deg)}
+.ticket .ok p{font-size:16px;line-height:1.45}.ticket .ok .n{font-family:var(--tit);font-size:44px;font-weight:600;line-height:1}
+
+@media (max-width:374px){.ens{font-size:24px}h1{font-size:42px}h1 span{font-size:47px}.ruban{font-size:10.5px;padding-left:22px;padding-right:22px}.btn{padding:0 18px;font-size:16px}.btn2{padding:0 12px;letter-spacing:.12em}.prix{font-size:19px}.pm button{width:36px}}
+
+/* ---------- ORDINATEUR ---------- */
+@media (min-width:900px){
+.demo{font-size:13px}
+.haut{height:858px}
+.four{width:760px;top:146px}
+.lueur{background:radial-gradient(34% 30% at 50% 52%,rgba(255,120,30,.3),transparent 70%)}
+.ble{width:560px}.ble.g{left:-250px;top:60px}.ble.d{right:-250px;top:60px}
+.sol{height:370px;background:linear-gradient(180deg,transparent 0,rgba(12,8,6,.86) 34%,var(--suie) 74%)}
+.pain.boule{width:470px;left:calc(50% - 740px);top:auto;bottom:140px;transform:rotate(-5deg)}
+.pain.sac{width:290px;right:calc(50% - 650px);top:auto;bottom:110px;transform:rotate(6deg)}
+.pain.crois{display:block;width:230px;left:calc(50% - 520px);bottom:104px;transform:rotate(8deg);z-index:6}
+.pain.bag{display:block;width:420px;right:calc(50% - 760px);bottom:90px;transform:rotate(-9deg);z-index:6}
+.farine{opacity:.42}.farine.a{width:1000px;left:calc(50% - 1050px);top:auto;bottom:-120px}.farine.b{width:900px;right:calc(50% - 1050px);top:auto;bottom:-130px}
+.nav{padding:22px 40px;align-items:flex-start}
+.nav .liens{display:flex;gap:34px;font-family:var(--ens);font-size:13px;letter-spacing:.22em;padding-top:6px}
+.nav .liens a{text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}.nav .liens a:hover{border-color:var(--braise)}
+.menu{display:none}.nav .ouv{font-size:13px;padding-top:14px;order:3;min-width:300px;justify-content:flex-end}.nav .liens{min-width:300px}
+.marque{top:22px}.blason{width:96px;height:105px}.ens{font-size:46px}.sous{font-size:12px;margin-top:12px}.sous:before,.sous:after{width:70px}
+.accroche{bottom:34px}
+.sur{font-size:13px;letter-spacing:.36em;padding-left:.36em}h1{font-size:78px}h1 span{display:inline-block;font-size:88px;margin:0 0 0 14px;vertical-align:-6px;text-shadow:0 2px 4px #000,0 0 26px #000,0 0 40px #000}
+.ruban{font-size:15px;padding:11px 44px 10px;margin-top:20px}.ruban b{display:inline}
+.btn{min-height:60px;font-size:19px;padding:0 34px}.btn2{min-height:60px;font-size:13px;padding:0 22px}.statut{font-size:14px}
+.fil{padding:6px 40px 30px}.fil ul{grid-template-columns:repeat(4,1fr);max-width:1240px;margin:0 auto}
+.fil li{font-size:12px;padding:18px 10px;border-bottom:0!important;border-right:1px dashed rgba(201,160,108,.5)}.fil li:last-child{border-right:0}.fil li b{font-size:26px}
+.fournee{padding:44px 40px 90px;background-size:auto,auto,cover}.sign{margin-top:-60px;padding-bottom:40px}
+.fournee h2{font-size:30px}.fournee h2 em{font-size:46px}.fournee header p{font-size:16px}
+.gamme{display:grid;grid-template-columns:1fr 250px;gap:26px;max-width:1240px;margin:0 auto;align-items:stretch}
+.rang{grid-template-columns:repeat(7,1fr);gap:14px}
+.n-tourte{grid-column:auto}.n-tourte .voute{height:200px;border-radius:50% 50% 5px 5px/46% 46% 5px 5px}.n-tourte .voute img{width:84%}
+.voute{height:200px;border-radius:50% 50% 5px 5px/46% 46% 5px 5px}.niche h3{font-size:12.5px;min-height:33px}.etiq{max-width:150px}.prix{font-size:19px}.pm button{width:34px;height:36px}
+.niche.a .prix{font-size:15px}.niche.a .pm button{width:28px}
+.retrait{margin-top:0;padding:22px 16px;display:flex;flex-direction:column;justify-content:center}
+.voute img{width:98%}.n-croissant .voute img{width:80%}.n-boule .voute img{width:86%}.n-tartelette .voute img{width:84%}.n-baguette .voute img{width:100%}.n-jambon .voute img,.n-cereales .voute img{width:100%}.n-tourte .voute img{width:92%}.retrait .h button{min-width:60px}
+.sacbar{left:50%;right:auto;width:560px;margin-left:-280px;bottom:16px}
+.voile{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){.lueur{animation:none}html{scroll-behavior:auto}}
+@media(max-width:375px){.pain.sac{right:-68px}.sur{letter-spacing:.22em;padding-left:.22em}}
+body:has(.voile.on) .sacbar{visibility:hidden}
+</style></head>
+<body>
+<div class="demo"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
+
+<header class="haut" id="haut">
+  <picture class="four"><source media="(min-width:900px)" srcset="img/four.webp"><img src="img/four-tel.webp" alt="" style="width:100%"></picture>
+  <div class="lueur"></div>
+  <img class="ble g" src="img/ble.webp" alt="">
+  <img class="ble d" src="img/ble.webp" alt="">
+  <div class="sol"></div>
+  <img class="pain boule" src="img/boule.webp" alt="Boule de campagne au levain">
+  <img class="pain sac" src="img/sac.webp" alt="Baguettes tradition dans leur sac en kraft">
+  <img class="pain crois" src="img/croissant.webp" alt="">
+  <img class="pain bag" src="img/baguette.webp" alt="">
+  <img class="farine a" src="img/farine2.webp" alt="">
+  <img class="farine b" src="img/farine1.webp" alt="">
+  <nav class="nav" aria-label="Menu">
+    <div class="liens"><a href="#fournee">La fournée</a><a href="#retrait">Le retrait</a></div>
+    <div class="ouv"><i></i>Ouvert · 6 h 30 – 19 h 30</div>
+    <button class="menu" data-vers="#fournee">MENU</button>
+  </nav>
+  <div class="marque"><svg class="blason" viewBox="0 0 120 132" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 112V60a40 40 0 0 1 80 0v52z"/><path d="M26 106V60a34 34 0 0 1 68 0v46z" stroke-width=".8" opacity=".7"/>
+<path d="M60 98V40" /><g class="gr"><ellipse cx="54.4" cy="44" rx="3" ry="6.6" transform="rotate(-26 54.4 44)"/><path d="M52.2 38 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="44" rx="3" ry="6.6" transform="rotate(26 65.6 44)"/><path d="M67.8 38 q5 -9 7 -17" class="f"/><ellipse cx="54.4" cy="52" rx="3" ry="6.6" transform="rotate(-26 54.4 52)"/><path d="M52.2 46 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="52" rx="3" ry="6.6" transform="rotate(26 65.6 52)"/><path d="M67.8 46 q5 -9 7 -17" class="f"/><ellipse cx="54.4" cy="60" rx="3" ry="6.6" transform="rotate(-26 54.4 60)"/><path d="M52.2 54 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="60" rx="3" ry="6.6" transform="rotate(26 65.6 60)"/><path d="M67.8 54 q5 -9 7 -17" class="f"/><ellipse cx="54.4" cy="68" rx="3" ry="6.6" transform="rotate(-26 54.4 68)"/><path d="M52.2 62 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="68" rx="3" ry="6.6" transform="rotate(26 65.6 68)"/><path d="M67.8 62 q5 -9 7 -17" class="f"/><ellipse cx="54.4" cy="76" rx="3" ry="6.6" transform="rotate(-26 54.4 76)"/><path d="M52.2 70 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="76" rx="3" ry="6.6" transform="rotate(26 65.6 76)"/><path d="M67.8 70 q5 -9 7 -17" class="f"/><ellipse cx="54.4" cy="84" rx="3" ry="6.6" transform="rotate(-26 54.4 84)"/><path d="M52.2 78 q-5 -9 -7 -17" class="f"/><ellipse cx="65.6" cy="84" rx="3" ry="6.6" transform="rotate(26 65.6 84)"/><path d="M67.8 78 q5 -9 7 -17" class="f"/><ellipse cx="60" cy="35" rx="3" ry="7"/><path d="M60 28v-7" class="f"/></g>
+<path d="M60 16c-9-9-20-7-19 0s11 6 19 0zm0 0c9-9 20-7 19 0s-11 6-19 0z"/><path d="M57 18l-6 11M63 18l6 11" />
+<path d="M8 112h104M14 118h92" /><path d="M36 125h48" stroke-width=".8" opacity=".7"/></g></svg>
+    <div class="ens">PAIN <em>&amp;</em> FICELLE</div>
+    <div class="sous">BOULANGERS · FOUR À BOIS · N° 12</div>
+  </div>
+  <div class="accroche">
+    <div class="sur">SORTIE DU FOUR À 6 H 30</div>
+    <h1>La fournée <span>de demain</span></h1>
+    <div class="ruban"><b>RÉSERVEZ CE SOIR, </b><b>VOTRE SAC VOUS ATTEND À 7 H</b></div>
+    <div class="agir"><a class="btn" href="#fournee">Réserver mon pain</a><a class="btn2" href="#retrait">LE RETRAIT</a></div>
+    <p class="statut">Payé sur place · <b>12 rue de la Ficelle</b></p>
+  </div>
+</header>
+
+<section class="fil" aria-label="Ce que vous y gagnez"><ul>
+  <li><b>Pétri la nuit</b>CUIT AU FEU DE BOIS</li>
+  <li><b>Sans faire la queue</b>VOTRE SAC EST DÉJÀ PRÊT</li>
+  <li><b>Payé sur place</b>RIEN À RÉGLER EN LIGNE</li>
+  <li><b>À votre heure</b>DE 7 H À 17 H</li>
+</ul></section>
+
+<section class="fournee" id="fournee">
+  <header><h2><em>ce qui sort demain</em>LA FOURNÉE</h2><p>Choisissez ce soir, on prépare votre sac pour demain.</p></header>
+  <div class="gamme">
+    <div class="rang"><article class="niche n-boule" data-k="boule">
+<button class="voute" data-add="boule" aria-label="Ajouter Boule de campagne au sac"><span class="num">n° 1</span><img src="img/boule.webp" alt="Boule de campagne"></button>
+<h3>Boule de campagne</h3><p class="det">Levain · 500 g</p>
+<div class="etiq"><span class="prix">4,50 €</span><span class="pm"><button class="moins" data-sub="boule" aria-label="Retirer Boule de campagne">−</button><b class="q" data-q="boule">0</b><button class="plus" data-add="boule" aria-label="Ajouter Boule de campagne">+</button></span></div>
+</article><article class="niche n-baguette" data-k="baguette">
+<button class="voute" data-add="baguette" aria-label="Ajouter Baguette tradition au sac"><span class="num">n° 2</span><img src="img/baguette.webp" alt="Baguette tradition"></button>
+<h3>Baguette tradition</h3><p class="det">Farine Label Rouge</p>
+<div class="etiq"><span class="prix">1,30 €</span><span class="pm"><button class="moins" data-sub="baguette" aria-label="Retirer Baguette tradition">−</button><b class="q" data-q="baguette">0</b><button class="plus" data-add="baguette" aria-label="Ajouter Baguette tradition">+</button></span></div>
+</article><article class="niche n-cereales" data-k="cereales">
+<button class="voute" data-add="cereales" aria-label="Ajouter Pain aux céréales au sac"><span class="num">n° 3</span><img src="img/cereales.webp" alt="Pain aux céréales"></button>
+<h3>Pain aux céréales</h3><p class="det">Six graines · 400 g</p>
+<div class="etiq"><span class="prix">3,90 €</span><span class="pm"><button class="moins" data-sub="cereales" aria-label="Retirer Pain aux céréales">−</button><b class="q" data-q="cereales">0</b><button class="plus" data-add="cereales" aria-label="Ajouter Pain aux céréales">+</button></span></div>
+</article><article class="niche n-croissant" data-k="croissant">
+<button class="voute" data-add="croissant" aria-label="Ajouter Croissant au beurre au sac"><span class="num">n° 4</span><img src="img/croissant.webp" alt="Croissant au beurre"></button>
+<h3>Croissant au beurre</h3><p class="det">Feuilleté du matin</p>
+<div class="etiq"><span class="prix">1,10 €</span><span class="pm"><button class="moins" data-sub="croissant" aria-label="Retirer Croissant au beurre">−</button><b class="q" data-q="croissant">0</b><button class="plus" data-add="croissant" aria-label="Ajouter Croissant au beurre">+</button></span></div>
+</article><article class="niche n-tartelette" data-k="tartelette">
+<button class="voute" data-add="tartelette" aria-label="Ajouter Tartelette framboise au sac"><span class="num">n° 5</span><img src="img/tartelette.webp" alt="Tartelette framboise"></button>
+<h3>Tartelette framboise</h3><p class="det">Crème pâtissière</p>
+<div class="etiq"><span class="prix">3,20 €</span><span class="pm"><button class="moins" data-sub="tartelette" aria-label="Retirer Tartelette framboise">−</button><b class="q" data-q="tartelette">0</b><button class="plus" data-add="tartelette" aria-label="Ajouter Tartelette framboise">+</button></span></div>
+</article><article class="niche n-jambon" data-k="jambon">
+<button class="voute" data-add="jambon" aria-label="Ajouter Jambon-beurre au sac"><span class="num">n° 6</span><img src="img/jambon.webp" alt="Jambon-beurre"></button>
+<h3>Jambon-beurre</h3><p class="det">Baguette du matin</p>
+<div class="etiq"><span class="prix">4,80 €</span><span class="pm"><button class="moins" data-sub="jambon" aria-label="Retirer Jambon-beurre">−</button><b class="q" data-q="jambon">0</b><button class="plus" data-add="jambon" aria-label="Ajouter Jambon-beurre">+</button></span></div>
+</article><article class="niche n-tourte" data-k="tourte">
+<button class="voute" data-add="tourte" aria-label="Ajouter Tourte aux myrtilles au sac"><span class="num">n° 7</span><img src="img/tourte.webp" alt="Tourte aux myrtilles"></button>
+<h3>Tourte aux myrtilles</h3><p class="det">Pour 6 personnes</p>
+<div class="etiq"><span class="prix">14,00 €</span><span class="pm"><button class="moins" data-sub="tourte" aria-label="Retirer Tourte aux myrtilles">−</button><b class="q" data-q="tourte">0</b><button class="plus" data-add="tourte" aria-label="Ajouter Tourte aux myrtilles">+</button></span></div>
+</article></div>
+    <aside class="retrait" id="retrait"><h4>L’HEURE DU RETRAIT</h4>
+      <div class="h"><button class="on">7 h</button><button>8 h</button><button>9 h</button><button>12 h</button><button>17 h</button></div>
+      <p>Votre sac vous attend au comptoir à <b id="hh">7 h</b>, avec votre numéro de retrait.</p></aside>
+  </div>
+</section>
+<p class="sign">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></p>
+
+<button class="sacbar" id="sacbar" aria-label="Voir mon sac"><span class="t">VOTRE SAC<b id="sb-n">0 pièce</b></span><span class="tot" id="sb-t">0,00 €</span><span class="go" id="sb-go">Valider pour 7 h</span></button>
+<div class="voile" id="voile"><div class="ticket" id="ticket"></div></div>
+
+<script>
+const P={"boule": {"n": "Boule de campagne", "p": 4.5}, "baguette": {"n": "Baguette tradition", "p": 1.3}, "cereales": {"n": "Pain aux céréales", "p": 3.9}, "croissant": {"n": "Croissant au beurre", "p": 1.1}, "tartelette": {"n": "Tartelette framboise", "p": 3.2}, "jambon": {"n": "Jambon-beurre", "p": 4.8}, "tourte": {"n": "Tourte aux myrtilles", "p": 14.0}},S={};let H="7 h";
+const eur=v=>v.toFixed(2).replace(".",",")+" €",$=s=>document.querySelector(s);
+function maj(saut){let n=0,t=0;for(const k in S){n+=S[k];t+=S[k]*P[k].p}
+ document.querySelectorAll(".niche").forEach(a=>{const q=S[a.dataset.k]||0;a.classList.toggle("a",q>0);a.querySelector(".q").textContent=q});
+ $("#sb-n").textContent=n+(n>1?" pièces":" pièce");$("#sb-t").textContent=eur(t);$("#sb-go").textContent="Valider pour "+H;$("#hh").textContent=H;
+ const b=$("#sacbar");b.classList.toggle("on",n>0);if(saut){b.classList.remove("saut");void b.offsetWidth;b.classList.add("saut")}
+ if($("#voile").classList.contains("on")&&!$("#ticket").dataset.ok)n?ticket():fermer()}
+function ticket(){let t=0,h='<h5>VOTRE SAC</h5>';for(const k in S){t+=S[k]*P[k].p;
+ h+=`<div class="l"><span>${P[k].n}</span><button data-sub="${k}" aria-label="Retirer">−</button><i>${S[k]}</i><button data-add="${k}" aria-label="Ajouter">+</button><b>${eur(S[k]*P[k].p)}</b></div>`}
+ h+=`<div class="tt">TOTAL<b>${eur(t)}</b></div><button class="btn" id="valider">Valider pour ${H} demain</button><div class="bas"><button id="vider">Vider le sac</button><button id="fermer">Continuer mes choix</button></div>`;
+ const T=$("#ticket");delete T.dataset.ok;T.innerHTML=h;$("#voile").classList.add("on")}
+function fermer(){$("#voile").classList.remove("on");delete $("#ticket").dataset.ok}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add]"),s=e.target.closest("[data-sub]"),v=e.target.closest("[data-vers]");
+ if(a){const k=a.dataset.add;S[k]=(S[k]||0)+1;maj(1);return}
+ if(s){const k=s.dataset.sub;if(S[k]){S[k]--;if(!S[k])delete S[k]}maj(1);return}
+ if(v){$(v.dataset.vers).scrollIntoView();return}
+ if(e.target.closest("#sacbar")){ticket();return}
+ if(e.target.id==="vider"){for(const k in S)delete S[k];maj();fermer();return}
+ if(e.target.id==="fermer"||e.target.id==="voile"){fermer();return}
+ if(e.target.id==="valider"){const T=$("#ticket");T.dataset.ok=1;const n=String(40+Math.floor(Math.random()*50)).padStart(3,"0");
+  T.innerHTML=`<div class="ok"><h5>C’EST NOTÉ</h5><div class="tampon">RÉSERVÉ</div><p>Votre sac vous attend demain à <b>${H}</b>.<br>Votre numéro de retrait :</p><p class="n">${n}</p><p>Vous réglez au comptoir.</p><button class="btn" id="fini">Fermer</button></div>`;return}
+ if(e.target.id==="fini"){for(const k in S)delete S[k];fermer();maj();return}
+ const hb=e.target.closest(".retrait .h button");if(hb){document.querySelectorAll(".retrait .h button").forEach(b=>b.classList.remove("on"));hb.classList.add("on");H=hb.textContent;maj()}
+});
+</script>
+</body></html>
