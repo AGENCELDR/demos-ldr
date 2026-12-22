@@ -153,7 +153,10 @@ def mega_3():
             '<div class="lm-parcours"><p class="lm-sur">Comment ça se passe</p><ol>%s</ol>%s</div></div>') % (tuiles, etapes('lm-et'), aside_3())
 
 
-CHOIX = {'1': (tiroir_1, mega_1), '2': (tiroir_2, mega_2), '3': (tiroir_3, mega_3)}
+CHOIX = {'1': (tiroir_1, mega_1), '2': (tiroir_2, mega_2), '3': (tiroir_3, mega_3),
+         '4': (tiroir_1, mega_2)}   # le mélange : les vitrines au téléphone, la scène au PC
+FEUILLES = {'1': ['1'], '2': ['2'], '3': ['3'], '4': ['1', '2']}
+SCRIPTS = {'1': [], '2': ['2'], '3': [], '4': ['2']}
 
 
 def lis(f):
@@ -174,9 +177,8 @@ def menu(choix):
     tiroir, mega = CHOIX[choix]
     s = remplace_entre(s, '<div class="ldr-mega-grille">', '\n    </div>\n  </header>', mega() + '</div>')
     s = remplace_entre(s, '<div class="ldr-p">', '\n  </div>\n</div>\n\n<div id="ldr-callbar"', tiroir() + '</div>')
-    css = (lis(os.path.join(ICI, 'menu-base.css')) + '\n' + lis(os.path.join(ICI, 'menu-%s.css' % choix))).replace('¤', BARRE)
-    js = os.path.join(ICI, 'menu-%s.js' % choix)
-    js = '\n<script id="ldr-menu-nuit-2212-js">\n%s\n</script>' % lis(js) if os.path.exists(js) else ''
+    css = '\n'.join([lis(os.path.join(ICI, 'menu-base.css'))] + [lis(os.path.join(ICI, 'menu-%s.css' % n)) for n in FEUILLES[choix]]).replace('¤', BARRE)
+    js = ''.join('\n<script id="ldr-menu-nuit-2212-js">\n%s\n</script>' % lis(os.path.join(ICI, 'menu-%s.js' % n)) for n in SCRIPTS[choix])
     return '%s\n%s\n<style id="ldr-menu-nuit-2212">\n%s\n</style>%s' % (KIT, s, css, js)
 
 
@@ -201,7 +203,7 @@ if __name__ == '__main__':
         print('écrit', os.path.basename(f), len(b), 'caractères')
         sys.exit(0)
     fab, acc = accueil()
-    for c in ['avant', '1', '2', '3']:
+    for c in ['avant', '1', '2', '3', '4']:
         d = os.path.join(ICI, 'apercu', c)
         os.makedirs(d, exist_ok=True)
         titre = 'Menu · ' + ('en ligne' if c == 'avant' else 'choix ' + c)
