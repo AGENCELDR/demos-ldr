@@ -1,0 +1,127 @@
+/* ============ AGENCE LDR · menu du site · charte « nuit travaillée » (essai du 22/12/2026, pas en ligne) ============
+   Commun aux 3 choix. Se pose À LA FIN du bloc du menu (rawhtml-51017432), après ses anciennes feuilles.
+   « ¤ » = la barre et ses panneaux (#ldr-nav, plus fort que les anciennes feuilles), remplacé à la fabrication.
+   Les règles du bouton « Devis » de la barre viennent du bloc de l'accueil : elles vivent ici désormais. */
+
+¤{
+  --m-titre:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --m-chiffre:"din-2014","DIN Alternate","Helvetica Neue",Arial,sans-serif;
+  --m-blanc:#F5F5F4; --m-doux:#C6CEDD; --m-sourd:#9AA5BA; --m-encre:#0B1020;
+  --m-trait:rgba(255,255,255,.13);
+  --m-verre:linear-gradient(122deg,rgba(255,255,255,.055),rgba(255,255,255,0) 30%),linear-gradient(180deg,rgba(27,35,58,.82),rgba(9,13,26,.93));
+  --m-blanche:linear-gradient(180deg,#FFFFFF,#F2F2F0 62%,#E6E7EA);
+  --m-blanche-ombre:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 0 0 1px rgba(255,255,255,.35),0 12px 34px -10px rgba(255,255,255,.34),0 22px 34px -22px #000;
+  --m-fleche:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E");
+  --m-fleche-encre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230B1020' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E");
+}
+
+/* ---------- la barre du haut : le bouton « Devis » (règles venues de l'accueil, pour toutes les pages) ---------- */
+¤ .ldr-nav-devis{
+  border-radius:10px!important; height:44px!important; min-height:44px!important; padding:0 18px!important; box-sizing:border-box!important;
+  background:var(--m-blanche)!important; color:var(--m-encre)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 8px 24px -8px rgba(255,255,255,.3)!important;
+  font-family:var(--m-titre)!important; letter-spacing:-.012em!important;
+}
+¤ .ldr-nav-barre .ldr-nav-devis{gap:0!important}
+¤ .ldr-nav-devis::before{font:600 15px/1 var(--m-titre)!important}
+¤ .ldr-nav-lien, ¤ .ldr-c-offres{font-family:var(--m-titre)!important;font-weight:500!important;letter-spacing:-.005em!important}
+
+/* ---------- le tiroir du téléphone : tout l'écran, sous la barre ---------- */
+@media(max-width:1023px){
+  ¤ .ldr-nav-panneau{
+    top:64px!important; left:0!important; right:0!important; bottom:0!important; width:auto!important; max-width:none!important;
+    height:auto!important; min-height:0!important; max-height:none!important; margin:0!important; padding:0!important;
+    overflow-y:auto!important; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    border:0!important; border-radius:0!important; box-shadow:none!important;
+    background:
+      radial-gradient(130% 46% at 50% 0%,rgba(46,60,98,.42),transparent 64%),
+      linear-gradient(180deg,rgba(4,8,20,.84),rgba(3,6,16,.93))!important;
+    -webkit-backdrop-filter:blur(22px) saturate(1.1)!important; backdrop-filter:blur(22px) saturate(1.1)!important;
+    transform:translateY(-8px);
+  }
+  ¤.ldr-nav-ouvert .ldr-nav-panneau{transform:none!important}
+  /* la barre prend la même nuit quand le tiroir est ouvert : rien ne passe dessous en défilant */
+  ¤.ldr-nav-ouvert .ldr-nav-barre{background:rgba(4,8,20,.9)!important;-webkit-backdrop-filter:blur(22px)!important;backdrop-filter:blur(22px)!important;box-shadow:0 1px 0 rgba(255,255,255,.08)!important}
+  ¤ .ldr-nav-voile{background:rgba(3,7,18,.4)!important}
+  ¤ .ldr-nav-panneau .ldr-p{max-width:560px!important;margin:0 auto!important;padding:0!important;height:auto!important}
+}
+
+/* ---------- le grand menu du PC : le conteneur ---------- */
+@media(min-width:1024px){
+  ¤ .ldr-mega{
+    padding:0!important; height:auto!important; min-height:0!important;
+    border:1px solid var(--m-trait)!important; border-radius:18px!important; overflow:hidden!important;
+    background:
+      radial-gradient(90% 120% at 0% 0%,rgba(46,60,98,.34),transparent 60%),
+      linear-gradient(180deg,#0A0F20,#050916)!important;
+    -webkit-backdrop-filter:blur(24px) saturate(1.1)!important; backdrop-filter:blur(24px) saturate(1.1)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 70px -30px rgba(0,0,0,.9)!important;
+  }
+  ¤ .ldr-mega-grille{display:block!important;padding:0!important;height:auto!important}
+}
+
+/* ---------- les pièces communes ---------- */
+¤ .lm{font-family:var(--m-titre)!important;color:var(--m-blanc);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+¤ .lm *{box-sizing:border-box;font-family:inherit}
+¤ .lm a{text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+¤ .lm a:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+¤ .lm img{display:block;max-width:none;border:0}
+¤ .lm .lm-sur{margin:0;font:600 12.5px/1.25 var(--m-chiffre)!important;letter-spacing:.17em;text-transform:uppercase;color:var(--m-doux)}
+/* la plaque de verre éclairée par sa tranche */
+¤ .lm .lm-verre{
+  position:relative; background:var(--m-verre); border:1px solid var(--m-trait);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 26px 40px -26px #000;
+}
+¤ .lm .lm-verre::before{
+  content:""; position:absolute; z-index:3; left:18px; right:18px; top:-13px; height:26px; pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent,var(--c,#DCE3F0) 24%,#fff 50%,var(--c,#DCE3F0) 76%,transparent) 50% 50%/100% 2px no-repeat,
+    radial-gradient(50% 50% at 50% 50%,rgba(220,227,240,.3),transparent 82%) 50% 50%/100% 100% no-repeat;
+}
+@supports(color:color-mix(in srgb,red 50%,blue)){
+  ¤ .lm .lm-verre::before{background:
+    linear-gradient(90deg,transparent,var(--c,#DCE3F0) 24%,#fff 50%,var(--c,#DCE3F0) 76%,transparent) 50% 50%/100% 2px no-repeat,
+    radial-gradient(50% 50% at 50% 50%,color-mix(in srgb,var(--c,#DCE3F0) 55%,transparent),transparent 82%) 50% 50%/100% 100% no-repeat}
+}
+/* le prix : chiffres DIN allumés dans une fente, encoche à la couleur de l'offre */
+¤ .lm .lm-px{
+  display:inline-flex; align-items:baseline; gap:6px; height:34px; padding:0 11px 0 13px; border-radius:8px; white-space:nowrap;
+  font:700 17px/32px var(--m-chiffre)!important; letter-spacing:.01em; word-spacing:-.08em; color:#fff;
+  background:linear-gradient(180deg,rgba(2,5,14,.8),rgba(2,5,14,.55)); border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 3px 0 0 var(--c),inset 0 2px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07);
+}
+¤ .lm .lm-px em{font:400 13px/32px var(--m-chiffre)!important;font-style:normal;letter-spacing:.02em;word-spacing:0;color:var(--m-doux)}
+¤ .lm .lm-px.lm-prep{font:600 13px/32px var(--m-chiffre)!important;letter-spacing:.08em;text-transform:uppercase;color:var(--m-doux)}
+/* la flèche : la plaque blanche en petit */
+¤ .lm .lm-fl{flex:none;display:block;width:40px;height:40px;border-radius:10px;background:var(--m-fleche-encre) center/18px no-repeat,var(--m-blanche);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.1),0 8px 22px -8px rgba(255,255,255,.3);transition:transform .25s ease}
+/* le bouton : la plaque blanche allumée et sa flèche ; le second, la même en verre */
+¤ .lm .lm-b1, ¤ .lm .lm-b2{
+  display:flex!important; align-items:center; justify-content:space-between; gap:14px; width:100%; height:56px; min-height:56px;
+  padding:0 8px 0 20px; border-radius:12px; font:600 16px/1.1 var(--m-titre)!important; letter-spacing:-.012em; white-space:nowrap;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+¤ .lm .lm-b1{background:var(--m-blanche)!important;color:var(--m-encre)!important;box-shadow:var(--m-blanche-ombre)!important;border:0!important}
+¤ .lm .lm-b1::after{content:"";flex:none;width:40px;height:40px;border-radius:8px;background:var(--m-fleche) center/18px no-repeat,var(--m-encre)}
+¤ .lm .lm-b2{background:linear-gradient(180deg,rgba(27,35,58,.74),rgba(9,13,26,.9))!important;color:var(--m-blanc)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 34px -22px #000!important;font-weight:500!important}
+¤ .lm .lm-b2::after{content:"";flex:none;width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:var(--m-fleche) center/18px no-repeat,rgba(255,255,255,.06)}
+¤ .lm .lm-b2 small{font:400 13px/1.2 var(--m-titre)!important;color:var(--m-doux);margin-left:auto;margin-right:2px}
+¤ .lm .lm-b1:active, ¤ .lm .lm-b2:active{transform:scale(.985)}
+@media(hover:hover){
+  ¤ .lm .lm-b1:hover{transform:translateY(-1px)}
+  ¤ .lm .lm-b2:hover{border-color:rgba(255,255,255,.4)!important}
+}
+/* « Vous êtes ici » sur l'offre de la page ouverte (le menu pose déjà .ldr-ici) */
+¤ .lm .lm-ici{display:none}
+¤ .lm .ldr-ici .lm-ici{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;margin-left:8px;vertical-align:3px;font:600 11px/1 var(--m-chiffre)!important;letter-spacing:.1em;text-transform:uppercase;color:var(--m-encre);background:#fff}
+/* le petit mot « gratuit » */
+¤ .lm .lm-gratuit{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font:600 11.5px/1 var(--m-chiffre)!important;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(56,189,248,.16);box-shadow:inset 0 0 0 1px rgba(56,189,248,.55)}
+/* la ligne de la colonne de droite (les 3 choix) */
+@media(min-width:1024px){
+  ¤ .lm .lm-ligne{display:grid;grid-template-columns:minmax(0,1fr) 34px;grid-template-rows:auto auto;align-items:center;column-gap:10px;padding:14px 0;border-top:1px solid var(--m-trait);color:#fff!important}
+  ¤ .lm .lm-ligne b{grid-column:1;font:600 16px/1.2 var(--m-titre)!important;letter-spacing:-.012em}
+  ¤ .lm .lm-ligne small, ¤ .lm .lm-ligne .lm-gratuit{grid-column:1;grid-row:2;justify-self:start;margin-top:6px;font:400 13.5px/1.2 var(--m-titre)!important;color:var(--m-doux)}
+  ¤ .lm .lm-ligne .lm-gratuit{font:600 11.5px/1 var(--m-chiffre)!important;color:#fff}
+  ¤ .lm .lm-ligne .lm-fl{grid-column:2;grid-row:1/3;width:34px;height:34px;border-radius:8px;background:var(--m-fleche) center/16px no-repeat,rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  @media(hover:hover){¤ .lm .lm-ligne:hover .lm-fl{transform:translateX(3px)}}
+}
+@media(prefers-reduced-motion:reduce){¤ .lm *{transition:none!important;animation:none!important}}
