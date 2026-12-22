@@ -1,0 +1,119 @@
+"""Accueil de l'agence habillé de 3 chartes (22/12/2026, rien en ligne).
+
+Base : le bloc HTML brut de l'accueil en ligne (rawhtml-90dd7356) et le menu (rawhtml-51017432),
+copiés le 22/12 dans source/ sans leurs notes internes (commentaires du code, qui ne s'affichent pas).
+On garde la structure, les textes, les liens, les aigles et les scripts ;
+on retire seulement les anciennes feuilles de style de l'accueil et on pose celle de la charte.
+
+    python3 fabriquer.py avant galerie jour   -> apercu/avant, apercu/galerie, apercu/jour
+    (l'Enseigne, 3e piste, a été écartée avant de montrer : sa feuille reste pour mémoire)
+"""
+import os, re, sys
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ICI, 'source')
+AIGLES = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/'
+RONDS = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@de6b5274a178e9737448a06130ecfa9dd9568c10/_collage/cartes-offres-tel/'
+KIT = '<link rel="stylesheet" href="https://use.typekit.net/uiw2zwa.css">'
+CHARTES = {
+    'galerie': 'La Galerie',
+    'jour': 'Plein jour',
+    'enseigne': "L'Enseigne",
+}
+
+
+def lis(nom):
+    return open(os.path.join(SRC, nom), encoding='utf-8').read()
+
+
+def remplace(s, avant, apres, n=1):
+    c = s.count(avant)
+    if c != n:
+        raise SystemExit('attendu %d fois, trouvé %d : %r' % (n, c, avant[:80]))
+    return s.replace(avant, apres)
+
+
+def sans_styles(bloc):
+    """Retire les feuilles de style de l'accueil et la police Google (Plus Jakarta)."""
+    bloc = re.sub(r'<style\b[^>]*>.*?</style>\s*', '', bloc, flags=re.S | re.I)
+    bloc = re.sub(r'<link rel="preconnect"[^>]*>', '', bloc)
+    bloc = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>', '', bloc)
+    return bloc
+
+
+def aigles(bloc, nom):
+    """Mêmes aigles, en meilleure définition (et en médaillon rond pour l'Enseigne)."""
+    paires = (('a08-78e0867e', 'aigle-web'), ('a09-89f6cd2a', 'aigle-reseaux'),
+              ('a07-775dbab2', 'aigle-maps'), ('a10-ce835343', 'aigle-radars'))
+    for fichier, rond in paires:
+        avant = AIGLES + fichier + '-menu.webp'
+        apres = (RONDS + rond + '.webp') if nom == 'enseigne' else (AIGLES + fichier + '.webp')
+        bloc = remplace(bloc, avant, apres)
+    if nom == 'enseigne':
+        bloc = bloc.replace('width="560" height="700" decoding="async" src="' + RONDS,
+                            'width="640" height="640" decoding="async" src="' + RONDS)
+    return bloc
+
+
+def tout_de_suite(bloc):
+    """Toutes les images visibles s'affichent tout de suite (plus de chargement en descendant).
+    Seule la section des exemples, cachée en ligne, garde son chargement différé."""
+    i = bloc.index('id="realisations"')
+    j = bloc.index('</section>', i)
+    avant, cache, apres = bloc[:i], bloc[i:j], bloc[j:]
+    return avant.replace('loading="lazy" ', '') + cache + apres.replace('loading="lazy" ', '')
+
+
+def insecable(bloc):
+    """« Sainte-Menehould » ne se coupe plus au trait d'union : le texte reste le même,
+    il est seulement tenu dans un span qui ne passe pas à la ligne (hors attributs)."""
+    nb = lambda m: '<span class="nb">' + m.group(0) + '</span>'
+    return re.sub(r'>([^<]*)<', lambda m: '>' + re.sub(r'Sainte-Menehould(, Marne)?', nb, m.group(1)) + '<', bloc)
+
+
+RUE_LIVE = '<img decoding="async" src="https://agenceldr.github.io/demos-ldr/images-ldr/accueil/a19-5b47bc83.webp" alt="">'
+
+
+def rue(bloc, nom, img):
+    """La photo de la rue (Qui sommes-nous) : l'image du site faisait « IA » au regard neuf ;
+    chaque charte a sa vraie photo (Adobe Stock gratuite), cadrée pour le téléphone et l'ordinateur."""
+    if nom == 'jour':
+        neuf = ('<picture><source media="(min-width:1000px)" srcset="%s/jo-rue.webp">'
+                '<img decoding="async" src="%s/jo-rue-tel.webp" width="1100" height="733" alt=""></picture>' % (img, img))
+    elif nom == 'galerie':
+        neuf = '<img decoding="async" src="%s/ga-rue.webp" width="1200" height="800" alt="">' % img
+    else:
+        return bloc
+    return remplace(bloc, RUE_LIVE, neuf)
+
+
+def charte(nom, img):
+    bloc = rue(insecable(tout_de_suite(aigles(sans_styles(lis('bloc-live-90dd7356.html')), nom))), nom, img)
+    css = open(os.path.join(ICI, 'charte-%s.css' % nom), encoding='utf-8').read().replace('{IMG}', img)
+    return ('<!-- Agence LDR · accueil · charte « %s » (essai du 22/12/2026, pas en ligne) -->\n%s\n<style id="charte-%s-2212">\n%s\n</style>\n%s'
+            % (CHARTES[nom], KIT, nom, css, bloc))
+
+
+def page(titre, menu, bloc, tete=''):
+    return ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>%s</title>%s'
+            '<style>html,body{margin:0;padding:0;background:#030712}</style>'
+            '<style id="ldr-cache-exemples-1012">#realisations{display:none!important}</style></head>\n'
+            '<body><div id="section-accueil"><div id="row-accueil">\n'
+            '<div id="rawhtml-51017432">%s</div>\n<div id="rawhtml-90dd7356">%s</div>\n'
+            '</div></div></body></html>\n') % (titre, tete, menu, bloc)
+
+
+if __name__ == '__main__':
+    menu = lis('bloc-live-51017432.html')
+    quoi = sys.argv[1:] or ['avant'] + list(CHARTES)
+    for nom in quoi:
+        d = os.path.join(ICI, 'apercu', nom)
+        os.makedirs(d, exist_ok=True)
+        if nom == 'avant':
+            html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
+        else:
+            html = page('Accueil · charte ' + CHARTES[nom], menu, charte(nom, '../../img'), KIT)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
+        print('écrit', os.path.relpath(d, ICI), len(html) // 1024, 'Ko')
