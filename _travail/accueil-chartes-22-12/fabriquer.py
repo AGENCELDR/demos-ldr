@@ -130,6 +130,14 @@ def page(titre, menu, bloc, tete=''):
 
 if __name__ == '__main__':
     menu = lis('bloc-live-51017432.html')
+    if '--coller' in sys.argv:
+        # le bloc prêt à coller dans Systeme.io : page Accueil, bloc HTML brut rawhtml-90dd7356 (tout remplacer)
+        bloc = nuit('')
+        assert '{IMG}' not in bloc and '../' not in bloc, 'le bloc à coller ne doit dépendre d\'aucun fichier local'
+        f = os.path.join(ICI, 'bloc-90dd7356-CHARTE-NUIT.html')
+        open(f, 'w', encoding='utf-8').write(bloc + '\n')
+        print('écrit', os.path.basename(f), len(bloc) // 1024, 'Ko')
+        sys.exit(0)
     quoi = sys.argv[1:] or ['avant'] + list(CHARTES)
     for nom in quoi:
         d = os.path.join(ICI, 'apercu', nom)
