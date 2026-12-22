@@ -1,0 +1,399 @@
+/* ============ AGENCE LDR · accueil · la charte du site, travaillée (22/12/2026, essai) ============
+   Se pose APRÈS les feuilles de l'accueil en ligne : même page, mêmes textes, mêmes aigles, même rue.
+   Lettres   : Neue Haas Unica (titres en 800, textes en 400) · DIN 2014 (chiffres, prix, repères).
+   Couleurs  : la nuit de la rue, le blanc, un gris-bleu clair ; les 4 couleurs ne disent que l'offre.
+   Matière   : une seule, le verre fumé éclairé par la tranche (plaques des offres, des promesses, du bas).
+   Bouton    : un seul, la plaque blanche allumée et sa flèche. Second choix : la même plaque, en verre.
+   Prix      : une seule plaque, chiffres DIN allumés dans une fente du verre.
+   Photos    : nettes, pleine force, fondues par les bords, affichées tout de suite.
+   Écriture  : « § » = le bloc de l'accueil, « ¤ » = la barre du haut (remplacés à la fabrication). */
+
+§{
+  --n-titre:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --n-texte:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --n-chiffre:"din-2014","DIN Alternate","Helvetica Neue",Arial,sans-serif;
+  --n-blanc:#F5F5F4; --n-doux:#C6CEDD; --n-sourd:#9AA5BA; --n-encre:#0B1020;
+  --n-trait:rgba(255,255,255,.13);
+  --n-verre:linear-gradient(122deg,rgba(255,255,255,.055),rgba(255,255,255,0) 30%),linear-gradient(180deg,rgba(27,35,58,.82),rgba(9,13,26,.93));
+  --n-ombre:0 26px 40px -26px #000;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+§ .ldr{font-family:var(--n-texte)!important}
+§ .ldr *{font-family:inherit!important}
+§ .nb{white-space:nowrap}
+
+/* tout est là tout de suite : plus d'apparition en fondu qui laisse du vide */
+§.anim [data-r]{opacity:1!important;transform:none!important;transition:none!important}
+
+/* ---------- la plaque de verre (une seule matière) ---------- */
+§ .v3 .grille a.tu,
+§ .s4 .pro,
+§ .s5 .boite{
+  position:relative!important;
+  background:var(--n-verre)!important;
+  border:1px solid var(--n-trait)!important; border-image:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),var(--n-ombre)!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
+}
+/* la tranche allumée : un trait de lumière sur l'arête du haut */
+§ .v3 .grille a.tu::before,
+§ .s4 .pro::before,
+§ .s5 .boite::before{
+  content:""!important; display:block!important; position:absolute!important; z-index:3;
+  left:20px; right:20px; top:-13px; bottom:auto; width:auto; height:26px; margin:0; border-radius:0; pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent,var(--tr,#DCE3F0) 24%,#fff 50%,var(--tr,#DCE3F0) 76%,transparent) 50% 50%/100% 2px no-repeat,
+    radial-gradient(50% 50% at 50% 50%,var(--lu,rgba(220,227,240,.26)),transparent 82%) 50% 50%/100% 100% no-repeat!important;
+  box-shadow:none; opacity:1; transform:none; animation:none;
+}
+§ .s4 .pro{overflow:visible!important}
+§ .v3 .grille a.tu{--tr:var(--c);--lu:rgba(220,227,240,.34)}
+@supports(color:color-mix(in srgb,red 50%,blue)){
+  § .v3 .grille a.tu{--lu:color-mix(in srgb,var(--c) 62%,transparent)}
+}
+
+/* ---------- le bouton (un seul) : la plaque blanche allumée ---------- */
+§ .act{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+§ .act .btn.b1,
+§ .act .btn.b2{
+  display:flex!important; align-items:center!important; justify-content:space-between!important; gap:14px!important;
+  width:100%!important; height:56px!important; min-height:56px!important; box-sizing:border-box!important;
+  padding:0 8px 0 22px!important; border-radius:12px!important;
+  font:600 16.5px/1 var(--n-texte)!important; letter-spacing:-.012em!important; white-space:nowrap!important;
+  text-decoration:none!important; transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+§ .act .btn.b1{
+  background:linear-gradient(180deg,#FFFFFF,#F2F2F0 62%,#E6E7EA)!important; color:var(--n-encre)!important; border:0!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 0 0 1px rgba(255,255,255,.35),0 12px 34px -10px rgba(255,255,255,.34),0 22px 34px -22px #000!important;
+}
+§ .act .btn.b1 svg{
+  flex:none; width:40px!important; height:40px!important; padding:11px!important; box-sizing:border-box!important;
+  border-radius:8px; background:var(--n-encre); color:#fff; stroke-width:2.1;
+}
+§ .act .btn.b2{
+  background:linear-gradient(180deg,rgba(27,35,58,.74),rgba(9,13,26,.9))!important; color:var(--n-blanc)!important;
+  border:1px solid rgba(255,255,255,.22)!important; font-weight:500!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 22px 34px -22px #000!important;
+}
+§ .act .btn.b2::after{
+  content:""!important; flex:none; width:40px; height:40px; border-radius:8px; box-sizing:border-box;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23F5F5F4' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10h12M11 5l5 5-5 5'/%3E%3C/svg%3E") center/18px no-repeat;
+  transform:none!important; transition:background-color .2s ease!important;
+}
+@media(hover:hover){
+  § .act .btn.b1:hover{transform:translateY(-1px)!important;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 0 0 1px rgba(255,255,255,.5),0 16px 40px -10px rgba(255,255,255,.5),0 22px 34px -22px #000!important}
+  § .act .btn.b2:hover{border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+  § .act .btn.b2:hover::after{background-color:rgba(255,255,255,.14);transform:none!important}
+}
+§ .act .btn:active{transform:scale(.985)!important}
+§ .act .btn:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+
+/* les deux petites garanties sous les boutons */
+§ .faits{display:flex!important;flex-wrap:wrap!important;gap:6px 18px!important;font:500 13.5px/1.3 var(--n-texte)!important;color:var(--n-doux)!important}
+§ .faits span::before{width:5px!important;height:5px!important;background:#fff!important;margin-right:8px!important;vertical-align:2.5px!important}
+
+/* ---------- le haut ---------- */
+§ .v3 .ou{font:600 14.5px/1.25 var(--n-chiffre)!important;letter-spacing:.035em!important;text-transform:none!important;color:#E3E8F1!important}
+§ .v3 .ou *{font-family:var(--n-chiffre)!important}
+§ .v3 h1{
+  font-family:var(--n-titre)!important; font-weight:800!important; font-size:28.5px!important; line-height:1.06!important;
+  letter-spacing:-.032em!important; color:var(--n-blanc)!important; text-wrap:balance; margin-top:12px!important;
+}
+§ .v3 h1 span{color:inherit!important}
+§ .v3 .act{margin-top:18px!important;width:auto!important}
+§ .v3 .faits{justify-content:center!important;margin-top:16px!important}
+
+/* ---------- les 4 offres : plaques de verre, l'aigle garde sa couleur ---------- */
+§ .v3 .grille a.tu{text-decoration:none!important;overflow:visible!important;transform:none!important;transition:transform .25s ease,box-shadow .25s ease!important}
+§ .v3 .grille a.tu .brille{display:none!important}
+§ .v3 .grille a.tu .bande{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important}
+§ .v3 .grille a.tu .fondn{
+  display:block!important; position:relative!important; inset:auto!important; max-width:none!important; aspect-ratio:auto!important;
+  object-fit:contain!important; object-position:50% 50%!important; opacity:1!important; transform:none!important; z-index:4!important;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))!important;
+}
+§ .v3 .grille a.tu b{
+  display:block!important; font-family:var(--n-titre)!important; font-weight:800!important; text-transform:none!important;
+  color:#fff!important; letter-spacing:-.026em!important; white-space:normal!important; min-height:0!important; text-align:left!important;
+}
+§ .v3 .grille a.tu small{display:block!important;color:var(--n-doux)!important;font-weight:400!important;text-align:left!important;min-height:0!important;max-width:none!important;text-wrap:balance}
+/* la plaque de prix (une seule) : chiffres DIN allumés dans une fente du verre */
+§ .v3 .grille a.tu .px{
+  display:inline-flex!important; align-items:baseline!important; gap:6px!important; width:auto!important; box-sizing:border-box!important;
+  height:36px!important; padding:0 12px 0 14px!important; border-radius:8px!important;
+  font:700 18px/34px var(--n-chiffre)!important; letter-spacing:.01em!important; word-spacing:-.08em; color:#fff!important; white-space:nowrap!important;
+  background:linear-gradient(180deg,rgba(2,5,14,.78),rgba(2,5,14,.52))!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  box-shadow:inset 3px 0 0 var(--c),inset 0 2px 5px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.07)!important;
+  text-shadow:0 0 16px color-mix(in srgb,var(--c) 60%,transparent);
+  text-align:left!important; margin:0!important;
+}
+§ .v3 .grille a.tu .px em{display:inline!important;font:400 13.5px/34px var(--n-chiffre)!important;letter-spacing:.02em!important;word-spacing:0;color:var(--n-doux)!important;font-style:normal!important;text-shadow:none;margin:0!important}
+§ .v3 .grille a.tu .px em:empty{display:none!important}
+/* la flèche : la même plaque blanche que le bouton, en petit */
+§ .v3 .grille a.tu .fl{
+  display:grid!important; place-items:center!important; flex:none!important; width:44px!important; height:44px!important;
+  border-radius:10px!important; clip-path:none!important; border:0!important;
+  background:linear-gradient(180deg,#FFFFFF,#F2F2F0 62%,#E6E7EA)!important; color:var(--n-encre)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 8px 22px -8px rgba(255,255,255,.3)!important;
+  transition:transform .25s ease!important;
+}
+§ .v3 .grille a.tu .fl svg{width:18px!important;height:18px!important;stroke-width:2.1}
+/* Radars, en préparation : même plaque à sa couleur, pas de prix et pas de flèche (comme sur le site en ligne) */
+§ .v3 .grille a.tu.ldr-rb b{color:#D3D9E5!important}
+§ .v3 .grille a.tu.ldr-rb .px{color:var(--n-doux)!important;font-weight:600!important;font-size:14.5px!important;letter-spacing:.07em!important;word-spacing:0;text-transform:uppercase!important;text-shadow:none}
+§ .v3 .grille a.tu.ldr-rb .fl{display:none!important}
+@media(hover:hover){
+  § .v3 .grille a.tu:hover{transform:translateY(-3px)!important}
+  § .v3 .grille a.tu:hover .fl{transform:translateX(3px)!important}
+}
+§ .v3 .grille a.tu:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+
+/* téléphone et tablette : l'aigle à gauche, entier dans sa plaque */
+@media(max-width:899px){
+  § .v3 .grille{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin:26px 0 0!important;overflow:visible!important}
+  § .v3 .grille a.tu{
+    display:grid!important; grid-template-columns:112px minmax(0,1fr) 40px!important; grid-template-rows:auto auto auto!important;
+    column-gap:10px!important; row-gap:0!important; align-items:center!important; align-content:center!important; justify-items:start!important;
+    min-height:148px!important; height:auto!important; width:auto!important; padding:14px 14px 14px 4px!important; border-radius:16px!important;
+    background:radial-gradient(86% 120% at 0% 50%,color-mix(in srgb,var(--c) 16%,transparent),transparent 64%),var(--n-verre)!important;
+  }
+  § .v3 .grille a.tu .bande, § .v3 .grille a.tu .pied{display:contents!important}
+  § .v3 .grille a.tu .fondn{grid-column:1!important;grid-row:1/4!important;width:112px!important;height:140px!important;margin:-14px 0!important;align-self:center!important}
+  § .v3 .grille a.tu b{grid-column:2/4!important;grid-row:1!important;font-size:21px!important;line-height:1.08!important;margin:0!important}
+  § .v3 .grille a.tu small{grid-column:2/4!important;grid-row:2!important;font-size:14.5px!important;line-height:1.36!important;margin:5px 0 0!important}
+  § .v3 .grille a.tu .px{grid-column:2!important;grid-row:3!important;justify-self:start!important;align-self:start!important;margin:13px 0 2px!important}
+  § .v3 .grille a.tu .fl{grid-column:3!important;grid-row:3!important;justify-self:end!important;align-self:start!important;width:40px!important;height:40px!important;margin-top:11px!important}
+  § .v3 .grille a.tu.ldr-rb .px{grid-column:2/4!important}
+}
+@media(max-width:374px){
+  § .v3 .grille a.tu{column-gap:8px!important;padding-right:12px!important}
+  § .v3 .grille a.tu b{font-size:20px!important}
+  § .v3 .grille a.tu .px{font-size:17px!important;padding:0 10px 0 12px!important}
+  § .v3 .grille a.tu .px em{font-size:12.5px!important}
+  § .v3 .grille a.tu.ldr-rb .px{font-size:14px!important}
+}
+@media(min-width:641px) and (max-width:899px){
+  § .v3 .grille{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+@media(min-width:600px) and (max-width:899px){
+  § .v3 h1{font-size:42px!important;line-height:1.02!important;letter-spacing:-.036em!important}
+  § .act{flex-direction:row!important;align-items:center!important;gap:14px!important}
+  § .act .btn.b1, § .act .btn.b2{width:auto!important;flex:1 1 0!important;max-width:none!important}
+  § .v3 .faits{justify-content:flex-start!important}
+}
+
+/* ---------- comment ça se passe ---------- */
+§ .sur{font:600 12.5px/1.25 var(--n-chiffre)!important;letter-spacing:.17em!important;text-transform:uppercase!important;color:var(--n-doux)!important}
+/* la photo sort de la nuit : un voile de nuit éteint la rue derrière elle, elle se fond dedans par les bords */
+§ .s2 .cadre::before{
+  content:""; position:absolute; z-index:0; pointer-events:none;
+  left:calc(50% - 50vw); right:calc(50% - 50vw); top:-64px; height:calc(min(66.67vw,520px) + 150px);
+  background:linear-gradient(180deg,rgba(3,7,18,0) 0,rgba(3,7,18,.92) 72px,rgba(3,7,18,.92) calc(100% - 100px),rgba(3,7,18,0) 100%);
+}
+/* la photo entière : la tablette, les mains, la table */
+§ .s2 .ph{height:min(66.67vw,520px)!important}
+§ .s2 .ph img{
+  opacity:1!important; filter:saturate(.94) contrast(1.04) brightness(.95); object-position:50% 70%!important;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%)!important;
+}
+§ .s2 .txt{margin-top:-26px!important}
+§ .s2 h2{font-family:var(--n-titre)!important;font-weight:800!important;font-size:33px!important;line-height:1.04!important;letter-spacing:-.034em!important;color:#fff!important}
+§ .s2 h2::after{width:44px!important;height:3px!important;border-radius:0!important;margin-top:18px!important;background:#fff!important}
+§ .s2 .txt > p{font:400 16px/1.5 var(--n-texte)!important;color:#DDE2EB!important;margin-top:14px!important;text-wrap:balance}
+§ .s2 .txt, § .s4 .in > .ag, § .s4 h2.tt, § .v3 .ou, § .v3 h1, § .v3 .faits, § footer.pied{text-shadow:0 1px 14px rgba(3,7,18,.85),0 0 2px rgba(3,7,18,.5)}
+§ .s2 ol{margin-top:24px!important}
+§ .s2 li{grid-template-columns:56px minmax(0,1fr)!important;gap:10px!important;padding:17px 0!important;border-top:1px solid var(--n-trait)!important;align-items:start!important}
+§ .s2 li i{
+  font:400 30px/1 var(--n-chiffre)!important; letter-spacing:0!important; color:#fff!important; -webkit-text-stroke:0!important;
+  font-style:normal!important; padding-top:1px;
+}
+§ .s2 li b{font:600 18.5px/1.2 var(--n-titre)!important;letter-spacing:-.018em!important;color:#fff!important;text-wrap:balance}
+§ .s2 li p{font:400 15px/1.46 var(--n-texte)!important;color:var(--n-doux)!important;margin-top:5px!important;text-wrap:balance}
+
+/* ---------- une agence d'ici ---------- */
+§ .s4 .ag span{font:600 12.5px/1.25 var(--n-chiffre)!important;letter-spacing:.17em!important;text-transform:uppercase!important;color:var(--n-doux)!important}
+§ .s4 h2.tt{font-family:var(--n-titre)!important;font-weight:800!important;font-size:29px!important;line-height:1.06!important;letter-spacing:-.034em!important;color:#fff!important;text-wrap:balance}
+§ .s4 h2.tt span{color:inherit!important}
+§ .s4 .pro{display:grid!important;gap:0!important;margin:28px 0 0!important;padding:4px 22px!important;border-radius:16px!important;max-width:none!important}
+§ .s4 .pro div{border:0!important;border-top:1px solid var(--n-trait)!important;padding:20px 0 19px!important;background:none!important;text-align:left!important}
+§ .s4 .pro div:first-child{border-top:0!important}
+§ .s4 .pro div::before{display:none!important}
+§ .s4 .pro b{font:800 22px/1.1 var(--n-titre)!important;letter-spacing:-.028em!important;color:#fff!important}
+§ .s4 .pro p{font:400 15.5px/1.46 var(--n-texte)!important;color:var(--n-doux)!important;margin-top:7px!important;max-width:none!important;text-wrap:balance}
+§ .s4 p.qui{font:400 13px/1.5 var(--n-texte)!important;color:var(--n-doux)!important;margin:16px auto 0!important;max-width:none;text-align:center!important;text-wrap:balance;text-shadow:0 1px 10px #030712,0 0 3px rgba(3,7,18,.9)}
+
+/* ---------- le bas : la plaque du devis ---------- */
+§ .s5 .boite{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding:0!important;border-radius:16px!important;overflow:visible!important}
+/* la photo est décalée de 3 % vers la gauche : l'ampoule coupée par le coin arrondi sort du cadre */
+§ .s5 .boite > img{
+  display:block!important; width:103%!important; max-width:none!important; height:178px!important; object-fit:cover!important; object-position:50% 0%!important; border-radius:0!important; margin:0 0 0 -3%!important;
+  -webkit-clip-path:inset(0 0 0 2.92% round 15px 15px 0 0); clip-path:inset(0 0 0 2.92% round 15px 15px 0 0);
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%); mask-image:linear-gradient(180deg,#000 62%,transparent 100%);
+  filter:saturate(.94) contrast(1.03);
+}
+§ .s5 .boite > div{padding:2px 18px 20px!important;margin-top:-14px;position:relative}
+§ .s5 h2{font-family:var(--n-titre)!important;font-weight:800!important;font-size:clamp(19px,5.55vw,23px)!important;line-height:1.12!important;letter-spacing:-.034em!important;color:#fff!important}
+§ .s5 h2 span{color:inherit!important;display:block!important}
+§ .s5 .act{margin-top:18px!important;max-width:none!important}
+§ .s5 .faits{justify-content:flex-start!important;margin-top:16px!important}
+
+/* ---------- le pied ---------- */
+§ footer.pied{background:linear-gradient(180deg,rgba(3,7,18,.34) 0,rgba(3,7,18,.8) 64px,rgba(3,7,18,.9) 100%)!important}
+§ footer.pied nav{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:0 10px!important}
+§ footer.pied nav a{display:flex!important;align-items:center!important;box-sizing:border-box;flex:0 0 calc(50% - 8px);min-height:44px!important;font:500 15px/1.2 var(--n-texte)!important;color:#E4E8F0!important;text-decoration:none!important;border-bottom:1px solid rgba(255,255,255,.1)}
+§ footer.pied nav a:nth-child(n+5){flex:0 0 auto;justify-content:center;min-width:44px;margin-top:6px;font-size:14px!important;color:var(--n-doux)!important;border-bottom:0}
+§ footer.pied .sig{font:400 13.5px/1.3 var(--n-texte)!important;color:var(--n-doux)!important;min-height:44px!important;align-items:center!important;margin-top:4px!important}
+§ footer.pied .sig b{font-weight:600!important;color:#fff!important}
+§ footer.pied .leg{font:400 13px/1.5 var(--n-texte)!important;color:#B9C2D3!important;text-wrap:balance}
+/* dès la tablette en hauteur : les 7 liens sur une ligne */
+@media(min-width:760px){
+  § footer.pied nav{justify-content:flex-start!important;gap:0 22px!important}
+  § footer.pied nav a, § footer.pied nav a:nth-child(n+5){flex:0 0 auto;justify-content:flex-start;min-width:0;margin:0 -8px;padding:0 8px;font-size:14px!important;color:#E4E8F0!important;border-bottom:0}
+}
+
+@media(max-width:374px){
+  § footer.pied nav a:nth-child(n+5){font-size:13.5px!important}
+  § .s5 .boite > div{padding:2px 14px 18px!important}
+  § .s5 h2{font-size:19px!important}
+}
+/* tablette : la commerçante entière, les titres un cran au-dessus */
+@media(min-width:600px) and (max-width:899px){
+  § .s2 h2{font-size:42px!important;line-height:1.02!important;letter-spacing:-.038em!important}
+  § .s4 h2.tt{font-size:38px!important}
+  § .s5 .boite > img{height:min(46vw,380px)!important}
+  § .s5 .boite > div{padding:4px 28px 28px!important}
+  § .s5 h2{font-size:32px!important}
+}
+
+/* ============ ordinateur ============ */
+@media(min-width:900px){
+  § .act{flex-direction:row!important;align-items:center!important;gap:12px!important}
+  § .act .btn.b1, § .act .btn.b2{width:auto!important;gap:22px!important;padding:0 8px 0 24px!important}
+
+  § .v3 .ou{font-size:15.5px!important}
+  § .v3 h1{font-size:clamp(48px,4.86vw,70px)!important;line-height:.99!important;letter-spacing:-.04em!important;margin-top:18px!important}
+  § .v3 .act{margin-top:34px!important;width:auto!important}
+  § .v3 .faits{justify-content:flex-start!important;margin-top:20px!important}
+
+  /* l'aigle sort par le haut de sa plaque */
+  § .v3 .grille{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;margin:86px 0 0!important}
+  § .v3 .grille a.tu{
+    display:flex!important; flex-direction:column!important; align-items:stretch!important; justify-content:flex-start!important;
+    padding:0 20px 20px!important; border-radius:18px!important; min-height:0!important; height:auto!important;
+    background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--c) 17%,transparent),transparent 62%),var(--n-verre)!important;
+  }
+  /* l'aigle est posé DEVANT la tranche allumée : elle court tout le long du bord, on la voit de part et d'autre de lui */
+  § .v3 .grille a.tu::before{
+    background:
+      linear-gradient(90deg,transparent,var(--tr,#DCE3F0) 16%,var(--tr,#DCE3F0) 84%,transparent) 50% 50%/100% 2px no-repeat,
+      radial-gradient(50% 50% at 50% 50%,var(--lu,rgba(220,227,240,.34)),transparent 86%) 50% 50%/100% 100% no-repeat!important;
+  }
+  § .v3 .grille a.tu .fondn{width:176px!important;height:220px!important;margin:-76px auto 6px!important;transition:transform .45s cubic-bezier(.2,.7,.2,1)!important}
+  § .v3 .grille a.tu .bande{display:flex!important;flex-direction:column!important;align-items:stretch!important;flex:1!important;width:auto!important;gap:0!important;position:static!important}
+  § .v3 .grille a.tu b{font-size:24px!important;line-height:1.1!important;margin:0 0 7px!important}
+  § .v3 .grille a.tu small{font-size:15px!important;line-height:1.42!important;margin:0 0 18px!important;min-height:43px!important}
+  § .v3 .grille a.tu .pied{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:auto!important;min-height:44px!important;margin:auto 0 0!important;padding:0!important;border:0!important;background:none!important}
+  § .v3 .grille a.tu .px{height:40px!important;font-size:20px!important;line-height:38px!important}
+  § .v3 .grille a.tu .px em{line-height:38px!important;font-size:14px!important}
+  § .v3 .grille a.tu.ldr-rb .px{font-size:14.5px!important}
+  § .v3 .grille a.tu:hover .fondn{transform:translateY(-5px) scale(1.03)!important}
+
+  § .sur{font-size:13px!important}
+  /* la photo de la tablette : nette, sur un fond de nuit qui éteint la rue derrière elle */
+  /* la photo touche le bord droit de l'écran, entière ; elle part du milieu du texte et ne dépasse jamais
+     la taille où elle reste nette (1076 px, 933 px sur les écrans très fins : le fichier fait 1400 px).
+     Au-delà de 2560 px de large, elle ne s'éloigne plus du texte : elle s'arrête à 700 px du contenu et se fond à droite. */
+  § .s2 .cadre{--ph-w:min(calc(min(116px,10vw - 8px) + 50vw),1076px);--ph-h:calc(var(--ph-w)/1.5);--ph-k:414px}
+  § .s2 .cadre::before{
+    left:auto; right:max(calc(50% - 50vw),-700px); width:calc(var(--ph-w) + 90px); top:-84px; height:calc(var(--ph-h) + 68px);
+    background:rgba(3,7,18,.92);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 250px),linear-gradient(180deg,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 250px),linear-gradient(180deg,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%);
+    -webkit-mask-composite:source-in; mask-composite:intersect;
+  }
+  § .s2 .txt{margin-top:0!important}
+  § .s2 .ph{left:auto!important;right:max(calc(50% - 50vw),-700px)!important;top:-50px!important;width:var(--ph-w)!important;height:var(--ph-h)!important;max-height:none;aspect-ratio:auto}
+  § .s2 .ph img{object-position:50% 50%!important;-webkit-mask-image:none!important;mask-image:none!important}
+  § .s2 .ph{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 24%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)!important;-webkit-mask-composite:source-in!important;mask-composite:intersect!important}
+  § .s2 .cadre:hover .ph img{opacity:1!important}
+  § .s2 h2{font-size:58px!important;line-height:1!important;letter-spacing:-.04em!important;max-width:600px}
+  § .s2 .txt > p{font-size:17px!important;margin-top:18px!important}
+  § .s2 ol{margin-top:max(56px,calc(var(--ph-h) - 20px - var(--ph-k)))!important;gap:44px!important}
+  § .s2 li{display:block!important;padding:24px 0 0!important;border-top:1px solid rgba(255,255,255,.18)!important}
+  § .s2 li i{font-size:46px!important;margin-bottom:16px!important}
+  § .s2 li b{font-size:22px!important}
+  § .s2 li p{font-size:16px!important;margin-top:7px!important}
+
+  § .s4 .ag span{font-size:13px!important}
+  § .s4 h2.tt{font-size:50px!important;line-height:1.02!important;letter-spacing:-.04em!important}
+  § .s4 .pro{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:46px auto 0!important;padding:0!important;max-width:none!important;border-radius:18px!important}
+  § .s4 .pro div{border:0!important;border-left:1px solid var(--n-trait)!important;padding:32px 34px 30px!important}
+  § .s4 .pro div:first-child{border-left:0!important;padding-left:34px!important}
+  § .s4 .pro b{font-size:28px!important}
+  § .s4 .pro p{font-size:16px!important;margin-top:9px!important}
+  § .s4 p.qui{font-size:13px!important;max-width:none;margin-top:20px!important}
+
+  § .s5 .boite{grid-template-columns:340px minmax(0,1fr)!important;border-radius:18px!important;align-items:stretch!important}
+  § .s5 .boite > img{
+    width:100%!important; margin:0!important; -webkit-clip-path:none; clip-path:none;
+    height:100%!important; min-height:300px; border-radius:17px 0 0 17px!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 100%); mask-image:linear-gradient(90deg,#000 70%,transparent 100%);
+  }
+  § .s5 .boite > div{padding:44px 48px 40px 28px!important;margin-top:0;align-self:center}
+  § .s5 h2{font-size:40px!important;line-height:1.05!important;letter-spacing:-.04em!important}
+  § .s5 .act{margin-top:26px!important}
+
+  § footer.pied nav{gap:0 28px!important}
+  § footer.pied nav a, § footer.pied nav a:nth-child(n+5){font-size:14.5px!important}
+  § footer.pied .sig{margin-top:0!important}
+}
+
+@media(min-width:900px) and (max-width:1199px){
+  § .v3 .grille{gap:14px!important}
+  § .v3 .grille a.tu{padding:0 14px 16px!important}
+  § .v3 .grille a.tu .fondn{width:152px!important;height:190px!important;margin:-66px auto 4px!important}
+  § .v3 .grille a.tu b{font-size:20px!important}
+  § .v3 .grille a.tu small{font-size:14.5px!important;min-height:63px!important;margin-bottom:14px!important}
+  § .v3 .grille a.tu .pied{gap:8px!important;min-height:40px!important}
+  § .v3 .grille a.tu .px{height:38px!important;font-size:17px!important;line-height:36px!important;padding:0 9px 0 11px!important;gap:5px!important}
+  § .v3 .grille a.tu .px em{font-size:12.5px!important;line-height:36px!important}
+  § .v3 .grille a.tu.ldr-rb .px{font-size:12px!important;letter-spacing:.05em!important}
+  § .v3 .grille a.tu .fl{width:40px!important;height:40px!important}
+  § .s2 .cadre{--ph-k:382px}
+  § .s2 h2{font-size:50px!important;max-width:410px!important}
+  § .s2 .txt > p{max-width:370px!important}
+  § footer.pied nav{grid-column:1/-1!important}
+  § footer.pied .leg{grid-column:1!important;grid-row:2!important;align-self:center!important}
+  § footer.pied .sig{grid-column:2!important;grid-row:2!important}
+  § .s2 li b{font-size:20px!important}
+  § .s4 .pro div, § .s4 .pro div:first-child{padding:26px 24px 24px!important}
+  § .s4 .pro b{font-size:24px!important}
+  § .s5 h2{font-size:34px!important}
+}
+
+@media(min-width:900px) and (-webkit-min-device-pixel-ratio:1.5),(min-width:900px) and (min-resolution:1.5dppx){
+  § .s2 .cadre{--ph-w:min(calc(min(116px,10vw - 8px) + 50vw),933px)}
+}
+@media(min-width:2561px){
+  § .s2 .cadre::before{
+    right:-790px; width:calc(var(--ph-w) + 180px);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 250px,#000 calc(100% - 260px),transparent 100%),linear-gradient(180deg,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 250px,#000 calc(100% - 260px),transparent 100%),linear-gradient(180deg,transparent 0,#000 96px,#000 calc(100% - 96px),transparent 100%);
+  }
+  § .s2 .ph{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)!important;mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 84%,transparent 100%),linear-gradient(180deg,transparent 0,#000 15%,#000 85%,transparent 100%)!important}
+}
+
+/* ---------- la barre du haut : le même bouton (se rangera dans le bloc du menu) ---------- */
+¤ .ldr-nav-devis{
+  border-radius:10px!important; height:44px!important; min-height:44px!important; padding:0 18px!important; box-sizing:border-box!important;
+  background:linear-gradient(180deg,#FFFFFF,#F2F2F0 62%,#E6E7EA)!important; color:#0B1020!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 8px 24px -8px rgba(255,255,255,.3)!important;
+  font-family:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important; letter-spacing:-.012em!important;
+}
+¤ .ldr-nav-barre .ldr-nav-devis{gap:0!important}
+¤ .ldr-nav-panneau .ldr-nav-devis{height:56px!important;min-height:56px!important;border-radius:12px!important}
+¤ .ldr-nav-devis::before{font:600 15px/1 "neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important}
+¤ .ldr-nav-lien, ¤ .ldr-c-offres{font-family:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.005em!important}

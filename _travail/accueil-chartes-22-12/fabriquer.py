@@ -71,6 +71,13 @@ def insecable(bloc):
     return re.sub(r'>([^<]*)<', lambda m: '>' + re.sub(r'Sainte-Menehould(, Marne)?', nb, m.group(1)) + '<', bloc)
 
 
+def deux_points(bloc):
+    """Le mot qui précède un « : » reste avec lui : la ligne ne commence jamais par « : ».
+    Le texte ne change pas, le mot et son signe sont seulement tenus ensemble (hors attributs)."""
+    nb = lambda m: '<span class="nb">' + m.group(0) + '</span>'
+    return re.sub(r'>([^<]*)<', lambda m: '>' + re.sub(r'[^\s<>]+ :', nb, m.group(1)) + '<', bloc)
+
+
 RUE_LIVE = '<img decoding="async" src="https://agenceldr.github.io/demos-ldr/images-ldr/accueil/a19-5b47bc83.webp" alt="">'
 
 
@@ -94,6 +101,22 @@ def charte(nom, img):
             % (CHARTES[nom], KIT, nom, css, bloc))
 
 
+BLOC = '.ldr-bloc:not(#n):not(#n)'      # « § » dans charte-nuit.css : le bloc de l'accueil, plus fort que les feuilles en ligne
+BARRE = '#ldr-nav#ldr-nav#ldr-nav#ldr-nav'  # « ¤ » : la barre du haut (bloc du menu)
+
+
+def nuit(img):
+    """La charte du site, travaillée : on GARDE le bloc en ligne et toutes ses feuilles,
+    et on pose une seule feuille à la fin. Seuls changements dans le bloc lui-même : la police (Adobe Fonts),
+    les aigles des offres en meilleure définition, les images affichées tout de suite, « Sainte-Menehould » et les « : » insécables."""
+    bloc = deux_points(insecable(tout_de_suite(aigles(lis('bloc-live-90dd7356.html'), 'nuit'))))
+    # dans la plaque des promesses, l'article reste avec son nom : la ligne ne finit pas sur « le »
+    bloc = remplace(bloc, 'le <span class="nb">délai :</span>', '<span class="nb">le délai :</span>')
+    css = open(os.path.join(ICI, 'charte-nuit.css'), encoding='utf-8').read()
+    css = css.replace('§', BLOC).replace('¤', BARRE).replace('{IMG}', img)
+    return '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>' % (KIT, bloc, css)
+
+
 def page(titre, menu, bloc, tete=''):
     return ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -113,6 +136,8 @@ if __name__ == '__main__':
         os.makedirs(d, exist_ok=True)
         if nom == 'avant':
             html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
+        elif nom == 'nuit':
+            html = page('Accueil · charte travaillée', menu, nuit('../../img'))
         else:
             html = page('Accueil · charte ' + CHARTES[nom], menu, charte(nom, '../../img'), KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
