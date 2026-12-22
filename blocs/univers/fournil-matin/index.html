@@ -106,7 +106,6 @@ body:has(.voile.on) .sacbar{visibility:hidden}
 .nom{display:block;font-family:var(--ens);font-weight:600;font-size:12.5px;letter-spacing:.16em;margin:2px 0 12px}.nom input{display:block;width:100%;margin-top:4px;font:400 17px var(--txt,inherit);letter-spacing:0;color:var(--brun2);background:transparent;border:0;border-bottom:1.5px solid var(--brun);padding:8px 2px;border-radius:0;outline:0}.nom input:focus{border-bottom-color:var(--braise)}
 .recap{list-style:none;padding:8px 0;margin:10px 0;border-top:1px dashed var(--kraft);border-bottom:1px dashed var(--kraft);font-size:15px;text-align:left}.recap li{display:flex;justify-content:space-between;padding:2px 0}.recap li:last-child{font-weight:700}
 .ticket .l span{font-size:15px;line-height:1.2}
-@media(max-width:899px){.niche:nth-child(9){grid-column:1/-1;flex-direction:row;gap:10px}.niche:nth-child(9) .voute{width:calc(50% - 6px);flex:none}.niche:nth-child(9) .etiq{margin-top:0;justify-content:center}}
 .ticket{border-top:0}.ticket h5{margin:-24px -18px 14px;padding:17px 0 13px;background:url(img/kraft.webp) center/cover;box-shadow:0 3px 8px rgba(90,58,34,.25)}
 [hidden]{display:none!important}
 .bl{display:inline-block;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -161,57 +160,51 @@ body.pat{overflow:hidden}
 .c-k .c-s{font-size:12.5px;line-height:1.1;padding:0 4px}.patron .barre{letter-spacing:.12em;padding-left:10px;padding-right:10px}
 @media(max-width:374px){.p-cuire{grid-template-columns:1fr}.p-v .ep-b{flex:1}}
 @media(min-width:900px){.etq{transform:rotate(-3deg) scale(1.3);margin:34px 0 40px}.mot{font-size:24px;padding-top:14px}}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 18px}
+.cats button{position:relative;height:46px;font-family:var(--tit);font-weight:600;font-size:17px;color:var(--brun2);border:1.5px solid var(--kraft);border-radius:23px 23px 3px 3px;background:rgba(201,160,108,.16)}
+.cats button.on{background:var(--brun2);border-color:var(--brun2);color:var(--creme)}
+.cats i{position:absolute;right:6px;top:-7px;min-width:22px;height:22px;border-radius:3px 9px 3px 9px;background:var(--braise);color:#fff;font:700 13px/22px var(--txt);font-style:normal;padding:0 5px}.cats i:empty{display:none}
+.fournee .retrait{margin-top:20px}
+@media(max-width:899px){#rang .niche:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:10px}#rang .niche:last-child:nth-child(odd) .voute{width:calc(50% - 6px);flex:none}#rang .niche:last-child:nth-child(odd) .etiq{margin-top:0;justify-content:center}}
+@media(min-width:900px){.cats{grid-template-columns:repeat(4,1fr);max-width:820px;margin:10px auto 30px;gap:10px}.cats button{height:50px;font-size:19px}
+#rang{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 20px}#rang .niche{width:calc((100% - 60px)/4)}
+.fournee .retrait{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;margin-top:34px;padding:16px 20px}.fournee .retrait .h{margin:0}.fournee .retrait h4,.fournee .retrait p{margin:0}}
+.sans .sacbar,.sans .retrait,.sans .etq{display:none!important}.sans .voute{cursor:default}.sans .etiq .bas2{justify-content:flex-start}
+.mode{display:block;margin:14px auto 0;min-height:44px;padding:0 14px;color:var(--creme);border:1.5px dashed var(--kraft);border-radius:3px 10px 3px 10px;font-size:14px}
+@media(max-width:899px) and (max-height:720px){.haut{height:530px}}
+.sacbar .t{white-space:nowrap}@media(max-width:374px){.sacbar{gap:7px;padding-left:11px}.sacbar .t{letter-spacing:.08em;font-size:10.5px}}
+.p-vc{font-family:var(--ens);font-weight:600;font-size:12px;letter-spacing:.16em;color:var(--brun2);padding:16px 0 2px}
+.p-cmd{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0}.p-cmd p{flex:1 1 200px;margin:0}.p-cmd b{display:block;font-family:var(--tit);font-size:19px;color:var(--brun2)}
+.ven{display:grid;gap:10px;margin-top:12px}.ven>div{background:url(img/kraft.webp) center/cover;padding:14px 16px 13px;box-shadow:0 5px 10px rgba(90,58,34,.22);color:var(--brun2)}
+.ven small{font-family:var(--ens);font-weight:600;font-size:11.5px;letter-spacing:.16em}.ven b{display:block;font-family:var(--tit);font-weight:600;font-size:21px;margin:3px 0 1px}.ven p{margin:0;font-size:14.5px}
+body:has(.sacbar.on){padding-bottom:84px}
+@media(min-width:900px){.ven{grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}}
+@media(max-width:899px){.cats{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:6;margin:6px -14px 14px;padding:10px 14px 8px;background:var(--creme);scrollbar-width:none;box-shadow:0 6px 8px -6px rgba(90,58,34,.35)}.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:0 13px;height:44px;font-size:16px}.cats i{top:-6px;right:-2px}}
 </style></head><body>
 <div class="demo"><b>Exemple Agence LDR</b> · boulangerie fictive</div>
 <button class="suivi" id="suivi" hidden></button>
 <header class="haut" id="haut">
   <picture><source media="(min-width:900px)" srcset="img/haut.webp"><img class="photo" src="img/haut-tel.webp" alt="Les mains du boulanger qui façonnent la pâte sur le bois" width="1400" height="1372"></picture>
   <div class="voile-h"></div>
-  <nav class="nav" aria-label="Menu"><div class="liens"><a href="#fournee">LA FOURNÉE</a><a href="#retrait">LE RETRAIT</a></div><div class="ouv"><i></i>Ouvert · 7 h – 19 h 30</div><button class="menu" data-vers="#fournee">MENU</button></nav>
+  <nav class="nav" aria-label="Menu"><div class="liens"><a href="#fournee">LA FOURNÉE</a><a href="#retrait" data-hs data-a="LE RETRAIT" data-s="NOUS TROUVER"></a></div><div class="ouv"><i></i>Ouvert · 7 h – 19 h 30</div><button class="menu" data-vers="#fournee">MENU</button></nav>
   <div class="marque"><span class="bl" id="blason" title="Pain &amp; Ficelle"><svg class="blason" viewBox="0 0 120 112" aria-hidden="true"><g id="bg"><g fill="currentColor"><path d="M33.0 63.5 L17.0 63.2 A43 43 0 0 1 19.3 50.1 L34.5 55.3 A27 27 0 0 0 33.0 63.5 ZM34.8 54.3 L19.9 48.5 A43 43 0 0 1 26.5 37.0 L39.0 47.0 A27 27 0 0 0 34.8 54.3 ZM39.7 46.3 L27.6 35.7 A43 43 0 0 1 37.8 27.2 L46.1 40.9 A27 27 0 0 0 39.7 46.3 ZM47.0 40.4 L39.2 26.4 A43 43 0 0 1 51.7 21.8 L54.8 37.5 A27 27 0 0 0 47.0 40.4 ZM55.8 37.3 L53.3 21.5 A43 43 0 0 1 66.7 21.5 L64.2 37.3 A27 27 0 0 0 55.8 37.3 ZM65.2 37.5 L68.3 21.8 A43 43 0 0 1 80.8 26.4 L73.0 40.4 A27 27 0 0 0 65.2 37.5 ZM73.9 40.9 L82.2 27.2 A43 43 0 0 1 92.4 35.7 L80.3 46.3 A27 27 0 0 0 73.9 40.9 ZM81.0 47.0 L93.5 37.0 A43 43 0 0 1 100.1 48.5 L85.2 54.3 A27 27 0 0 0 81.0 47.0 ZM85.5 55.3 L100.7 50.1 A43 43 0 0 1 103.0 63.2 L87.0 63.5 A27 27 0 0 0 85.5 55.3 ZM17 66 h16 v12 h-16 ZM17 80 h16 v12 h-16 ZM87 66 h16 v12 h-16 ZM87 80 h16 v12 h-16 Z"/><path d="M60 96V50" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="54.8" cy="54.0" rx="2.9" ry="6.2" transform="rotate(-28 54.8 54.0)"/><ellipse cx="65.2" cy="54.0" rx="2.9" ry="6.2" transform="rotate(28 65.2 54.0)"/><ellipse cx="54.8" cy="61.2" rx="2.9" ry="6.2" transform="rotate(-28 54.8 61.2)"/><ellipse cx="65.2" cy="61.2" rx="2.9" ry="6.2" transform="rotate(28 65.2 61.2)"/><ellipse cx="54.8" cy="68.4" rx="2.9" ry="6.2" transform="rotate(-28 54.8 68.4)"/><ellipse cx="65.2" cy="68.4" rx="2.9" ry="6.2" transform="rotate(28 65.2 68.4)"/><ellipse cx="54.8" cy="75.6" rx="2.9" ry="6.2" transform="rotate(-28 54.8 75.6)"/><ellipse cx="65.2" cy="75.6" rx="2.9" ry="6.2" transform="rotate(28 65.2 75.6)"/><ellipse cx="54.8" cy="82.8" rx="2.9" ry="6.2" transform="rotate(-28 54.8 82.8)"/><ellipse cx="65.2" cy="82.8" rx="2.9" ry="6.2" transform="rotate(28 65.2 82.8)"/><ellipse cx="60" cy="46" rx="2.8" ry="6.4"/></g><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M60 97c-8-7-17-5-16 0s9 5 16 0zm0 0c8-7 17-5 16 0s-9 5-16 0z"/><path d="M58 99l-5 9M62 99l5 9"/><path d="M10 95h36M74 95h36"/></g></g></svg></span><div class="ens">PAIN <em>&amp;</em> FICELLE</div><div class="sous">BOULANGERS · FOUR À BOIS</div></div>
   <div class="accroche"><h1>Le premier pain <em>du matin</em></h1>
-    <div class="agir dans"><a class="btn" href="#fournee">Réserver mon pain</a></div></div>
-  <div class="ruban"><b>RÉSERVEZ CE SOIR, </b><b>VOTRE SAC VOUS ATTEND À 7 H</b></div>
+    <div class="agir dans"><a class="btn" href="#fournee" data-a="Réserver mon pain" data-s="Voir la carte"></a></div></div>
+  <div class="ruban"><b data-a="RÉSERVEZ CE SOIR, " data-s="PREMIÈRE FOURNÉE À 7 H, "></b><b data-a="VOTRE SAC VOUS ATTEND À 7 H" data-s="DU MARDI AU DIMANCHE"></b></div>
 </header>
-<div class="sous-haut"><div class="agir"><a class="btn" href="#fournee">Réserver mon pain</a><a class="btn2" href="#retrait">LE RETRAIT</a></div></div>
+<div class="sous-haut"><div class="agir"><a class="btn" href="#fournee" data-a="Réserver mon pain" data-s="Voir la carte"></a><a class="btn2" href="#retrait" data-hs data-a="LE RETRAIT" data-s="NOUS TROUVER"></a></div></div>
 <p class="statut"><b>12 rue de la Ficelle</b> · du mardi au dimanche</p>
 <p class="mot" id="mot" hidden></p>
 <section class="fil" aria-label="Ce que vous y gagnez"><ul>
-<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9c-3-1-4-4-3-6 2 1 3 3 3 6zm0 0c3-1 4-4 3-6-2 1-3 3-3 6zM12 15c-3-1-5-3-5-6 3 0 5 2 5 6zm0 0c3-1 5-3 5-6-3 0-5 2-5 6z"/></svg>Pétri la nuit</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 2 2 2 0-3 1-6 4-8 0 4 5 6 5 12 0 5-3 8-7 8z"/></svg>Cuit au feu de bois</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10l2 13H5z"/><path d="M9 9V6h6v3"/><path d="M9 6l-1-3M15 6l1-3"/></svg>Sac prêt à votre nom</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.700 3 3 7 3s7-1.300 7-3V8M5 12v4c0 1.700 3 3 7 3s7-1.300 7-3v-4"/></svg>Payé sur place</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg>Retrait de 7 h à 17 h</li></ul></section>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V9"/><path d="M12 9c-3-1-4-4-3-6 2 1 3 3 3 6zm0 0c3-1 4-4 3-6-2 1-3 3-3 6zM12 15c-3-1-5-3-5-6 3 0 5 2 5 6zm0 0c3-1 5-3 5-6-3 0-5 2-5 6z"/></svg>Pétri la nuit</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4 0-7-3-7-7 0-3 2-5 3-7 1 2 2 2 2 2 0-3 1-6 4-8 0 4 5 6 5 12 0 5-3 8-7 8z"/></svg>Cuit au feu de bois</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10l2 13H5z"/><path d="M9 9V6h6v3"/><path d="M9 6l-1-3M15 6l1-3"/></svg><span data-a="Sac prêt à votre nom" data-s="Trois fournées par jour"></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="8" rx="7" ry="3"/><path d="M5 8v4c0 1.700 3 3 7 3s7-1.300 7-3V8M5 12v4c0 1.700 3 3 7 3s7-1.300 7-3v-4"/></svg><span data-a="Payé sur place" data-s="Farines de la région"></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span data-a="Retrait de 7 h à 17 h" data-s="Ouvert de 7 h à 19 h 30"></span></li></ul></section>
 <section class="zone fournee" id="fournee">
-  <h2 class="zt">LA FOURNÉE</h2><p class="zs">Choisissez ce soir, on prépare votre sac pour demain.</p>
-  <div class="rang"><article class="niche n-boule" data-k="boule">
-<button class="voute" data-add="boule" aria-label="Ajouter Boule de campagne au sac"><img src="img/boule.webp" alt="Boule de campagne" style="object-position:50% 45%" width="900" height="750"></button>
-<div class="etiq"><h3>Boule de campagne</h3><p class="det">Levain · 500 g</p><div class="bas2"><span class="prix">4,50 €</span><span class="pm"><button class="moins" data-sub="boule" aria-label="Retirer Boule de campagne">−</button><b class="q" data-q="boule">0</b><button class="plus" data-add="boule" aria-label="Ajouter Boule de campagne">+</button></span></div></div>
-</article><article class="niche n-baguette" data-k="baguette">
-<button class="voute" data-add="baguette" aria-label="Ajouter Baguette tradition au sac"><img src="img/baguette.webp" alt="Baguette tradition" style="object-position:50% 60%" width="900" height="750"></button>
-<div class="etiq"><h3>Baguette tradition</h3><p class="det">Farine Label Rouge</p><div class="bas2"><span class="prix">1,30 €</span><span class="pm"><button class="moins" data-sub="baguette" aria-label="Retirer Baguette tradition">−</button><b class="q" data-q="baguette">0</b><button class="plus" data-add="baguette" aria-label="Ajouter Baguette tradition">+</button></span></div></div>
-</article><article class="niche n-cereales" data-k="cereales">
-<button class="voute" data-add="cereales" aria-label="Ajouter Pain aux céréales au sac"><img src="img/cereales.webp" alt="Pain aux céréales" style="object-position:50% 40%" width="900" height="750"></button>
-<div class="etiq"><h3>Pain aux céréales</h3><p class="det">Six graines · 400 g</p><div class="bas2"><span class="prix">3,90 €</span><span class="pm"><button class="moins" data-sub="cereales" aria-label="Retirer Pain aux céréales">−</button><b class="q" data-q="cereales">0</b><button class="plus" data-add="cereales" aria-label="Ajouter Pain aux céréales">+</button></span></div></div>
-</article><article class="niche n-croissant" data-k="croissant">
-<button class="voute" data-add="croissant" aria-label="Ajouter Croissant au beurre au sac"><img src="img/croissant.webp" alt="Croissant au beurre" style="object-position:50% 50%" width="900" height="750"></button>
-<div class="etiq"><h3>Croissant au beurre</h3><p class="det">Feuilleté du matin</p><div class="bas2"><span class="prix">1,10 €</span><span class="pm"><button class="moins" data-sub="croissant" aria-label="Retirer Croissant au beurre">−</button><b class="q" data-q="croissant">0</b><button class="plus" data-add="croissant" aria-label="Ajouter Croissant au beurre">+</button></span></div></div>
-</article><article class="niche n-chocolat" data-k="chocolat">
-<button class="voute" data-add="chocolat" aria-label="Ajouter Pain au chocolat au sac"><img src="img/chocolat.webp" alt="Pain au chocolat" style="object-position:50% 70%" width="900" height="750"></button>
-<div class="etiq"><h3>Pain au chocolat</h3><p class="det">Deux barres</p><div class="bas2"><span class="prix">1,20 €</span><span class="pm"><button class="moins" data-sub="chocolat" aria-label="Retirer Pain au chocolat">−</button><b class="q" data-q="chocolat">0</b><button class="plus" data-add="chocolat" aria-label="Ajouter Pain au chocolat">+</button></span></div></div>
-</article><article class="niche n-brioche" data-k="brioche">
-<button class="voute" data-add="brioche" aria-label="Ajouter Brioche tressée au sac"><img src="img/brioche.webp" alt="Brioche tressée" style="object-position:50% 45%" width="900" height="750"></button>
-<div class="etiq"><h3>Brioche tressée</h3><p class="det">Pur beurre · 450 g</p><div class="bas2"><span class="prix">5,50 €</span><span class="pm"><button class="moins" data-sub="brioche" aria-label="Retirer Brioche tressée">−</button><b class="q" data-q="brioche">0</b><button class="plus" data-add="brioche" aria-label="Ajouter Brioche tressée">+</button></span></div></div>
-</article><article class="niche n-tartelette" data-k="tartelette">
-<button class="voute" data-add="tartelette" aria-label="Ajouter Tartelette framboise au sac"><img src="img/tartelette.webp" alt="Tartelette framboise" style="object-position:50% 55%" width="900" height="750"></button>
-<div class="etiq"><h3>Tartelette framboise</h3><p class="det">Crème pâtissière</p><div class="bas2"><span class="prix">3,20 €</span><span class="pm"><button class="moins" data-sub="tartelette" aria-label="Retirer Tartelette framboise">−</button><b class="q" data-q="tartelette">0</b><button class="plus" data-add="tartelette" aria-label="Ajouter Tartelette framboise">+</button></span></div></div>
-</article><article class="niche n-jambon" data-k="jambon">
-<button class="voute" data-add="jambon" aria-label="Ajouter Jambon-beurre au sac"><img src="img/jambon.webp" alt="Jambon-beurre" style="object-position:50% 45%" width="900" height="750"></button>
-<div class="etiq"><h3>Jambon-beurre</h3><p class="det">Baguette du matin</p><div class="bas2"><span class="prix">4,80 €</span><span class="pm"><button class="moins" data-sub="jambon" aria-label="Retirer Jambon-beurre">−</button><b class="q" data-q="jambon">0</b><button class="plus" data-add="jambon" aria-label="Ajouter Jambon-beurre">+</button></span></div></div>
-</article><article class="niche n-tourte" data-k="tourte">
-<button class="voute" data-add="tourte" aria-label="Ajouter Tarte aux myrtilles au sac"><img src="img/tourte.webp" alt="Tarte aux myrtilles" style="object-position:40% 50%" width="900" height="750"></button>
-<div class="etiq"><h3>Tarte aux myrtilles</h3><p class="det">Pour 6 personnes</p><div class="bas2"><span class="prix">14,00 €</span><span class="pm"><button class="moins" data-sub="tourte" aria-label="Retirer Tarte aux myrtilles">−</button><b class="q" data-q="tourte">0</b><button class="plus" data-add="tourte" aria-label="Ajouter Tarte aux myrtilles">+</button></span></div></div>
-</article>
-    <aside class="retrait" id="retrait"><h4>L’HEURE DU RETRAIT</h4>
+  <h2 class="zt">LA FOURNÉE</h2><p class="zs" data-a="Choisissez ce soir, on prépare votre sac pour demain." data-s="Toute la carte du fournil, aux prix de la boutique."></p>
+  <div class="cats" id="cats" role="tablist" aria-label="Les rayons du fournil"></div>
+  <div class="rang" id="rang"></div>
+  <aside class="retrait" id="retrait"><h4>L’HEURE DU RETRAIT</h4>
       <div class="h"><button class="on">7 h</button><button>8 h</button><button>9 h</button><button>12 h</button><button>17 h</button></div>
       <p>Votre sac vous attend au comptoir à <b id="hh">7 h</b>, avec votre numéro de retrait.</p></aside>
-  </div>
 </section>
 <section class="zone" aria-label="Savoir-faire">
   <h2 class="barre">DÉTAILS &amp; SAVOIR-FAIRE</h2>
@@ -223,12 +216,18 @@ body.pat{overflow:hidden}
   </div>
 </section>
 <section class="zone emb" aria-label="Votre sac">
-  <h2 class="barre">VOTRE SAC, FERMÉ D’UNE FICELLE</h2>
+  <h2 class="barre" data-a="VOTRE SAC, FERMÉ D’UNE FICELLE" data-s="EMBALLÉ DANS LE KRAFT, NOUÉ D’UNE FICELLE"></h2>
   <div class="emb-g"><figure class="emb-p"><img src="img/sacs.webp" alt="Trois pains dans leur sac en kraft, noué d’une ficelle" width="1400" height="934" loading="eager"></figure>
   <div class="emb-e"><div class="etq"><svg class="blason" viewBox="0 0 120 112" aria-hidden="true"><use href="#bg"/></svg><small>PAIN &amp; FICELLE</small><p class="pour">Pour <span id="e-nom">votre prénom</span></p><small>DEMAIN · <span id="e-h">7 h</span></small><p class="num">N° <span id="e-n">042</span></p></div>
-  <p>Votre étiquette est nouée sur le sac. Vous donnez votre numéro, vous réglez, c’est tout.</p><a class="btn" href="#fournee">Réserver mon pain</a></div></div>
+  <p data-a="Votre étiquette est nouée sur le sac. Vous donnez votre numéro, vous réglez, c’est tout." data-s="Chaque pain part dans son sac en kraft, noué d’une ficelle. C’est notre signature, depuis le premier jour."></p><a class="btn" href="#fournee" data-a="Réserver mon pain" data-s="Voir la carte"></a></div></div>
 </section>
-<footer class="pied"><div class="ens2">PAIN <span>&amp;</span> FICELLE</div><p>12 rue de la Ficelle<br>Du mardi au dimanche, de 7 h à 19 h 30</p><p class="petit">Boulangerie fictive : cette page est un exemple de l’Agence LDR.</p></footer>
+<section class="zone venir" id="venir" aria-label="Nous trouver">
+  <h2 class="barre">NOUS TROUVER</h2>
+  <div class="ven"><div><small>LA BOUTIQUE</small><b>12 rue de la Ficelle</b><p>Face à la place du marché</p></div>
+  <div><small>LES HORAIRES</small><b>Du mardi au dimanche</b><p>De 7 h à 19 h 30 · fermé le lundi</p></div>
+  <div><small>LES FOURNÉES</small><b>7 h · 11 h · 16 h 30</b><p>Le pain sort chaud trois fois par jour</p></div></div>
+</section>
+<footer class="pied" id="pied"><div class="ens2">PAIN <span>&amp;</span> FICELLE</div><p>12 rue de la Ficelle<br>Du mardi au dimanche, de 7 h à 19 h 30</p><p class="petit">Boulangerie fictive : produits et prix d’exemple, page de démonstration de l’Agence LDR.</p><button class="mode" id="mode"></button></footer>
 <p class="sign">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></p>
 <button class="sacbar" id="sacbar" aria-label="Voir mon sac"><span class="t">VOTRE SAC<b id="sb-n">0 pièce</b></span><span class="tot" id="sb-t">0,00 €</span><span class="go" id="sb-go">Réserver pour 7 h</span></button>
 <svg class="rond" id="rond" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="70"/></svg>
@@ -236,7 +235,7 @@ body.pat{overflow:hidden}
 <div class="patron" id="patron" hidden></div>
 <div class="voile" id="voile"><div class="ticket" id="ticket"></div></div>
 <script>
-const P={"boule": {"n": "Boule de campagne", "p": 4.5}, "baguette": {"n": "Baguette tradition", "p": 1.3}, "cereales": {"n": "Pain aux céréales", "p": 3.9}, "croissant": {"n": "Croissant au beurre", "p": 1.1}, "chocolat": {"n": "Pain au chocolat", "p": 1.2}, "brioche": {"n": "Brioche tressée", "p": 5.5}, "tartelette": {"n": "Tartelette framboise", "p": 3.2}, "jambon": {"n": "Jambon-beurre", "p": 4.8}, "tourte": {"n": "Tarte aux myrtilles", "p": 14.0}};
+const P={"baguette": {"n": "Baguette tradition", "d": "Farine Label Rouge", "p": 1.3, "c": "pains", "o": "50% 60%"}, "boule": {"n": "Boule de campagne", "d": "Levain · 500 g", "p": 4.5, "c": "pains", "o": "50% 45%"}, "cereales": {"n": "Pain aux céréales", "d": "Six graines · 400 g", "p": 3.9, "c": "pains", "o": "50% 40%"}, "complet": {"n": "Pain complet", "d": "Farine T150 · 400 g", "p": 2.9, "c": "pains", "o": "50% 50%"}, "seigle": {"n": "Pain de seigle", "d": "Parfait avec le fromage · 500 g", "p": 3.6, "c": "pains", "o": "50% 50%"}, "noix": {"n": "Pain noix et cranberries", "d": "Le dimanche matin · 400 g", "p": 4.4, "c": "pains", "o": "50% 50%"}, "mie": {"n": "Pain de mie", "d": "Tranché sur demande · 500 g", "p": 3.4, "c": "pains", "o": "50% 50%"}, "croissant": {"n": "Croissant au beurre", "d": "Feuilleté du matin", "p": 1.1, "c": "vienn", "o": "50% 50%"}, "chocolat": {"n": "Pain au chocolat", "d": "Deux barres", "p": 1.2, "c": "vienn", "o": "50% 70%"}, "raisins": {"n": "Pain aux raisins", "d": "Crème pâtissière", "p": 1.5, "c": "vienn", "o": "50% 50%"}, "chausson": {"n": "Chausson aux pommes", "d": "Compote maison", "p": 1.6, "c": "vienn", "o": "50% 50%"}, "amandes": {"n": "Croissant aux amandes", "d": "Garni et doré", "p": 1.9, "c": "vienn", "o": "50% 50%"}, "chouquettes": {"n": "Chouquettes", "d": "Le sachet de dix", "p": 2.5, "c": "vienn", "o": "50% 50%"}, "brioche": {"n": "Brioche tressée", "d": "Pur beurre · 450 g", "p": 5.5, "c": "vienn", "o": "50% 45%"}, "tartelette": {"n": "Tartelette framboise", "d": "Crème pâtissière", "p": 3.2, "c": "patis", "o": "50% 55%"}, "eclair": {"n": "Éclair au chocolat", "d": "Chocolat noir", "p": 2.8, "c": "patis", "o": "50% 50%"}, "flan": {"n": "Flan pâtissier", "d": "À la vanille, la part", "p": 2.6, "c": "patis", "o": "50% 50%"}, "parisbrest": {"n": "Paris-Brest", "d": "Praliné noisette", "p": 3.4, "c": "patis", "o": "50% 50%"}, "millefeuille": {"n": "Mille-feuille", "d": "Vanille", "p": 3.2, "c": "patis", "o": "50% 50%"}, "pommes": {"n": "Tarte aux pommes", "d": "Pour 6 personnes", "p": 13.0, "c": "patis", "o": "50% 50%"}, "tourte": {"n": "Tarte aux myrtilles", "d": "Pour 6 personnes", "p": 14.0, "c": "patis", "o": "40% 50%"}, "jambon": {"n": "Jambon de pays", "d": "Baguette du matin, beurre", "p": 4.8, "c": "snack", "o": "50% 45%"}, "poulet": {"n": "Poulet-crudités", "d": "Baguette, tomate, salade", "p": 5.2, "c": "snack", "o": "50% 50%"}, "quiche": {"n": "Quiche lorraine", "d": "La part", "p": 3.6, "c": "snack", "o": "50% 50%"}, "croque": {"n": "Croque-monsieur", "d": "Pain de mie maison", "p": 4.2, "c": "snack", "o": "50% 50%"}},C=[["pains","Pains"],["vienn","Viennoiseries"],["patis","Pâtisseries"],["snack","Snacking"]];let CAT="pains",CMD=true;try{CMD=localStorage.getItem("pf-cmd")!=="0"}catch(e){}
 const S={};let H="7 h",N="",CODE="",MSG="";
 const HS=["7 h","8 h","9 h","12 h","17 h"],CLE="pf-demo";
 const eur=v=>v.toFixed(2).replace(".",",")+" €",$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -250,8 +249,14 @@ const prix=k=>D.pr[k]??P[k].p,tot=it=>Object.keys(it).reduce((s,k)=>s+it[k]*prix
 function maCmd(){let n=null;try{n=sessionStorage.getItem("pf-moi")}catch(e){}return n?D.cmd.find(c=>c.n===n):null}
 const ETAT={recue:["C’EST NOTÉ","RÉSERVÉ"],prete:["VOTRE SAC EST PRÊT","PRÊT"],remise:["BONNE JOURNÉE","REMIS"]};
 function etiquette(){const c=maCmd();$("#e-nom").textContent=(c?c.nom:N)||"votre prénom";$("#e-n").textContent=c?c.n:"042";$("#e-h").textContent=c?c.h:H}
+function fournee(){$("#cats").innerHTML=C.map(([c,t])=>`<button data-cat="${c}" class="${c===CAT?"on":""}" role="tab" aria-selected="${c===CAT}">${t}<i data-nc="${c}"></i></button>`).join("");
+ $("#rang").innerHTML=Object.keys(P).filter(k=>P[k].c===CAT).map(k=>{const im=`<img src="img/${k}.webp" alt="${P[k].n}" style="object-position:${P[k].o}" width="900" height="750">`;
+  return `<article class="niche n-${k}" data-k="${k}">${CMD?`<button class="voute" data-add="${k}" aria-label="Ajouter ${P[k].n} au sac">${im}</button>`:`<div class="voute">${im}</div>`}<div class="etiq"><h3>${P[k].n}</h3><p class="det">${P[k].d}</p><div class="bas2"><span class="prix"></span>${CMD?`<span class="pm"><button class="moins" data-sub="${k}" aria-label="Retirer ${P[k].n}">−</button><b class="q">0</b><button class="plus" data-add="${k}" aria-label="Ajouter ${P[k].n}">+</button></span>`:""}</div></div></article>`}).join("")}
+function mode(){document.body.classList.toggle("sans",!CMD);$$("[data-a]").forEach(e=>e.textContent=CMD?e.dataset.a:e.dataset.s);$$("[data-hs]").forEach(e=>e.setAttribute("href",CMD?"#retrait":"#venir"));
+ $("#mode").textContent=CMD?"Démo : voir ce site sans la commande":"Démo : voir ce site avec la commande";if(!CMD){for(const k in S)delete S[k];fermer()}fournee()}
 function maj(saut){let n=0,t=0;for(const k in S){n+=S[k];t+=S[k]*prix(k)}
- $$(".niche").forEach(a=>{const q=S[a.dataset.k]||0;a.classList.toggle("a",q>0);a.querySelector(".q").textContent=q});
+ $$(".niche").forEach(a=>{const q=S[a.dataset.k]||0;a.classList.toggle("a",q>0);const e=a.querySelector(".q");if(e)e.textContent=q});
+ $$("[data-nc]").forEach(i=>{const c=Object.keys(S).filter(k=>P[k].c===i.dataset.nc).reduce((t,k)=>t+S[k],0);i.textContent=c||""});
  $("#sb-n").textContent=n+(n>1?" pièces":" pièce");$("#sb-t").textContent=eur(t);$("#sb-go").textContent="Réserver pour "+H;$("#hh").textContent=H;
  const b=$("#sacbar");b.classList.toggle("on",n>0);if(saut){b.classList.remove("saut");void b.offsetWidth;b.classList.add("saut")}
  etiquette();if($("#voile").classList.contains("on")&&!$("#ticket").dataset.ok)n?ticket():fermer()}
@@ -260,7 +265,7 @@ function dessiner(){
  if(D.hf[H])H=HS.find(h=>!D.hf[h])||H;
  $$(".retrait .h button").forEach(b=>{const f=!!D.hf[b.textContent];b.disabled=f;b.classList.toggle("ferme",f);b.classList.toggle("on",b.textContent===H)});
  const m=$("#mot");m.hidden=!D.mot;m.textContent=D.mot?"« "+D.mot+" »":"";
- const c=maCmd(),s=$("#suivi");s.hidden=!c;if(c){s.className="suivi "+c.st;s.innerHTML=`<span>SAC N° ${esc(c.n)}</span><b>${c.st==="recue"?"En préparation pour demain "+c.h:c.st==="prete"?"Prêt, il vous attend au comptoir":"Remis. Bonne journée !"}</b><i>Voir</i>`}
+ const c=maCmd(),s=$("#suivi");s.hidden=!c||!CMD;if(c){s.className="suivi "+c.st;s.innerHTML=`<span>SAC N° ${esc(c.n)}</span><b>${c.st==="recue"?"En préparation pour demain "+c.h:c.st==="prete"?"Prêt, il vous attend au comptoir":"Remis. Bonne journée !"}</b><i>Voir</i>`}
  maj();if(!$("#patron").hidden)patron()}
 function ticket(){let t=0,h='<h5>VOTRE SAC</h5>';for(const k in S){t+=S[k]*prix(k);
  h+=`<div class="l"><span>${P[k].n}</span><button data-sub="${k}" aria-label="Retirer">−</button><i>${S[k]}</i><button data-add="${k}" aria-label="Ajouter">+</button><b>${eur(S[k]*prix(k))}</b></div>`}
@@ -275,21 +280,23 @@ function clavier(){const E=$("#code");E.hidden=false;
 function patron(){D=lire();const A=D.cmd.filter(c=>c.st!=="remise"),nb=A.length,cuire={};let pcs=0,enc=0;
  A.forEach(c=>{enc+=c.t;for(const k in c.it){pcs+=c.it[k];cuire[k]=(cuire[k]||0)+c.it[k]}});
  const prem=HS.find(h=>A.some(c=>c.h===h));
- let h=`<header class="p-t"><svg class="blason" viewBox="0 0 120 112" aria-hidden="true"><use href="#bg"/></svg><div><small>ESPACE PATRON</small><p>${nb?`Demain, le premier sac part à <b>${prem}</b>.`:"Aucun sac à préparer pour l’instant."}</p></div></header>
-<div class="p-3"><div><b>${nb}</b>sac${nb>1?"s":""} à préparer</div><div><b>${pcs}</b>pièce${pcs>1?"s":""} à préparer</div><div><b>${eur(enc)}</b>à encaisser</div></div>
+ let h=`<header class="p-t"><svg class="blason" viewBox="0 0 120 112" aria-hidden="true"><use href="#bg"/></svg><div><small>ESPACE PATRON</small><p>${!CMD?`Votre carte est en ligne : <b>${Object.keys(P).length} produits</b>${Object.keys(D.out).length?", dont "+Object.keys(D.out).length+" épuisé"+(Object.keys(D.out).length>1?"s":""):""}.`:nb?`Demain, le premier sac part à <b>${prem}</b>.`:"Aucun sac à préparer pour l’instant."}</p></div></header>`;
+ if(CMD){h+=`<div class="p-3"><div><b>${nb}</b>sac${nb>1?"s":""} à préparer</div><div><b>${pcs}</b>pièce${pcs>1?"s":""} à préparer</div><div><b>${eur(enc)}</b>à encaisser</div></div>
 <h3 class="barre">À PRÉPARER POUR DEMAIN</h3><ul class="p-cuire">${Object.keys(P).filter(k=>cuire[k]).map(k=>`<li><b>${cuire[k]} ×</b>${P[k].n}</li>`).join("")||"<li>Rien de réservé pour l’instant.</li>"}</ul>
 <h3 class="barre">LES SACS, HEURE PAR HEURE</h3>`;
  HS.forEach(x=>{const L=D.cmd.filter(c=>c.h===x),f=D.hf[x];
   h+=`<div class="p-h${f?" f":""}"><div class="p-hh"><b>${x}</b><span>${MSG===x?"Gardez au moins un créneau ouvert.":f?"Bloqué : les clients ne le voient plus":L.length?L.length+" sac"+(L.length>1?"s":""):"Libre"}</span><button data-hf="${x}">${f?"Rouvrir "+x:"Bloquer "+x}</button></div>`;
   L.forEach(c=>{h+=`<div class="p-c ${c.st}"><i>${esc(c.n)}</i><div><b>${esc(c.nom)||"Sans prénom"}</b><span>${Object.keys(c.it).map(k=>c.it[k]+" × "+P[k].n).join(", ")}</span>${c.st==="prete"?"<small>Prêt : le client est prévenu</small>":""}</div><em>${eur(c.t)}</em>${c.st==="remise"?'<u class="tampon">REMIS</u>':`<button class="btn" data-st="${esc(c.n)}">${c.st==="recue"?"Sac prêt":"Sac remis"}</button>`}</div>`});
   h+=`</div>`});
- h+=`<h3 class="barre">LA FOURNÉE EN VITRINE</h3>`+Object.keys(P).map(k=>`<div class="p-v${D.out[k]?" ep":""}"><img src="img/${k}.webp" alt="" width="60" height="50"><b>${P[k].n}</b><span class="pp"><small>PRIX</small><button data-pr="${k}" data-d="-1" aria-label="Baisser le prix de 10 centimes">−</button><i>${eur(prix(k))}</i><button data-pr="${k}" data-d="1" aria-label="Monter le prix de 10 centimes">+</button></span><button class="ep-b" data-out="${k}">${D.out[k]?"Remettre en vente":"Marquer épuisé"}</button></div>`).join("");
+ }
+ h+=`<h3 class="barre">LA FOURNÉE EN VITRINE</h3>`+Object.keys(P).map((k,i,a)=>`${i&&P[a[i-1]].c===P[k].c?"":`<p class="p-vc">${C.find(c=>c[0]===P[k].c)[1].toUpperCase()}</p>`}<div class="p-v${D.out[k]?" ep":""}"><img src="img/${k}.webp" alt="" width="60" height="50"><b>${P[k].n}</b><span class="pp"><small>PRIX</small><button data-pr="${k}" data-d="-1" aria-label="Baisser le prix de 10 centimes">−</button><i>${eur(prix(k))}</i><button data-pr="${k}" data-d="1" aria-label="Monter le prix de 10 centimes">+</button></span><button class="ep-b" data-out="${k}">${D.out[k]?"Remettre en vente":"Marquer épuisé"}</button></div>`).join("");
+ h+=`<h3 class="barre">LA COMMANDE EN LIGNE</h3><div class="p-cmd"><p><b>${CMD?"Commande activée":"Carte seule"}</b>${CMD?"Vos clients réservent leur sac et passent le prendre.":"Vos clients consultent la carte et les prix, sans réserver."}</p><button class="ep-b" data-cmdt>${CMD?"Passer en carte seule":"Activer la commande"}</button></div>`;
  h+=`<h3 class="barre">LE MOT DU JOUR</h3><label class="nom p-mot">VOTRE PHRASE, VISIBLE SUR LE SITE<input id="p-mot" maxlength="70" value="${esc(D.mot)}" placeholder="Exemple : demain, pain aux noix"></label><p class="ag-ok" id="mot-ok" hidden>Enregistré : vos clients le lisent sous le haut de page.</p>
 <h3 class="barre">VOTRE CHARTE, TENUE PAR L’AGENCE</h3><div class="p-ch"><div class="ch-e"><svg class="blason" viewBox="0 0 120 112" aria-hidden="true"><use href="#bg"/></svg><b>PAIN <span>&amp;</span> FICELLE</b><small>BOULANGERS · FOUR À BOIS</small></div>
 <ul class="ch-c"><li style="background:#3a2415"><span>Croûte</span></li><li style="background:#d9510f"><span>Braise</span></li><li style="background:#c9a06c"><span>Kraft</span></li><li style="background:#d9a441"><span>Blé</span></li><li style="background:#f6ecdc"><span>Farine</span></li></ul>
 <ul class="ch-m"><li style="background-image:url(img/kraft.webp)"><span>Papier kraft</span></li><li style="background-image:url(img/d-croute.webp)"><span>Croûte farinée</span></li><li style="background-image:url(img/d-mie.webp)"><span>Mie</span></li></ul>
 <p class="ch-p"><span style="font-family:var(--ens);letter-spacing:.12em">TRAJAN</span> pour l’enseigne, <span style="font-family:var(--tit);font-size:19px">IvyPresto</span> pour les titres et les prix, <b>Proxima Nova</b> pour le texte. La braise est la seule couleur qui invite à agir.</p>
-<p class="ch-v"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Couleurs, polices et formes restent les mêmes partout. Vous changez les produits, les prix et les créneaux.</p>
+<p class="ch-v"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Couleurs, polices et formes restent les mêmes partout. Vous changez les produits, les prix${CMD?" et les créneaux":""}.</p>
 <button class="ep-b ag" data-ag>Demander un changement à l’agence</button><p class="ag-ok" id="ag-ok" hidden>Demande notée. Sur cet exemple, rien n’est envoyé.</p></div>
 <div class="p-bas"><button class="btn" id="p-site">Revenir au site</button><button id="p-zero">Remettre l’exemple à zéro</button></div>`;
  const E=$("#patron"),y=E.scrollTop;E.innerHTML=h;E.hidden=false;E.scrollTop=y;document.body.classList.add("pat");MSG=""}
@@ -299,22 +306,24 @@ BL.addEventListener("pointerdown",()=>{const r=BL.getBoundingClientRect();RO.sty
 ["pointerup","pointerleave","pointercancel"].forEach(v=>BL.addEventListener(v,lacher));BL.addEventListener("contextmenu",e=>e.preventDefault());
 document.addEventListener("input",e=>{if(e.target.id==="nom"){N=esc(e.target.value).trim();etiquette()}
  if(e.target.id==="p-mot"){D=lire();D.mot=esc(e.target.value).trim();ecrire(D);$("#mot-ok").hidden=false;const m=$("#mot");m.hidden=!D.mot;m.textContent=D.mot?"« "+D.mot+" »":""}});
-addEventListener("storage",e=>{if(e.key===CLE||e.key===null){D=lire();dessiner()}});
+addEventListener("storage",e=>{if(e.key==="pf-cmd"){CMD=e.newValue!=="0";mode()}if(e.key===CLE||e.key==="pf-cmd"||e.key===null){D=lire();dessiner()}});
 document.addEventListener("click",e=>{const q=s=>e.target.closest(s);let x;
  if(x=q("[data-c]")){const c=x.dataset.c;if(c==="x")CODE=CODE.slice(0,-1);else CODE+=c;MSG="";
   if(CODE.length===4){if(CODE==="1590"){$("#code").hidden=true;CODE="";patron();return}CODE="";MSG="Code incorrect, réessayez"}clavier();return}
  if(q("#c-x")){$("#code").hidden=true;return}
+ if(x=q("[data-cat]")){CAT=x.dataset.cat;const g=$("#cats").scrollLeft;fournee();dessiner();const c=$("#cats"),o=c.querySelector(".on");c.scrollLeft=g;o.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});if($("#rang").getBoundingClientRect().top<0)scrollTo(0,scrollY+$("#fournee").getBoundingClientRect().top);return}
+ if(q("#mode")||q("[data-cmdt]")){CMD=!CMD;try{localStorage.setItem("pf-cmd",CMD?"1":"0")}catch(e){}mode();dessiner();if(q("#mode"))scrollTo(0,0);return}
  if(x=q("[data-st]")){D=lire();const c=D.cmd.find(c=>c.n===x.dataset.st);if(c){c.st=c.st==="recue"?"prete":"remise";ecrire(D)}dessiner();return}
  if(x=q("[data-hf]")){D=lire();const h=x.dataset.hf;if(D.hf[h])delete D.hf[h];else if(HS.filter(v=>!D.hf[v]).length<2)MSG=h;else D.hf[h]=1;ecrire(D);dessiner();return}
  if(x=q("[data-pr]")){D=lire();const k=x.dataset.pr;D.pr[k]=Math.max(.1,Math.round((prix(k)+.1*x.dataset.d)*10)/10);ecrire(D);dessiner();return}
  if(x=q("[data-out]")){D=lire();const k=x.dataset.out;if(D.out[k])delete D.out[k];else D.out[k]=1;ecrire(D);dessiner();return}
  if(q("[data-ag]")){$("#ag-ok").hidden=false;return}
  if(q("#p-site")){$("#patron").hidden=true;document.body.classList.remove("pat");scrollTo(0,0);return}
- if(q("#p-zero")){try{localStorage.removeItem(CLE);sessionStorage.removeItem("pf-moi")}catch(e){}for(const k in S)delete S[k];D=lire();dessiner();return}
+ if(q("#p-zero")){try{localStorage.removeItem(CLE);localStorage.removeItem("pf-cmd");CMD=true;mode();sessionStorage.removeItem("pf-moi")}catch(e){}for(const k in S)delete S[k];D=lire();dessiner();return}
  if(q("#suivi")){const c=maCmd();if(c)recu(c);return}
  if(q("#blason")){scrollTo({top:0,behavior:"smooth"});return}
  const a=q("[data-add]"),s=q("[data-sub]"),v=q("[data-vers]");
- if(a){const k=a.dataset.add;if(!D.out[k]){S[k]=(S[k]||0)+1;maj(1)}return}
+ if(a){const k=a.dataset.add;if(CMD&&!D.out[k]){S[k]=(S[k]||0)+1;maj(1)}return}
  if(s){const k=s.dataset.sub;if(S[k]){S[k]--;if(!S[k])delete S[k]}maj(1);return}
  if(v){$(v.dataset.vers).scrollIntoView();return}
  if(q("#sacbar")){ticket();return}
@@ -325,6 +334,6 @@ document.addEventListener("click",e=>{const q=s=>e.target.closest(s);let x;
  if(e.target.id==="fini"){fermer();dessiner();return}
  const hb=q(".retrait .h button");if(hb&&!hb.disabled){H=hb.textContent;dessiner()}
 });
-dessiner();
+mode();dessiner();
 
 </script></body></html>
