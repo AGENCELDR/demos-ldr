@@ -105,11 +105,18 @@ BLOC = '.ldr-bloc:not(#n):not(#n)'      # « § » dans charte-nuit.css : le blo
 BARRE = '#ldr-nav#ldr-nav#ldr-nav#ldr-nav'  # « ¤ » : la barre du haut (bloc du menu)
 
 
-def nuit(img):
+PRIX_SITE_EN_LIGNE = '<span class="px">dès 1\u00a0190 €<em></em></span>'
+PRIX_SITE_490 = '<span class="px">dès 490 €<em></em></span>'
+
+
+def nuit(img, prix490=False):
     """La charte du site, travaillée : on GARDE le bloc en ligne et toutes ses feuilles,
     et on pose une seule feuille à la fin. Seuls changements dans le bloc lui-même : la police (Adobe Fonts),
-    les aigles des offres en meilleure définition, les images affichées tout de suite, « Sainte-Menehould » et les « : » insécables."""
+    les aigles des offres en meilleure définition, les images affichées tout de suite, « Sainte-Menehould » et les « : » insécables.
+    prix490 : la carte « Site web » suit la page Site web, passée à « dès 490 € » en ligne le 22/12 (seul texte changé)."""
     bloc = deux_points(insecable(tout_de_suite(aigles(lis('bloc-live-90dd7356.html'), 'nuit'))))
+    if prix490:
+        bloc = remplace(bloc, PRIX_SITE_EN_LIGNE, PRIX_SITE_490)
     # dans la plaque des promesses, l'article reste avec son nom : la ligne ne finit pas sur « le »
     bloc = remplace(bloc, 'le <span class="nb">délai :</span>', '<span class="nb">le délai :</span>')
     css = open(os.path.join(ICI, 'charte-nuit.css'), encoding='utf-8').read()
@@ -132,11 +139,13 @@ if __name__ == '__main__':
     menu = lis('bloc-live-51017432.html')
     if '--coller' in sys.argv:
         # le bloc prêt à coller dans Systeme.io : page Accueil, bloc HTML brut rawhtml-90dd7356 (tout remplacer)
-        bloc = nuit('')
-        assert '{IMG}' not in bloc and '../' not in bloc, 'le bloc à coller ne doit dépendre d\'aucun fichier local'
-        f = os.path.join(ICI, 'bloc-90dd7356-CHARTE-NUIT.html')
-        open(f, 'w', encoding='utf-8').write(bloc + '\n')
-        print('écrit', os.path.basename(f), len(bloc) // 1024, 'Ko')
+        # deux fichiers : le prix du site comme en ligne (dès 1 190 €), ou aligné sur la page Site web (dès 490 €)
+        for prix490, nom in ((False, 'bloc-90dd7356-CHARTE-NUIT.html'), (True, 'bloc-90dd7356-CHARTE-NUIT-490.html')):
+            bloc = nuit('', prix490)
+            assert '{IMG}' not in bloc and '../' not in bloc, 'le bloc à coller ne doit dépendre d\'aucun fichier local'
+            f = os.path.join(ICI, nom)
+            open(f, 'w', encoding='utf-8').write(bloc + '\n')
+            print('écrit', os.path.basename(f), len(bloc) // 1024, 'Ko')
         sys.exit(0)
     quoi = sys.argv[1:] or ['avant'] + list(CHARTES)
     for nom in quoi:
@@ -144,8 +153,8 @@ if __name__ == '__main__':
         os.makedirs(d, exist_ok=True)
         if nom == 'avant':
             html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
-        elif nom == 'nuit':
-            html = page('Accueil · charte travaillée', menu, nuit('../../img'))
+        elif nom in ('nuit', 'nuit-490'):
+            html = page('Accueil · charte travaillée', menu, nuit('../../img', nom == 'nuit-490'))
         else:
             html = page('Accueil · charte ' + CHARTES[nom], menu, charte(nom, '../../img'), KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
