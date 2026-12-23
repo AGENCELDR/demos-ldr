@@ -170,20 +170,12 @@ def remplace_entre(s, debut, fin, neuf):
     return s[:i] + neuf + s[j:]
 
 
-# le grand menu du PC : ce qu'on garde de chaque aigle (image 560 x 700), sans les lettres du bas
-#   bas = où la tête s'éteint à gauche ; objet = le contour de l'objet du métier, gardé entier à droite
-GARDE = {'web': (385, '392,300 640,300 640,492 374,492 380,440'), 'maps': (438, '404,400 640,400 640,548 505,548 468,519 392,519 392,470'),
-         'res': (392, '392,300 640,300 640,492 386,492 386,440'), 'radar': (388, '388,300 640,300 640,474 400,474 388,430')}
+# les photos du grand menu : en local pour l'aperçu, par le CDN (commit figé) dans le bloc à coller
+SHA_IMG = 'A_REMPLIR'
+IMG = '../../img'
+AIGLES = [('web', 'a08-78e0867e'), ('maps', 'a07-775dbab2'), ('res', 'a09-89f6cd2a'), ('radar', 'a10-ce835343')]
+CDN = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@'
 PRIX = [('ldr-c-web', 'dès <b>490 €</b>'), ('ldr-c-maps', '<b>590 €</b> une fois'), ('ldr-c-res', 'dès <b>290 €</b>/mois')]
-
-
-def masque(o):
-    bas, objet = GARDE[o]
-    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-70 0 700 700'><defs><linearGradient id='g' x2='0' y2='1'>"
-           "<stop offset='.72' stop-color='#fff'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>"
-           "<filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='11'/></filter></defs>"
-           "<path fill='url(#g)' d='M-70 0H630V{0}H-70z'/><polygon filter='url(#f)' fill='#fff' points='{1}'/></svg>").format(bas, objet)
-    return 'url("data:image/svg+xml,%s")' % svg.replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E')
 
 
 def pousse(s):
@@ -192,13 +184,28 @@ def pousse(s):
         i = s.index('class="ldr-mega-offre %s"' % c)
         j = s.index('<span class="ldr-mega-texte">', i)
         s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
-    css = lis(os.path.join(ICI, 'menu-pc-grand.css')).replace('¤', BARRE)
-    for o in GARDE:
-        css = css.replace('@M(%s)' % o, masque(o))
+    css = lis(os.path.join(ICI, 'menu-pc-grand.css')).replace('¤', BARRE).replace('@IMG', IMG)
+    css = css.replace('@AIGLES', '\n'.join('  %s .ldr-mega-offre.ldr-c-%s>.ldr-tuile{--a:url(%sa028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/%s.webp);--d:%.2fs}'
+                                           % (BARRE, o, CDN, f, .25 + .14 * n) for n, (o, f) in enumerate(AIGLES)))
     return '%s\n<style id="ldr-menu-pc-2312">\n%s\n</style>' % (s, css)
 
 
+def rue(s):
+    """Le menu corrigé + « La rue » : une vitrine par offre, un seul aigle allumé à la fois (PC et téléphone)."""
+    for c, p in PRIX:
+        i = s.index('class="ldr-mega-offre %s"' % c)
+        j = s.index('<span class="ldr-mega-texte">', i)
+        s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
+        i = s.index('class="ldr-acc-offre %s"' % c)
+        j = s.index('</small>', i) + len('</small>')
+        s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
+    css = lis(os.path.join(ICI, 'menu-rue.css')).replace('¤', BARRE).replace('@IMG', IMG)
+    return '%s\n<style id="ldr-menu-rue-2312">\n%s\n</style>\n<script id="ldr-menu-rue-2312-js">\n%s</script>' % (s, css, lis(os.path.join(ICI, 'menu-rue.js')))
+
+
 def menu(choix):
+    if choix == 'rue':
+        return rue(menu('actuel'))
     if choix == 'pousse':
         return pousse(menu('actuel'))
     s = lis(SRC)
@@ -232,6 +239,7 @@ def accueil():
 if __name__ == '__main__':
     if '--coller' in sys.argv:
         c = sys.argv[sys.argv.index('--coller') + 1]
+        IMG = CDN + SHA_IMG + '/_travail/menu-22-12/img'
         b = menu(c)
         assert '<!--' not in b and 'Lilian' not in b
         f = os.path.join(ICI, 'bloc-51017432-MENU-%s.html' % c)
@@ -239,10 +247,10 @@ if __name__ == '__main__':
         print('écrit', os.path.basename(f), len(b), 'caractères')
         sys.exit(0)
     fab, acc = accueil()
-    for c in ['avant', 'actuel', 'pousse', '1', '2', '3', '4']:
+    for c in ['avant', 'actuel', 'pousse', 'rue', '1', '2', '3', '4']:
         d = os.path.join(ICI, 'apercu', c)
         os.makedirs(d, exist_ok=True)
-        titre = 'Menu · ' + {'avant': 'en ligne', 'actuel': 'en ligne, corrigé', 'pousse': 'en ligne, corrigé et poussé'}.get(c, 'choix ' + c)
+        titre = 'Menu · ' + {'avant': 'en ligne', 'actuel': 'en ligne, corrigé', 'pousse': 'en ligne, corrigé et poussé', 'rue': 'la rue'}.get(c, 'choix ' + c)
         html = fab.page(titre, menu(c), acc if c != 'avant' else fab.nuit('../../../accueil-chartes-22-12/img', True), fab.KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
         print('écrit', os.path.relpath(d, ICI), len(html) // 1024, 'Ko')
