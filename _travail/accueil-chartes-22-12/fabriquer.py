@@ -124,15 +124,39 @@ def nuit(img, prix490=False):
     return '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>' % (KIT, bloc, css)
 
 
+# L'enveloppe que Systeme.io met autour des deux blocs sur la page Accueil en ligne (relevée le 23/12/2026) :
+# une section (40 px de marge, 5 px jusqu'à 800 px de large) et un rang (10 px, puis 5 px). Sans elle, l'essai ne
+# ressemble pas à la page en ligne : le bloc y est 50 px plus étroit de chaque côté sur PC, 10 px au téléphone.
+ENVELOPPE = (
+    '<style id="enveloppe-systeme-io">'
+    '.sio-fond{display:flex;width:100%;height:100%;min-height:100vh;position:relative}'
+    '.sio-large{position:relative;width:100%}'
+    '.sio-rel{position:relative;text-align:initial}'
+    '.sio-section{display:flex;position:relative;padding:40px}'
+    '.sio-centre{max-width:100%;width:100%;margin:auto}'
+    '.sio-rang{display:grid;position:relative;justify-content:space-between;grid-template-columns:repeat(12,1fr);padding:10px}'
+    '.sio-colonne{display:flex;flex-direction:column;grid-column-start:1;grid-column-end:13;align-self:flex-start}'
+    '.sio-bloc{position:relative;text-align:initial;margin:0}'
+    '.sio-html{min-height:20px;text-align:center}'
+    '@media only screen and (max-width:800px){'
+    '.sio-section{padding:5px}.sio-centre{max-width:initial}'
+    '.sio-rang{padding:5px;display:flex;flex-direction:column;grid-template-columns:auto}'
+    '.sio-colonne{align-self:unset;width:100%;grid-column-start:1;grid-column-end:12;padding-left:0;padding-right:0}}'
+    '</style>')
+
+
 def page(titre, menu, bloc, tete=''):
     return ('<!doctype html>\n<html lang="fr"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<title>%s</title>%s'
-            '<style>html,body{margin:0;padding:0;background:#030712}</style>'
+            '<style>html,body{margin:0;padding:0;background:#030712}</style>%s'
             '<style id="ldr-cache-exemples-1012">#realisations{display:none!important}</style></head>\n'
-            '<body><div id="section-accueil"><div id="row-accueil">\n'
-            '<div id="rawhtml-51017432">%s</div>\n<div id="rawhtml-90dd7356">%s</div>\n'
-            '</div></div></body></html>\n') % (titre, tete, menu, bloc)
+            '<body><div id="app"><div class="sio-fond"><div class="sio-large"><div class="sio-rel">'
+            '<section id="section-cf230edb" class="sio-section"><div class="sio-centre"><div class="sio-rel">'
+            '<div id="row-52498b73" class="sio-rang"><div class="sio-colonne">\n'
+            '<div class="sio-bloc"><div id="rawhtml-51017432" class="sio-html">%s</div></div>\n'
+            '<div class="sio-bloc"><div id="rawhtml-90dd7356" class="sio-html">%s</div></div>\n'
+            '</div></div></div></div></section></div></div></div></div></body></html>\n') % (titre, tete, ENVELOPPE, menu, bloc)
 
 
 if __name__ == '__main__':
@@ -155,6 +179,10 @@ if __name__ == '__main__':
             html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
         elif nom in ('nuit', 'nuit-490'):
             html = page('Accueil · charte travaillée', menu, nuit('../../img', nom == 'nuit-490'))
+        elif nom == 'nuit-490-avec-marges':
+            # le même bloc SANS la correction des marges de Systeme.io : c'est ce qui était en ligne le 23/12 de 12h04 à la correction
+            html = page('Accueil · charte travaillée, marges de Systeme.io', menu,
+                        re.sub(r'/\* -{10} la page -{10}.*?\n\n', '', nuit('../../img', True), flags=re.S))
         else:
             html = page('Accueil · charte ' + CHARTES[nom], menu, charte(nom, '../../img'), KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)

@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Accueil · charte travaillée</title><style>html,body{margin:0;padding:0;background:#030712}</style><style id="ldr-cache-exemples-1012">#realisations{display:none!important}</style></head>
-<body><div id="section-accueil"><div id="row-accueil">
-<div id="rawhtml-51017432">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Accueil · charte travaillée</title><style>html,body{margin:0;padding:0;background:#030712}</style><style id="enveloppe-systeme-io">.sio-fond{display:flex;width:100%;height:100%;min-height:100vh;position:relative}.sio-large{position:relative;width:100%}.sio-rel{position:relative;text-align:initial}.sio-section{display:flex;position:relative;padding:40px}.sio-centre{max-width:100%;width:100%;margin:auto}.sio-rang{display:grid;position:relative;justify-content:space-between;grid-template-columns:repeat(12,1fr);padding:10px}.sio-colonne{display:flex;flex-direction:column;grid-column-start:1;grid-column-end:13;align-self:flex-start}.sio-bloc{position:relative;text-align:initial;margin:0}.sio-html{min-height:20px;text-align:center}@media only screen and (max-width:800px){.sio-section{padding:5px}.sio-centre{max-width:initial}.sio-rang{padding:5px;display:flex;flex-direction:column;grid-template-columns:auto}.sio-colonne{align-self:unset;width:100%;grid-column-start:1;grid-column-end:12;padding-left:0;padding-right:0}}</style><style id="ldr-cache-exemples-1012">#realisations{display:none!important}</style></head>
+<body><div id="app"><div class="sio-fond"><div class="sio-large"><div class="sio-rel"><section id="section-cf230edb" class="sio-section"><div class="sio-centre"><div class="sio-rel"><div id="row-52498b73" class="sio-rang"><div class="sio-colonne">
+<div class="sio-bloc"><div id="rawhtml-51017432" class="sio-html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1031,8 +1031,8 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre>.ldr-tuile.ldr-c-res{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a09-89f6cd2a.webp)!important}
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre>.ldr-tuile.ldr-c-radar{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a10-ce835343.webp)!important}
 #ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre .ldr-mega-texte{text-shadow:0 1px 3px #000,0 0 14px rgba(0,0,0,.95)}
-</style></div>
-<div id="rawhtml-90dd7356"><link rel="stylesheet" href="https://use.typekit.net/uiw2zwa.css">
+</style></div></div>
+<div class="sio-bloc"><div id="rawhtml-90dd7356" class="sio-html"><link rel="stylesheet" href="https://use.typekit.net/uiw2zwa.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
 .ldr-bloc,.ldr-bloc *{box-sizing:border-box;margin:0;padding:0}
 .ldr-bloc{background:#030712;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#F5F5F4;-webkit-font-smoothing:antialiased;font-feature-settings:"liga" 0;overflow-x:hidden;width:100%}
@@ -1709,6 +1709,13 @@ html body div.ldr-bloc section.v3 div.grille a.tu[href*="8ee0b286"] .brille{back
 .ldr-bloc:not(#n):not(#n) .ldr *{font-family:inherit!important}
 .ldr-bloc:not(#n):not(#n) .nb{white-space:nowrap}
 
+/* ---------- la page ----------
+   Systeme.io range le menu et l'accueil dans une section et un rang qui ont leurs marges (50 px sur PC, 10 px au téléphone).
+   La charte a été validée sans elles : le bloc occupe tout l'écran, la photo et le bas de page vont d'un bord à l'autre.
+   On les annule, par leur nom et, si ce nom change un jour, par leur place autour du bloc. */
+#section-cf230edb,#row-52498b73{padding:0!important}
+section:has(.ldr-bloc),section:has(.ldr-bloc) [id^="row-"]:has(.ldr-bloc){padding:0!important}
+
 /* tout est là tout de suite : plus d'apparition en fondu qui laisse du vide */
 .ldr-bloc:not(#n):not(#n).anim [data-r]{opacity:1!important;transform:none!important;transition:none!important}
 
@@ -2085,5 +2092,5 @@ html body div.ldr-bloc section.v3 div.grille a.tu[href*="8ee0b286"] .brille{back
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-nav-devis::before{font:600 15px/1 "neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important}
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-nav-lien, #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-c-offres{font-family:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif!important;font-weight:500!important;letter-spacing:-.005em!important}
 
-</style></div>
-</div></div></body></html>
+</style></div></div>
+</div></div></div></div></section></div></div></div></div></body></html>
