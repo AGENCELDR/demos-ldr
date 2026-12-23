@@ -678,9 +678,10 @@ html body div.ldr-bloc section.v3 div.grille a.tu[href*="8ee0b286"] .brille{back
 /* ---------- la page ----------
    Systeme.io range le menu et l'accueil dans une section et un rang qui ont leurs marges (50 px sur PC, 10 px au téléphone).
    La charte a été validée sans elles : le bloc occupe tout l'écran, la photo et le bas de page vont d'un bord à l'autre.
-   On les annule, par leur nom et, si ce nom change un jour, par leur place autour du bloc. */
-#section-cf230edb,#row-52498b73{padding:0!important}
-section:has(.ldr-bloc),section:has(.ldr-bloc) [id^="row-"]:has(.ldr-bloc){padding:0!important}
+   On les annule sur le site, par leur nom et, si ce nom change un jour, par leur place autour du bloc.
+   Pas dans l'éditeur de Systeme.io (#page-ui) : là, ces marges servent à attraper la section et le rang. */
+#section-cf230edb:not(#page-ui *),#row-52498b73:not(#page-ui *){padding:0!important}
+section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.ldr-bloc):not(#page-ui *){padding:0!important}
 
 /* tout est là tout de suite : plus d'apparition en fondu qui laisse du vide */
 .ldr-bloc:not(#n):not(#n).anim [data-r]{opacity:1!important;transform:none!important;transition:none!important}
