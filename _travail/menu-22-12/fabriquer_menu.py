@@ -191,7 +191,7 @@ def pousse(s):
 
 
 def rue(s):
-    """Le menu corrigé + « La rue » : une vitrine par offre, un seul aigle allumé à la fois (PC et téléphone)."""
+    """Le menu corrigé + « La rue » : sur PC, une vitrine par offre ; au téléphone, un menu à lui (menu-tel.css)."""
     for c, p in PRIX:
         i = s.index('class="ldr-mega-offre %s"' % c)
         j = s.index('<span class="ldr-mega-texte">', i)
@@ -199,7 +199,9 @@ def rue(s):
         i = s.index('class="ldr-acc-offre %s"' % c)
         j = s.index('</small>', i) + len('</small>')
         s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
-    css = lis(os.path.join(ICI, 'menu-rue.css')).replace('¤', BARRE).replace('@IMG', IMG)
+    css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel.css'))).replace('¤', BARRE).replace('@IMG', IMG)
+    for o, n in AIGLES:
+        css = css.replace('@AIGLE_' + o.upper(), CDN + 'a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/%s.webp' % n)
     return '%s\n<style id="ldr-menu-rue-2312">\n%s\n</style>\n<script id="ldr-menu-rue-2312-js">\n%s</script>' % (s, css, lis(os.path.join(ICI, 'menu-rue.js')))
 
 

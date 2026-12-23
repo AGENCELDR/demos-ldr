@@ -1150,7 +1150,7 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
 /* ============ AGENCE LDR · menu du site · « La rue » (23/12/2026, pas en ligne) ============
    Se pose APRÈS menu-actuel.css. Mêmes liens, mêmes textes, mêmes quatre aigles entiers, mais jamais quatre à la fois :
    chaque offre est une vitrine de la même rue mouillée, dans sa couleur, et l'aigle paraît dans celle qui s'allume.
-   PC : la vitrine visée s'ouvre. Téléphone : la lumière passe d'une vitrine à l'autre toute seule (menu-rue.js). */
+   PC seulement : la vitrine visée s'ouvre (menu-rue.js). Le téléphone a son propre menu : menu-tel.css. */
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-c-web{--c-o:#F59E0B;--f:url(../../img/rue-web.webp);--fp:34% 50%;--fpt:50% 47%}
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-c-maps{--c-o:#38BDF8;--f:url(../../img/rue-maps.webp);--fp:50% 50%;--fpt:50% 46%}
 #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-c-res{--c-o:#4ADE80;--f:url(../../img/rue-res.webp);--fp:50% 50%;--fpt:50% 37%}
@@ -1244,36 +1244,7 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-aside b{font-size:17px!important}
 }
 
-/* ---------- le téléphone : quatre vitrines, la lumière passe de l'une à l'autre ---------- */
-@media(max-width:1023px){
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]{
-    position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;height:146px!important;min-height:0!important;padding:14px 16px!important;
-    display:flex!important;align-items:flex-end!important;border:0!important;border-radius:16px!important;background:#050914!important;box-shadow:none!important;
-  }
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::before{
-    content:""!important;display:block!important;position:absolute!important;z-index:-3;inset:0!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;border-radius:0!important;
-    background:var(--f) var(--fpt,50% 50%)/var(--ft,100%) auto no-repeat!important;filter:brightness(1.02);transition:filter .9s;
-  }
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::after{
-    content:""!important;display:block!important;position:absolute!important;z-index:-2;inset:0!important;width:auto!important;height:auto!important;transform:none!important;opacity:1!important;border-radius:16px!important;
-    background:linear-gradient(90deg,rgba(4,8,20,.94) 0,rgba(4,8,20,.8) 40%,rgba(4,8,20,.3) 62%,rgba(4,8,20,0) 82%)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);
-  }
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-on.ldr-on::before{filter:brightness(1.18)}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]>.ldr-tuile{
-    position:absolute!important;z-index:-1!important;inset:-3px 10px auto auto!important;height:152px!important;width:auto!important;aspect-ratio:560/700;margin:0!important;
-    background-size:100% 100%!important;background-position:0 0!important;-webkit-mask:none!important;mask:none!important;
-    filter:drop-shadow(0 0 14px rgba(4,8,20,.95)) drop-shadow(0 0 5px rgba(4,8,20,.9))!important;
-    opacity:0!important;transform:scale(.92)!important;transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)!important;
-  }
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-on.ldr-on>.ldr-tuile{opacity:1!important;transform:none!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche):not(.ldr-mega-prix){max-width:62%!important;height:100%!important;padding:0!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-end}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre b{font-size:20px!important;white-space:nowrap}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix b{font-size:18px!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre small{margin:4px 0 9px!important;font-size:14px!important;line-height:1.32!important;order:1;text-wrap:balance}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-bientot{order:2;height:32px!important;font-size:14.5px!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-bientot{font-size:12.5px!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-fleche{display:none!important}
-}
+
 @media(prefers-reduced-motion:reduce){
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre *,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>.ldr-tuile{transition:none!important}
 }
@@ -1290,21 +1261,97 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-grille{--ouvert:286px}
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-titre{font-size:17px!important}
 }
-@media(max-width:1023px){
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici[class*="ldr-c-"]{height:174px!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici b:not(.ldr-mega-prix b){display:flex!important;flex-direction:column-reverse;align-items:flex-start;gap:9px}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-puce-ici{margin:0!important}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici[class*="ldr-c-"]>.ldr-tuile{top:11px!important}
-}
+
 /* retouches après le regard neuf : la vitrine rose et les fleurs mieux cadrées, la lumière de l'aigle tombe sur la rue */
-@media(max-width:1023px){
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-radar{--ft:142%;--fpt:0% 33%}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-res{--ft:128%;--fpt:34% 38%}
-  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::after{background:linear-gradient(90deg,rgba(4,8,20,.95) 0,rgba(4,8,20,.86) 42%,rgba(4,8,20,.36) 64%,rgba(4,8,20,0) 84%)!important}
-}
+
 @media(min-width:1024px){
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre.ldr-on.ldr-on::after{background:radial-gradient(46% 9% at 50% calc(100% - 172px),color-mix(in srgb,var(--c-o) 62%,transparent),transparent),radial-gradient(56% 42% at 50% 34%,rgba(4,8,20,.8),rgba(4,8,20,.52) 60%,transparent),linear-gradient(180deg,rgba(4,8,20,0) 40%,rgba(4,8,20,.8) 68%,rgba(4,8,20,.96) 88%)!important}
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 14%,rgba(5,9,20,.95) 60%),url(../../img/tablette.webp) 50% 0/cover!important}
+}
+
+/* ============ le menu du TÉLÉPHONE (23/12/2026, pas en ligne) ============
+   Pas la version PC rétrécie : tout tient sur un écran, rien à déplier, le plus utile sous le pouce.
+   En haut la rue et l'aigle (celui de la page où l'on est), puis les 4 offres avec leur prix,
+   tester et écrire côte à côte, le devis en grand, les pages de l'agence en une ligne. */
+@media(max-width:1023px){
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-nav-panneau{background:#050914!important;padding:0!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-nav-panneau .ldr-p{
+    position:relative;isolation:isolate;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(118px,1fr);gap:8px!important;
+    box-sizing:border-box!important;min-height:100%!important;max-width:560px!important;padding:0 16px calc(10px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-corps,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-dedans,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-liste.ldr-acc-liste,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-contact{display:contents!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-tete{display:none!important}
+
+  /* la rue : une seule image, qui se fond dans la nuit ; ses reflets descendent derrière les offres */
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p::before{
+    content:"";position:absolute;z-index:-2;top:0;left:50%;width:100vw;transform:translateX(-50%);height:min(400px,56%);
+    background:linear-gradient(180deg,rgba(5,9,20,.1) 0,rgba(5,9,20,0) 30%,rgba(5,9,20,.55) 66%,#050914 100%),url(../../img/rue-tel.webp) 50% 30%/cover no-repeat;
+  }
+  /* l'aigle, entier */
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p::after{
+    content:"";order:0;grid-column:1/-1;align-self:center;height:100%;max-height:330px;min-height:118px;margin:4px 0 2px;
+    background:url(../../img/aigle-ldr.webp) 50% 50%/contain no-repeat;filter:drop-shadow(0 0 22px rgba(4,8,20,.95)) drop-shadow(0 4px 8px rgba(4,8,20,.8));
+  }
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-web)::after{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a08-78e0867e.webp)}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-maps)::after{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a07-775dbab2.webp)}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-res)::after{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a09-89f6cd2a.webp)}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-radar)::after{background-image:url(https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a10-ce835343.webp)}
+
+  /* une offre = une ligne : sa vitrine, son nom, son prix */
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]{
+    grid-column:1/-1;position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;height:62px!important;min-height:0!important;margin:0!important;padding:0 10px 0 84px!important;
+    border:0!important;border-radius:14px!important;background:linear-gradient(90deg,rgba(14,20,38,.9),rgba(10,15,30,.94))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.09)!important;transition:transform .12s!important;
+  }
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-web{order:1!important} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-maps{order:2!important} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-res{order:3!important} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-radar{order:4!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::before{
+    content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:0 auto 0 0!important;width:92px!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;box-shadow:none!important;
+    background:var(--f) 50% var(--fy,42%)/var(--fl,150px) auto no-repeat!important;
+    -webkit-mask-image:linear-gradient(90deg,#000 50%,transparent)!important;mask-image:linear-gradient(90deg,#000 50%,transparent)!important;filter:brightness(1.15);
+  }
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto 0 0!important;width:4px!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;background:var(--c-o)!important;box-shadow:0 0 14px 2px var(--c-o)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>.ldr-tuile,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre small,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>.ldr-fleche{display:none!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){flex:1 1 auto!important;max-width:none!important;min-width:0;padding:0!important;display:flex!important;align-items:center;justify-content:space-between;gap:8px}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre b{display:block!important;font-size:17px!important;line-height:1.1!important;white-space:nowrap}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-bientot{flex:none;align-self:center!important;height:32px!important;padding:0 9px 0 11px!important;font-size:13.5px!important;gap:4px!important;margin:0!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix b{font-size:18px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-radar .ldr-bientot.ldr-bientot{margin:0!important;padding:0 8px 0 11px!important;background:rgba(3,6,15,.86)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-bientot{font-size:11.5px!important;letter-spacing:.02em!important;background:rgba(3,6,15,.86)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici>span>b{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-puce-ici.ldr-puce-ici{position:static!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:12.5px!important;width:max-content}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici{box-shadow:inset 0 0 0 1.5px var(--c-o)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p a:active{transform:scale(.975)!important}
+
+  /* tester, écrire : deux grandes touches */
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href*="ldr-test"],#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire{
+    order:5;grid-column:span 6;position:relative;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;height:68px!important;min-height:0!important;margin:0!important;padding:0 14px!important;overflow:hidden;
+    border:0!important;border-radius:14px!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.012em!important;color:#fff!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;
+  }
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(90deg,rgba(5,9,20,.9) 20%,rgba(5,9,20,.45)),url(../../img/vitrine.webp) 50% 40%/cover!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.92) 20%,rgba(5,9,20,.5)),url(../../img/tablette.webp) 50% 40%/cover!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien .ldr-tuile,#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire .ldr-tuile{display:none!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire b{font-size:16px!important;font-weight:700!important;line-height:1.15!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire small{text-wrap:balance;margin-top:3px!important;font-size:13px!important;line-height:1.2!important;color:var(--m-doux)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien .ldr-gratuit{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:#7DD3FC!important}
+
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-nav-panneau .ldr-p-contact .ldr-nav-devis{order:7;grid-column:1/-1;margin:0!important;width:100%!important}
+  /* les pages de l'agence, en une ligne */
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien:not([href*="ldr-test"]){order:8;display:flex!important;align-items:center;justify-content:center;height:44px!important;margin:0!important;padding:0!important;font-size:14px!important;font-weight:500!important;letter-spacing:-.01em;white-space:nowrap;color:var(--m-doux)!important;background:none!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href$=".fr/"]{grid-column:span 2} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href$="sommes-nous"]{grid-column:span 4} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href$="19b5caee"]{grid-column:span 2} #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href$="9c71372a"]{grid-column:span 4}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien.ldr-ici{color:#fff!important;font-weight:700!important}
+}
+@media(max-width:379px){
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]{height:58px!important;padding-left:62px!important;padding-right:8px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::before{width:68px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){gap:5px}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix b{font-size:17px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-mega-prix{font-size:13px!important;padding:0 7px 0 10px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>span>b{font-size:16.5px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien[href*="ldr-test"],#ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire{font-size:15px!important;padding:0 11px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-p-ecrire small{font-size:12.5px!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-lien:not([href*="ldr-test"]){font-size:13.5px!important}
 }
 
 </style>
@@ -1313,26 +1360,12 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
   var nav=document.getElementById('ldr-nav'); if(!nav) return;
   var ordre=['ldr-c-web','ldr-c-maps','ldr-c-res','ldr-c-radar'];
   function range(sel){return ordre.map(function(c){return nav.querySelector(sel+'.'+c)}).filter(Boolean)}
-  var pc=range('.ldr-mega-offre'), tel=range('.ldr-acc-offre'), t=0;
+  var pc=range('.ldr-mega-offre');
   function allume(liste,a){liste.forEach(function(x){x.classList.toggle('ldr-on',x===a)})}
   function depart(liste){return liste.filter(function(x){return x.classList.contains('ldr-ici')})[0]||liste[0]}
   /* PC : la vitrine visée s'ouvre et le reste, même si la souris part vers la dernière colonne */
   allume(pc,depart(pc));
   pc.forEach(function(a){['pointerenter','focus'].forEach(function(e){a.addEventListener(e,function(){allume(pc,a)})})});
-  /* téléphone : la lumière avance d'une vitrine toutes les 3 secondes tant que le menu est ouvert */
-  allume(tel,depart(tel));
-  var calme=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function suite(){
-    var ouvert=document.documentElement.classList.contains('ldr-menu-ouvert');
-    if(!ouvert||document.hidden) return;
-    var i=tel.findIndex(function(x){return x.classList.contains('ldr-on')});
-    allume(tel,tel[(i+1)%tel.length]);
-  }
-  new MutationObserver(function(){
-    var o=document.documentElement.classList.contains('ldr-menu-ouvert');
-    if(o&&!t){allume(tel,depart(tel)); if(!calme) t=setInterval(suite,3000)}
-    if(!o&&t){clearInterval(t);t=0}
-  }).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
   nav.addEventListener('mouseenter',function(){ if(!nav.classList.contains('ldr-mega-ouvert')) allume(pc,depart(pc)) });
 })();
 </script></div>
