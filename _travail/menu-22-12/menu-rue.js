@@ -9,4 +9,11 @@
   allume(pc,depart(pc));
   pc.forEach(function(a){['pointerenter','focus'].forEach(function(e){a.addEventListener(e,function(){allume(pc,a)})})});
   nav.addEventListener('mouseenter',function(){ if(!nav.classList.contains('ldr-mega-ouvert')) allume(pc,depart(pc)) });
+  /* les images du menu se chargent dès que la page est prête : à l'ouverture, tout est déjà là */
+  function charge(){
+    var tel=window.matchMedia('(max-width:1023px)').matches;
+    (tel?['rue-tel','aigle-ldr','rue-web','rue-maps','rue-res','rue-radar','vitrine','tablette']
+        :['rue-web','rue-maps','rue-res','rue-radar','vitrine','tablette']).forEach(function(n){new Image().src='@IMG/'+n+'.webp'});
+  }
+  if(document.readyState==='complete') setTimeout(charge,300); else window.addEventListener('load',function(){setTimeout(charge,300)});
 })();
