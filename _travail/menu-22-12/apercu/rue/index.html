@@ -1296,6 +1296,16 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre .ldr-puce-ici{margin:0!important}
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-ici[class*="ldr-c-"]>.ldr-tuile{top:11px!important}
 }
+/* retouches après le regard neuf : la vitrine rose et les fleurs mieux cadrées, la lumière de l'aigle tombe sur la rue */
+@media(max-width:1023px){
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-radar{--ft:142%;--fpt:0% 33%}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre.ldr-c-res{--ft:128%;--fpt:34% 38%}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::after{background:linear-gradient(90deg,rgba(4,8,20,.95) 0,rgba(4,8,20,.86) 42%,rgba(4,8,20,.36) 64%,rgba(4,8,20,0) 84%)!important}
+}
+@media(min-width:1024px){
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-offre.ldr-on.ldr-on::after{background:radial-gradient(46% 9% at 50% calc(100% - 172px),color-mix(in srgb,var(--c-o) 62%,transparent),transparent),radial-gradient(56% 42% at 50% 34%,rgba(4,8,20,.8),rgba(4,8,20,.52) 60%,transparent),linear-gradient(180deg,rgba(4,8,20,0) 40%,rgba(4,8,20,.8) 68%,rgba(4,8,20,.96) 88%)!important}
+  #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 14%,rgba(5,9,20,.95) 60%),url(../../img/tablette.webp) 50% 0/cover!important}
+}
 
 </style>
 <script id="ldr-menu-rue-2312-js">
