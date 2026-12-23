@@ -174,6 +174,12 @@ def menu(choix):
     s = lis(SRC)
     if choix == 'avant':
         return s
+    if choix == 'actuel':   # le menu en ligne, seulement corrigé : aucun mot, lien ou aigle changé
+        # l'étiquette « En préparation » du téléphone visait la 1re <span> venue : c'était l'icône cachée de la tuile
+        vise = "a.querySelector('span:not(.ldr-tuile):not(.ldr-fleche)')"
+        assert s.count(vise) == 1
+        s = s.replace(vise, "a.querySelector(':scope>span:not(.ldr-tuile):not(.ldr-fleche)')")
+        return '%s\n%s\n<style id="ldr-menu-nuit-2312">\n%s\n</style>' % (KIT, s, lis(os.path.join(ICI, 'menu-actuel.css')).replace('¤', BARRE))
     tiroir, mega = CHOIX[choix]
     s = remplace_entre(s, '<div class="ldr-mega-grille">', '\n    </div>\n  </header>', mega() + '</div>')
     s = remplace_entre(s, '<div class="ldr-p">', '\n  </div>\n</div>\n\n<div id="ldr-callbar"', tiroir() + '</div>')
@@ -203,10 +209,10 @@ if __name__ == '__main__':
         print('écrit', os.path.basename(f), len(b), 'caractères')
         sys.exit(0)
     fab, acc = accueil()
-    for c in ['avant', '1', '2', '3', '4']:
+    for c in ['avant', 'actuel', '1', '2', '3', '4']:
         d = os.path.join(ICI, 'apercu', c)
         os.makedirs(d, exist_ok=True)
-        titre = 'Menu · ' + ('en ligne' if c == 'avant' else 'choix ' + c)
+        titre = 'Menu · ' + {'avant': 'en ligne', 'actuel': 'en ligne, corrigé'}.get(c, 'choix ' + c)
         html = fab.page(titre, menu(c), acc if c != 'avant' else fab.nuit('../../../accueil-chartes-22-12/img', True), fab.KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
         print('écrit', os.path.relpath(d, ICI), len(html) // 1024, 'Ko')

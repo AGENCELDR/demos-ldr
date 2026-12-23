@@ -1,0 +1,110 @@
+/* ============ AGENCE LDR · menu du site · le menu en ligne, corrigé (23/12/2026, pas en ligne) ============
+   Se pose À LA FIN du bloc du menu (rawhtml-51017432). Même disposition, mêmes grands aigles, mêmes textes, mêmes liens.
+   « ¤ » = la barre et ses panneaux (#ldr-nav, plus fort que les anciennes feuilles), remplacé à la fabrication.
+   Corrige :
+   1. le fondu des aigles sous les textes : une feuille du 26/11 l'avait effacé (mask:none), au téléphone et au PC ;
+   2. le bas du tiroir, qui sortait de l'écran (min-height:100dvh sous une barre de 82 px) ;
+   3. la flèche posée sur le bec de l'aigle ; le bouton du tiroir réduit à « Devis » ;
+   4. les polices et le bouton Devis, mis à la charte de l'accueil. */
+
+¤{
+  --m-titre:"neue-haas-unica","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --m-blanc:#F5F5F4; --m-doux:#D3DAE6; --m-sourd:#A8B3C7; --m-encre:#0B1020;
+  --m-blanche:linear-gradient(180deg,#FFFFFF,#F2F2F0 62%,#E6E7EA);
+}
+
+/* ---------- la barre du haut (règles venues de l'accueil, pour toutes les pages) ---------- */
+¤ .ldr-nav-devis{
+  border-radius:10px!important; height:44px!important; min-height:44px!important; padding:0 18px!important; box-sizing:border-box!important;
+  background:var(--m-blanche)!important; color:var(--m-encre)!important;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(11,16,32,.10),0 8px 24px -8px rgba(255,255,255,.3)!important;
+  font-family:var(--m-titre)!important; letter-spacing:-.012em!important;
+}
+¤ .ldr-nav-barre .ldr-nav-devis{gap:0!important}
+¤ .ldr-nav-devis::before{font:600 15px/1 var(--m-titre)!important}
+¤ .ldr-nav-lien, ¤ .ldr-c-offres{font-family:var(--m-titre)!important;font-weight:500!important;letter-spacing:-.005em!important}
+
+/* ---------- les textes des deux panneaux ---------- */
+¤ .ldr-p, ¤ .ldr-p *:not(.ldr-ic), ¤ .ldr-mega-grille, ¤ .ldr-mega-grille *:not(.ldr-ic){font-family:var(--m-titre)!important}
+¤ .ldr-p, ¤ .ldr-mega-grille{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* ---------- le tiroir ---------- */
+@media(max-width:1023px){
+  /* il s'arrête au bas de l'écran : on peut descendre jusqu'à « Nous écrire » */
+  ¤ .ldr-nav-panneau{
+    left:0!important; right:0!important; bottom:0!important; width:auto!important; max-width:none!important; margin:0!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    overflow-y:auto!important; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+    padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important; box-sizing:border-box!important;
+  }
+  ¤ .ldr-nav-panneau .ldr-p{height:auto!important;min-height:0!important;max-width:640px!important;margin:0 auto!important;padding:12px 24px 0!important}
+  ¤ .ldr-acc-tete{font-weight:700!important;letter-spacing:-.01em!important}
+  ¤ .ldr-acc-lien{font-weight:500!important}
+  /* le bouton du tiroir retrouve son texte entier */
+  ¤ .ldr-nav-panneau .ldr-nav-devis{height:56px!important;min-height:56px!important;border-radius:12px!important;font-size:17px!important;font-weight:600!important;justify-content:center!important;gap:10px!important}
+  ¤ .ldr-nav-panneau .ldr-nav-devis::before{content:none!important}
+  ¤ .ldr-nav-panneau .ldr-nav-devis .ldr-fleche{display:inline!important;background:none!important;border:0!important;width:auto!important;height:auto!important;color:var(--m-encre)!important}
+}
+@media(max-width:899px){
+  ¤ .ldr-acc-offre{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;border-color:rgba(255,255,255,.1)!important}
+  /* même aigle, même taille, même place : il s'éteint sous le texte, il reste entier du côté de l'œil et du bec */
+  ¤ .ldr-acc-offre>.ldr-tuile{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 20%,rgba(0,0,0,.5) 36%,#000 49%),linear-gradient(200deg,#000 0,#000 52%,transparent 63%)!important;
+    mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.3) 20%,rgba(0,0,0,.5) 36%,#000 49%),linear-gradient(200deg,#000 0,#000 52%,transparent 63%)!important;
+    -webkit-mask-composite:source-in!important; mask-composite:intersect!important;
+    opacity:1!important;
+  }
+  ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){max-width:58%!important}
+  ¤ .ldr-acc-offre b{font-size:20px!important;font-weight:700!important;letter-spacing:-.02em!important;line-height:1.15!important;color:#fff!important;}
+  ¤ .ldr-acc-offre small{display:block!important;margin-top:5px!important;font-size:14px!important;line-height:1.36!important;font-weight:400!important;color:var(--m-doux)!important;text-shadow:0 1px 2px rgba(3,7,18,.9),0 0 12px rgba(3,7,18,.9)!important}
+  @media(max-width:379px){
+    ¤ .ldr-acc-offre b{font-size:19px!important}
+    ¤ .ldr-acc-offre small{font-size:13.5px!important}
+    ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){max-width:62%!important}
+  }
+  /* la flèche quitte le bec : coin haut droit */
+  ¤ .ldr-acc-offre .ldr-fleche{position:absolute!important;top:10px!important;right:10px!important;width:30px!important;height:30px!important;margin:0!important;background:rgba(3,7,18,.72)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important;font-size:15px!important}
+}
+
+@media(max-width:1023px){
+  /* « En préparation » : l'étiquette se posait dans une icône cachée, elle se voit maintenant au téléphone aussi */
+  ¤ .ldr-acc-offre.ldr-c-radar .ldr-bientot{margin:9px 0 0!important;font-weight:600!important;background:rgba(86,16,52,.82)!important}
+}
+
+/* ---------- le grand menu du PC ---------- */
+@media(min-width:1024px){
+  /* les aigles vont jusqu'au bord de la plaque, et la page ne se lit plus à travers */
+  ¤ .ldr-mega{padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#070C1B,#040814)!important}
+  ¤ .ldr-mega .ldr-mega-grille{padding:0!important}
+  ¤ .ldr-mega-offre{min-height:408px!important}
+  /* même aigle, même taille : la tête en pleine lumière en haut, le bas s'éteint sous le texte */
+  ¤ .ldr-mega-offre>.ldr-tuile{
+    -webkit-mask-image:linear-gradient(214deg,#000 0,#000 48.5%,rgba(0,0,0,.2) 52.5%,transparent 56%),linear-gradient(180deg,#000 66%,transparent 72%)!important;
+    mask-image:linear-gradient(214deg,#000 0,#000 48.5%,rgba(0,0,0,.2) 52.5%,transparent 56%),linear-gradient(180deg,#000 66%,transparent 72%)!important;
+    -webkit-mask-composite:source-in!important; mask-composite:intersect!important;
+    top:-52px!important;
+    opacity:1!important;
+  }
+  /* l'épingle de la Fiche Google et le téléphone des Réseaux restent entiers, à côté du titre */
+  ¤ .ldr-mega-offre.ldr-c-maps>.ldr-tuile{
+    left:calc(50% - 246px)!important; top:-62px!important;
+    -webkit-mask-image:linear-gradient(214deg,#000 0,#000 51.5%,rgba(0,0,0,.2) 55.5%,transparent 59%),linear-gradient(180deg,#000 73.5%,transparent 77%)!important;
+    mask-image:linear-gradient(214deg,#000 0,#000 51.5%,rgba(0,0,0,.2) 55.5%,transparent 59%),linear-gradient(180deg,#000 73.5%,transparent 77%)!important;
+  }
+  ¤ .ldr-mega-offre.ldr-c-res>.ldr-tuile{left:calc(50% - 246px)!important;top:-66px!important}
+  ¤ .ldr-mega-titre{font-size:25px!important;font-weight:700!important;letter-spacing:-.022em!important;color:#fff!important}
+  ¤ .ldr-mega-texte{font-size:14.5px!important;line-height:1.42!important;color:var(--m-doux)!important;min-height:62px!important;margin:0!important}
+  ¤ .ldr-mega-suite{margin-top:12px!important;font-weight:600!important;font-size:14.5px!important}
+  ¤ .ldr-mega-offre .ldr-bientot{font-weight:600!important;background:rgba(86,16,52,.82)!important}
+  ¤ .ldr-mega-aside{align-self:stretch!important;padding:26px 16px 24px 24px!important}
+  ¤ .ldr-mega-aside .ldr-gratuit{display:inline-block!important;margin-top:2px!important;padding:4px 10px!important;border-radius:999px!important;background:rgba(56,189,248,.14)!important;color:#7DD3FC!important;font-weight:600!important;font-size:13px!important;line-height:1.1!important}
+  ¤ .ldr-mega-aside .ldr-etiquette{font-weight:600!important;margin-left:0!important;padding-left:0!important}
+  ¤ .ldr-mega-aside b{font-weight:600!important;font-size:15.5px!important;letter-spacing:-.012em!important}
+  ¤ .ldr-mega-aside small{color:var(--m-sourd)!important}
+}
+@media(min-width:1024px) and (max-width:1239px){
+  ¤ .ldr-mega-offre.ldr-c-res>.ldr-tuile{left:calc(50% - 268px)!important}
+  /* titres sur deux lignes : les traits de couleur et les phrases restent alignés d'une offre à l'autre */
+  ¤ .ldr-mega-titre{font-size:23px!important;line-height:1.14!important;min-height:68px!important}
+  ¤ .ldr-mega-texte{min-height:84px!important}
+}
