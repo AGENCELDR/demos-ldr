@@ -109,11 +109,51 @@ PRIX_SITE_EN_LIGNE = '<span class="px">dès 1\u00a0190 €<em></em></span>'
 PRIX_SITE_490 = '<span class="px">dès 490 €<em></em></span>'
 
 
-def nuit(img, prix490=False):
+MORCEAU = re.compile(r'<link\b[^>]*>|<style\b[^>]*>.*?</style>|<script\b[^>]*>.*?</script>', re.S)
+
+
+def morceaux(bloc):
+    """Le bloc découpé en ses éléments de premier niveau, dans l'ordre : ('link' | 'style' | 'script' | 'contenu', texte).
+    Les blancs entre deux éléments ne comptent pas."""
+    liste, pos = [], 0
+    for m in MORCEAU.finditer(bloc):
+        entre = bloc[pos:m.start()]
+        if entre.strip():
+            liste.append(('contenu', entre.strip()))
+        t = m.group(0)
+        liste.append(('link' if t.startswith('<link') else 'style' if t.startswith('<style') else 'script', t))
+        pos = m.end()
+    if bloc[pos:].strip():
+        liste.append(('contenu', bloc[pos:].strip()))
+    return liste
+
+
+def feuilles_d_abord(bloc):
+    """Toutes les feuilles de style passent AVANT le contenu, dans le même ordre entre elles (la charte reste la dernière) ;
+    les scripts restent après le contenu, dans le même ordre. Rien n'est ajouté, retiré ni réécrit.
+    Pourquoi : le navigateur dessine le contenu dès qu'il le reçoit. Tant que les feuilles étaient après lui,
+    une connexion lente montrait un instant le bloc avec ses anciens réglages (relevé le 23/12 : un tiers de seconde
+    à 200 Ko/s), puis tout sautait à sa place. Feuilles d'abord : le bloc apparaît directement dans son visuel final.
+    L'ordre des feuilles entre elles ne change pas, donc le résultat à l'écran est le même dans tous les états."""
+    liste = morceaux(bloc)
+    contenus = [i for i, (genre, _) in enumerate(liste) if genre == 'contenu']
+    if len(contenus) != 1:
+        raise SystemExit('attendu un seul contenu dans le bloc, trouvé %d' % len(contenus))
+    c = contenus[0]
+    if any(genre == 'script' for genre, _ in liste[:c]):
+        raise SystemExit('un script avant le contenu : cas non prévu')
+    avant = [t for _, t in liste[:c]]
+    feuilles = [t for genre, t in liste[c + 1:] if genre in ('style', 'link')]
+    scripts = [t for genre, t in liste[c + 1:] if genre == 'script']
+    return '\n'.join(avant + feuilles + [liste[c][1]] + scripts)
+
+
+def nuit(img, prix490=False, feuilles_avant=True):
     """La charte du site, travaillée : on GARDE le bloc en ligne et toutes ses feuilles,
-    et on pose une seule feuille à la fin. Seuls changements dans le bloc lui-même : la police (Adobe Fonts),
+    et on pose une seule feuille, la dernière. Seuls changements dans le bloc lui-même : la police (Adobe Fonts),
     les aigles des offres en meilleure définition, les images affichées tout de suite, « Sainte-Menehould » et les « : » insécables.
-    prix490 : la carte « Site web » suit la page Site web, passée à « dès 490 € » en ligne le 22/12 (seul texte changé)."""
+    prix490 : la carte « Site web » suit la page Site web, passée à « dès 490 € » en ligne le 22/12 (seul texte changé).
+    feuilles_avant : toutes les feuilles passent avant le contenu (voir feuilles_d_abord) ; False = l'ordre en ligne jusqu'au 23/12."""
     bloc = deux_points(insecable(tout_de_suite(aigles(lis('bloc-live-90dd7356.html'), 'nuit'))))
     if prix490:
         bloc = remplace(bloc, PRIX_SITE_EN_LIGNE, PRIX_SITE_490)
@@ -121,7 +161,8 @@ def nuit(img, prix490=False):
     bloc = remplace(bloc, 'le <span class="nb">délai :</span>', '<span class="nb">le délai :</span>')
     css = open(os.path.join(ICI, 'charte-nuit.css'), encoding='utf-8').read()
     css = css.replace('§', BLOC).replace('¤', BARRE).replace('{IMG}', img)
-    return '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>' % (KIT, bloc, css)
+    entier = '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>' % (KIT, bloc, css)
+    return feuilles_d_abord(entier) if feuilles_avant else entier
 
 
 # L'enveloppe que Systeme.io met autour des deux blocs sur la page Accueil en ligne (relevée le 23/12/2026) :
@@ -179,6 +220,9 @@ if __name__ == '__main__':
             html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
         elif nom in ('nuit', 'nuit-490'):
             html = page('Accueil · charte travaillée', menu, nuit('../../img', nom == 'nuit-490'))
+        elif nom == 'nuit-490-ordre-ancien':
+            # le même bloc, feuilles après le contenu : c'est l'ordre qui était en ligne le 23/12 de 17h47 à la correction du chargement
+            html = page('Accueil · charte travaillée, feuilles après le contenu', menu, nuit('../../img', True, feuilles_avant=False))
         elif nom == 'nuit-490-avec-marges':
             # le même bloc SANS la correction des marges de Systeme.io : c'est ce qui était en ligne le 23/12 de 12h04 à la correction
             html = page('Accueil · charte travaillée, marges de Systeme.io', menu,

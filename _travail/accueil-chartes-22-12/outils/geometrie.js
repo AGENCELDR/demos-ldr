@@ -22,7 +22,9 @@ const { chromium } = require('playwright');
           if (el.closest('#realisations')) continue;
           const q = el.getBoundingClientRect(); const cs = getComputedStyle(el);
           if (cs.display === 'none' || (q.width === 0 && q.height === 0)) { out.push(null); continue; }
-          const nom = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
+          // « on » sur [data-r] = marqueur de l'apparition au défilement : sans effet visuel (la charte affiche tout tout de suite) et il dépend de l'instant où les photos arrivent, donc il ne compte pas dans le nom
+          const classes = (typeof el.className === 'string' ? el.className.trim().split(/\s+/) : []).filter(c => c && !(c === 'on' && el.hasAttribute('data-r')));
+          const nom = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (classes.length ? '.' + classes.slice(0, 2).join('.') : '');
           out.push([nom, Math.round(q.left * 2) / 2, Math.round((q.top + scrollY) * 2) / 2, Math.round(q.width * 2) / 2, Math.round(q.height * 2) / 2, (el.childElementCount === 0 ? (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28) : '')]);
         }
       }
