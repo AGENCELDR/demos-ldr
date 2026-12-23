@@ -1,0 +1,97 @@
+/* ============ AGENCE LDR · menu du site · le grand menu du PC, poussé (23/12/2026, pas en ligne) ============
+   Se pose APRÈS menu-actuel.css. Même disposition, mêmes grands aigles, mêmes textes, mêmes liens.
+   1. les 4 aigles : même taille, l'œil exactement au même endroit, l'objet du métier entier, plus aucune lettre coupée ;
+   2. deux tailles de texte seulement : le nom en grand, le reste à 16 px ;
+   3. le prix sous le nom, dans la même fente que sur l'accueil (prix lus sur les pages du site le 22/12) ;
+   4. l'offre visée s'allume, les autres baissent ;
+   5. la 5e colonne : deux plaques de verre qui tiennent toute la hauteur. */
+@media(min-width:1024px){
+  ¤ .ldr-mega-grille{align-items:stretch!important;grid-template-columns:repeat(4,minmax(0,1fr)) 244px!important}
+  ¤ .ldr-mega-offre{min-height:522px!important;padding:0 22px 22px!important;gap:0!important;--c-o:#F59E0B}
+  ¤ .ldr-mega-offre.ldr-c-maps{--c-o:#38BDF8}
+  ¤ .ldr-mega-offre.ldr-c-res{--c-o:#22C55E}
+  ¤ .ldr-mega-offre.ldr-c-radar{--c-o:#EC4899}
+  ¤ .ldr-mega-offre:hover,¤ .ldr-mega-offre.ldr-ici{background:none!important}
+
+  /* image 560 x 700 posée dans 430 x 430 : l'œil tombe à 4 px à droite du milieu de la colonne, à 90 px du haut */
+  ¤ .ldr-mega-offre[class*="ldr-c-"]>.ldr-tuile{
+    top:var(--y)!important; left:calc(50% - 215px + var(--x))!important; transform-origin:59% 31%!important;
+    -webkit-mask:var(--m) 0 0/100% 100% no-repeat!important; mask:var(--m) 0 0/100% 100% no-repeat!important;
+    -webkit-mask-composite:source-over!important; mask-composite:add!important;
+    filter:none!important; transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .35s!important;
+  }
+  ¤ .ldr-mega-offre.ldr-c-web>.ldr-tuile{--x:-30px;--y:-40px;--m:@M(web)}
+  ¤ .ldr-mega-offre.ldr-c-maps>.ldr-tuile{--x:-33px;--y:-44px;--m:@M(maps)}
+  ¤ .ldr-mega-offre.ldr-c-res>.ldr-tuile{--x:-26px;--y:-41px;--m:@M(res)}
+  ¤ .ldr-mega-offre.ldr-c-radar>.ldr-tuile{--x:-25px;--y:-45px;--m:@M(radar)}
+
+  ¤ .ldr-mega-titre{order:1;font-size:27px!important;line-height:32px!important;min-height:0!important;margin:0!important;transition:opacity .35s}
+  ¤ .ldr-mega-titre::before{margin-bottom:13px!important}
+
+  /* « Vous êtes ici » se pose en haut, sur l'aigle : le nom ne bouge plus d'une colonne à l'autre */
+  ¤ .ldr-mega-titre .ldr-puce-ici{position:absolute!important;top:16px!important;left:22px!important;margin:0!important;background:rgba(4,8,20,.86)!important}
+
+  /* le prix : la fente de l'accueil */
+  ¤ .ldr-mega-prix,¤ .ldr-mega-offre .ldr-bientot{
+    order:2; position:relative!important; top:auto!important; right:auto!important; box-sizing:border-box!important;
+    display:inline-flex!important; align-items:center!important; gap:6px; align-self:flex-start; height:38px!important; margin:13px 0 14px!important; padding:0 13px 0 15px!important;
+    border-radius:8px!important; overflow:hidden; white-space:nowrap;
+    background:linear-gradient(180deg,rgba(2,4,10,.92),rgba(12,17,32,.92))!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),inset 0 2px 5px rgba(0,0,0,.7)!important;
+    transition:opacity .35s;
+  }
+  ¤ .ldr-mega-prix::before,¤ .ldr-mega-offre .ldr-bientot::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c-o)}
+  ¤ .ldr-mega-offre .ldr-mega-prix.ldr-mega-prix,¤ .ldr-mega-offre .ldr-mega-prix.ldr-mega-prix b{font-family:"din-2014","DIN Alternate","Helvetica Neue",Arial,sans-serif!important}
+  ¤ .ldr-mega-prix{font-size:16px!important;font-weight:400!important;color:#C6CEDD!important}
+  ¤ .ldr-mega-prix b{font-size:21px!important;font-weight:700!important;letter-spacing:.005em!important;color:#fff!important}
+  ¤ .ldr-mega-offre .ldr-bientot{font-size:14px!important;font-weight:600!important;letter-spacing:.06em!important;color:#E4E9F2!important;-webkit-text-fill-color:#E4E9F2!important}
+
+  ¤ .ldr-mega-texte{order:3;font-size:16px!important;line-height:1.4!important;min-height:68px!important;text-wrap:balance;transition:opacity .35s}
+  ¤ .ldr-mega-suite{order:4;display:flex!important;align-items:center;justify-content:space-between;align-self:stretch;margin-top:14px!important;padding:0!important;font-size:16px!important;line-height:34px!important;transition:opacity .35s}
+  ¤ .ldr-mega-suite .ldr-fleche{
+    display:flex!important;align-items:center;justify-content:center;width:34px;height:34px;margin:0!important;border-radius:50%;font-size:17px!important;line-height:1!important;color:#fff!important;transform:none!important;
+    background:rgba(255,255,255,.07)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);transition:background .25s,color .25s!important;
+  }
+
+  /* l'offre visée s'allume, les autres baissent */
+  ¤ .ldr-mega-offre:hover>.ldr-tuile,¤ .ldr-mega-offre:focus-visible>.ldr-tuile{transform:scale(1.045)!important}
+  ¤ .ldr-mega-offre:hover .ldr-fleche,¤ .ldr-mega-offre:focus-visible .ldr-fleche{background:#fff!important;color:var(--m-encre)!important}
+  ¤ .ldr-mega-grille:has(.ldr-mega-offre:hover) .ldr-mega-offre:not(:hover)>.ldr-tuile{opacity:.6!important}
+  ¤ .ldr-mega-grille:has(.ldr-mega-offre:hover) .ldr-mega-offre:not(:hover)>:not(.ldr-tuile){opacity:.86}
+
+  /* la 5e colonne */
+  ¤ .ldr-mega-aside{display:flex!important;flex-direction:column!important;gap:12px!important;padding:24px 16px 16px!important}
+  ¤ .ldr-mega-aside .ldr-etiquette{margin:0 0 4px 4px!important;font-size:16px!important;line-height:1.35!important;letter-spacing:0!important;text-transform:none!important;font-weight:500!important;color:var(--m-doux)!important}
+  ¤ .ldr-mega-tester,¤ .ldr-mega-ecrire{
+    position:relative; flex:1 1 0!important; display:flex!important; flex-direction:column!important; align-items:flex-start!important; justify-content:space-between!important; gap:10px!important;
+    padding:18px!important; border-radius:14px!important; box-sizing:border-box!important;
+    background:linear-gradient(122deg,rgba(255,255,255,.05),rgba(255,255,255,0) 42%),linear-gradient(180deg,rgba(20,27,46,.82),rgba(9,13,26,.93))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.08)!important; transition:background .25s,box-shadow .25s!important;
+  }
+  ¤ .ldr-mega-tester{background:radial-gradient(120% 90% at 100% 0,rgba(56,189,248,.26),transparent 62%),linear-gradient(180deg,rgba(27,35,58,.82),rgba(9,13,26,.93))!important}
+  ¤ .ldr-mega-tester:hover,¤ .ldr-mega-ecrire:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(255,255,255,.3)!important}
+  ¤ .ldr-mega-aside b{display:block!important;font-size:20px!important;line-height:1.2!important;font-weight:700!important;letter-spacing:-.015em!important}
+  ¤ .ldr-mega-aside small{font-size:16px!important;line-height:1.35!important;margin-top:7px!important;text-wrap:balance;color:var(--m-doux)!important}
+  ¤ .ldr-mega-tester b::after,¤ .ldr-mega-ecrire b::after{
+    content:"→"!important;position:absolute;bottom:16px;right:16px;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;font-size:17px;font-weight:600;line-height:1;color:#fff!important;letter-spacing:0;
+    background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.26);transition:background .25s,color .25s;
+  }
+  ¤ .ldr-mega-tester:hover b::after,¤ .ldr-mega-ecrire:hover b::after{background:#fff;color:var(--m-encre)!important}
+  ¤ .ldr-mega-ecrire>span:last-child{display:flex!important;flex-direction:column;justify-content:space-between;flex:1;padding-right:40px}
+  ¤ .ldr-mega-aside .ldr-gratuit{margin:0!important;padding:6px 12px!important;font-size:16px!important}
+}
+@media(min-width:1024px) and (max-width:1239px){
+  ¤ .ldr-mega-grille{grid-template-columns:repeat(4,minmax(0,1fr)) 206px!important}
+  ¤ .ldr-mega-offre{padding:0 14px 20px!important;min-height:566px!important}
+  ¤ .ldr-mega-titre{font-size:20px!important;line-height:27px!important}
+  ¤ .ldr-mega-texte{min-height:112px!important}
+  ¤ .ldr-mega-prix b{font-size:19px!important}
+  ¤ .ldr-mega-prix{padding:0 10px 0 12px!important;gap:5px}
+  ¤ .ldr-mega-offre .ldr-bientot{font-size:13px!important;letter-spacing:.03em!important;padding:0 10px 0 12px!important}
+  ¤ .ldr-mega-titre .ldr-puce-ici{left:14px!important}
+  ¤ .ldr-mega-aside{padding:20px 12px 12px!important}
+  ¤ .ldr-mega-aside b{font-size:18px!important}
+}
+@media(min-width:1240px) and (max-width:1339px){
+  ¤ .ldr-mega-titre{font-size:24px!important}
+}

@@ -170,7 +170,37 @@ def remplace_entre(s, debut, fin, neuf):
     return s[:i] + neuf + s[j:]
 
 
+# le grand menu du PC : ce qu'on garde de chaque aigle (image 560 x 700), sans les lettres du bas
+#   bas = où la tête s'éteint à gauche ; objet = le contour de l'objet du métier, gardé entier à droite
+GARDE = {'web': (385, '392,300 640,300 640,492 374,492 380,440'), 'maps': (438, '404,400 640,400 640,548 505,548 468,519 392,519 392,470'),
+         'res': (392, '392,300 640,300 640,492 386,492 386,440'), 'radar': (388, '388,300 640,300 640,474 400,474 388,430')}
+PRIX = [('ldr-c-web', 'dès <b>490 €</b>'), ('ldr-c-maps', '<b>590 €</b> une fois'), ('ldr-c-res', 'dès <b>290 €</b>/mois')]
+
+
+def masque(o):
+    bas, objet = GARDE[o]
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='-70 0 700 700'><defs><linearGradient id='g' x2='0' y2='1'>"
+           "<stop offset='.72' stop-color='#fff'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></linearGradient>"
+           "<filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='11'/></filter></defs>"
+           "<path fill='url(#g)' d='M-70 0H630V{0}H-70z'/><polygon filter='url(#f)' fill='#fff' points='{1}'/></svg>").format(bas, objet)
+    return 'url("data:image/svg+xml,%s")' % svg.replace('%', '%25').replace('#', '%23').replace('<', '%3C').replace('>', '%3E')
+
+
+def pousse(s):
+    """Le menu corrigé + le grand menu du PC poussé : les prix sous les noms, et sa feuille."""
+    for c, p in PRIX:
+        i = s.index('class="ldr-mega-offre %s"' % c)
+        j = s.index('<span class="ldr-mega-texte">', i)
+        s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
+    css = lis(os.path.join(ICI, 'menu-pc-grand.css')).replace('¤', BARRE)
+    for o in GARDE:
+        css = css.replace('@M(%s)' % o, masque(o))
+    return '%s\n<style id="ldr-menu-pc-2312">\n%s\n</style>' % (s, css)
+
+
 def menu(choix):
+    if choix == 'pousse':
+        return pousse(menu('actuel'))
     s = lis(SRC)
     if choix == 'avant':
         return s
@@ -209,10 +239,10 @@ if __name__ == '__main__':
         print('écrit', os.path.basename(f), len(b), 'caractères')
         sys.exit(0)
     fab, acc = accueil()
-    for c in ['avant', 'actuel', '1', '2', '3', '4']:
+    for c in ['avant', 'actuel', 'pousse', '1', '2', '3', '4']:
         d = os.path.join(ICI, 'apercu', c)
         os.makedirs(d, exist_ok=True)
-        titre = 'Menu · ' + {'avant': 'en ligne', 'actuel': 'en ligne, corrigé'}.get(c, 'choix ' + c)
+        titre = 'Menu · ' + {'avant': 'en ligne', 'actuel': 'en ligne, corrigé', 'pousse': 'en ligne, corrigé et poussé'}.get(c, 'choix ' + c)
         html = fab.page(titre, menu(c), acc if c != 'avant' else fab.nuit('../../../accueil-chartes-22-12/img', True), fab.KIT)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html)
         print('écrit', os.path.relpath(d, ICI), len(html) // 1024, 'Ko')
