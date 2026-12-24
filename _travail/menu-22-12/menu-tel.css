@@ -85,3 +85,9 @@
   ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{height:60px!important}
 }
 @media(prefers-reduced-motion:reduce){¤ .ldr-p::after{animation:none}}
+/* la dernière ligne : quatre liens au même écart */
+@media(max-width:1023px){
+  ¤ .ldr-acc-lien[href$=".fr/"]{justify-content:flex-start!important}
+  ¤ .ldr-acc-lien[href$="9c71372a"]{justify-content:flex-end!important}
+}
+@media(max-width:379px){¤ .ldr-acc-lien:not([href*="ldr-test"]){font-size:13px!important;letter-spacing:-.02em}}
