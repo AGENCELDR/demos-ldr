@@ -11,21 +11,36 @@
   ¤ .ldr-acc,¤ .ldr-acc-corps,¤ .ldr-acc-dedans,¤ .ldr-acc-liste.ldr-acc-liste,¤ .ldr-p-contact{display:contents!important}
   ¤ .ldr-acc-tete{display:none!important}
 
-  /* la rue, en retrait dans la nuit : c'est l'aigle qui l'éclaire */
-  ¤ .ldr-p::before{
-    content:"";position:absolute;z-index:-2;top:0;left:50%;width:100vw;transform:translateX(-50%);height:min(520px,70%);
-    background:radial-gradient(60% 46% at 50% 44%,rgba(4,7,17,.86),rgba(4,7,17,.5) 62%,rgba(4,7,17,.2)),linear-gradient(180deg,rgba(5,9,20,0) 55%,#050914 100%),url(@IMG/rue-tel.webp) 50% 30%/cover no-repeat;
+  /* la rue, éteinte autour de l'aigle : toute la lumière vient de lui */
+  ¤ .ldr-nav-panneau::before{
+    content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:min(560px,74%);pointer-events:none;
+    background:linear-gradient(180deg,rgba(5,9,20,.72),rgba(5,9,20,.42) 55%,#050914 100%),url(@IMG/rue-tel.webp) 50% 30%/cover no-repeat;
   }
-  /* l'aigle, entier, aussi large que l'écran */
+  ¤ .ldr-nav-panneau .ldr-p{z-index:1}
+  /* la barre du haut, pleine : la page ne se voit plus derrière, et la lueur s'y éteint */
+  ¤.ldr-nav-ouvert .ldr-nav-barre{background:#050914!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  ¤.ldr-nav-ouvert .ldr-nav-voile{background:#050914!important}
+  ¤ .ldr-nav-panneau::after{content:"";position:absolute;z-index:0;top:0;left:0;right:0;height:46px;pointer-events:none;background:linear-gradient(180deg,#050914,rgba(5,9,20,0))}
+  /* sa lumière : ses propres couleurs, qui débordent sur la rue et respirent */
+  ¤ .ldr-p::before{
+    content:"";position:absolute;z-index:-1;grid-area:1/1/2/-1;inset:-26px -34px -46px;pointer-events:none;
+    background:var(--aigle) 50% 50%/contain no-repeat;filter:blur(26px) saturate(1.6) brightness(1.7);
+    animation:ldr-lueur 2.6s ease-in-out infinite alternate;will-change:opacity,transform;
+  }
+  /* l'aigle, entier, aussi large que l'écran, dans ses couleurs d'origine */
+  ¤ .ldr-p{--aigle:url(@IMG/aigle-grand.webp)}
   ¤ .ldr-p::after{
     content:"";order:0;grid-column:1/-1;justify-self:center;align-self:center;width:calc(100% + 28px);height:100%;max-height:460px;min-height:190px;margin:0 -14px;
-    background:url(@IMG/aigle-grand.webp) 50% 50%/contain no-repeat;animation:ldr-veille 5.5s ease-in-out infinite alternate;
+    background:var(--aigle) 50% 50%/contain no-repeat;animation:ldr-arrive .65s cubic-bezier(.2,1.3,.4,1) both;
   }
-  @keyframes ldr-veille{from{filter:drop-shadow(0 6px 14px rgba(2,4,12,.9)) drop-shadow(0 0 10px rgba(120,150,255,.12))}to{filter:drop-shadow(0 6px 14px rgba(2,4,12,.9)) drop-shadow(0 0 26px rgba(150,170,255,.42))}}
-  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-web)::after{background-image:url(@AIGLE_WEB)}
-  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-maps)::after{background-image:url(@AIGLE_MAPS)}
-  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-res)::after{background-image:url(@AIGLE_RES)}
-  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-radar)::after{background-image:url(@AIGLE_RADAR)}
+  /* les aigles des offres ont une marge vide dans leur fichier : on la rattrape */
+  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici)::after{scale:1.1}
+  @keyframes ldr-lueur{from{opacity:.62;transform:scale(1)}to{opacity:1;transform:scale(1.07)}}
+  @keyframes ldr-arrive{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-web){--aigle:url(@AIGLE_WEB)}
+  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-maps){--aigle:url(@AIGLE_MAPS)}
+  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-res){--aigle:url(@AIGLE_RES)}
+  ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-radar){--aigle:url(@AIGLE_RADAR)}
 
   /* les 4 offres : quatre vitrines de la rue, deux par deux, nom et prix */
   ¤ .ldr-acc-offre[class*="ldr-c-"]{
@@ -37,7 +52,7 @@
   ¤ .ldr-acc-offre.ldr-c-web{order:1!important} ¤ .ldr-acc-offre.ldr-c-maps{order:2!important} ¤ .ldr-acc-offre.ldr-c-res{order:3!important} ¤ .ldr-acc-offre.ldr-c-radar{order:4!important}
   ¤ .ldr-acc-offre[class*="ldr-c-"]::before{
     content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;box-shadow:none!important;filter:none!important;
-    background:linear-gradient(90deg,rgba(4,7,17,.9) 30%,rgba(4,7,17,.5)),var(--f) 50% var(--fy,42%)/cover no-repeat!important;
+    background:linear-gradient(90deg,rgba(4,7,17,.86) 46%,rgba(4,7,17,.16)),var(--f) 50% var(--fy,42%)/cover no-repeat!important;
   }
   ¤ .ldr-acc-offre[class*="ldr-c-"]::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto 0 0!important;width:4px!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;background:var(--c-o)!important;box-shadow:0 0 14px 2px var(--c-o)!important}
   ¤ .ldr-acc-offre>.ldr-tuile,¤ .ldr-acc-offre small,¤ .ldr-acc-offre>.ldr-fleche{display:none!important}
@@ -58,7 +73,7 @@
     border:0!important;border-radius:14px!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.012em!important;color:#fff!important;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;
   }
-  ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(90deg,rgba(5,9,20,.96) 46%,rgba(5,9,20,0) 74%),url(@IMG/tester.webp) right -112px top -38px/216px auto no-repeat #0a0d18!important}
+  ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(270deg,rgba(5,9,20,0) 44px,rgba(5,9,20,.96) 100px),url(@IMG/tester.webp) right -112px top -38px/216px auto no-repeat #0a0d18!important}
   ¤ .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.9) 30%,rgba(5,9,20,.2) 80%),url(@IMG/ecrire.webp) right -92px top -30px/216px auto no-repeat #0b0b10!important}
   ¤ .ldr-acc-lien .ldr-tuile,¤ .ldr-p-ecrire .ldr-tuile{display:none!important}
   ¤ .ldr-p-ecrire b{font-size:16px!important;font-weight:700!important;line-height:1.15!important}
@@ -84,7 +99,7 @@
   ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){gap:6px}
   ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{height:60px!important}
 }
-@media(prefers-reduced-motion:reduce){¤ .ldr-p::after{animation:none}}
+@media(prefers-reduced-motion:reduce){¤ .ldr-p::after,¤ .ldr-p::before{animation:none}}
 /* la dernière ligne : quatre liens au même écart */
 @media(max-width:1023px){
   ¤ .ldr-acc-lien[href$=".fr/"]{justify-content:flex-start!important}
