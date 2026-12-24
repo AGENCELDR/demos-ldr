@@ -41,6 +41,9 @@
   background:none!important;
   box-shadow:none!important; opacity:1!important; filter:none!important; animation:none!important; transition:none!important; pointer-events:none;
 }
+/* l'ancien reflet qui traversait les cartes (novembre) ne doit pas revenir derrière les aigles */
+§ .v3 .grille a.tu .brille::before,
+§ .v3 .grille a.tu .brille::after{content:none!important; display:none!important; animation:none!important}
 § .v3 .grille a.tu .bande{position:relative!important; z-index:2!important; background:none!important; border:0!important; box-shadow:none!important; margin:0!important}
 /* le petit trait à la couleur de l'offre, au-dessus du nom */
 § .v3 .grille a.tu b i{
@@ -56,7 +59,7 @@
 @media(max-width:899px){
   § .v3 .grille{display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:10px!important; margin:26px 0 0!important; overflow:visible!important}
   § .v3 .grille a.tu{
-    display:grid!important; grid-template-columns:46.5% minmax(0,1fr)!important; grid-template-rows:auto!important; align-items:center!important;
+    display:grid!important; grid-template-columns:min(46.5%,190px) minmax(0,1fr)!important; grid-template-rows:auto!important; align-items:center!important;
     column-gap:8px!important; min-height:0!important; height:auto!important; width:auto!important; padding:0 12px 0 0!important; border-radius:16px!important;
     background-size:var(--tl,118%) auto!important; background-position:var(--tx,70%) var(--pt,44%)!important;
   }
@@ -71,7 +74,7 @@
   § .v3 .grille a.tu .brille{display:none!important}
   § .v3 .grille a.tu .bande{
     grid-column:2!important; grid-row:1!important; display:flex!important; flex-direction:column!important; align-items:flex-start!important; justify-content:center!important;
-    width:auto!important; min-width:0!important; padding:14px 0!important; gap:0!important;
+    justify-self:stretch!important; width:auto!important; min-width:0!important; padding:14px 0!important; gap:0!important;
   }
   § .v3 .grille a.tu b i{margin-bottom:10px!important; width:28px!important}
   § .v3 .grille a.tu b, § .v3 .grille a.tu small{align-self:flex-start!important; justify-self:start!important; text-align:left!important; grid-column:auto!important; grid-row:auto!important}
@@ -92,8 +95,12 @@
   § .v3 .grille a.tu .fl{width:34px!important; height:34px!important}
   § .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important}
 }
-/* tablette : deux vitrines par rang */
-@media(min-width:641px) and (max-width:899px){
+/* très petit téléphone : un peu plus de place pour le texte, l'aigle garde la taille qu'il a sur le site en ligne */
+@media(max-width:349px){
+  § .v3 .grille a.tu{grid-template-columns:40% minmax(0,1fr)!important}
+}
+/* tablette : deux vitrines par rang, dès que chacune a la largeur d'un téléphone */
+@media(min-width:740px) and (max-width:899px){
   § .v3 .grille{grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important}
 }
 
@@ -148,8 +155,9 @@
     font-size:21px!important; line-height:1.08!important; margin:0 0 8px!important; letter-spacing:-.028em!important; transition:font-size .6s cubic-bezier(.22,.7,.2,1)!important}
   § .v3 .grille a.tu small{font-size:15px!important; line-height:1.4!important; margin:0 0 16px!important; min-height:63px!important; max-width:330px!important}
   § .v3 .grille a.tu .pied{display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:space-between!important; gap:10px!important; width:auto!important; min-height:44px!important; margin:0!important; padding:0!important; border:0!important; background:none!important}
-  § .v3 .grille a.tu .px{height:40px!important; font-size:17px!important; line-height:38px!important; padding:0 10px 0 12px!important}
-  § .v3 .grille a.tu .px em{font-size:13px!important; line-height:38px!important}
+  § .v3 .grille a.tu .px{height:40px!important; font-size:17px!important; line-height:38px!important; padding:0 10px 0 12px!important;
+    transition:font-size .45s cubic-bezier(.22,.7,.2,1),height .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1),padding .45s cubic-bezier(.22,.7,.2,1)!important}
+  § .v3 .grille a.tu .px em{font-size:13px!important; line-height:38px!important; transition:font-size .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1)!important}
   § .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important; letter-spacing:.06em!important}
   /* la flèche : sur chaque vitrine, plus petite quand elle est fermée ; elle grandit dans celle qu'on vise */
   § .v3 .grille a.tu .fl{position:absolute!important; right:0!important; bottom:2px!important; opacity:1!important; transform:scale(.8)!important; transform-origin:100% 100%!important; transition:opacity .3s ease,transform .45s cubic-bezier(.22,.7,.2,1)!important}
@@ -168,6 +176,15 @@
   § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .fl,
   § .v3 .grille a.tu:hover .fl,
   § .v3 .grille:not(:hover) a.tu:focus .fl{opacity:1!important; transform:none!important}
+  /* dans la vitrine ouverte, le prix a la taille qu'il a sur le site en ligne */
+  § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px,
+  § .v3 .grille a.tu:hover .px,
+  § .v3 .grille:not(:hover) a.tu:focus .px{height:44px!important; font-size:20px!important; line-height:42px!important; padding:0 13px 0 14px!important}
+  § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px em,
+  § .v3 .grille a.tu:hover .px em,
+  § .v3 .grille:not(:hover) a.tu:focus .px em{font-size:14px!important; line-height:42px!important}
+  § .v3 .grille a.tu.ldr-rb:hover .px,
+  § .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:14px!important}
   § .v3 .grille a.tu:hover{transform:none!important}
 }
 /* écran d'ordinateur étroit : les vitrines fermées restent lisibles */
@@ -180,13 +197,21 @@
   § .v3 .grille a.tu small{font-size:14.5px!important; min-height:81px!important; margin-bottom:14px!important}
   § .v3 .grille a.tu .px{height:38px!important; font-size:16px!important; line-height:36px!important; padding:0 8px 0 11px!important; gap:4px!important}
   § .v3 .grille a.tu .px em{font-size:12px!important; line-height:36px!important}
-  § .v3 .grille a.tu.ldr-rb .px{font-size:11.5px!important; letter-spacing:.04em!important}
+  § .v3 .grille a.tu.ldr-rb .px{font-size:12px!important; letter-spacing:.04em!important}
   § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"],
   § .v3 .grille a.tu:hover,
   § .v3 .grille:not(:hover) a.tu:focus{flex-grow:2.1!important}
   § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] b,
   § .v3 .grille a.tu:hover b,
   § .v3 .grille:not(:hover) a.tu:focus b{font-size:26px!important}
+  § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px,
+  § .v3 .grille a.tu:hover .px,
+  § .v3 .grille:not(:hover) a.tu:focus .px{height:40px!important; font-size:18px!important; line-height:38px!important; padding:0 11px 0 12px!important}
+  § .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px em,
+  § .v3 .grille a.tu:hover .px em,
+  § .v3 .grille:not(:hover) a.tu:focus .px em{font-size:13px!important; line-height:38px!important}
+  § .v3 .grille a.tu.ldr-rb:hover .px,
+  § .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:13px!important}
 }
 /* tablette couchée, petit ordinateur : les noms tiennent sur une ligne */
 @media(min-width:900px) and (max-width:1023px){
@@ -198,5 +223,5 @@
   § .v3 .grille a.tu .px{font-size:15.5px!important; padding:0 7px 0 10px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  § .v3 .grille a.tu, § .v3 .grille a.tu b, § .v3 .grille a.tu .fl{transition:none!important}
+  § .v3 .grille a.tu, § .v3 .grille a.tu b, § .v3 .grille a.tu .fl, § .v3 .grille a.tu .px, § .v3 .grille a.tu .px em{transition:none!important}
 }

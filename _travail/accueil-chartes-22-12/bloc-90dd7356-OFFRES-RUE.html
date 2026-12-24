@@ -1051,6 +1051,9 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   background:none!important;
   box-shadow:none!important; opacity:1!important; filter:none!important; animation:none!important; transition:none!important; pointer-events:none;
 }
+/* l'ancien reflet qui traversait les cartes (novembre) ne doit pas revenir derrière les aigles */
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille::before,
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille::after{content:none!important; display:none!important; animation:none!important}
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .bande{position:relative!important; z-index:2!important; background:none!important; border:0!important; box-shadow:none!important; margin:0!important}
 /* le petit trait à la couleur de l'offre, au-dessus du nom */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b i{
@@ -1066,7 +1069,7 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
 @media(max-width:899px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:10px!important; margin:26px 0 0!important; overflow:visible!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{
-    display:grid!important; grid-template-columns:46.5% minmax(0,1fr)!important; grid-template-rows:auto!important; align-items:center!important;
+    display:grid!important; grid-template-columns:min(46.5%,190px) minmax(0,1fr)!important; grid-template-rows:auto!important; align-items:center!important;
     column-gap:8px!important; min-height:0!important; height:auto!important; width:auto!important; padding:0 12px 0 0!important; border-radius:16px!important;
     background-size:var(--tl,118%) auto!important; background-position:var(--tx,70%) var(--pt,44%)!important;
   }
@@ -1081,7 +1084,7 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille{display:none!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .bande{
     grid-column:2!important; grid-row:1!important; display:flex!important; flex-direction:column!important; align-items:flex-start!important; justify-content:center!important;
-    width:auto!important; min-width:0!important; padding:14px 0!important; gap:0!important;
+    justify-self:stretch!important; width:auto!important; min-width:0!important; padding:14px 0!important; gap:0!important;
   }
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b i{margin-bottom:10px!important; width:28px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu small{align-self:flex-start!important; justify-self:start!important; text-align:left!important; grid-column:auto!important; grid-row:auto!important}
@@ -1102,8 +1105,12 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{width:34px!important; height:34px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important}
 }
-/* tablette : deux vitrines par rang */
-@media(min-width:641px) and (max-width:899px){
+/* très petit téléphone : un peu plus de place pour le texte, l'aigle garde la taille qu'il a sur le site en ligne */
+@media(max-width:349px){
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{grid-template-columns:40% minmax(0,1fr)!important}
+}
+/* tablette : deux vitrines par rang, dès que chacune a la largeur d'un téléphone */
+@media(min-width:740px) and (max-width:899px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important}
 }
 
@@ -1158,8 +1165,9 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
     font-size:21px!important; line-height:1.08!important; margin:0 0 8px!important; letter-spacing:-.028em!important; transition:font-size .6s cubic-bezier(.22,.7,.2,1)!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu small{font-size:15px!important; line-height:1.4!important; margin:0 0 16px!important; min-height:63px!important; max-width:330px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .pied{display:flex!important; flex-direction:row!important; align-items:center!important; justify-content:space-between!important; gap:10px!important; width:auto!important; min-height:44px!important; margin:0!important; padding:0!important; border:0!important; background:none!important}
-  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px{height:40px!important; font-size:17px!important; line-height:38px!important; padding:0 10px 0 12px!important}
-  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px em{font-size:13px!important; line-height:38px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px{height:40px!important; font-size:17px!important; line-height:38px!important; padding:0 10px 0 12px!important;
+    transition:font-size .45s cubic-bezier(.22,.7,.2,1),height .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1),padding .45s cubic-bezier(.22,.7,.2,1)!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px em{font-size:13px!important; line-height:38px!important; transition:font-size .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1)!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important; letter-spacing:.06em!important}
   /* la flèche : sur chaque vitrine, plus petite quand elle est fermée ; elle grandit dans celle qu'on vise */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{position:absolute!important; right:0!important; bottom:2px!important; opacity:1!important; transform:scale(.8)!important; transform-origin:100% 100%!important; transition:opacity .3s ease,transform .45s cubic-bezier(.22,.7,.2,1)!important}
@@ -1178,6 +1186,15 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .fl,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .fl,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .fl{opacity:1!important; transform:none!important}
+  /* dans la vitrine ouverte, le prix a la taille qu'il a sur le site en ligne */
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .px{height:44px!important; font-size:20px!important; line-height:42px!important; padding:0 13px 0 14px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px em,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .px em,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .px em{font-size:14px!important; line-height:42px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb:hover .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:14px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover{transform:none!important}
 }
 /* écran d'ordinateur étroit : les vitrines fermées restent lisibles */
@@ -1190,13 +1207,21 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu small{font-size:14.5px!important; min-height:81px!important; margin-bottom:14px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px{height:38px!important; font-size:16px!important; line-height:36px!important; padding:0 8px 0 11px!important; gap:4px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px em{font-size:12px!important; line-height:36px!important}
-  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:11.5px!important; letter-spacing:.04em!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:12px!important; letter-spacing:.04em!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"],
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus{flex-grow:2.1!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] b,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover b,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus b{font-size:26px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .px{height:40px!important; font-size:18px!important; line-height:38px!important; padding:0 11px 0 12px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px em,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .px em,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .px em{font-size:13px!important; line-height:38px!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb:hover .px,
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:13px!important}
 }
 /* tablette couchée, petit ordinateur : les noms tiennent sur une ligne */
 @media(min-width:900px) and (max-width:1023px){
@@ -1208,14 +1233,14 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px{font-size:15.5px!important; padding:0 7px 0 10px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{transition:none!important}
+  .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px, .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px em{transition:none!important}
 }
 
 </style>
 <div class="ldr-bloc"><span id="accueil" style="position:absolute"></span><section class="ldr v3"><div class="haut"><div>
 <div class="ou"><span class="pt"></span>Agence web locale<span class="sep">·</span><span class="nb">Sainte-Menehould, Marne</span></div>
 <h1>Tout ce qui fait venir vos clients, <span>au même endroit.</span></h1></div><img class="haut-sc" width="640" height="640" fetchpriority="high" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/a06-d7fce7dc.webp" alt=""></div>
-<div class="grille"><a class="tu" href="https://www.agence-ldr.fr/77c26f05" style="--c:var(--web)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Site web</b><small>Un site unique qui fait appeler ou réserver</small><span class="pied"><span class="px">dès 490 €<em></em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/reseaux" style="--c:var(--res)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Réseaux sociaux</b><small>Vos vraies photos, publiées pour vous</small><span class="pied"><span class="px">dès 290 €<em>/mois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/d123ba74" style="--c:var(--maps)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Fiche Google</b><small>Trouvé, choisi et appelé sur Google Maps</small><span class="pied"><span class="px">590 €<em> une fois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/8ee0b286" style="--c:var(--radar)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Radars</b><small>Savoir où sont vos prochains clients</small><span class="pied"><span class="px">dès 79 €<em>/mois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a></div>
+<div class="grille"><a class="tu" href="https://www.agence-ldr.fr/77c26f05" style="--c:var(--web)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-web-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Site web</b><small>Un site unique qui fait appeler ou réserver</small><span class="pied"><span class="px">dès 490 €<em></em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/reseaux" style="--c:var(--res)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-res-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Réseaux sociaux</b><small>Vos vraies photos, publiées pour vous</small><span class="pied"><span class="px">dès 290 €<em>/mois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/d123ba74" style="--c:var(--maps)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-maps-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Fiche Google</b><small>Trouvé, choisi et appelé sur Google Maps</small><span class="pied"><span class="px">590 €<em> une fois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a><a class="tu" href="https://www.agence-ldr.fr/8ee0b286" style="--c:var(--radar)"><img class="fondn" width="900" height="900" decoding="async" src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-600.webp" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-480.webp 480w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-600.webp 600w, https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@953d8b9f489a87e0f2ba5f4be9b840e26f48f425/_travail/accueil-chartes-22-12/img/offres/aigle-radar-900.webp 900w" sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt=""><span class="brille"></span><span class="bande"><b><i></i>Radars</b><small>Savoir où sont vos prochains clients</small><span class="pied"><span class="px">dès 79 €<em>/mois</em></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></span></a></div>
 <div class="bas"><div><div class="act"><a class="btn b1" href="https://www.agence-ldr.fr/5897fccc">Demander mon devis <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a><a class="btn b2" href="https://www.agence-ldr.fr/d123ba74#ldr-test">Tester ma fiche</a></div></div></div>
 <div class="faits"><span>Premier regard gratuit</span><span>Devis écrit avant tout</span></div>
 </section>

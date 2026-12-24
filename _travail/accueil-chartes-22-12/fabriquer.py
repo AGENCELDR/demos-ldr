@@ -164,7 +164,7 @@ def offres_rue(bloc, images):
         avant = '<img class="fondn" width="560" height="700" decoding="async" src="%s%s.webp" alt="">' % (AIGLES, fichier)
         apres = ('<img class="fondn" width="900" height="900" decoding="async" src="%s/aigle-%s-600.webp" '
                  'srcset="%s/aigle-%s-480.webp 480w, %s/aigle-%s-600.webp 600w, %s/aigle-%s-900.webp 900w" '
-                 'sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt="">' % ((images, offre) * 4))
+                 'sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt="">' % ((images, offre) * 4))
         bloc = remplace(bloc, avant, apres)
     css = open(os.path.join(ICI, 'offres-rue.css'), encoding='utf-8').read()
     css = css.replace('§', BLOC_OFFRES).replace('{IMG}', images)
