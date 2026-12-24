@@ -171,7 +171,7 @@ def remplace_entre(s, debut, fin, neuf):
 
 
 # les photos du grand menu : en local pour l'aperçu, par le CDN (commit figé) dans le bloc à coller
-SHA_IMG = 'c1907f000ea652cf330025116567e373616a1744'
+SHA_IMG = 'ee20a071699eafc9c102338b203478c8dd3b487c'
 IMG = '../../img'
 AIGLES = [('web', 'a08-78e0867e'), ('maps', 'a07-775dbab2'), ('res', 'a09-89f6cd2a'), ('radar', 'a10-ce835343')]
 CDN = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@'
