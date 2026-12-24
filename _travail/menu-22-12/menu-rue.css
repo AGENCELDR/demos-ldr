@@ -74,7 +74,7 @@
     padding:16px!important;border-radius:14px!important;box-sizing:border-box!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)!important;transition:box-shadow .25s!important;
   }
   ¤ .ldr-mega-tester{background:linear-gradient(180deg,rgba(5,9,20,0) 20%,rgba(5,9,20,.9) 66%),url(@IMG/vitrine.webp) 50% 0/cover!important}
-  ¤ .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 20%,rgba(5,9,20,.9) 66%),url(@IMG/tablette.webp) 50% 0/cover!important}
+  ¤ .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 20%,rgba(5,9,20,.9) 66%),url(@IMG/ecrire.webp) 50% 0/cover!important}
   ¤ .ldr-mega-tester:hover,¤ .ldr-mega-ecrire:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)!important}
   ¤ .ldr-mega-aside b{display:block!important;font-size:19px!important;line-height:1.2!important;font-weight:700!important}
   ¤ .ldr-mega-aside small{font-size:15px!important;line-height:1.35!important;margin-top:6px!important;color:var(--m-doux)!important}
@@ -117,5 +117,20 @@
 
 @media(min-width:1024px){
   ¤ .ldr-mega-offre.ldr-on.ldr-on::after{background:radial-gradient(46% 9% at 50% calc(100% - 172px),color-mix(in srgb,var(--c-o) 62%,transparent),transparent),radial-gradient(56% 42% at 50% 34%,rgba(4,8,20,.8),rgba(4,8,20,.52) 60%,transparent),linear-gradient(180deg,rgba(4,8,20,0) 40%,rgba(4,8,20,.8) 68%,rgba(4,8,20,.96) 88%)!important}
-  ¤ .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 14%,rgba(5,9,20,.95) 60%),url(@IMG/tablette.webp) 50% 0/cover!important}
+  ¤ .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 14%,rgba(5,9,20,.95) 60%),url(@IMG/ecrire.webp) 50% 0/cover!important}
 }
+
+/* 24/12 : l'aigle en grand. Il remplit la vitrine allumée, il veille ; il n'est plus un logo posé au milieu */
+@media(min-width:1024px){
+  ¤ .ldr-mega-grille{height:min(640px,calc(100vh - 112px))!important}
+  ¤ .ldr-mega-offre.ldr-on.ldr-on{flex-grow:2.75!important}
+  ¤ .ldr-mega-offre[class*="ldr-c-"]>.ldr-tuile{inset:-28px auto auto 50%!important;height:calc(100% - 82px)!important}
+  ¤ .ldr-mega-offre[class*="ldr-c-"]::before{width:560px!important;margin-left:-280px}
+  ¤ .ldr-mega-offre.ldr-on.ldr-on::before{filter:brightness(.8)}
+  ¤ .ldr-mega-offre.ldr-on.ldr-on::after{background:radial-gradient(60% 46% at 50% 38%,rgba(4,8,20,.84),rgba(4,8,20,.5) 62%,transparent),radial-gradient(60% 10% at 50% calc(100% - 150px),color-mix(in srgb,var(--c-o) 46%,transparent),transparent),linear-gradient(180deg,rgba(4,8,20,0) 44%,rgba(4,8,20,.84) 74%,rgba(4,8,20,.97) 90%)!important}
+  ¤ .ldr-mega-ecrire{background:linear-gradient(180deg,rgba(5,9,20,0) 40%,rgba(5,9,20,.95) 72%),url(@IMG/ecrire.webp) -14px 0/310px auto no-repeat #07080e!important}
+}
+@media(min-width:1340px){¤ .ldr-mega-titre{font-size:21px!important}}
+@media(min-width:1240px) and (max-width:1339px){¤ .ldr-mega-titre{font-size:18.5px!important}}
+@media(min-width:1024px) and (max-width:1239px){¤ .ldr-mega-offre.ldr-on.ldr-on{flex-grow:2.3!important}}
+@media(min-width:1024px) and (max-width:1239px){¤ .ldr-mega-offre[class*="ldr-c-"]>.ldr-tuile{inset:20px auto auto 50%!important;height:min(calc(100% - 130px),418px)!important}}

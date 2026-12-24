@@ -12,9 +12,8 @@
   /* les images du menu se chargent dès que la page est prête : à l'ouverture, tout est déjà là */
   function charge(){
     var tel=window.matchMedia('(max-width:1023px)').matches;
-    (tel?['rue-tel','aigle-ldr','rue-web','rue-maps','rue-res','rue-radar','vitrine','tablette']
-        :['rue-web','rue-maps','rue-res','rue-radar','vitrine','tablette']).forEach(function(n){new Image().src='@IMG/'+n+'.webp'});
-    if(tel) ['@AIGLE_WEB','@AIGLE_MAPS','@AIGLE_RES','@AIGLE_RADAR'].forEach(function(u){new Image().src=u});
+    (tel?['rue-tel','aigle-grand','rue-web','rue-maps','rue-res','rue-radar','vitrine','ecrire']
+        :['rue-web','rue-maps','rue-res','rue-radar','vitrine','ecrire']).forEach(function(n){new Image().src='@IMG/'+n+'.webp'});
   }
   if(document.readyState==='complete') setTimeout(charge,300); else window.addEventListener('load',function(){setTimeout(charge,300)});
 })();

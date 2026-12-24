@@ -1,8 +1,7 @@
 
-/* ============ le menu du TÉLÉPHONE (23/12/2026, pas en ligne) ============
-   Pas la version PC rétrécie : tout tient sur un écran, rien à déplier, le plus utile sous le pouce.
-   En haut la rue et l'aigle (celui de la page où l'on est), puis les 4 offres avec leur prix,
-   tester et écrire côte à côte, le devis en grand, les pages de l'agence en une ligne. */
+/* ============ le menu du TÉLÉPHONE (24/12/2026, pas en ligne) ============
+   Un seul aigle, immense, entier, qui veille sur la rue : celui de la page où l'on est.
+   Dessous, tout tient au pouce : les 4 offres avec leur prix, tester, écrire, le devis, les pages de l'agence. */
 @media(max-width:1023px){
   ¤ .ldr-nav-panneau{background:#050914!important;padding:0!important}
   ¤ .ldr-nav-panneau .ldr-p{
@@ -12,46 +11,45 @@
   ¤ .ldr-acc,¤ .ldr-acc-corps,¤ .ldr-acc-dedans,¤ .ldr-acc-liste.ldr-acc-liste,¤ .ldr-p-contact{display:contents!important}
   ¤ .ldr-acc-tete{display:none!important}
 
-  /* la rue : une seule image, qui se fond dans la nuit ; ses reflets descendent derrière les offres */
+  /* la rue, en retrait dans la nuit : c'est l'aigle qui l'éclaire */
   ¤ .ldr-p::before{
-    content:"";position:absolute;z-index:-2;top:0;left:50%;width:100vw;transform:translateX(-50%);height:min(400px,56%);
-    background:linear-gradient(180deg,rgba(5,9,20,.1) 0,rgba(5,9,20,0) 30%,rgba(5,9,20,.55) 66%,#050914 100%),url(@IMG/rue-tel.webp) 50% 30%/cover no-repeat;
+    content:"";position:absolute;z-index:-2;top:0;left:50%;width:100vw;transform:translateX(-50%);height:min(520px,70%);
+    background:radial-gradient(60% 46% at 50% 44%,rgba(4,7,17,.86),rgba(4,7,17,.5) 62%,rgba(4,7,17,.2)),linear-gradient(180deg,rgba(5,9,20,0) 55%,#050914 100%),url(@IMG/rue-tel.webp) 50% 30%/cover no-repeat;
   }
-  /* l'aigle, entier */
+  /* l'aigle, entier, aussi large que l'écran */
   ¤ .ldr-p::after{
-    content:"";order:0;grid-column:1/-1;align-self:center;height:100%;max-height:330px;min-height:118px;margin:4px 0 2px;
-    background:url(@IMG/aigle-ldr.webp) 50% 50%/contain no-repeat;filter:drop-shadow(0 0 22px rgba(4,8,20,.95)) drop-shadow(0 4px 8px rgba(4,8,20,.8));
+    content:"";order:0;grid-column:1/-1;justify-self:center;align-self:center;width:calc(100% + 28px);height:100%;max-height:460px;min-height:190px;margin:0 -14px;
+    background:url(@IMG/aigle-grand.webp) 50% 50%/contain no-repeat;animation:ldr-veille 5.5s ease-in-out infinite alternate;
   }
+  @keyframes ldr-veille{from{filter:drop-shadow(0 6px 14px rgba(2,4,12,.9)) drop-shadow(0 0 10px rgba(120,150,255,.12))}to{filter:drop-shadow(0 6px 14px rgba(2,4,12,.9)) drop-shadow(0 0 26px rgba(150,170,255,.42))}}
   ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-web)::after{background-image:url(@AIGLE_WEB)}
   ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-maps)::after{background-image:url(@AIGLE_MAPS)}
   ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-res)::after{background-image:url(@AIGLE_RES)}
   ¤ .ldr-p:has(.ldr-acc-offre.ldr-ici.ldr-c-radar)::after{background-image:url(@AIGLE_RADAR)}
 
-  /* une offre = une ligne : son aigle entier devant sa vitrine, son nom, son prix */
+  /* les 4 offres : quatre vitrines de la rue, deux par deux, nom et prix */
   ¤ .ldr-acc-offre[class*="ldr-c-"]{
-    grid-column:1/-1;position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;
-    display:flex!important;align-items:center!important;height:78px!important;min-height:0!important;margin:0!important;padding:0 8px 0 89px!important;
-    border:0!important;border-radius:14px!important;background:linear-gradient(90deg,rgba(14,20,38,.9),rgba(10,15,30,.94))!important;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.09)!important;transition:transform .12s!important;
+    grid-column:span 6;position:relative!important;isolation:isolate;overflow:hidden!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;height:78px!important;min-height:0!important;margin:0!important;padding:0 10px 0 14px!important;
+    border:0!important;border-radius:14px!important;background:#0a0f1e!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.12)!important;transition:transform .12s!important;
   }
   ¤ .ldr-acc-offre.ldr-c-web{order:1!important} ¤ .ldr-acc-offre.ldr-c-maps{order:2!important} ¤ .ldr-acc-offre.ldr-c-res{order:3!important} ¤ .ldr-acc-offre.ldr-c-radar{order:4!important}
   ¤ .ldr-acc-offre[class*="ldr-c-"]::before{
-    content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:0 auto 0 0!important;width:112px!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;box-shadow:none!important;
-    background:var(--aigle) 7px 50%/78px 78px no-repeat,radial-gradient(58px 52px at 46px 50%,rgba(3,6,14,.94) 35%,rgba(3,6,14,.5) 100%),var(--f) 0 var(--fy,42%)/var(--fl,150px) auto no-repeat!important;
-    -webkit-mask-image:linear-gradient(90deg,#000 78%,transparent)!important;mask-image:linear-gradient(90deg,#000 78%,transparent)!important;filter:none!important;
+    content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;box-shadow:none!important;filter:none!important;
+    background:linear-gradient(90deg,rgba(4,7,17,.9) 30%,rgba(4,7,17,.5)),var(--f) 50% var(--fy,42%)/cover no-repeat!important;
   }
-  ¤ .ldr-acc-offre.ldr-c-web{--aigle:url(@AIGLE_WEB)} ¤ .ldr-acc-offre.ldr-c-maps{--aigle:url(@AIGLE_MAPS)} ¤ .ldr-acc-offre.ldr-c-res{--aigle:url(@AIGLE_RES)} ¤ .ldr-acc-offre.ldr-c-radar{--aigle:url(@AIGLE_RADAR)}
   ¤ .ldr-acc-offre[class*="ldr-c-"]::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto 0 0!important;width:4px!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;background:var(--c-o)!important;box-shadow:0 0 14px 2px var(--c-o)!important}
   ¤ .ldr-acc-offre>.ldr-tuile,¤ .ldr-acc-offre small,¤ .ldr-acc-offre>.ldr-fleche{display:none!important}
-  ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){flex:1 1 auto!important;max-width:none!important;min-width:0;padding:0!important;display:flex!important;align-items:center;justify-content:space-between;gap:8px}
+  ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){flex:1 1 auto!important;max-width:none!important;min-width:0;padding:0!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:8px}
   ¤ .ldr-acc-offre b{display:block!important;font-size:17px!important;line-height:1.1!important;white-space:nowrap}
-  ¤ .ldr-acc-offre .ldr-mega-prix,¤ .ldr-acc-offre .ldr-bientot{flex:none;align-self:center!important;height:32px!important;padding:0 9px 0 11px!important;font-size:13.5px!important;gap:4px!important;margin:0!important}
+  ¤ .ldr-acc-offre .ldr-mega-prix,¤ .ldr-acc-offre .ldr-bientot{flex:none;height:30px!important;padding:0 9px 0 11px!important;font-size:14px!important;gap:4px!important;margin:0!important}
   ¤ .ldr-acc-offre .ldr-mega-prix b{font-size:18px!important}
-  ¤ .ldr-acc-offre.ldr-c-radar .ldr-bientot.ldr-bientot{margin:0!important;padding:0 8px 0 11px!important;background:rgba(3,6,15,.86)!important}
-  ¤ .ldr-acc-offre .ldr-bientot{font-size:11.5px!important;letter-spacing:.02em!important;background:rgba(3,6,15,.86)!important}
-  ¤ .ldr-acc-offre.ldr-ici>span>b{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
-  ¤ .ldr-acc-offre .ldr-puce-ici.ldr-puce-ici{position:static!important;margin:4px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:12.5px!important;width:max-content}
-  ¤ .ldr-acc-offre.ldr-ici{box-shadow:inset 0 0 0 1.5px var(--c-o)!important}
+  ¤ .ldr-acc-offre.ldr-c-radar .ldr-bientot.ldr-bientot{margin:0!important;background:rgba(3,6,15,.86)!important;font-size:12px!important;letter-spacing:.02em!important}
+  ¤ .ldr-acc-offre.ldr-ici>span>b{display:block!important}
+  /* la page où l'on est : cadre dans sa couleur, et c'est son aigle qui veille ; le mot reste pour les lecteurs d'écran */
+  ¤ .ldr-acc-offre .ldr-puce-ici.ldr-puce-ici{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important;padding:0!important;border:0!important}
+  ¤ .ldr-acc-offre.ldr-ici[class*="ldr-c-"]{box-shadow:inset 0 0 0 2px var(--c-o),0 0 18px -4px var(--c-o)!important}
   ¤ .ldr-p a:active{transform:scale(.975)!important}
 
   /* tester, écrire : deux grandes touches */
@@ -61,7 +59,7 @@
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;
   }
   ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(90deg,rgba(5,9,20,.9) 20%,rgba(5,9,20,.45)),url(@IMG/vitrine.webp) 50% 40%/cover!important}
-  ¤ .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.92) 20%,rgba(5,9,20,.5)),url(@IMG/tablette.webp) 50% 40%/cover!important}
+  ¤ .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.9) 30%,rgba(5,9,20,.2) 80%),url(@IMG/ecrire.webp) right -92px top -30px/216px auto no-repeat #0b0b10!important}
   ¤ .ldr-acc-lien .ldr-tuile,¤ .ldr-p-ecrire .ldr-tuile{display:none!important}
   ¤ .ldr-p-ecrire b{font-size:16px!important;font-weight:700!important;line-height:1.15!important}
   ¤ .ldr-p-ecrire small{text-wrap:balance;margin-top:3px!important;font-size:13px!important;line-height:1.2!important;color:var(--m-doux)!important}
@@ -74,23 +72,16 @@
   ¤ .ldr-acc-lien.ldr-ici{color:#fff!important;font-weight:700!important}
 }
 @media(max-width:379px){
-  ¤ .ldr-acc-offre[class*="ldr-c-"]{height:66px!important;padding-left:70px!important;padding-right:8px!important}
-  ¤ .ldr-acc-offre[class*="ldr-c-"]::before{width:84px!important;background-size:66px 66px,auto,var(--fl,150px) auto!important;background-position:3px 50%,-8px 0,0 var(--fy,42%)!important}
-  ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){gap:5px}
-  ¤ .ldr-acc-offre .ldr-mega-prix b{font-size:17px!important}
-  ¤ .ldr-acc-offre .ldr-mega-prix{font-size:13px!important;padding:0 7px 0 10px!important}
-  ¤ .ldr-acc-offre>span>b{font-size:16.5px!important}
+  ¤ .ldr-acc-offre b{font-size:16.5px!important}
+  ¤ .ldr-acc-offre .ldr-mega-prix{font-size:13.5px!important}
   ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{font-size:15px!important;padding:0 11px!important}
   ¤ .ldr-p-ecrire small{font-size:12.5px!important}
   ¤ .ldr-acc-lien:not([href*="ldr-test"]){font-size:13.5px!important}
 }
-/* téléphones bas : les lignes se resserrent, le bouton devis reste à l'écran */
-@media(max-width:1023px) and (max-height:719px){
-  ¤ .ldr-acc-offre[class*="ldr-c-"]{height:62px!important;padding-left:74px!important}
-  ¤ .ldr-acc-offre[class*="ldr-c-"]::before{width:88px!important;background-size:62px 62px,auto,var(--fl,150px) auto!important;background-position:7px 50%,-8px 0,0 var(--fy,42%)!important}
+/* téléphones bas : les touches se resserrent, l'aigle garde la place */
+@media(max-width:1023px) and (max-height:779px){
+  ¤ .ldr-acc-offre[class*="ldr-c-"]{height:70px!important}
+  ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){gap:6px}
+  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{height:60px!important}
 }
-@media(max-width:409px){
-  ¤ .ldr-acc-offre.ldr-c-res>span>b{font-size:16px!important}
-  ¤ .ldr-acc-offre.ldr-c-res .ldr-mega-prix{font-size:13px!important;padding:0 7px 0 10px!important}
-  ¤ .ldr-acc-offre.ldr-c-res>span:not(.ldr-tuile):not(.ldr-fleche){gap:5px}
-}
+@media(prefers-reduced-motion:reduce){¤ .ldr-p::after{animation:none}}
