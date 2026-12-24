@@ -200,9 +200,11 @@ def rue(s):
         j = s.index('</small>', i) + len('</small>')
         s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
     css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel.css'))).replace('¤', BARRE).replace('@IMG', IMG)
+    js = lis(os.path.join(ICI, 'menu-rue.js')).replace('@IMG', IMG)
     for o, n in AIGLES:
-        css = css.replace('@AIGLE_' + o.upper(), CDN + 'a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/%s.webp' % n)
-    return '%s\n<style id="ldr-menu-rue-2312">\n%s\n</style>\n<script id="ldr-menu-rue-2312-js">\n%s</script>' % (s, css, lis(os.path.join(ICI, 'menu-rue.js')).replace('@IMG', IMG))
+        u = CDN + 'a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/%s.webp' % n
+        css, js = css.replace('@AIGLE_' + o.upper(), u), js.replace('@AIGLE_' + o.upper(), u)
+    return '%s\n<style id="ldr-menu-rue-2312">\n%s\n</style>\n<script id="ldr-menu-rue-2312-js">\n%s</script>' % (s, css, js)
 
 
 def menu(choix):
