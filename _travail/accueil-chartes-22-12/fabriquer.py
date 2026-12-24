@@ -151,7 +151,7 @@ def feuilles_d_abord(bloc):
 OFFRES = (('a08-78e0867e', 'web'), ('a09-89f6cd2a', 'res'), ('a07-775dbab2', 'maps'), ('a10-ce835343', 'radar'))
 BLOC_OFFRES = BLOC + ':not(#n)'       # la feuille des offres passe devant la charte
 # les images des offres en « rue » (aigles en 600 et 900 px, 4 vitrines), servies depuis le dépôt à la version où elles ont été déposées
-VERSION_OFFRES = 'A-REMPLIR'
+VERSION_OFFRES = '953d8b9f489a87e0f2ba5f4be9b840e26f48f425'
 OFFRES_IMG = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@%s/_travail/accueil-chartes-22-12/img/offres' % VERSION_OFFRES
 
 
