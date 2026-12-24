@@ -25,6 +25,7 @@
   ¤ .ldr-p::before{
     content:"";position:absolute;z-index:-1;grid-area:1/1/2/-1;inset:-26px -34px -46px;pointer-events:none;
     background:var(--aigle) 50% 50%/contain no-repeat;filter:blur(26px) saturate(1.6) brightness(1.7);
+    -webkit-mask:linear-gradient(180deg,transparent 24px,#000 96px);mask:linear-gradient(180deg,transparent 24px,#000 96px);
     animation:ldr-lueur 2.6s ease-in-out infinite alternate;will-change:opacity,transform;
   }
   /* l'aigle, entier, aussi large que l'écran, dans ses couleurs d'origine */
@@ -97,7 +98,9 @@
 @media(max-width:1023px) and (max-height:779px){
   ¤ .ldr-acc-offre[class*="ldr-c-"]{height:70px!important}
   ¤ .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){gap:6px}
-  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{height:60px!important}
+  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{height:62px!important;gap:1px!important;font-size:15px!important;line-height:1.1!important}
+  ¤ .ldr-p-ecrire b{font-size:15px!important}
+  ¤ .ldr-p-ecrire small{margin-top:1px!important;line-height:1.15!important}
 }
 @media(prefers-reduced-motion:reduce){¤ .ldr-p::after,¤ .ldr-p::before{animation:none}}
 /* la dernière ligne : quatre liens au même écart */
