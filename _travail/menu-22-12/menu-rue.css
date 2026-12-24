@@ -134,3 +134,10 @@
 @media(min-width:1240px) and (max-width:1339px){¤ .ldr-mega-titre{font-size:18.5px!important}}
 @media(min-width:1024px) and (max-width:1239px){¤ .ldr-mega-offre.ldr-on.ldr-on{flex-grow:2.3!important}}
 @media(min-width:1024px) and (max-width:1239px){¤ .ldr-mega-offre[class*="ldr-c-"]>.ldr-tuile{inset:20px auto auto 50%!important;height:min(calc(100% - 130px),418px)!important}}
+
+/* le test : un téléphone, la carte, le doigt qui cherche ; le texte reste dessous, sur la nuit */
+@media(min-width:1024px){
+  ¤ .ldr-mega-tester{flex-grow:1.25!important;gap:8px!important;background:linear-gradient(180deg,rgba(5,9,20,0) calc(100% - 178px),rgba(5,9,20,.97) calc(100% - 128px)),url(@IMG/tester.webp) -38px -54px/345px auto no-repeat #050914!important}
+  ¤ .ldr-mega-tester small{margin:0!important}
+}
+@media(min-width:1024px) and (max-height:719px){¤ .ldr-mega-tester{background-size:auto,270px auto!important;background-position:0 0,-14px -44px!important}}

@@ -58,7 +58,7 @@
     border:0!important;border-radius:14px!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.012em!important;color:#fff!important;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;
   }
-  ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(90deg,rgba(5,9,20,.9) 20%,rgba(5,9,20,.45)),url(@IMG/vitrine.webp) 50% 40%/cover!important}
+  ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(90deg,rgba(5,9,20,.96) 46%,rgba(5,9,20,0) 74%),url(@IMG/tester.webp) right -112px top -38px/216px auto no-repeat #0a0d18!important}
   ¤ .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.9) 30%,rgba(5,9,20,.2) 80%),url(@IMG/ecrire.webp) right -92px top -30px/216px auto no-repeat #0b0b10!important}
   ¤ .ldr-acc-lien .ldr-tuile,¤ .ldr-p-ecrire .ldr-tuile{display:none!important}
   ¤ .ldr-p-ecrire b{font-size:16px!important;font-weight:700!important;line-height:1.15!important}

@@ -199,6 +199,12 @@ def rue(s):
         i = s.index('class="ldr-acc-offre %s"' % c)
         j = s.index('</small>', i) + len('</small>')
         s = s[:j] + '<span class="ldr-mega-prix">%s</span>' % p + s[j:]
+    # le test : on dit ce qu'on y gagne (mots de la page Fiche Google)
+    pc = 'Tester ma fiche Google</b><span class="ldr-gratuit">gratuit</span>'
+    tel = 'Tester ma fiche Google<span class="ldr-gratuit">gratuit</span>'
+    assert s.count(pc) == 1 and s.count(tel) == 1
+    s = s.replace(pc, 'Tester ma fiche Google</b><small>Votre score sur 100</small><span class="ldr-gratuit">gratuit</span>')
+    s = s.replace(tel, 'Tester ma fiche Google<span class="ldr-gratuit">Score gratuit</span>')
     css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel.css'))).replace('¤', BARRE).replace('@IMG', IMG)
     js = lis(os.path.join(ICI, 'menu-rue.js')).replace('@IMG', IMG)
     for o, n in AIGLES:
