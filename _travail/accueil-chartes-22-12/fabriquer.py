@@ -148,12 +148,36 @@ def feuilles_d_abord(bloc):
     return '\n'.join(avant + feuilles + [liste[c][1]] + scripts)
 
 
-def nuit(img, prix490=False, feuilles_avant=True):
+OFFRES = (('a08-78e0867e', 'web'), ('a09-89f6cd2a', 'res'), ('a07-775dbab2', 'maps'), ('a10-ce835343', 'radar'))
+BLOC_OFFRES = BLOC + ':not(#n)'       # la feuille des offres passe devant la charte
+# les images des offres en « rue » (aigles en 600 et 900 px, 4 vitrines), servies depuis le dépôt à la version où elles ont été déposées
+VERSION_OFFRES = 'A-REMPLIR'
+OFFRES_IMG = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@%s/_travail/accueil-chartes-22-12/img/offres' % VERSION_OFFRES
+
+
+def offres_rue(bloc, images):
+    """Les 4 offres en « rue » (24/12) : une vitrine par offre, l'aigle entier devant, en grand.
+    Dans le bloc, seules changent les 4 images d'aigles : le même dessin en 900 px (preparer_aigles_offres.py),
+    servi en 480, 600 ou 900 px selon l'écran. Les textes, les liens et les prix ne bougent pas.
+    Rend le bloc et la feuille à poser après la charte."""
+    for fichier, offre in OFFRES:
+        avant = '<img class="fondn" width="560" height="700" decoding="async" src="%s%s.webp" alt="">' % (AIGLES, fichier)
+        apres = ('<img class="fondn" width="900" height="900" decoding="async" src="%s/aigle-%s-600.webp" '
+                 'srcset="%s/aigle-%s-480.webp 480w, %s/aigle-%s-600.webp 600w, %s/aigle-%s-900.webp 900w" '
+                 'sizes="(min-width:900px) 390px, (min-width:641px) 23vw, 41vw" alt="">' % ((images, offre) * 4))
+        bloc = remplace(bloc, avant, apres)
+    css = open(os.path.join(ICI, 'offres-rue.css'), encoding='utf-8').read()
+    css = css.replace('§', BLOC_OFFRES).replace('{IMG}', images)
+    return bloc, '<style id="ldr-offres-rue-2412">\n%s\n</style>' % css
+
+
+def nuit(img, prix490=False, feuilles_avant=True, offres=None):
     """La charte du site, travaillée : on GARDE le bloc en ligne et toutes ses feuilles,
     et on pose une seule feuille, la dernière. Seuls changements dans le bloc lui-même : la police (Adobe Fonts),
     les aigles des offres en meilleure définition, les images affichées tout de suite, « Sainte-Menehould » et les « : » insécables.
     prix490 : la carte « Site web » suit la page Site web, passée à « dès 490 € » en ligne le 22/12 (seul texte changé).
-    feuilles_avant : toutes les feuilles passent avant le contenu (voir feuilles_d_abord) ; False = l'ordre en ligne jusqu'au 23/12."""
+    feuilles_avant : toutes les feuilles passent avant le contenu (voir feuilles_d_abord) ; False = l'ordre en ligne jusqu'au 23/12.
+    offres : adresse du dossier d'images des offres en « rue » (voir offres_rue) ; None = les 4 plaques en ligne."""
     bloc = deux_points(insecable(tout_de_suite(aigles(lis('bloc-live-90dd7356.html'), 'nuit'))))
     if prix490:
         bloc = remplace(bloc, PRIX_SITE_EN_LIGNE, PRIX_SITE_490)
@@ -161,7 +185,11 @@ def nuit(img, prix490=False, feuilles_avant=True):
     bloc = remplace(bloc, 'le <span class="nb">délai :</span>', '<span class="nb">le délai :</span>')
     css = open(os.path.join(ICI, 'charte-nuit.css'), encoding='utf-8').read()
     css = css.replace('§', BLOC).replace('¤', BARRE).replace('{IMG}', img)
-    entier = '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>' % (KIT, bloc, css)
+    feuille_offres = ''
+    if offres:
+        bloc, feuille_offres = offres_rue(bloc, offres)
+        feuille_offres = '\n' + feuille_offres
+    entier = '%s\n%s\n<style id="ldr-charte-nuit-2212">\n%s\n</style>%s' % (KIT, bloc, css, feuille_offres)
     return feuilles_d_abord(entier) if feuilles_avant else entier
 
 
@@ -211,6 +239,12 @@ if __name__ == '__main__':
             f = os.path.join(ICI, nom)
             open(f, 'w', encoding='utf-8').write(bloc + '\n')
             print('écrit', os.path.basename(f), len(bloc) // 1024, 'Ko')
+        # 24/12, essai : le même bloc « dès 490 € », avec les 4 offres en « rue » (pas en ligne tant que ce n'est pas validé)
+        bloc = nuit('', True, offres=OFFRES_IMG)
+        assert '{IMG}' not in bloc and '../' not in bloc and 'A-REMPLIR' not in bloc, 'le bloc à coller ne doit dépendre d\'aucun fichier local'
+        f = os.path.join(ICI, 'bloc-90dd7356-OFFRES-RUE.html')
+        open(f, 'w', encoding='utf-8').write(bloc + '\n')
+        print('écrit', os.path.basename(f), len(bloc) // 1024, 'Ko')
         sys.exit(0)
     quoi = sys.argv[1:] or ['avant'] + list(CHARTES)
     for nom in quoi:
@@ -220,6 +254,9 @@ if __name__ == '__main__':
             html = page('Accueil · en ligne (22/12)', menu, lis('bloc-live-90dd7356.html'))
         elif nom in ('nuit', 'nuit-490'):
             html = page('Accueil · charte travaillée', menu, nuit('../../img', nom == 'nuit-490'))
+        elif nom == 'offres-rue':
+            # essai du 24/12 : la page en ligne, seules les 4 offres changent (une rue, une vitrine par offre)
+            html = page('Accueil · les 4 offres en rue', menu, nuit('../../img', True, offres='../../img/offres'))
         elif nom == 'nuit-490-ordre-ancien':
             # le même bloc, feuilles après le contenu : c'est l'ordre qui était en ligne le 23/12 de 17h47 à la correction du chargement
             html = page('Accueil · charte travaillée, feuilles après le contenu', menu, nuit('../../img', True, feuilles_avant=False))
