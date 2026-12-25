@@ -12,7 +12,7 @@
   /* les images du menu se chargent dès que la page est prête : à l'ouverture, tout est déjà là */
   function charge(){
     var tel=window.matchMedia('(max-width:1023px)').matches;
-    (tel?['rue-tel','aigle-grand','rue-web','rue-maps','rue-res','rue-radar','tester','ecrire']
+    (tel?['n-web','n-maps','n-res','n-radar','n-ldr','tester','ecrire']
         :['rue-web','rue-maps','rue-res','rue-radar','tester','ecrire']).forEach(function(n){new Image().src='@IMG/'+n+'.webp'});
   }
   if(document.readyState==='complete') setTimeout(charge,300); else window.addEventListener('load',function(){setTimeout(charge,300)});

@@ -1,0 +1,50 @@
+
+/* ============ le menu du TÉLÉPHONE, le socle (25/12/2026, pas en ligne) ============
+   La nuit des aigles, exactement : leurs images d'origine s'y posent sans découpe ni bord. */
+@media(max-width:1023px){
+  ¤ .ldr-nav-panneau{background:#030712!important;padding:0!important}
+  ¤.ldr-nav-ouvert .ldr-nav-barre{background:#030712!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  ¤.ldr-nav-ouvert .ldr-nav-voile{background:#030712!important}
+  ¤ .ldr-nav-panneau .ldr-p{
+    --ho:74px;--ht:68px;
+    position:relative;isolation:isolate;display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(124px,1fr);gap:8px!important;
+    box-sizing:border-box!important;min-height:100%!important;max-width:560px!important;padding:0 16px calc(10px + env(safe-area-inset-bottom,0px))!important;
+  }
+  ¤ .ldr-acc,¤ .ldr-acc-corps,¤ .ldr-acc-dedans,¤ .ldr-acc-liste.ldr-acc-liste,¤ .ldr-p-contact{display:contents!important}
+  ¤ .ldr-acc-tete{display:none!important}
+  ¤ .ldr-c-web{--n:url(@IMG/n-web.webp)} ¤ .ldr-c-maps{--n:url(@IMG/n-maps.webp)} ¤ .ldr-c-res{--n:url(@IMG/n-res.webp)} ¤ .ldr-c-radar{--n:url(@IMG/n-radar.webp)}
+  ¤ .ldr-acc-offre .ldr-puce-ici.ldr-puce-ici{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);margin:0!important;padding:0!important;border:0!important}
+  ¤ .ldr-p a:active{transform:scale(.975)!important}
+  /* tester, écrire : deux grandes touches */
+  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{
+    order:5;grid-column:span 6;position:relative;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;height:var(--ht)!important;min-height:0!important;margin:0!important;padding:0 14px!important;overflow:hidden;
+    border:0!important;border-radius:14px!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.012em!important;color:#fff!important;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)!important;
+  }
+  ¤ .ldr-acc-lien[href*="ldr-test"]{background:linear-gradient(270deg,rgba(5,9,20,0) 44px,rgba(5,9,20,.96) 100px),url(@IMG/tester.webp) right -112px top -38px/216px auto no-repeat #0a0d18!important}
+  ¤ .ldr-p-ecrire{order:6;background:linear-gradient(90deg,rgba(5,9,20,.9) 30%,rgba(5,9,20,.2) 80%),url(@IMG/ecrire.webp) right -92px top -30px/216px auto no-repeat #0b0b10!important}
+  ¤ .ldr-acc-lien .ldr-tuile,¤ .ldr-p-ecrire .ldr-tuile{display:none!important}
+  ¤ .ldr-p-ecrire b{font-size:16px!important;font-weight:700!important;line-height:1.15!important}
+  ¤ .ldr-p-ecrire small{text-wrap:balance;margin-top:3px!important;font-size:13px!important;line-height:1.2!important;color:var(--m-doux)!important}
+  ¤ .ldr-acc-lien .ldr-gratuit{margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;color:#7DD3FC!important}
+
+  ¤ .ldr-nav-panneau .ldr-p-contact .ldr-nav-devis{order:7;grid-column:1/-1;margin:0!important;width:100%!important}
+  /* les pages de l'agence, en une ligne */
+  ¤ .ldr-acc-lien:not([href*="ldr-test"]){order:8;display:flex!important;align-items:center;justify-content:center;height:44px!important;margin:0!important;padding:0!important;font-size:14px!important;font-weight:500!important;letter-spacing:-.01em;white-space:nowrap;color:var(--m-doux)!important;background:none!important}
+  ¤ .ldr-acc-lien[href$=".fr/"]{grid-column:span 2} ¤ .ldr-acc-lien[href$="sommes-nous"]{grid-column:span 4} ¤ .ldr-acc-lien[href$="19b5caee"]{grid-column:span 2} ¤ .ldr-acc-lien[href$="9c71372a"]{grid-column:span 4}
+  ¤ .ldr-acc-lien.ldr-ici{color:#fff!important;font-weight:700!important}
+  ¤ .ldr-nav-panneau .ldr-p-contact .ldr-nav-devis{height:56px!important;min-height:0!important;box-sizing:border-box!important}
+  ¤ .ldr-acc-lien[href$=".fr/"]{justify-content:flex-start!important}
+  ¤ .ldr-acc-lien[href$="9c71372a"]{justify-content:flex-end!important}
+}
+@media(max-width:379px){
+  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{font-size:15px!important;padding:0 11px!important}
+  ¤ .ldr-p-ecrire small{font-size:12.5px!important}
+  ¤ .ldr-acc-lien:not([href*="ldr-test"]){font-size:13px!important;letter-spacing:-.02em}
+}
+@media(max-width:1023px) and (max-height:779px){
+  ¤ .ldr-nav-panneau .ldr-p{--ho:68px;--ht:62px}
+  ¤ .ldr-acc-lien[href*="ldr-test"],¤ .ldr-p-ecrire{gap:1px!important;font-size:15px!important;line-height:1.1!important}
+  ¤ .ldr-p-ecrire b{font-size:15px!important}
+  ¤ .ldr-p-ecrire small{margin-top:1px!important;line-height:1.15!important}
+}

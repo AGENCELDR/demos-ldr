@@ -171,7 +171,7 @@ def remplace_entre(s, debut, fin, neuf):
 
 
 # les photos du grand menu : en local pour l'aperçu, par le CDN (commit figé) dans le bloc à coller
-SHA_IMG = 'ee20a071699eafc9c102338b203478c8dd3b487c'
+SHA_IMG = '837f0fc8f95b6493f99b1419b1bf70b63458a9fd'
 IMG = '../../img'
 AIGLES = [('web', 'a08-78e0867e'), ('maps', 'a07-775dbab2'), ('res', 'a09-89f6cd2a'), ('radar', 'a10-ce835343')]
 CDN = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@'
@@ -205,7 +205,7 @@ def rue(s):
     assert s.count(pc) == 1 and s.count(tel) == 1
     s = s.replace(pc, 'Tester ma fiche Google</b><small>Votre score sur 100</small><span class="ldr-gratuit">gratuit</span>')
     s = s.replace(tel, 'Tester ma fiche Google<span class="ldr-gratuit">Score gratuit</span>')
-    css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel.css'))).replace('¤', BARRE).replace('@IMG', IMG)
+    css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel-base.css')) + lis(os.path.join(ICI, 'menu-tel-%s.css' % os.environ.get('LDR_TEL', 'a')))).replace('¤', BARRE).replace('@IMG', IMG)
     js = lis(os.path.join(ICI, 'menu-rue.js')).replace('@IMG', IMG)
     for o, n in AIGLES:
         u = CDN + 'a028040fd76dfa902e5b91c4024b7999b5dbf450/images-ldr/aigles-net/%s.webp' % n
