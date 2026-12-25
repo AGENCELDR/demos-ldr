@@ -39,7 +39,7 @@ def image(img, nom, tel, pc, alt='', cls='', seuil=900, apercu=True):
     """Deux cadrages (téléphone, ordinateur) ; « ap9 » / « ap6 » = l'aperçu flou change au même endroit que la photo."""
     c = ' '.join(x for x in (cls, apercu and 'ap ap%d' % (seuil // 100)) if x)
     return ('<picture%s%s><source media="(min-width:%dpx)" srcset="%s/%s-pc.webp" width="%d" height="%d">'
-            '<img decoding="async" src="%s/%s-tel.webp" width="%d" height="%d" alt="%s"></picture>'
+            '<img decoding="async" fetchpriority="low" src="%s/%s-tel.webp" width="%d" height="%d" alt="%s"></picture>'
             % (' class="%s"' % c if c else '', ' style="--at:%s;--ao:%s"' % (flou(nom + '-tel'), flou(nom + '-pc')) if apercu else '',
                seuil, img, nom, pc[0], pc[1], img, nom, tel[0], tel[1], alt))
 
@@ -83,7 +83,7 @@ def insec(p):
 def aigle_debout(img, bloc):
     """L'aigle (le meme, en plus grande definition) dans une scene : le sol mouille dessous, puis ses reflets, puis lui, entier."""
     m = re.search(r'<img decoding="async" src="[^"]*aigles-net/a06-[^"]*" alt="([^"]*)" style="[^"]*">\n<div class="ag"', bloc)
-    neuf = ('<div class="aig"><div class="nappe">%s<div class="refl">%s</div></div><img decoding="async" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
+    neuf = ('<div class="aig"><div class="nappe">%s<div class="refl">%s</div></div><img decoding="async" fetchpriority="low" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
             'sizes="(min-width:900px) 41vw, 87vw" width="900" height="900" alt="%s"></div>\n<div class="ag"'
             % (image(img, 'envol-sol', (1170, 1860), (2560, 1060)), image(img, 'envol-reflets', (878, 1395), (1920, 795)), img, img, img, m.group(1)))
     return bloc[:m.start()] + neuf + bloc[m.end():]
@@ -92,7 +92,7 @@ def aigle_debout(img, bloc):
 def aigle_ciel(img, bloc):
     """Le meme aigle, entier, plus grand et plus net, dans le ciel au-dessus du village."""
     m = re.search(r'<img decoding="async" src="[^"]*aigles-net/a06-[^"]*" alt="([^"]*)" style="[^"]*">\n<div class="ag"', bloc)
-    neuf = ('<img class="haut" decoding="async" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
+    neuf = ('<img class="haut" decoding="async" fetchpriority="low" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
             'sizes="(min-width:900px) 28vw, 82vw" width="900" height="900" alt="%s">\n<div class="ag"' % (img, img, img, m.group(1)))
     return bloc[:m.start()] + neuf + bloc[m.end():]
 
@@ -107,7 +107,7 @@ def etapes_mur(img):
 def aigle_lampe(img, bloc):
     """Le meme aigle, entier, pose devant les briques qu'il eclaire de ses couleurs."""
     m = re.search(r'<img decoding="async" src="[^"]*aigles-net/a06-[^"]*" alt="([^"]*)" style="[^"]*">\n<div class="ag"', bloc)
-    neuf = ('%s<img class="lampe" decoding="async" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
+    neuf = ('%s<img class="lampe" decoding="async" fetchpriority="low" src="%s/aigle-900.webp" srcset="%s/aigle-900.webp 900w, %s/aigle-1200.webp 1200w" '
             'sizes="(min-width:900px) 40vw, 87vw" width="900" height="900" alt="%s">\n<div class="ag"'
             % (image(img, 'mur-aigle', (1170, 2880), (2560, 1350), cls='briques'), img, img, img, m.group(1)))
     return bloc[:m.start()] + neuf + bloc[m.end():]
