@@ -24,19 +24,41 @@ def js_unescape(t):
     s=''.join(out)
     # paires de substitution éventuelles
     return s.encode('utf-16','surrogatepass').decode('utf-16')
-def bloc(page, attr):
-    s=open(page,encoding='utf-8',errors='replace').read()
-    p=s.index('"htmlAttrId":"%s"'%attr)
-    a=s.rindex('"html":"',0,p)+len('"html":"')
-    # fin de chaîne : premier guillemet non échappé
-    i=a
+def fin_chaine(s, i):
+    """i est juste après un guillemet ouvrant : rend la place du guillemet fermant."""
     while True:
         j=s.index('"',i)
         k=j-1; bs=0
         while s[k]=='\\': bs+=1; k-=1
-        if bs%2==0: break
+        if bs%2==0: return j
         i=j+1
-    return js_unescape(s[a:j])
+def bloc(page, attr):
+    """Cherche l'objet qui porte cet identifiant, puis sa propre clé « html » : l'ordre des clés et des blocs
+    change d'une sauvegarde à l'autre dans Systeme.io (vu le 25/12/2026)."""
+    s=open(page,encoding='utf-8',errors='replace').read()
+    p=s.index('"htmlAttrId":"%s"'%attr)
+    # l'accolade ouvrante de l'objet, en sautant les chaînes
+    i=s.index('{',s.index('__PRELOADED_STATE__')); pile=[]
+    while i<p:
+        c=s[i]
+        if c=='"': i=fin_chaine(s,i+1)
+        elif c=='{': pile.append(i)
+        elif c=='}': pile.pop()
+        i+=1
+    # dans cet objet, au premier niveau, la clé « html »
+    i=pile[-1]+1; niveau=1
+    while niveau:
+        c=s[i]
+        if c=='"':
+            j=fin_chaine(s,i+1)
+            if niveau==1 and s[i+1:j]=='html' and s[j+1:j+3]==':"':
+                a=j+3
+                return js_unescape(s[a:fin_chaine(s,a)])
+            i=j
+        elif c in '{[': niveau+=1
+        elif c in '}]': niveau-=1
+        i+=1
+    raise SystemExit('pas de code trouvé pour '+attr)
 if __name__=='__main__':
     page, attr, sortie = sys.argv[1:4]
     b=bloc(page, attr)
