@@ -1,4 +1,4 @@
-/* ============ AGENCE LDR · accueil · les 4 offres : « la rue » (24/12/2026, essai, pas en ligne) ============
+/* ============ AGENCE LDR · accueil · les 4 offres : « la rue » (24/12/2026, accord pour la mise en ligne le 25/12) ============
    Se pose APRÈS la charte de l'accueil. Ne touche qu'aux 4 offres : le haut de page, les boutons et le reste ne bougent pas.
    Pourquoi : les aigles étaient à cheval sur le bord de cases sombres (« mal placés », « derrière ça fait bas de gamme »),
    et en petit ils passaient pour « un vulgaire logo ».
@@ -6,21 +6,23 @@
               Sur ordinateur, la vitrine qu'on vise s'ouvre et son aigle devient immense.
    Aigles   : le dessin d'origine en 900 px, corps plein, bord fondu (preparer_aigles_offres.py). Aucun filtre, aucun effet dessus.
    Vitrines : les 4 boutiques de la rue du menu (une seule image de rue, recadrée par boutique).
-   Écriture : « § » = le bloc de l'accueil (remplacé à la fabrication), {IMG} = le dossier des images. */
+   Écriture : « § » = le bloc de l'accueil, {IMG} = le dossier des images, {FLOU:x} = la photo x en tout petit, dans la feuille elle-même
+              (remplacés à la fabrication, qui retire aussi ces commentaires : ils ne partent pas sur le site). */
 
 /* par offre : la photo, sa forme (largeur / hauteur), sa largeur minimale sur ordinateur (--pl), son cadrage sur ordinateur (--px, --py :
    la photo part du haut, le mur de l'immeuble derrière l'aigle, la boutique allumée dessous) et sur téléphone (--tl largeur, --tx, --pt :
    un peu agrandie, pour que la boutique touche le bord de la vitrine) */
-§ .v3 .grille a.tu[href*="77c26f05"]{--photo:url({IMG}/rue-web.webp);--forme:.971;--pl:540px;--px:78%;--py:0%;--tl:118%;--tx:72%;--pt:44%}
-§ .v3 .grille a.tu[href*="d123ba74"]{--photo:url({IMG}/rue-maps.webp);--forme:.733;--pl:570px;--px:74%;--py:0%;--tl:142%;--tx:42%;--pt:44%}
-§ .v3 .grille a.tu[href*="reseaux"]{--photo:url({IMG}/rue-res.webp);--forme:.592;--pl:500px;--px:50%;--py:0%;--tl:128%;--tx:37%;--pt:44%}
-§ .v3 .grille a.tu[href*="8ee0b286"]{--photo:url({IMG}/rue-radar.webp);--forme:.591;--pl:700px;--px:46%;--py:20%;--tl:170%;--tx:44%;--pt:40%}
+§ .v3 .grille a.tu[href*="77c26f05"]{--photo:url({IMG}/rue-web.webp);--flou:url({FLOU:web});--forme:.971;--pl:540px;--px:78%;--py:0%;--tl:118%;--tx:72%;--pt:44%}
+§ .v3 .grille a.tu[href*="d123ba74"]{--photo:url({IMG}/rue-maps.webp);--flou:url({FLOU:maps});--forme:.733;--pl:570px;--px:74%;--py:0%;--tl:142%;--tx:42%;--pt:44%}
+§ .v3 .grille a.tu[href*="reseaux"]{--photo:url({IMG}/rue-res.webp);--flou:url({FLOU:res});--forme:.592;--pl:500px;--px:50%;--py:0%;--tl:128%;--tx:37%;--pt:44%}
+§ .v3 .grille a.tu[href*="8ee0b286"]{--photo:url({IMG}/rue-radar.webp);--flou:url({FLOU:radar});--forme:.591;--pl:700px;--px:46%;--py:20%;--tl:170%;--tx:44%;--pt:40%}
 
 /* ---------- la vitrine (toutes tailles d'écran) ---------- */
 § .v3 .grille a.tu{
   position:relative!important; isolation:isolate!important; overflow:hidden!important; box-sizing:border-box!important;
   margin:0!important; border:0!important; transform:none!important; text-decoration:none!important;
-  background:#030712 var(--photo) var(--px,50%) var(--py,42%)/cover no-repeat!important;
+  /* sous la photo, la même en flou : la vitrine a sa couleur tout de suite, même si la photo tarde (jamais de case noire) */
+  background:var(--photo) var(--px,50%) var(--py,42%)/cover no-repeat,var(--flou) var(--px,50%) var(--py,42%)/cover no-repeat #030712!important;
   box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
 }
 /* la nuit tombe sur la vitrine : douce derrière l'aigle, complète sous le texte */

@@ -8,7 +8,7 @@ on retire seulement les anciennes feuilles de style de l'accueil et on pose cell
     python3 fabriquer.py avant galerie jour   -> apercu/avant, apercu/galerie, apercu/jour
     (l'Enseigne, 3e piste, a été écartée avant de montrer : sa feuille reste pour mémoire)
 """
-import os, re, sys
+import base64, io, os, re, sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ICI, 'source')
@@ -155,6 +155,20 @@ VERSION_OFFRES = '953d8b9f489a87e0f2ba5f4be9b840e26f48f425'
 OFFRES_IMG = 'https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@%s/_travail/accueil-chartes-22-12/img/offres' % VERSION_OFFRES
 
 
+# aperçus flous : la photo en tout petit, à ses proportions exactes, pour qu'elle se superpose à la vraie
+APERCUS = {'web': (34, 35), 'maps': (33, 45), 'res': (29, 49), 'radar': (26, 44)}
+
+
+def apercu_flou(offre):
+    """La photo d'une vitrine en une trentaine de pixels, écrite dans la feuille (300 octets environ) :
+    elle s'affiche avec la page, avant que la vraie photo soit arrivée."""
+    from PIL import Image
+    im = Image.open(os.path.join(ICI, 'img', 'offres', 'rue-%s.webp' % offre)).convert('RGB').resize(APERCUS[offre], Image.LANCZOS)
+    sortie = io.BytesIO()
+    im.save(sortie, 'WEBP', quality=60, method=6)
+    return 'data:image/webp;base64,' + base64.b64encode(sortie.getvalue()).decode()
+
+
 def offres_rue(bloc, images):
     """Les 4 offres en « rue » (24/12) : une vitrine par offre, l'aigle entier devant, en grand.
     Dans le bloc, seules changent les 4 images d'aigles : le même dessin en 900 px (preparer_aigles_offres.py),
@@ -167,6 +181,8 @@ def offres_rue(bloc, images):
                  'sizes="(min-width:900px) 390px, (min-width:740px) 23vw, (min-width:464px) 190px, 41vw" alt="">' % ((images, offre) * 4))
         bloc = remplace(bloc, avant, apres)
     css = open(os.path.join(ICI, 'offres-rue.css'), encoding='utf-8').read()
+    css = re.sub(r'[ \t]*/\*.*?\*/[ \t]*\n?', '', css, flags=re.S)     # les notes de travail restent ici, pas dans le site
+    css = re.sub(r'\{FLOU:(\w+)\}', lambda m: apercu_flou(m.group(1)), css)
     css = css.replace('§', BLOC_OFFRES).replace('{IMG}', images)
     return bloc, '<style id="ldr-offres-rue-2412">\n%s\n</style>' % css
 

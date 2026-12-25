@@ -2042,54 +2042,36 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
 
 </style>
 <style id="ldr-offres-rue-2412">
-/* ============ AGENCE LDR · accueil · les 4 offres : « la rue » (24/12/2026, essai, pas en ligne) ============
-   Se pose APRÈS la charte de l'accueil. Ne touche qu'aux 4 offres : le haut de page, les boutons et le reste ne bougent pas.
-   Pourquoi : les aigles étaient à cheval sur le bord de cases sombres (« mal placés », « derrière ça fait bas de gamme »),
-   et en petit ils passaient pour « un vulgaire logo ».
-   L'idée   : une rue, quatre vitrines, une par offre, chacune à sa couleur. Devant chaque vitrine, son aigle ENTIER.
-              Sur ordinateur, la vitrine qu'on vise s'ouvre et son aigle devient immense.
-   Aigles   : le dessin d'origine en 900 px, corps plein, bord fondu (preparer_aigles_offres.py). Aucun filtre, aucun effet dessus.
-   Vitrines : les 4 boutiques de la rue du menu (une seule image de rue, recadrée par boutique).
-   Écriture : « .ldr-bloc:not(#n):not(#n):not(#n) » = le bloc de l'accueil (remplacé à la fabrication), ../../img/offres = le dossier des images. */
 
-/* par offre : la photo, sa forme (largeur / hauteur), sa largeur minimale sur ordinateur (--pl), son cadrage sur ordinateur (--px, --py :
-   la photo part du haut, le mur de l'immeuble derrière l'aigle, la boutique allumée dessous) et sur téléphone (--tl largeur, --tx, --pt :
-   un peu agrandie, pour que la boutique touche le bord de la vitrine) */
-.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="77c26f05"]{--photo:url(../../img/offres/rue-web.webp);--forme:.971;--pl:540px;--px:78%;--py:0%;--tl:118%;--tx:72%;--pt:44%}
-.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="d123ba74"]{--photo:url(../../img/offres/rue-maps.webp);--forme:.733;--pl:570px;--px:74%;--py:0%;--tl:142%;--tx:42%;--pt:44%}
-.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="reseaux"]{--photo:url(../../img/offres/rue-res.webp);--forme:.592;--pl:500px;--px:50%;--py:0%;--tl:128%;--tx:37%;--pt:44%}
-.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="8ee0b286"]{--photo:url(../../img/offres/rue-radar.webp);--forme:.591;--pl:700px;--px:46%;--py:20%;--tl:170%;--tx:44%;--pt:40%}
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="77c26f05"]{--photo:url(../../img/offres/rue-web.webp);--flou:url(data:image/webp;base64,UklGRigCAABXRUJQVlA4IBwCAAAQDACdASoiACMAPrVMoEwnJCMiLjgIAOAWiWwAnTKEgbe6eZFXmq6GYhAbd27M93qoFeOmXV+R8ytMw04Ps1Hd6XzDj4hRAIyPKIOLrCAw4MQfKbgzCbJ+ijb0VLXssuuW+2IM+gksFUAA/vLDGMejVk0Ond2Q7zcdBD31DPde+GCtNEoYDHiCtmGsyd1MQGx1Q7/G/GTE38wuKKElF9Ov2KP/OZMykvah2vwsxdN/TCVfNsBCBQifnQe46pgr13kPiqGrpb/AzsL6InXq7GeMBRNBp2LV9AYd9b2Hm0aPayDAC9BViXi9DYdyJ2kApDZe0I7LPXRALNSWqYSzx+hFqC07PqfPcLgWfzwiLj3eDYCZUboA77dyqLaa4LXzQRyqjXqek9cqAmCtrhGkS9Oay4/QMrKGaV192ilYpgc5QIlWq1uCRrCUxOpposd7cVQIpDz1kvtCHBAMMHYdo5FPC+FHH/+HGEdmqzqeuH++QMy/gpCKKX+YBEAIfEGwXkmCTdA7ZkGaGc2EbHrNRVYSDKkWkhNeROeOZ9oR9ZF/uIOZtVFNT2S8Mu6BzekUoJS+y9AWHjE43gOxot96oeeh+Uw620zuYA4CbDkImsqu9g6KKGKDPgBkKrE6X2pHgzx5C45R+F9ifL5VlIO6SuvputENsa95JZKp6Y7+e4elx9LchIccRAjAMPgeYpysBEQTfg9RJzjmwjZIAAA=);--forme:.971;--pl:540px;--px:78%;--py:0%;--tl:118%;--tx:72%;--pt:44%}
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="d123ba74"]{--photo:url(../../img/offres/rue-maps.webp);--flou:url(data:image/webp;base64,UklGRvoBAABXRUJQVlA4IO4BAAAQCgCdASohAC0APrVMokmnJKOhLjgLMOAWiWYArDMkwH2QEClaF/h+EFZrLkJSQBAwrQIpMq9vhWdA3DT/QV1u9PVcOsgGjp1k+xOG07yyTS78IGMKg1bPAAD+8SAz4Gm2fQeLYJdjlSNEygdR1yoCfGuObuzPBQn+EnAPkcrk2qsJzyhCdqITVfykjqBDA8XfqRMjw2HSHsTaSndH88H11QT8Mn6iqWEPPIa1Sl1qV4j1NWMdMVOgUyam7qrj4VAn6K5fWdAvgK+ob3u6Zlo/PocAQNzkNbFhZ7cbZrfiopsw6Ek3VwqskAn5cSJ6ZDl1jKjy9pvluw8AJ+D5B5D4AklOO1VJ3pP62+PNS+1Z6JRaRJnjwcvLKOpnuGOh54ljQVv91jmymfUVIkMeEW80tcINTThb/XOS5STaz0L9cl2HNZEgkzEPGo2u8B1GW+fAti+LNM9kP9kphftvQ5p/UHKMnELiPyyB85vnSaWKTOmaPfrzK6fF11SGkPSzZgNuWMGXsKPFe+vgaeURqpbZ3Q+iC8hBARdYsEeoV/c7i53coGNH5DgNFQZJJEnA5r6qY1qPy6HpAoTWCKkGHkGioFSoJxtpjv2xghXL47SaexcKWgl9RGxegcTXYOpupu5wZZOdB9D7wZmvdZAAAA==);--forme:.733;--pl:570px;--px:74%;--py:0%;--tl:142%;--tx:42%;--pt:44%}
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="reseaux"]{--photo:url(../../img/offres/rue-res.webp);--flou:url(data:image/webp;base64,UklGRugBAABXRUJQVlA4INwBAACQCQCdASodADEAPrFMnUmnJKKhMBgMAOAWCWIAt+suNzpoG7b3ndxcZ1r1VXDivCDe8wNyYhImwzbcSzI733IhQ744dO8YUPp5OLw9nwKR5eUym8EAAP774koD3/4w4XWOskzG+Yhq5raSdyUfuNRqWBVQWsvmLzHApzG5UdE2kQcYpjYRl4PGAQyJ+n0A18V53djpqv77UAIjSd0NLxs8osQsr8c+VcbNE5aXvLn8qMKbiZKLOJ6sAWZzfO6Q9DFpZ97W/OCXkloOc/fYif9Etuse1JS2Mbe4tMe5BFDUblV9q4sB89oKxxZ2oMHsQGWlrozPrcx+cttc3bxT79nLc0Ppw6ftRJmtqOesF90L24p8sbrHMY4splfb4RhI+es0+mq+rHkMus5HtEdWmngs82Tiyex5CwCTvtHmjqlW0uKeCYtdzNkIxJX9KXS5d1XXvmYn49TJTrw0Hz4xUcG8M8rtzfG6shD3kFPCkVXWqXDTrGGNNkMnfIoEkUXNdPXek6GFb8L9yWv0M/p+kXY7COCo/ocgz0B/zHE15HLwY1V3hACK2FE3zO+W+l3CEpkNGsV6zMad9bznKhBci5UJmQ91+o26N/OXUoDt/7pVUkRiuop11CCEkqbAAA==);--forme:.592;--pl:500px;--px:50%;--py:0%;--tl:128%;--tx:37%;--pt:44%}
+.ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="8ee0b286"]{--photo:url(../../img/offres/rue-radar.webp);--flou:url(data:image/webp;base64,UklGRm4BAABXRUJQVlA4IGIBAACQBwCdASoaACwAPrVMn0wnJCKiKrgMAOAWiWwArk91bpzWe0TdUYWpIgaIk63EjZIJ+idaWwGeIw1Q4QuX6UpjIXQZLQAA/vGbRKnQGtnn6UVITEUuioIaNTHmNb0JXA06PCrQq93E/CkORnpp2YTGRW+naC/fAmO3for77dfYsiKN4mDEYGzq5chy+veVfXAcN5/LY9Sht6pqihTStYWV2D+SGCueiPxK55OyiHMy7nY3okg6RnrOVolNJz/hTJaEVKuQ+SyoiizrUEKh50mXXtg+vZ4g0LD/GkH/AD43p3R16XErUKfh2z+Jf6be4qrPrwTX7gtHkDzahuYlSJnP8+IdYo24z8+4Nk+7SQXPyyHe+xtpXkZGBEskk8S9sEgEvT7xwJ7jMG6F/2lR+m28WT6KQweZI6hfk71yHXReKRYtIJSfIlB1o1QSPTcGcbVssSiRUhmYLrHOMp1UfvsgAAA=);--forme:.591;--pl:700px;--px:46%;--py:20%;--tl:170%;--tx:44%;--pt:40%}
 
-/* ---------- la vitrine (toutes tailles d'écran) ---------- */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{
   position:relative!important; isolation:isolate!important; overflow:hidden!important; box-sizing:border-box!important;
   margin:0!important; border:0!important; transform:none!important; text-decoration:none!important;
-  background:#030712 var(--photo) var(--px,50%) var(--py,42%)/cover no-repeat!important;
+  background:var(--photo) var(--px,50%) var(--py,42%)/cover no-repeat,var(--flou) var(--px,50%) var(--py,42%)/cover no-repeat #030712!important;
   box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important;
 }
-/* la nuit tombe sur la vitrine : douce derrière l'aigle, complète sous le texte */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu::before{
   content:""!important; display:block!important; position:absolute!important; z-index:0!important;
   left:0!important; right:0!important; top:0!important; bottom:0!important; width:auto!important; height:auto!important; margin:0!important;
   border-radius:0!important; box-shadow:none!important; opacity:1!important; transform:none!important; animation:none!important; pointer-events:none;
 }
-/* l'aigle : entier, plein, devant sa vitrine. Jamais coupé, jamais filtré. */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fondn{
   display:block!important; position:absolute!important; z-index:1!important; inset:auto!important; margin:0!important; max-width:none!important;
   object-fit:contain!important; object-position:50% 50%!important; aspect-ratio:auto!important;
   mix-blend-mode:normal!important; filter:none!important; opacity:1!important; -webkit-mask:none!important; mask:none!important;
 }
-/* derrière lui, pas de tache sombre : c'est le haut de l'immeuble qui est dans la nuit, et la boutique s'allume dessous */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille{
   display:block!important; position:absolute!important; z-index:0!important; inset:auto!important; margin:0!important; border:0!important; border-radius:0!important;
   background:none!important;
   box-shadow:none!important; opacity:1!important; filter:none!important; animation:none!important; transition:none!important; pointer-events:none;
 }
-/* l'ancien reflet qui traversait les cartes (novembre) ne doit pas revenir derrière les aigles */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille::before,
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille::after{content:none!important; display:none!important; animation:none!important}
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .bande{position:relative!important; z-index:2!important; background:none!important; border:0!important; box-shadow:none!important; margin:0!important}
-/* le petit trait à la couleur de l'offre, au-dessus du nom */
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b i{
   display:block!important; position:static!important; width:34px!important; height:3px!important; margin:0 0 12px!important; padding:0!important;
   border:0!important; border-radius:0!important; background:var(--c)!important; box-shadow:0 0 14px var(--c)!important; opacity:1!important; transform:none!important;
@@ -2099,7 +2081,6 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px{background:linear-gradient(180deg,rgba(2,5,14,.88),rgba(2,5,14,.74))!important}
 .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:focus-visible{outline:2px solid #fff!important; outline-offset:-4px!important}
 
-/* ============ téléphone et tablette : quatre vitrines l'une sous l'autre, l'aigle en grand à gauche ============ */
 @media(max-width:899px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{display:grid!important; grid-template-columns:minmax(0,1fr)!important; gap:10px!important; margin:26px 0 0!important; overflow:visible!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{
@@ -2107,13 +2088,11 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
     column-gap:8px!important; min-height:0!important; height:auto!important; width:auto!important; padding:0 12px 0 0!important; border-radius:16px!important;
     background-size:var(--tl,118%) auto!important; background-position:var(--tx,70%) var(--pt,44%)!important;
   }
-  /* la boutique reste allumée derrière l'aigle, et on la devine encore derrière le texte */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu::before{
     background:
       linear-gradient(90deg,rgba(3,7,18,.30) 0,rgba(3,7,18,.36) 34%,rgba(3,7,18,.68) 52%,rgba(3,7,18,.76) 100%)!important;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22)!important; border-radius:16px!important;
   }
-  /* l'aigle garde sa place dans la grille : il donne sa hauteur à la vitrine, avec un peu d'air autour */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fondn{position:relative!important; grid-column:1!important; grid-row:1!important; width:calc(100% - 5px)!important; height:auto!important; aspect-ratio:1/1!important; align-self:center!important; margin:5px 0 5px 5px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille{display:none!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .bande{
@@ -2139,21 +2118,16 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{width:34px!important; height:34px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important}
 }
-/* très petit téléphone : un peu plus de place pour le texte, l'aigle garde la taille qu'il a sur le site en ligne */
 @media(max-width:349px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{grid-template-columns:40% minmax(0,1fr)!important}
 }
-/* tablette : deux vitrines par rang, dès que chacune a la largeur d'un téléphone */
 @media(min-width:740px) and (max-width:899px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:12px!important}
 }
 
-/* ============ ordinateur : la rue d'un seul tenant, la vitrine visée s'ouvre ============ */
 @media(min-width:900px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{
-    --hv:clamp(520px,calc(100vh - 150px),620px);      /* la hauteur de la rue : elle tient dans l'écran */
-    --ha:calc(var(--hv) - 234px);                     /* la place de l'aigle, au-dessus du texte */
-    display:flex!important; flex-direction:row!important; gap:0!important; height:var(--hv)!important; margin:30px 0 0!important;
+    --hv:clamp(520px,calc(100vh - 150px),620px);    --ha:calc(var(--hv) - 234px);    display:flex!important; flex-direction:row!important; gap:0!important; height:var(--hv)!important; margin:30px 0 0!important;
     border-radius:20px!important; overflow:hidden!important; isolation:isolate; background:#030712!important;
     box-shadow:0 0 0 1px rgba(255,255,255,.13),0 46px 60px -44px #000!important;
   }
@@ -2161,40 +2135,32 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
     display:flex!important; flex-direction:column!important; justify-content:flex-end!important; align-items:stretch!important;
     flex:1 1 0!important; min-width:0!important; width:auto!important; height:auto!important; min-height:0!important;
     padding:0 20px 22px 23px!important; border-radius:0!important;
-    /* la photo ne change jamais de taille : la vitrine qui s'ouvre la découvre, sans l'étirer */
     background-size:max(100%,var(--pl,500px),calc(var(--hv) * var(--forme))) auto!important;
     transition:flex-grow .6s cubic-bezier(.22,.7,.2,1),background-position .6s cubic-bezier(.22,.7,.2,1)!important;
   }
-  /* sous le texte, la rue mouillée garde ses reflets ; entre deux vitrines, un montant */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu::before{
     background:
       linear-gradient(90deg,#030712 0,#030712 3px,rgba(3,7,18,0) 3px),
       linear-gradient(180deg,rgba(3,7,18,.1) 0,rgba(3,7,18,.1) 46%,rgba(3,7,18,.66) 66%,rgba(3,7,18,.82) 82%,rgba(3,7,18,.88) 100%)!important;
   }
-  /* la première vitrine n'a pas de montant à gauche */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="77c26f05"]::before{
     background:
       linear-gradient(180deg,rgba(3,7,18,.1) 0,rgba(3,7,18,.1) 46%,rgba(3,7,18,.66) 66%,rgba(3,7,18,.82) 82%,rgba(3,7,18,.88) 100%)!important;
   }
-  /* l'aigle : entier, aussi large que sa vitrine, posé en enseigne tout en haut : dessous, on voit la boutique allumée.
-     Les 4 partent de la même ligne ; celui de la vitrine ouverte descend jusqu'au texte. */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fondn{
     left:50%!important; top:14px!important; width:min(calc(100% - 30px),var(--ha))!important; height:auto!important; aspect-ratio:1/1!important;
     transform:translateX(-50%)!important; transition:none!important;
   }
-  /* le haut de l'immeuble dans la nuit, jusque sous l'aigle : il suit la vitrine quand elle s'ouvre */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .brille{
     left:0!important; top:0!important; width:100%!important; height:auto!important; aspect-ratio:1/1.12!important; max-height:calc(var(--ha) + 64px)!important; transform:none!important;
     background:linear-gradient(180deg,rgba(3,7,18,.86) 0,rgba(3,7,18,.78) 56%,rgba(3,7,18,0) 100%)!important;
   }
-  /* dans la vitrine ouverte, la boutique reste allumée autour du grand aigle */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .brille,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .brille,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .brille{
     background:linear-gradient(180deg,rgba(3,7,18,.8) 0,rgba(3,7,18,.5) 42%,rgba(3,7,18,.3) 74%,rgba(3,7,18,0) 100%)!important;
   }
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .bande{display:flex!important; flex-direction:column!important; align-items:flex-start!important; flex:none!important; width:auto!important; padding:0!important; gap:0!important}
-  /* le trait de couleur est à la même hauteur dans les 4 vitrines, le nom posé sur la même ligne */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b{display:flex!important; flex-direction:column!important; justify-content:space-between!important; align-items:flex-start!important; min-height:53px!important;
     font-size:21px!important; line-height:1.08!important; margin:0 0 8px!important; letter-spacing:-.028em!important; transition:font-size .6s cubic-bezier(.22,.7,.2,1)!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu small{font-size:15px!important; line-height:1.4!important; margin:0 0 16px!important; min-height:63px!important; max-width:330px!important}
@@ -2203,14 +2169,11 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
     transition:font-size .45s cubic-bezier(.22,.7,.2,1),height .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1),padding .45s cubic-bezier(.22,.7,.2,1)!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .px em{font-size:13px!important; line-height:38px!important; transition:font-size .45s cubic-bezier(.22,.7,.2,1),line-height .45s cubic-bezier(.22,.7,.2,1)!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb .px{font-size:12.5px!important; letter-spacing:.06em!important}
-  /* la flèche : sur chaque vitrine, plus petite quand elle est fermée ; elle grandit dans celle qu'on vise */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{position:absolute!important; right:0!important; bottom:2px!important; opacity:1!important; transform:scale(.8)!important; transform-origin:100% 100%!important; transition:opacity .3s ease,transform .45s cubic-bezier(.22,.7,.2,1)!important}
 
-  /* la vitrine ouverte : la première au repos, puis celle qu'on vise (souris ou clavier) */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"],
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus{flex-grow:2.5!important}
-  /* le café : fermé, on voit le comptoir, les tables et le vélo ; ouvert, tout le café (personne n'est coupé par le bord) */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"],
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu[href*="77c26f05"]:hover,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu[href*="77c26f05"]:focus{--px:60%}
@@ -2220,7 +2183,6 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .fl,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .fl,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .fl{opacity:1!important; transform:none!important}
-  /* dans la vitrine ouverte, le prix a la taille qu'il a sur le site en ligne */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover):not(:focus-within) a.tu[href*="77c26f05"] .px,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover .px,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu:focus .px{height:44px!important; font-size:20px!important; line-height:42px!important; padding:0 13px 0 14px!important}
@@ -2231,7 +2193,6 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:14px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu:hover{transform:none!important}
 }
-/* écran d'ordinateur étroit : les vitrines fermées restent lisibles */
 @media(min-width:900px) and (max-width:1199px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille{--hv:clamp(500px,calc(100vh - 150px),580px); --ha:calc(var(--hv) - 240px)}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{padding:0 14px 18px 17px!important}
@@ -2257,10 +2218,8 @@ section:has(.ldr-bloc):not(#page-ui *),section:has(.ldr-bloc) [id^="row-"]:has(.
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu.ldr-rb:hover .px,
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille:not(:hover) a.tu.ldr-rb:focus .px{font-size:13px!important}
 }
-/* tablette couchée, petit ordinateur : les noms tiennent sur une ligne */
 @media(min-width:900px) and (max-width:1023px){
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu{padding:0 12px 18px 14px!important}
-  /* trop étroit pour le prix et la flèche côte à côte : la flèche n'est que dans la vitrine ouverte */
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu .fl{opacity:0!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu b{font-size:17.5px!important}
   .ldr-bloc:not(#n):not(#n):not(#n) .v3 .grille a.tu small{font-size:14px!important}
