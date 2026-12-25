@@ -1345,7 +1345,7 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
    Une offre = une grande carte, son aigle entier dessus. On glisse du doigt de l'une à l'autre. */
 @media(max-width:1023px){
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav #ldr-acc-offres .ldr-acc-liste.ldr-acc-liste{
-    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;order:0;grid-column:1/-1;gap:10px!important;min-height:0;margin:0 -16px;padding:4px 34px 12px;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;order:0;grid-column:1/-1;gap:12px!important;min-height:0;margin:0 -16px;padding:4px 28px 12px;
     overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
   }
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav #ldr-acc-offres .ldr-acc-liste::-webkit-scrollbar{display:none}
@@ -1365,7 +1365,7 @@ body.ldr-rb-page #rd-veille,body.ldr-rb-page a.rd-so[href="#rd-veille"],body.ldr
   /* sa couleur : un liseré en haut, une lueur au sol */
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre[class*="ldr-c-"]::after{
     content:""!important;display:block!important;position:absolute!important;z-index:-2!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;opacity:1!important;transform:none!important;box-shadow:none!important;
-    background:linear-gradient(90deg,transparent,var(--c-o),transparent) 50% 0/70% 2px no-repeat,radial-gradient(90% 46% at 50% 100%,color-mix(in srgb,var(--c-o) 24%,transparent),transparent 72%)!important;
+    background:radial-gradient(90% 46% at 50% 100%,color-mix(in srgb,var(--c-o) 24%,transparent),transparent 72%)!important;
   }
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>.ldr-tuile{display:none!important}
   #ldr-nav#ldr-nav#ldr-nav#ldr-nav .ldr-acc-offre>span:not(.ldr-tuile):not(.ldr-fleche){flex:none!important;max-width:none!important;min-width:0;padding:0 58px 0 0!important;display:flex!important;flex-direction:column;align-items:flex-start;gap:6px}
