@@ -205,6 +205,12 @@ def rue(s):
     assert s.count(pc) == 1 and s.count(tel) == 1
     s = s.replace(pc, 'Tester ma fiche Google</b><small>Votre score sur 100</small><span class="ldr-gratuit">gratuit</span>')
     s = s.replace(tel, 'Tester ma fiche Google<span class="ldr-gratuit">Score gratuit</span>')
+    # téléphone : les 4 noms au-dessus des cartes (cachés hors de l'idée « les cartes »)
+    liste = '<div class="ldr-acc-liste"><a href="https://www.agence-ldr.fr/d123ba74" class="ldr-acc-offre'
+    assert s.count(liste) == 1
+    onglets = ''.join('<button type="button" class="ldr-c-%s" data-o="%s">%s</button>' % (o, o, n)
+                      for o, n in [('web', 'Site web'), ('maps', 'Fiche Google'), ('res', 'Réseaux'), ('radar', 'Radars')])
+    s = s.replace(liste, '<div class="ldr-onglets" role="group" aria-label="Aller à une offre">%s</div>' % onglets + liste)
     css = (lis(os.path.join(ICI, 'menu-rue.css')) + lis(os.path.join(ICI, 'menu-tel-base.css')) + lis(os.path.join(ICI, 'menu-tel-%s.css' % os.environ.get('LDR_TEL', 'a')))).replace('¤', BARRE).replace('@IMG', IMG)
     js = lis(os.path.join(ICI, 'menu-rue.js')).replace('@IMG', IMG)
     for o, n in AIGLES:

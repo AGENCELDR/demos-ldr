@@ -1,6 +1,7 @@
 
 /* ============ le menu du TÉLÉPHONE, le socle (25/12/2026, pas en ligne) ============
    La nuit des aigles, exactement : leurs images d'origine s'y posent sans découpe ni bord. */
+¤ .ldr-onglets{display:none}
 @media(max-width:1023px){
   ¤ .ldr-nav-panneau{background:#030712!important;padding:0!important}
   ¤.ldr-nav-ouvert .ldr-nav-barre{background:#030712!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

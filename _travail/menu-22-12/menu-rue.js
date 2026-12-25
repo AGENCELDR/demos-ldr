@@ -17,3 +17,27 @@
   }
   if(document.readyState==='complete') setTimeout(charge,300); else window.addEventListener('load',function(){setTimeout(charge,300)});
 })();
+
+/* téléphone, « les cartes » : la carte du milieu passe devant, son nom s'allume en haut, on touche un nom pour y aller */
+(function(){
+  var nav=document.getElementById('ldr-nav'); if(!nav) return;
+  var L=nav.querySelector('#ldr-acc-offres .ldr-acc-liste'),O=nav.querySelector('.ldr-onglets'); if(!L||!O) return;
+  var B=[].slice.call(O.querySelectorAll('button')),C=B.map(function(b){return L.querySelector('.ldr-acc-offre.ldr-c-'+b.getAttribute('data-o'))}),t=0;
+  if(C.indexOf(null)>-1) return;
+  function milieu(c){return c.offsetLeft-L.offsetLeft+c.offsetWidth/2}
+  function maj(){
+    t=0; var m=L.scrollLeft+L.clientWidth/2,pres=0,dm=1e9;
+    C.forEach(function(c,k){var d=Math.abs(milieu(c)-m)/(c.offsetWidth||1); if(d<dm){dm=d;pres=k} c.style.setProperty('--d',Math.min(1,d).toFixed(3))});
+    B.forEach(function(b,k){b.classList.toggle('ldr-on',k===pres)});
+  }
+  function dem(){ if(!t) t=requestAnimationFrame(maj) }
+  function va(k,doux){L.scrollTo({left:milieu(C[k])-L.clientWidth/2,behavior:doux?'smooth':'auto'})}
+  L.addEventListener('scroll',dem,{passive:true}); window.addEventListener('resize',dem);
+  B.forEach(function(b,k){b.addEventListener('click',function(){va(k,true)})});
+  new MutationObserver(function(){
+    if(!nav.classList.contains('ldr-nav-ouvert')) return;
+    var ici=0; C.forEach(function(c,k){ if(c.classList.contains('ldr-ici')) ici=k });
+    va(ici,false); dem();
+  }).observe(nav,{attributes:true,attributeFilter:['class']});
+  maj();
+})();
