@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#030712">
+<title>Agence LDR · haut de page, choix 1 « En direct » (essai, pas en ligne)</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preload" as="image" href="../img/rue-2880.webp" imagesrcset="../img/rue-1600.webp 1600w, ../img/rue-2880.webp 2880w" imagesizes="100vw" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/rue-tel-780.webp" imagesrcset="../img/rue-tel-780.webp 780w, ../img/rue-tel-1170.webp 1170w" imagesizes="100vw" media="(max-width:899px)" fetchpriority="high">
+<link rel="stylesheet" href="https://use.typekit.net/uiw2zwa.css">
+<style>
+/* =====================================================================
+   CHARTE DE L'AGENCE (19/12, même méthode que les thèmes Table et Comptoir)
+   Idée      : une agence sérieuse a sa plaque dans la rue. La nuit, ce qui est allumé se touche.
+   Matières  : toutes en photo. La rue de nuit (nette, jamais floutée), ses pavés,
+               l'aluminium noir sablé (plaques, menu), l'or brossé (« LDR », liserés fins),
+               le papier crème (boutons d'action, plaques de prix, commandes). Jamais de fond uni.
+   Couleurs  : nuit #030712, blanc #F5F5F4, crème #F6F0E2, or du logo #E9C98B,
+               les 4 offres : orange #F59E0B, bleu #38BDF8, vert #34D399, rose #EC4899.
+               Elles ne servent qu'à dire « quelle offre », jamais à agir.
+   Action    : UNE couleur pour agir, le blanc crème (la lumière des vitrines). Aucun dégradé métal.
+   Polices   : 2. Neue Haas Grotesk (titres, textes, prix : chiffres droits) + Warbler Display
+               en italique pour la phrase d'accent et « LDR ». Jamais de chiffres en Warbler.
+   Formes    : plaques à coins cassés, liseré d'or en haut, pointe inclinée à la couleur de l'offre.
+               Pas de pastille ronde, pas de rectangle plat.
+   Prix      : toujours sur une plaque de papier crème, chiffres nuit, bande à la couleur de l'offre.
+   Écrans    : jamais d'appareil dessiné. L'écran flotte sans cadre dans la rue, avec son reflet.
+   Tout se touche : plaque, prix, aigle, écran. Rien qui ressemble à un bouton sans en être un.
+   ===================================================================== */
+:root{
+  --nuit:#030712;--blanc:#F5F5F4;--creme:#F6F0E2;--or:#E9C98B;
+  --alu:linear-gradient(180deg,rgba(13,20,40,.42),rgba(3,6,14,.7)),url(../img/m-alu-noir.webp) center/cover;
+  --papier:linear-gradient(180deg,rgba(255,254,250,.62) 0%,rgba(246,240,226,.16) 55%,rgba(224,214,194,.5) 100%),url(../img/m-papier-creme.webp) center/cover;
+  --sw:#F59E0B;--fg:#38BDF8;--rs:#34D399;--rd:#EC4899;
+  --m:clamp(18px,4.6vw,72px);
+  --t:"neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --x:"neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --e:"warbler-display",Georgia,"Times New Roman",serif;
+  --s:.68;--aigle:300px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--nuit)}
+body{font-family:var(--x);color:var(--blanc);background:var(--nuit);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* ---------- formes : la plaque à coins cassés ---------- */
+.pq{position:relative;display:inline-flex;isolation:isolate}
+.pq>.om{position:absolute;z-index:-1;inset:10px 6px -10px;border-radius:14px;background:rgba(0,0,0,.6);filter:blur(14px);pointer-events:none}
+.pq>.co{--c:12px;--b:rgba(255,255,255,.2);position:relative;display:flex;align-items:center;width:100%;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+  background:
+   linear-gradient(135deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 0 0/var(--c) var(--c) no-repeat,
+   linear-gradient(45deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 100% 0/var(--c) var(--c) no-repeat,
+   linear-gradient(135deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 100% 100%/var(--c) var(--c) no-repeat,
+   linear-gradient(45deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 0 100%/var(--c) var(--c) no-repeat,
+   var(--fond,var(--alu));
+  box-shadow:inset 0 0 0 1px var(--b),inset 0 1px 0 rgba(255,255,255,.22)}
+.verre>.co::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:2px;background:url(../img/m-or-brosse.webp) center/cover;opacity:.9;pointer-events:none}
+
+/* ---------- boutons : une seule couleur d'action, le blanc crème ---------- */
+.bt{min-height:56px;font-family:var(--x);font-weight:700;font-size:16px;letter-spacing:-.005em;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bt>.co{padding:0 0 0 20px;gap:14px;justify-content:space-between}
+.bt .pt{align-self:stretch;flex:none;width:56px;display:grid;place-items:center;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+.bt .pt svg{width:20px;height:20px;margin-left:10px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bt:hover{transform:translateY(-2px)}.bt:hover .pt svg{transform:translateX(4px)}.bt:active{transform:translateY(1px) scale(.985)}
+.bt-clair>.co{--b:rgba(255,255,255,.95);--fond:var(--papier);color:#0b1020;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 0 rgba(11,16,32,.10)}
+.bt-clair .pt{background:#0b1020 url(../img/m-alu-noir.webp) center/cover;color:var(--or)}
+.bt-verre>.co{--b:rgba(255,255,255,.34);--fond:linear-gradient(180deg,rgba(30,42,74,.3),rgba(6,10,22,.56)),url(../img/m-alu-noir.webp) center/cover;color:#fff}
+.bt-verre .pt{background:rgba(255,255,255,.12);color:#fff}
+.bt-petit{min-height:46px;font-size:14.5px}.bt-petit>.co{--c:10px;padding-left:15px;gap:8px}.bt-petit .pt{width:44px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}.bt-petit .pt svg{width:17px;height:17px;margin-left:8px}
+
+/* ---------- tête ---------- */
+.tete{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;gap:22px;padding:16px var(--m) 0}
+.marque{display:flex;align-items:center;gap:12px;flex:none}
+.marque img{width:58px;height:58px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
+.marque .mq{display:grid;justify-items:start;line-height:1}
+.marque .mq i{font-style:normal;font-family:var(--x);font-weight:500;font-size:10.5px;letter-spacing:.46em;color:#fff;padding-left:2px}
+.marque .mq b{font-family:var(--e);font-weight:700;font-size:31px;letter-spacing:.04em;color:var(--or);margin-top:3px;background:url(../img/m-or-brosse.webp) center/240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.marque .dv{font-family:var(--x);font-weight:700;font-size:10px;line-height:1.35;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);padding-left:12px;border-left:1px solid rgba(233,201,139,.55)}
+.menu{margin-left:auto;display:flex;align-items:stretch}
+.menu>.co{--c:10px;--b:rgba(255,255,255,.18);padding:0 8px;min-height:48px}
+.menu a{position:relative;display:flex;align-items:center;padding:0 14px;min-height:48px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.92);white-space:nowrap;transition:color .2s}
+.menu a[style]::before{content:"";position:absolute;left:14px;right:14px;top:9px;height:2px;background:var(--k);box-shadow:0 0 10px var(--k);transform:scaleX(.22);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.menu a:hover{color:#fff}.menu a:hover::before{transform:scaleX(1)}
+.menu .sep{width:1px;margin:12px 6px;background:rgba(255,255,255,.16)}
+.menu-btn{display:none}
+
+/* ---------- haut de page (ordinateur) ---------- */
+.haut{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-columns:minmax(350px,33%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(18px,2.4vw,44px);padding:92px var(--m) 22px;overflow:hidden}
+.fond{position:absolute;z-index:-3;inset:0;background:#0a1020}
+.fond img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,100%) 62%}
+.voile{position:absolute;z-index:-2;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(3,7,18,.74) 0,rgba(3,7,18,.3) 96px,rgba(3,7,18,0) 190px),
+  linear-gradient(90deg,rgba(3,7,18,.84) 0,rgba(3,7,18,.7) 20%,rgba(3,7,18,.3) 36%,rgba(3,7,18,0) 50%),
+  linear-gradient(0deg,var(--nuit) 0,rgba(3,7,18,.66) 64px,rgba(3,7,18,.34) 170px,rgba(3,7,18,0) 290px)}
+
+.texte{grid-column:1;grid-row:1;align-self:center;padding:6px 0 14px;min-width:0;container-type:inline-size}
+@media(min-width:900px){.texte h1 em{white-space:nowrap;font-size:min(1.07em,12.4cqi)}}
+.lieu{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.9)}
+.lieu::before{content:"";flex:none;width:26px;height:1px;background:var(--or)}
+h1{margin-top:16px;font-family:var(--t);font-weight:700;font-size:clamp(42px,4.4vw,80px);line-height:1;letter-spacing:-.022em;word-spacing:.05em;text-wrap:balance;text-shadow:0 2px 30px rgba(3,7,18,.5)}
+h1 em{display:block;margin-top:.1em;font-family:var(--e);font-style:italic;font-weight:400;font-size:1.07em;letter-spacing:-.008em;line-height:1.04}
+.sonne{display:inline-block;transform-origin:50% 85%;transition:color .3s,text-shadow .3s}
+.sonne.ding{animation:sonne .95s ease-out;color:#fff3d6;text-shadow:0 0 28px rgba(233,201,139,.85)}
+@keyframes sonne{0%,100%{transform:none}10%{transform:rotate(-3deg) translateY(-2px)}22%{transform:rotate(2.6deg)}34%{transform:rotate(-2deg)}46%{transform:rotate(1.5deg)}58%{transform:rotate(-1deg)}70%{transform:rotate(.5deg)}}
+.sous{margin-top:20px;max-width:30em;text-wrap:pretty;font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5;color:rgba(245,245,244,.92)}
+.sous b{font-weight:700;color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.actions .bt{min-width:252px}
+.gages{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;list-style:none;font-size:13.5px;color:rgba(255,255,255,.86)}
+.gages li{display:flex;align-items:center;gap:9px}.gages li::before{content:"";width:14px;height:1px;background:var(--or)}
+
+/* ---------- la scène : la rue vivante, l'aigle, le téléphone du patron ---------- */
+.scene{grid-column:2;grid-row:1;align-self:stretch;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(8px,1.4vw,24px);min-height:0}
+.rue{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;min-width:0}
+.rue-haut{width:100%;display:flex;justify-content:flex-end}
+.vos{position:absolute;z-index:2;left:0;top:4px;display:grid;justify-items:start;gap:12px}
+.vos .qui{justify-items:start}
+.aigle{flex:none;width:var(--aigle);max-width:100%;height:auto;margin-left:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 22px 40px rgba(0,0,0,.55));transition:filter .35s}
+.aigle.eclat{filter:brightness(1.2) drop-shadow(0 0 34px rgba(233,201,139,.7)) drop-shadow(0 22px 40px rgba(0,0,0,.55))}
+.recit{position:relative;width:100%;display:grid;justify-items:center;gap:7px;text-align:center;padding:0 6px}
+.recit::before{content:"";position:absolute;z-index:-1;inset:-16px -10px -18px;background:radial-gradient(closest-side,rgba(3,7,18,.6),rgba(3,7,18,.34) 60%,rgba(3,7,18,0));pointer-events:none}
+.recit .pts{display:flex;gap:6px}
+.recit .pts i{width:16px;height:2px;background:rgba(255,255,255,.34);transition:background .3s,box-shadow .3s}
+.recit .pts i.on{background:var(--or);box-shadow:0 0 8px rgba(233,201,139,.9)}
+#recit-t{min-height:1.35em;font-weight:500;font-size:clamp(16px,1.28vw,19px);line-height:1.35;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 18px rgba(3,7,18,.95);text-wrap:balance}
+#recit-t.change{animation:dit .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes dit{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.recit-b{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px}
+.rejouer{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--or);padding:0 10px;min-height:46px}
+.rejouer svg{width:16px;height:16px}
+.rejouer:hover{color:#fff}
+
+.cote{position:relative;align-self:center;display:grid;justify-items:center;gap:10px}
+.qui{display:grid;justify-items:center;gap:2px;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:nowrap}
+.qui span{display:flex;align-items:center;gap:9px}
+.qui i{width:7px;height:7px;background:var(--or);transform:rotate(45deg);box-shadow:0 0 10px rgba(233,201,139,.9)}
+.qui small{font-size:11.5px;font-weight:500;letter-spacing:.03em;text-transform:none;color:rgba(255,255,255,.86)}
+.qui .tl{display:none}
+.pose{position:relative;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform:perspective(1700px) rotateY(-9deg);transform-origin:100% 50%;will-change:transform}
+.cote:hover .pose,.cote.pris .pose,.cote:focus-within .pose{transform:perspective(1700px) rotateY(0deg)}
+.ecran{position:relative;width:calc(390px*var(--s));height:calc(var(--hi,800px)*var(--s));border-radius:calc(30px*var(--s));overflow:hidden;background:#e7e5df top center/100% auto no-repeat;
+  box-shadow:0 0 0 1px rgba(255,255,255,.18),0 34px 70px -18px rgba(0,0,0,.85),0 0 90px -20px rgba(245,180,80,.4);
+  -webkit-box-reflect:below 8px linear-gradient(180deg,rgba(0,0,0,0) 89%,rgba(0,0,0,.16));transition:box-shadow .5s}
+.ecran iframe{position:absolute;left:0;top:0;width:390px;height:var(--hi,800px);border:0;transform:scale(var(--s));transform-origin:0 0;background:transparent}
+.ecran::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 1px 0 rgba(255,255,255,.5);
+  background:linear-gradient(118deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 84%,rgba(255,255,255,.05) 100%)}
+.cote.recu .ecran{box-shadow:0 0 0 2px rgba(240,180,60,.95),0 34px 70px -18px rgba(0,0,0,.85),0 0 100px 0 rgba(245,170,50,.8)}
+.lueur{position:absolute;z-index:-1;left:-8%;right:-8%;bottom:calc(-58px*var(--s));height:calc(120px*var(--s));background:radial-gradient(closest-side,rgba(255,196,110,.42),rgba(255,196,110,0));filter:blur(10px);pointer-events:none}
+
+/* ---------- ce qui vole dans la rue : la commande part, la réponse revient ---------- */
+.vols{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.signal{position:absolute;left:0;top:0;width:0;height:0}
+.signal i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff3d6;box-shadow:0 0 18px 6px rgba(255,214,140,.85);animation:pt 1.9s ease-out forwards}
+.signal b{position:absolute;left:-34px;top:-34px;width:68px;height:68px;border-radius:50%;border:1px solid rgba(255,224,160,.55);opacity:0;animation:onde 1.9s ease-out forwards}
+.signal b+b{display:none}
+@keyframes onde{0%{transform:scale(.12);opacity:.95}100%{transform:scale(1);opacity:0}}
+@keyframes pt{0%{transform:scale(.2);opacity:0}15%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.6);opacity:0}}
+.jeton{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;white-space:nowrap;padding:8px 13px 7px;font-size:13.5px;font-weight:700;line-height:1.2;color:#0b1020;background:var(--papier);
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);will-change:transform,opacity;opacity:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.jeton i{flex:none;width:8px;height:8px;background:var(--sw);transform:rotate(45deg)}
+.jeton.ok i{background:#1f9d57}
+.jeton small{font-weight:500;font-size:12.5px;color:#3b4252}
+
+/* ---------- les 4 offres, prix sur plaque ---------- */
+.bande-offres{grid-column:1/-1;grid-row:2;position:relative;z-index:5;margin-top:30px}
+.tout{display:flex;align-items:center;gap:14px;text-wrap:balance;margin-bottom:12px;font-family:var(--e);font-style:italic;font-weight:400;font-size:clamp(19px,1.55vw,23px);line-height:1.2;color:#fff;text-shadow:0 1px 14px rgba(3,7,18,.9)}
+.tout::before{content:"";flex:none;width:34px;height:1px;background:var(--or)}
+.offres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.of{display:flex;min-width:0;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.of>.co{--c:14px;--b:rgba(255,255,255,.19);min-height:108px;padding:0 0 0 108px;gap:10px;justify-content:space-between;align-items:stretch}
+.of .ai{position:absolute;z-index:2;left:3px;top:50%;width:94px;height:94px;object-fit:contain;transform:translateY(-52%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.of .tx{min-width:0;padding:12px 0 11px;display:flex;flex-direction:column;align-items:flex-start}
+.of .nm{display:block;font-family:var(--t);font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.of .ph{display:block;margin-top:3px;margin-bottom:8px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);text-wrap:pretty}
+.of .px{position:relative;display:inline-flex;align-items:baseline;gap:5px;margin-top:8px;padding:5px 11px 4px 16px;font-family:var(--t);font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.01em;color:#0b1020;font-variant-numeric:lining-nums tabular-nums;background:var(--papier);margin-top:auto!important;
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);white-space:nowrap}
+.of .px::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--k)}
+.of .px small{font-family:var(--x);font-weight:500;font-size:12.5px;letter-spacing:0;color:#3b4252}
+.of .fl{align-self:stretch;flex:none;width:48px;display:grid;place-items:center;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);background:var(--papier);color:#0b1020;box-shadow:inset 0 -18px 22px -14px rgba(0,0,0,.35),inset 0 14px 18px -14px rgba(255,255,255,.5)}
+.of .fl svg{width:20px;height:20px;margin-left:9px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.of:hover{transform:translateY(-4px)}.of:hover .ai{transform:translateY(-58%) scale(1.07)}.of:hover .fl svg{transform:translateX(4px)}
+.of.prep .px{color:var(--or);background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(233,201,139,.45);font-size:15px;letter-spacing:.02em;padding:6px 10px 5px}
+.of.prep .px::before{display:none}
+.of.prep .fl{background:var(--papier);color:#0b1020}
+.of.prep .ai{filter:saturate(.75) brightness(.9) drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+
+.note-essai{background:linear-gradient(180deg,rgba(3,7,18,.8),rgba(3,7,18,.93)),url(../img/m-alu-noir.webp) center/cover;padding:16px var(--m) 28px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+
+/* ---------- le site d'exemple en grand ---------- */
+.essai{position:fixed;z-index:60;inset:0;display:none;grid-template-rows:auto 1fr;grid-template-columns:minmax(0,1fr);background:var(--nuit)}
+.essai.ouvert{display:grid}
+.essai-b{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:linear-gradient(180deg,#0c1328,#060a16);border-bottom:1px solid rgba(233,201,139,.4)}
+.essai-b .ret{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 6px;font-size:14px;font-weight:700;color:#fff;white-space:nowrap}
+.essai-b .ret svg{width:18px;height:18px}
+.essai-b .ex{min-width:0;flex:0 1 auto;margin-left:6px;font-size:13px;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cotes{margin-left:auto;flex:none;display:flex;gap:4px;padding:3px;background:rgba(255,255,255,.08);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
+.cotes button{position:relative;min-height:40px;padding:0 13px;font-size:13.5px;font-weight:700;color:rgba(255,255,255,.86);white-space:nowrap;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}
+.cotes button.actif{background:var(--creme);color:#0b1020}
+.cotes button .pas{display:none;margin-left:6px;min-width:18px;height:18px;padding:0 5px;font-size:11px;line-height:18px;background:#b3261e;color:#fff;border-radius:9px}
+.cotes button.neuf .pas{display:inline-block}
+.essai iframe{width:100%;height:100%;border:0;background:#22262a}
+
+/* ---------- menu téléphone ---------- */
+.feuille{position:fixed;z-index:50;inset:0;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(3,7,18,.78),rgba(3,7,18,.9) 40%,rgba(3,7,18,.96)),url(../img/rue-tel-780.webp) top center/cover;overflow:auto}
+.feuille.ouvert{display:flex}
+.feuille-t{display:flex;align-items:center;justify-content:space-between}
+.feuille-t button{min-height:46px;padding:0 4px 0 14px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.feuille-t button svg{width:22px;height:22px}
+.feuille nav{display:grid;gap:12px;margin-top:18px}
+.feuille .autres{display:grid;gap:2px;margin-top:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.feuille .autres a{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px;font-weight:500}
+.feuille .autres a::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--or);border-top:1.5px solid var(--or);transform:rotate(45deg)}
+.feuille .bas{margin-top:auto;padding-top:18px;display:grid;gap:12px}
+.feuille .bas .bt{width:100%}
+.feuille.ouvert nav>*,.feuille.ouvert .autres,.feuille.ouvert .bas{animation:monte .5s cubic-bezier(.2,.7,.2,1) both}
+.feuille.ouvert nav>*:nth-child(2){animation-delay:.05s}.feuille.ouvert nav>*:nth-child(3){animation-delay:.1s}.feuille.ouvert nav>*:nth-child(4){animation-delay:.15s}.feuille.ouvert .autres{animation-delay:.2s}.feuille.ouvert .bas{animation-delay:.24s}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- ordinateur étroit ---------- */
+@media(min-width:900px){
+  .vos{display:none}
+  .lien-essai{display:inline-flex!important;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:5px;text-decoration-thickness:1.5px;text-shadow:0 1px 10px rgba(3,7,18,.95)}
+  .lien-essai svg{width:16px;height:16px;color:var(--or)}
+}
+@media(max-width:1239px){
+  .menu a{padding:0 10px;font-size:14px}.menu a[style]::before{left:10px;right:10px}
+  .marque .dv{display:none}
+  .of>.co{padding-left:84px}.of .ai{width:72px;height:72px}.of .fl{width:40px}.of .ph{font-size:12.5px}
+}
+@media(max-width:1079px){
+  .menu{display:none}.menu-btn{display:inline-flex}.tete .bt-tete{margin-left:auto}.tete{gap:12px}
+  .offres{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- téléphone (et tablette debout) : la rue, l'aigle, puis votre téléphone devient celui du patron ---------- */
+@media(max-width:899px){
+  body{font-size:16px}
+  .tete{padding:10px 14px 0;gap:8px}
+  .marque{gap:8px}.marque img{width:46px;height:46px}
+  .marque .mq i{font-size:9px}.marque .mq b{font-size:25px;margin-top:2px}
+  .tete .bt-tete{margin-left:auto;min-height:44px;font-size:14px}
+  .tete .bt-tete .long{display:none}
+  .menu-btn{margin-left:0;min-height:44px}
+
+  .haut{display:flex;flex-direction:column;min-height:0;padding:64px 16px 26px}
+  .texte,.rue,.rue-haut{display:contents}
+  .vos{display:none}
+  .lieu,h1,.scene,.actions,.gages,.sous,.bande-offres{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+  .lieu{order:1}h1{order:2}.scene{order:3}.actions{order:4}.gages{order:5}.sous{order:6}.bande-offres{order:7}
+
+  .fond{inset:0 0 auto 0;aspect-ratio:1083/1771;background:none}
+  .fond img{object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+  .voile{background:linear-gradient(180deg,rgba(3,7,18,.86) 0,rgba(3,7,18,.6) 84px,rgba(3,7,18,.26) 150px,rgba(3,7,18,0) 215px,rgba(3,7,18,0) 330px,rgba(3,7,18,.34) 470px,rgba(3,7,18,.5) 100%)}
+
+  .lieu{font-size:12.5px;gap:8px}.lieu::before{width:18px}
+  h1{margin-top:6px;font-size:clamp(26px,8vw,35px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(3,7,18,.75)}
+  h1 em{font-size:1.09em;margin-top:.02em}
+
+  .scene{display:flex;flex-direction:column;position:relative}
+  .aigle{order:1;align-self:flex-end;width:min(37%,170px);margin:26px -4px -6px 0;position:relative;z-index:3;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+  .cote{order:2;display:block;align-self:stretch;justify-items:normal}
+  .qui{justify-items:start;gap:1px;margin:-34px 0 8px;font-size:11px;letter-spacing:.16em;position:relative;z-index:4;width:max-content;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 14px rgba(3,7,18,.95)}
+  .qui small.tl{display:block;padding-left:17px;font-size:12px;color:#fff}
+  .qui .pc{display:none}.qui .tl{display:flex}
+  .pose,.cote:hover .pose,.cote.pris .pose,.cote:focus-within .pose{transform:none}
+  .ecran{width:100%;height:calc(190px*var(--st,.918));border-radius:18px;-webkit-box-reflect:unset;
+    box-shadow:0 0 0 1px rgba(255,255,255,.2),0 24px 46px -14px rgba(0,0,0,.9),0 0 70px -18px rgba(245,180,80,.5)}
+  .ecran iframe{height:190px;transform:scale(var(--st,.918))}
+  .cote.recu .ecran{box-shadow:0 0 0 2px rgba(240,180,60,.95),0 24px 46px -14px rgba(0,0,0,.9),0 0 70px 0 rgba(245,170,50,.75)}
+  .lueur{display:none}
+  .recit{order:3;max-width:none;justify-items:start;text-align:left;gap:0;padding:8px 0 0}
+  .recit::before,.recit .pts{display:none}
+  #recit-t{min-height:2.7em;font-size:15.5px;line-height:1.35}
+  .recit-b{width:100%;justify-content:space-between;gap:0 14px;margin-top:-2px}
+  .lien-essai{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:var(--or);text-underline-offset:5px;text-decoration-thickness:1.5px}
+  .lien-essai svg{width:16px;height:16px;color:var(--or)}
+  .rejouer{padding:0;min-height:44px}
+
+  .actions{margin-top:6px;gap:10px}
+  .actions .bt{flex:1 1 100%}
+  .actions .bt-verre{min-height:50px}
+  .gages{margin-top:14px;font-size:13px;gap:6px 18px}
+  .sous{position:relative;z-index:6;margin-top:14px;font-size:15.5px;line-height:1.45;max-width:520px;text-shadow:0 1px 10px rgba(3,7,18,.9)}
+  .sous .pc{display:none}
+
+  .bande-offres{margin-top:26px;padding-top:4px}
+  .bande-offres::before{content:"";position:absolute;z-index:-1;left:-200vw;right:-200vw;top:-70px;bottom:-26px;
+    background:linear-gradient(180deg,var(--nuit) 0,rgba(3,7,18,.62) 90px,rgba(3,7,18,.5) 60%,rgba(3,7,18,.86) 100%),url(../img/paves-tel.webp) center top/min(100vw,780px) auto repeat}
+  .tout{font-size:20px;margin-bottom:14px;gap:12px}.tout::before{width:20px}
+  .offres{grid-template-columns:minmax(0,1fr);gap:12px}
+  .of>.co{min-height:104px;padding-left:108px}
+  .of .ai{width:96px;height:96px}
+  .of .fl{width:48px}
+  .of .nm{font-size:14px}.of .ph{font-size:13px}
+  .note-essai{padding:10px 16px 26px;background:linear-gradient(180deg,rgba(3,7,18,.86),rgba(3,7,18,.94)),url(../img/paves-tel.webp) center top/min(100vw,780px) auto repeat}
+}
+@media(max-width:520px){
+  .essai-b{padding-left:6px;padding-right:8px;gap:4px}
+  .essai-b .ex{display:none}
+  .essai-b .ret{padding:0 6px 0 2px;font-size:13.5px}
+  .cotes button{padding:0 10px;font-size:13px}
+}
+@media(max-width:374px){
+  .marque .mq b{font-size:23px}.marque img{width:42px;height:42px}
+  .marque{min-height:44px}
+  .tete .bt-tete{font-size:13.5px}.tete .bt-tete>.co{padding-left:12px;gap:6px}.tete .bt-tete .pt{width:40px}
+  .of>.co{padding-left:96px}.of .ai{width:86px;height:86px}.of .ph{font-size:12.5px}.of .px{font-size:18.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="tete">
+  <a class="marque" href="https://www.agence-ldr.fr/" aria-label="Agence LDR, Le Déclencheur de Résultats, accueil">
+    <img src="../img/aigle-160.webp" width="160" height="160" alt="">
+    <span class="mq"><i>AGENCE</i><b>LDR</b></span>
+    <span class="dv">Le Déclencheur<br>de Résultats</span>
+  </a>
+  <nav class="menu pq verre" aria-label="Menu principal"><span class="om"></span><span class="co">
+    <a style="--k:var(--sw)" href="https://www.agence-ldr.fr/77c26f05">Site web</a>
+    <a style="--k:var(--fg)" href="https://www.agence-ldr.fr/d123ba74">Fiche Google</a>
+    <a style="--k:var(--rs)" href="https://www.agence-ldr.fr/reseaux">Réseaux sociaux</a>
+    <a style="--k:var(--rd)" href="https://www.agence-ldr.fr/8ee0b286">Radars</a>
+    <i class="sep"></i>
+    <a href="https://www.agence-ldr.fr/qui-sommes-nous">Qui sommes-nous</a>
+  </span></nav>
+  <a class="pq bt bt-clair bt-petit bt-tete" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Devis<span class="long"> gratuit</span></span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+  <button class="pq verre bt bt-verre bt-petit menu-btn" id="ouvrir-menu" aria-haspopup="dialog" aria-controls="feuille"><span class="om"></span><span class="co" style="padding:0 14px"><span>Menu</span></span></button>
+</header>
+
+<main>
+<section class="haut" id="haut">
+  <div class="fond" id="fond"><picture>
+    <source media="(max-width:899px)" srcset="../img/rue-tel-780.webp 780w, ../img/rue-tel-1170.webp 1170w" sizes="100vw">
+    <img src="../img/rue-2880.webp" srcset="../img/rue-1600.webp 1600w, ../img/rue-2880.webp 2880w" sizes="100vw" alt="Une rue commerçante à la tombée de la nuit : lanternes, café, boulangerie éclairée" fetchpriority="high" decoding="async">
+  </picture></div>
+  <div class="voile"></div>
+
+  <div class="texte">
+    <p class="lieu">Agence web locale · Sainte-Menehould, Marne</p>
+    <h1>Vos clients commandent. <em>Votre téléphone <span class="sonne" id="sonne">sonne.</span></em></h1>
+    <p class="sous">Commande, réservation, demande de devis&nbsp;: votre site vous amène le client, et vous répondez d’un&nbsp;doigt. <span class="pc"><b>Touchez l’écran à droite&nbsp;: tout fonctionne vraiment.</b></span></p>
+    <div class="actions">
+      <a class="pq bt bt-clair" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Demander mon devis</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre bt bt-verre" href="https://www.agence-ldr.fr/d123ba74#ldr-test"><span class="om"></span><span class="co"><span>Tester ma fiche</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+    </div>
+    <ul class="gages"><li>Premier regard gratuit</li><li>Devis écrit avant tout</li></ul>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="rue" id="rue">
+      <div class="rue-haut">
+        <div class="vos">
+          <p class="qui"><span><i></i>Vos clients</span><small>dans la rue, au café, chez eux</small></p>
+          <button class="pq verre bt bt-verre bt-petit" id="b-essai" aria-label="Commander comme un client sur le site d'exemple"><span class="om"></span><span class="co"><span>Commander comme eux</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></button>
+        </div>
+        <img class="aigle" id="aigle" role="button" tabindex="0" aria-label="L'aigle de l'Agence LDR : touchez-le, un client commande" src="../img/aigle-560.webp" srcset="../img/aigle-560.webp 560w, ../img/aigle-1100.webp 1100w" sizes="(max-width:899px) 170px, 27vw" width="560" height="560" alt="">
+      </div>
+      <div class="recit" id="recit">
+        <span class="pts" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <p id="recit-t" aria-live="polite">La boutique est fermée. Les commandes arrivent quand même.</p>
+        <div class="recit-b">
+          <button class="lien-essai" id="b-essai-t">Commander comme un client <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+          <button class="rejouer" id="rejouer" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4"/></svg>Rejouer</button>
+        </div>
+      </div>
+    </div>
+    <div class="cote" id="cote-pa">
+      <p class="qui"><span class="pc"><i></i>Le téléphone du patron</span><small class="pc">Pain &amp; Ficelle, boulangerie d’exemple</small><span class="tl"><i></i>Le téléphone du patron</span><small class="tl">dans une boulangerie d’exemple</small></p>
+      <div class="pose"><div class="ecran" id="ec-pa"></div><span class="lueur"></span></div>
+    </div>
+  </div>
+
+  <div class="bande-offres">
+    <p class="tout">Tout ce qui fait venir vos clients, au même endroit.</p>
+    <nav class="offres" id="offres" aria-label="Nos 4 offres et leurs prix">
+      <a class="pq verre of" style="--k:var(--sw)" href="https://www.agence-ldr.fr/77c26f05"><span class="om"></span><img class="ai" src="../img/offre-site-web.webp" width="328" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Site web</b><span class="ph">Un site unique qui fait appeler ou&nbsp;réserver</span><span class="px"><small>dès</small>490&nbsp;€</span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of" style="--k:var(--fg)" href="https://www.agence-ldr.fr/d123ba74"><span class="om"></span><img class="ai" src="../img/offre-fiche-google.webp" width="324" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Fiche Google</b><span class="ph">Trouvé, choisi et appelé sur Google&nbsp;Maps</span><span class="px">590&nbsp;€ <small>une fois</small></span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of" style="--k:var(--rs)" href="https://www.agence-ldr.fr/reseaux"><span class="om"></span><img class="ai" src="../img/offre-reseaux.webp" width="324" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Réseaux sociaux</b><span class="ph">Vos vraies photos, publiées pour&nbsp;vous</span><span class="px"><small>dès</small>290&nbsp;€ <small>/mois</small></span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of prep" style="--k:var(--rd)" href="https://www.agence-ldr.fr/8ee0b286"><span class="om"></span><img class="ai" src="../img/offre-radars.webp" width="330" height="329" alt=""><span class="co"><span class="tx"><b class="nm">Radars</b><span class="ph">Savoir où sont vos prochains&nbsp;clients</span><span class="px">En préparation</span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+    </nav>
+  </div>
+
+  <div class="vols" id="vols" aria-hidden="true"></div>
+</section>
+<p class="note-essai">Haut de page à l’essai, pas en ligne. Pain &amp; Ficelle est une boulangerie d’exemple&nbsp;: un vrai site de l’Agence LDR, sans vrai commerce derrière.</p>
+</main>
+
+<!-- menu téléphone -->
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="feuille-t">
+    <a class="marque" href="https://www.agence-ldr.fr/"><img src="../img/aigle-160.webp" width="160" height="160" alt=""><span class="mq"><i>AGENCE</i><b>LDR</b></span></a>
+    <button id="fermer-menu">Fermer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav id="feuille-offres" aria-label="Nos offres"></nav>
+  <div class="autres">
+    <a href="https://www.agence-ldr.fr/qui-sommes-nous">Qui sommes-nous</a>
+    <a href="https://www.agence-ldr.fr/d123ba74#ldr-test">Tester ma fiche Google, gratuit</a>
+    <a href="tel:+33749232632">07 49 23 26 32</a>
+  </div>
+  <div class="bas">
+    <a class="pq bt bt-clair" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Demander mon devis</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+  </div>
+</div>
+
+<!-- le site d'exemple en grand : côté client et côté patron -->
+<div class="essai" id="essai" role="dialog" aria-modal="true" aria-label="Le site d'exemple en grand">
+  <div class="essai-b">
+    <button class="ret" id="essai-ret"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-6 6 6 6"/></svg>Agence LDR</button>
+    <span class="ex">Site d’exemple</span>
+    <div class="cotes" role="tablist"><button role="tab" data-c="client" class="actif">Côté client</button><button role="tab" data-c="patron">Côté patron<span class="pas">1</span></button></div>
+  </div>
+  <iframe id="f-essai" title="Pain &amp; Ficelle, site d'exemple"></iframe>
+</div>
+
+<script>
+(function(){
+'use strict';
+const CLE='ldr-accueil-demo-1', DEMO='../demo/index.html';
+const tel=matchMedia('(max-width:899px)'), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=s=>document.querySelector(s);
+const eur=v=>v.toFixed(2).replace('.',',')+'\u00a0€';
+try{localStorage.removeItem(CLE);}catch(e){}   /* chaque visite repart d'une démonstration propre */
+
+/* ---------- menu téléphone : les 4 offres avec leurs prix ---------- */
+const feuille=$('#feuille');
+$('#feuille-offres').innerHTML=$('#offres').innerHTML;
+const ouvrirMenu=()=>{feuille.classList.add('ouvert');document.body.style.overflow='hidden';$('#fermer-menu').focus();};
+const fermerMenu=()=>{feuille.classList.remove('ouvert');document.body.style.overflow='';};
+$('#ouvrir-menu').addEventListener('click',ouvrirMenu);$('#fermer-menu').addEventListener('click',fermerMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(feuille.classList.contains('ouvert'))fermerMenu();else if(essai.classList.contains('ouvert'))history.back();}});
+
+/* ---------- l'écran vivant du patron ---------- */
+const hote=$('#ec-pa'),cote=$('#cote-pa');let fP=null;
+function installer(){
+  hote.style.backgroundImage='url(../img/'+(tel.matches?'affiche-patron-compact.webp':'affiche-patron.webp')+')';
+  fP=document.createElement('iframe');fP.title='Les commandes vues par le boulanger';fP.setAttribute('scrolling','no');
+  fP.src=DEMO+'#'+(tel.matches?'patron-compact':'patron');hote.appendChild(fP);taille();
+}
+
+/* ---------- tailles : l'écran tient dans la hauteur, l'aigle reste grand ---------- */
+let FX=1;
+function taille(){
+  const r=document.documentElement.style;
+  if(tel.matches){r.setProperty('--st',(hote.clientWidth/390).toFixed(4));return;}
+  const sc=$('#scene'),W=sc.clientWidth,H=innerHeight;
+  const offres=$('.bande-offres').offsetHeight;
+  const bas=H>=840?offres+30+18:56;                       /* offres visibles au premier écran, ou juste sous le pli */
+  const dispo=H-92-44-22-bas, large=W*.46/390;
+  let s=Math.min(.9,dispo/800,large),hi=800;
+  if(s<.76){s=Math.max(.5,Math.min(.76,large));hi=Math.max(520,Math.min(800,Math.round(dispo/s)));}   /* écran plus court mais lisible */
+  const libre=W-390*s-24, vos=$('.vos').offsetWidth;          /* « Vos clients » tient à gauche de l'aigle sans le toucher */
+  const aigle=Math.max(150,Math.min(libre-10,vos?(libre-vos-8)/.9:libre,innerWidth*.27,hi*s*.6,420));
+  r.setProperty('--s',s.toFixed(4));r.setProperty('--hi',hi+'px');r.setProperty('--aigle',Math.round(aigle)+'px');
+  /* la photo se cale pour que la passante et le café restent dans la rue, entre le texte et l'écran */
+  const R=$('#haut').getBoundingClientRect(),k=Math.max(R.width/3840,R.height/2161),dw=3840*k,ex=dw-R.width;
+  const rue=$('#rue').getBoundingClientRect(),g=rue.left-R.left+70,d=rue.right-R.left-120;
+  let dec=ex;const xp=.587*dw-dec;
+  if(xp<g)dec=Math.max(0,.587*dw-g);else if(xp>d)dec=Math.min(ex,.587*dw-d);
+  FX=ex>1?dec/ex:1;r.setProperty('--fx',(FX*100).toFixed(1)+'%');
+}
+addEventListener('resize',taille);
+
+/* ---------- où sont les clients dans la rue (points pris sur la photo) ---------- */
+const LIEUX={passante:[.587,.585],cafe:[.474,.648],loin:[.381,.622]};
+function lieu(nom){
+  const R=$('#haut').getBoundingClientRect();
+  if(tel.matches){const a=$('#aigle').getBoundingClientRect();return[R.width*(nom==='cafe'?.27:nom==='loin'?.2:.32),a.top-R.top+a.height*.36];}   /* à gauche de l'aigle */
+  const img=$('#fond img'),iw=img.naturalWidth||2880,ih=img.naturalHeight||1621,k=Math.max(R.width/iw,R.height/ih),dw=iw*k,dh=ih*k;
+  const p=LIEUX[nom]||LIEUX.loin;let x=(R.width-dw)*FX+p[0]*dw,y=(R.height-dh)*.62+p[1]*dh;
+  const rue=$('#rue').getBoundingClientRect(),g=rue.left-R.left+26,d=rue.right-R.left-40;
+  if(x<g||x>d){x=g+(d-g)*(nom==='cafe'?.2:.46);}
+  const sc=$('#scene').getBoundingClientRect(),rc=$('#recit').getBoundingClientRect();y=Math.max(sc.top-R.top+sc.height*.42,Math.min(y,rc.top-R.top-56));
+  return[x,y];
+}
+function cible(){
+  const R=$('#haut').getBoundingClientRect(),e=hote.getBoundingClientRect();
+  return tel.matches?[e.left-R.left+e.width*.5,e.top-R.top+e.height*.62]:[e.left-R.left+e.width*.3,e.top-R.top+e.height*.44];
+}
+function signal(nom){
+  if(calme)return;const p=lieu(nom),s=document.createElement('span');s.className='signal';s.style.transform=`translate(${p[0]}px,${p[1]}px)`;
+  s.innerHTML='<i></i><b></b><b></b><b></b>';$('#vols').appendChild(s);setTimeout(()=>s.remove(),2800);
+}
+/* le jeton naît à un bout, reste un instant, puis vole jusqu'à l'autre */
+function voler(de,vers,html,ok,attente){
+  return new Promise(fin=>{
+    if(calme){fin();return;}
+    const el=document.createElement('div');el.className='jeton'+(ok?' ok':'');el.innerHTML='<i></i>'+html;$('#vols').appendChild(el);
+    const w=el.offsetWidth,h=el.offsetHeight,L=$('#haut').clientWidth;
+    const bx=x=>Math.max(8,Math.min(L-w-8,x-w/2));
+    const p0=[de[0],de[1]-h/2-16],p2=[vers[0],vers[1]],p1=[(p0[0]+p2[0])/2,tel.matches?Math.min(p0[1],p2[1])-26:Math.max(p0[1],p2[1])+60];   /* sur ordinateur la courbe passe sous l'aigle */
+    const N=26,dur=tel.matches?760:1150,t0=attente||0,tot=t0+dur,k=[];
+    k.push({transform:`translate(${bx(p0[0])}px,${p0[1]-h/2+8}px) scale(.7)`,opacity:0,offset:0});
+    if(t0){k.push({transform:`translate(${bx(p0[0])}px,${p0[1]-h/2}px) scale(1)`,opacity:1,offset:Math.min(.3,260/tot)});
+           k.push({transform:`translate(${bx(p0[0])}px,${p0[1]-h/2}px) scale(1)`,opacity:1,offset:t0/tot});}
+    for(let i=1;i<=N;i++){const t=i/N,u=1-t,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,v=1-e;
+      const x=v*v*p0[0]+2*v*e*p1[0]+e*e*p2[0],y=v*v*p0[1]+2*v*e*p1[1]+e*e*p2[1];
+      k.push({transform:`translate(${bx(x)}px,${y-h/2}px) scale(${1-.22*e})`,opacity:t>.9?(1-t)/.1:1,offset:(t0+dur*t)/tot});}
+    const an=el.animate(k,{duration:tot,easing:'linear',fill:'forwards'});
+    setTimeout(()=>{const g=$('#aigle');g.classList.add('eclat');setTimeout(()=>g.classList.remove('eclat'),560);},t0+dur*.5);
+    an.onfinish=()=>{el.remove();fin();};
+  });
+}
+function sonner(){const s=$('#sonne');s.classList.remove('ding');void s.offsetWidth;s.classList.add('ding');cote.classList.add('recu');setTimeout(()=>cote.classList.remove('recu'),1000);
+  if(E.pris&&navigator.vibrate)try{navigator.vibrate(40);}catch(e){}}
+
+/* ---------- le récit ---------- */
+function dire(pas,texte){
+  const b=$('#recit-t');b.textContent=texte;b.classList.remove('change');void b.offsetWidth;b.classList.add('change');
+  document.querySelectorAll('#recit .pts i').forEach((i,n)=>i.classList.toggle('on',pas>0&&n<pas));
+}
+
+/* ---------- des clients commandent : la commande est vraiment écrite, l'écran du patron la reçoit ---------- */
+const CLIENTS=[
+ {nom:'Julie',items:{'Baguette tradition':2},t:2.6,court:'2 baguettes',ou:'passante',
+  r:['Julie rentre chez elle. Elle réserve son pain.','Ça sonne chez le boulanger\u00a0: une commande de plus.','Le sac est prêt\u00a0? Le boulanger touche «\u00a0Prête\u00a0».','Julie est prévenue. Elle n\u2019a plus qu\u2019à passer.']},
+ {nom:'Karim',items:{'Boule de campagne':1,'Baguette tradition':1},t:5.8,court:'1 boule, 1 baguette',ou:'cafe',
+  r:['Karim commande depuis la terrasse du café.','Encore une commande chez le boulanger.','À vous\u00a0: touchez «\u00a0Prête\u00a0» sur l\u2019écran.','Karim est prévenu. Son pain l\u2019attend.']}
+];
+function injecter(c){
+  let D;try{D=JSON.parse(localStorage.getItem(CLE));}catch(e){}
+  if(!D||!D.cmds)return null;
+  const n=String(Math.max.apply(null,D.cmds.map(x=>+x.n))+1).padStart(3,'0');
+  D.cmds.push({n:n,p:c.nom,h:'7 h',items:c.items,t:c.t,s:'recue'});
+  Object.keys(c.items).forEach(k=>{if(D.stock&&k in D.stock)D.stock[k]=Math.max(0,D.stock[k]-c.items[k]);});
+  localStorage.setItem(CLE,JSON.stringify(D));
+  setTimeout(()=>{try{fP.contentWindow.LDR_arrivee();}catch(e){}},180);   /* filet : l'écran reçoit déjà l'événement du stockage */
+  return n;
+}
+const E={jeton:0,pris:false,pret:false,attend:{},fini:false};
+const pause=(ms,j)=>new Promise((ok,non)=>setTimeout(()=>j===E.jeton?ok():non('stop'),ms));
+function prete(n,delai,j){   /* attend que la commande n soit marquée prête ; sans visiteur, le doigt le fait tout seul */
+  return new Promise((ok,non)=>{
+    E.attend[n]=ok;
+    setTimeout(()=>{ if(j!==E.jeton){non('stop');return;} if(!E.attend[n]||E.pris)return;
+      try{const P=fP.contentWindow,carte=[...P.document.querySelectorAll('#ep-cmds .co')].find(x=>x.querySelector('.t').textContent.indexOf('N° '+n)===0);
+        if(carte)P.LDR_toucher(carte.querySelector('button'));}catch(e){}
+    },delai);
+  });
+}
+async function histoire(){
+  const j=++E.jeton;E.fini=false;$('#rejouer').hidden=true;
+  try{
+    await pause(calme?200:1100,j);
+    for(let i=0;i<CLIENTS.length;i++){
+      const c=CLIENTS[i];
+      dire(1,c.r[0]);signal(c.ou);
+      await pause(calme?300:650,j);
+      const vol=voler(lieu(c.ou),cible(),c.nom+' <small>'+c.court+'</small> '+eur(c.t),false,calme?0:1250);
+      await pause(calme?300:1250+(tel.matches?760:1150)-140,j);
+      const n=injecter(c);if(!n)return;
+      await vol;sonner();dire(2,c.r[1]);
+      await pause(calme?600:2400,j);
+      dire(3,(i===0&&!E.pris&&!tel.matches)?c.r[2]:CLIENTS[1].r[2]);
+      await prete(n,i===0?(tel.matches?4200:1500):9000,j);
+      dire(4,c.r[3]);
+      await pause(calme?900:3300,j);
+    }
+    dire(0,'Voilà ce que fait votre site pendant que vous travaillez.');
+  }catch(e){if(e!=='stop')throw e;return;}
+  E.fini=true;$('#rejouer').hidden=false;
+}
+function rejouer(){
+  E.jeton++;E.pris=false;E.pret=false;E.attend={};cote.classList.remove('pris');$('#vols').innerHTML='';
+  try{localStorage.removeItem(CLE);}catch(e){}
+  dire(0,'La boutique est fermée. Les commandes arrivent quand même.');
+  try{fP.contentWindow.location.reload();}catch(e){fP.src=fP.src;}
+}
+$('#rejouer').addEventListener('click',rejouer);
+
+/* ---------- l'aigle déclenche : chaque appui, un client de plus commande ---------- */
+const AUTRES=[
+ {nom:'Nadia',items:{'Croissant au beurre':4},t:4.4,court:'4 croissants',ou:'loin'},
+ {nom:'Marc',items:{'Pain de seigle':1},t:3.8,court:'1 pain de seigle',ou:'cafe'},
+ {nom:'Chloé',items:{'Éclair au chocolat':2},t:5.8,court:'2 éclairs',ou:'passante'}
+];
+let nAutre=0,enVol=false;
+async function declencher(){
+  const g=$('#aigle');g.classList.add('eclat');setTimeout(()=>g.classList.remove('eclat'),560);
+  if(!E.fini||enVol||!E.pret)return;          /* pendant le récit, l'aigle brille seulement */
+  enVol=true;const c=AUTRES[nAutre++%AUTRES.length];
+  dire(1,c.nom+' commande à son tour.');signal(c.ou);
+  const vol=voler(lieu(c.ou),cible(),c.nom+' <small>'+c.court+'</small> '+eur(c.t),false,calme?0:900);
+  await new Promise(r=>setTimeout(r,calme?200:900+(tel.matches?760:1150)-140));
+  const n=injecter(c);await vol;enVol=false;if(!n)return;
+  dire(3,'À vous\u00a0: touchez «\u00a0Prête\u00a0» sur l\u2019écran.');
+}
+$('#aigle').addEventListener('click',declencher);
+$('#aigle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();declencher();}});
+
+/* ---------- le site d'exemple en grand ---------- */
+const essai=$('#essai'),fE=$('#f-essai');let essaiPret=false;
+function ouvrirEssai(){
+  if(!fE.getAttribute('src'))fE.src=DEMO+'#essai';
+  essai.classList.add('ouvert');document.body.style.overflow='hidden';
+  history.pushState({essai:1},'');choisirCote('client');
+}
+function fermerEssai(){essai.classList.remove('ouvert');document.body.style.overflow='';}
+addEventListener('popstate',()=>{if(essai.classList.contains('ouvert'))fermerEssai();});
+function marquer(c){essai.querySelectorAll('.cotes button').forEach(b=>{const a=b.dataset.c===c;b.classList.toggle('actif',a);b.setAttribute('aria-selected',a);if(a)b.classList.remove('neuf');});}
+function choisirCote(c){
+  marquer(c);const go=()=>{try{fE.contentWindow.LDR_patron(c==='patron');}catch(e){}};
+  if(essaiPret)go();else fE.addEventListener('load',()=>setTimeout(go,350),{once:true});
+}
+essai.querySelectorAll('.cotes button').forEach(b=>b.addEventListener('click',()=>choisirCote(b.dataset.c)));
+$('#essai-ret').addEventListener('click',()=>history.back());
+$('#b-essai').addEventListener('click',ouvrirEssai);$('#b-essai-t').addEventListener('click',ouvrirEssai);
+
+/* ---------- ce que disent les écrans ---------- */
+addEventListener('message',ev=>{
+  if(ev.origin!==location.origin)return;const m=ev.data;if(!m||!m.ldr)return;
+  const de=ev.source===(fP&&fP.contentWindow)?'patron':'essai';
+  if(m.ldr==='pret'){
+    if(de==='essai'){essaiPret=true;return;}
+    if(!E.pret){E.pret=true;if(calme){dire(0,'Touchez «\u00a0Prête\u00a0» sur l\u2019écran\u00a0: le client est prévenu.');}histoire();}
+    return;}
+  if(m.ldr==='main'&&de==='patron'){E.pris=true;cote.classList.add('pris');return;}
+  if(m.ldr==='arrivee'&&de==='patron'&&E.fini){sonner();return;}   /* commande passée depuis le site en grand */
+  if(m.ldr==='prete'&&de==='patron'){
+    const c=CLIENTS.concat(AUTRES).find(x=>x.nom===m.p);
+    voler(cible(),lieu(c?c.ou:'loin'),'N° '+m.n+' <small>prête</small>',true,0);
+    const ok=E.attend[m.n];if(ok){delete E.attend[m.n];ok();}
+    else if(E.fini||E.pris)dire(4,'Le client est prévenu. C\u2019est tout.');
+    return;}
+  if(m.ldr==='commande'&&de==='essai'){essai.querySelector('.cotes button[data-c="patron"]').classList.add('neuf');return;}
+  if(m.ldr==='cote'&&de==='essai'){marquer(m.patron?'patron':'client');return;}
+});
+
+tel.addEventListener('change',()=>location.reload());
+installer();
+addEventListener('load',taille);
+})();
+</script>
+</body>
+</html>
