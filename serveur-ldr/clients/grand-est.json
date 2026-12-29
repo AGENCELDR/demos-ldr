@@ -1,0 +1,71 @@
+{
+ "id": "grand-est",
+ "nom": "Grand Est Automobile",
+ "demo": true,
+ "prefixe": "GE",
+ "modules": [
+  "reservations",
+  "demandes"
+ ],
+ "origines": [
+  "*"
+ ],
+ "reservations": {
+  "services": [
+   "09:00",
+   "10:30",
+   "14:00",
+   "15:30",
+   "17:00"
+  ],
+  "tables": 26,
+  "noms": {
+   "1": "Renault Clio V",
+   "2": "Peugeot 208",
+   "3": "Citroën C3",
+   "4": "Citroën C3",
+   "5": "Dacia Sandero",
+   "6": "Opel Corsa",
+   "7": "Volkswagen Polo",
+   "8": "Ford Fiesta",
+   "9": "Renault Mégane IV",
+   "10": "Peugeot 308",
+   "11": "Volkswagen Golf VII",
+   "12": "Seat Leon",
+   "13": "Skoda Octavia Combi",
+   "14": "Renault Captur II",
+   "15": "Peugeot 2008",
+   "16": "Peugeot 3008",
+   "17": "Citroën C3 Aircross",
+   "18": "Dacia Duster",
+   "19": "Toyota Yaris Cross",
+   "20": "Toyota C-HR",
+   "21": "Kia Sportage",
+   "22": "Nissan Qashqai",
+   "23": "Citroën C3 Picasso",
+   "24": "Renault Scénic IV",
+   "25": "Renault Kangoo Express",
+   "26": "Citroën Berlingo Van"
+  }
+ },
+ "demandes": {
+  "genres": [
+   "reprise",
+   "essai",
+   "financement",
+   "contact"
+  ],
+  "statuts": [
+   "recue",
+   "rappele",
+   "fait"
+  ],
+  "mots": {
+   "rappele": "prise en main, le garage vous rappelle",
+   "fait": "traitée, merci !"
+  }
+ },
+ "sms": {
+  "actif": false
+ }
+}
