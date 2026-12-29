@@ -1,0 +1,275 @@
+{
+  "id": "maison-gaudrel",
+  "nom": "Maison Gaudrel",
+  "demo": true,
+  "prefixe": "MG",
+  "modules": [
+    "commandes",
+    "demandes",
+    "carte"
+  ],
+  "origines": [
+    "https://agenceldr.github.io"
+  ],
+  "commandes": {
+    "statuts": [
+      "recue",
+      "prete",
+      "remise"
+    ],
+    "catalogue": [
+      {
+        "id": "cote-boeuf~0",
+        "nom": "Côte de bœuf, pour 2 à 3",
+        "prix": 38.39
+      },
+      {
+        "id": "cote-boeuf~1",
+        "nom": "Côte de bœuf, pour 4",
+        "prix": 52.35
+      },
+      {
+        "id": "entrecote~0",
+        "nom": "Entrecôte, normale",
+        "prix": 8.67
+      },
+      {
+        "id": "entrecote~1",
+        "nom": "Entrecôte, fine",
+        "prix": 6.36
+      },
+      {
+        "id": "entrecote~2",
+        "nom": "Entrecôte, épaisse",
+        "prix": 10.98
+      },
+      {
+        "id": "roti-boeuf~0",
+        "nom": "Rôti de bœuf ficelé, bardé et ficelé",
+        "prix": 5.38
+      },
+      {
+        "id": "roti-boeuf~1",
+        "nom": "Rôti de bœuf ficelé, ficelé, sans barde",
+        "prix": 5.38
+      },
+      {
+        "id": "rumsteck",
+        "nom": "Pavé de rumsteck",
+        "prix": 5.38
+      },
+      {
+        "id": "bourguignon~0",
+        "nom": "Bourguignon, gros cubes",
+        "prix": 4.22
+      },
+      {
+        "id": "bourguignon~1",
+        "nom": "Bourguignon, petits cubes",
+        "prix": 4.22
+      },
+      {
+        "id": "hache~0",
+        "nom": "Steak haché minute, steaks façonnés",
+        "prix": 1.99
+      },
+      {
+        "id": "hache~1",
+        "nom": "Steak haché minute, en vrac",
+        "prix": 1.99
+      },
+      {
+        "id": "cote-veau",
+        "nom": "Côte de veau",
+        "prix": 7.81
+      },
+      {
+        "id": "roti-porc~0",
+        "nom": "Rôti de porc, dans l'échine",
+        "prix": 2.78
+      },
+      {
+        "id": "roti-porc~1",
+        "nom": "Rôti de porc, dans le filet",
+        "prix": 2.78
+      },
+      {
+        "id": "cote-porc",
+        "nom": "Côte de porc",
+        "prix": 2.62
+      },
+      {
+        "id": "filet-mignon",
+        "nom": "Filet mignon",
+        "prix": 8.96
+      },
+      {
+        "id": "travers~0",
+        "nom": "Travers de porc, nature",
+        "prix": 4.51
+      },
+      {
+        "id": "travers~1",
+        "nom": "Travers de porc, marinés maison",
+        "prix": 4.51
+      },
+      {
+        "id": "gigot~0",
+        "nom": "Gigot d'agneau, entier, avec l'os",
+        "prix": 6.23
+      },
+      {
+        "id": "gigot~1",
+        "nom": "Gigot d'agneau, désossé et ficelé",
+        "prix": 6.23
+      },
+      {
+        "id": "cotelettes",
+        "nom": "Côtelettes d'agneau",
+        "prix": 2.51
+      },
+      {
+        "id": "poulet~0",
+        "nom": "Poulet fermier, entier, prêt à cuire",
+        "prix": 21.42
+      },
+      {
+        "id": "poulet~1",
+        "nom": "Poulet fermier, découpé en huit",
+        "prix": 21.42
+      },
+      {
+        "id": "cuisses",
+        "nom": "Cuisses de poulet",
+        "prix": 2.77
+      },
+      {
+        "id": "magret",
+        "nom": "Magret de canard",
+        "prix": 10.22
+      },
+      {
+        "id": "saucisses~0",
+        "nom": "Saucisses et chipolatas, chipolatas",
+        "prix": 1.64
+      },
+      {
+        "id": "saucisses~1",
+        "nom": "Saucisses et chipolatas, saucisses de ménage",
+        "prix": 1.64
+      },
+      {
+        "id": "saucisses~2",
+        "nom": "Saucisses et chipolatas, aux herbes",
+        "prix": 1.64
+      },
+      {
+        "id": "merguez",
+        "nom": "Merguez",
+        "prix": 0.95
+      },
+      {
+        "id": "jambon-blanc~0",
+        "nom": "Jambon blanc à la coupe, fine",
+        "prix": 1.08
+      },
+      {
+        "id": "jambon-blanc~1",
+        "nom": "Jambon blanc à la coupe, épaisse",
+        "prix": 1.67
+      },
+      {
+        "id": "pate-croute",
+        "nom": "Pâté en croûte",
+        "prix": 4.18
+      },
+      {
+        "id": "terrine",
+        "nom": "Terrine de campagne",
+        "prix": 2.39
+      },
+      {
+        "id": "saucisson",
+        "nom": "Saucisson sec",
+        "prix": 7.9
+      },
+      {
+        "id": "rillettes",
+        "nom": "Rillettes",
+        "prix": 5.9,
+        "stock": 0
+      },
+      {
+        "id": "boudin",
+        "nom": "Boudin noir",
+        "prix": 2.24
+      },
+      {
+        "id": "jambon-sec",
+        "nom": "Jambon sec",
+        "prix": 0.8
+      },
+      {
+        "id": "brochettes~0",
+        "nom": "Brochettes, bœuf",
+        "prix": 3.2
+      },
+      {
+        "id": "brochettes~1",
+        "nom": "Brochettes, volaille marinée",
+        "prix": 3.2
+      },
+      {
+        "id": "brochettes~2",
+        "nom": "Brochettes, moitié-moitié",
+        "prix": 3.2
+      },
+      {
+        "id": "poulet-roti",
+        "nom": "Poulet rôti",
+        "prix": 13.9
+      },
+      {
+        "id": "parmentier",
+        "nom": "Hachis parmentier",
+        "prix": 6.9
+      },
+      {
+        "id": "plateau",
+        "nom": "Plateau de charcuterie",
+        "prix": 6.5
+      },
+      {
+        "id": "colis",
+        "nom": "Colis famille",
+        "prix": 39.9
+      },
+      {
+        "id": "colis-hiver",
+        "nom": "Colis pot-au-feu",
+        "prix": 42.9
+      },
+      {
+        "id": "colis-barbecue",
+        "nom": "Colis barbecue",
+        "prix": 34.9
+      }
+    ]
+  },
+  "demandes": {
+    "genres": [
+      "devis"
+    ],
+    "statuts": [
+      "recue",
+      "rappele"
+    ],
+    "mots": {
+      "rappele": "traitée, nous vous avons rappelé"
+    },
+    "photos_max": 0
+  },
+  "sms": {
+    "actif": false
+  }
+}
