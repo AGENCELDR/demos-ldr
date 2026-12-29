@@ -1,0 +1,19 @@
+{
+  "id": "varnier",
+  "nom": "Varnier",
+  "demo": true,
+  "prefixe": "V",
+  "modules": ["demandes"],
+  "origines": ["https://agenceldr.github.io"],
+  "demandes": {
+    "genres": ["devis", "accord"],
+    "statuts": ["recue", "visite", "devis", "accepte"],
+    "photos_max": 1,
+    "mots": {
+      "visite": "la visite est fixée",
+      "devis": "votre devis est prêt",
+      "accepte": "le devis est accepté, merci"
+    }
+  },
+  "sms": { "actif": false }
+}
