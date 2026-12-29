@@ -6,7 +6,7 @@
   function liens(cls) { return PAGES.map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === ici ? ' aria-current="page"' : "") + (cls ? ' class="' + cls + '"' : "") + ">" + p[1] + "</a>" }).join("") }
   var appli = d.body.hasAttribute("data-appli");
   var haut = d.createElement("div"); if (!appli) {
-  haut.innerHTML = '<p class="ex">Exemple · données fictives · site réalisé par l’Agence LDR</p>' +
+  haut.innerHTML =
     '<header class="tete"><a class="marque" href="index.html"><b>Studio Ambrine</b><small>COIFFURE · REIMS</small></a>' +
     '<nav aria-label="Pages">' + liens() + '<a class="go" href="reserver.html">Réserver</a></nav>' +
     '<button class="menu-b" type="button" aria-expanded="false">Menu</button></header>' +

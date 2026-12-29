@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Quai Sorbier hauts de page</title>
+<link rel="stylesheet" href="https://use.typekit.net/oaw5vgt.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Display&family=Work+Sans:wght@400;500;600&family=Outfit:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#EFEAE2;color:#1d1a17;font-family:"dm-sans","DM Sans";-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.choix{position:sticky;top:0;z-index:50;display:flex;gap:8px;justify-content:center;padding:10px 12px;background:rgba(239,234,226,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.08)}
+.choix a{flex:1;max-width:220px;text-align:center;padding:11px 8px;border-radius:12px;background:#fff;text-decoration:none;font:700 14px/1.2 "dm-sans","DM Sans";box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.choix a small{display:block;font-weight:500;font-size:12.5px;color:#6b6259;margin-top:2px}
+.etiquette{max-width:1200px;margin:34px auto 12px;padding:0 16px;font:800 13px "dm-sans","DM Sans";letter-spacing:.14em;text-transform:uppercase;color:#6b6259}
+.etiquette b{color:#1d1a17}
+.cadre{max-width:1200px;margin:0 auto;padding:0 16px 10px}
+.ecran{border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(40,30,20,.45),0 0 0 1px rgba(0,0,0,.06);background:#fff}
+.note{max-width:1200px;margin:12px auto 0;padding:0 16px;font-size:15px;line-height:1.5;color:#4a433c}
+.note b{color:#1d1a17}
+
+/* barre commune */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px}
+.logo{font-size:22px;line-height:1;text-decoration:none}
+.logo small{display:block;margin-top:4px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
+.liens{display:none;gap:26px;font-size:15px;font-weight:600}
+.liens a{text-decoration:none}
+.menu-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;font-size:15px;border:0}
+.menu-b i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none}
+@media(min-width:900px){.liens{display:flex}.menu-b.tel{display:none}}
+
+/* ---------- A : LA TERRASSE ---------- */
+.A{position:relative;--creme:#F6F1E8;--marne:#1E4B57;--terre:#C1663F;--encre:#1E2A2E;background:var(--creme);color:var(--encre);font-family:"dm-sans","DM Sans"}
+.A .nav{position:absolute;left:0;right:0;top:0;z-index:3;color:#fff}
+.A .logo{font-family:"instrument-serif","Instrument Serif";font-size:25px;color:#fff}
+.A .logo small{font-family:"dm-sans","DM Sans";color:rgba(255,255,255,.85)}
+.A .menu-b{background:rgba(255,255,255,.92);color:var(--encre)}
+.A .liens a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.A .photo{position:relative;height:58svh;min-height:340px;max-height:560px}
+.A .photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.A .photo::before{content:"";position:absolute;inset:0 0 auto;height:140px;background:linear-gradient(180deg,rgba(10,20,24,.55),transparent);z-index:1}
+.A .vague{position:absolute;left:0;right:0;bottom:-1px;height:38px;z-index:2;color:var(--creme)}
+.A .corps{position:relative;padding:6px 20px 30px}
+.A .lieu{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--marne)}
+.A .lieu::before{content:"";width:26px;height:2px;background:var(--terre)}
+.A h1{font-family:"instrument-serif","Instrument Serif";font-weight:400;font-size:clamp(44px,12vw,88px);line-height:.98;letter-spacing:-.01em;margin:12px 0 14px}
+.A h1 em{font-style:italic;color:var(--marne)}
+.A .accroche{font-size:18px;line-height:1.5;max-width:34ch;margin:0 0 20px;color:#3c4a4e}
+.A .ctas{display:grid;gap:10px;max-width:430px}
+.A .btn.p{background:var(--marne);color:#fff}
+.A .btn.s{background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(30,75,87,.25)}
+.A .soir{margin-top:22px;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 10px 30px -18px rgba(30,75,87,.5);max-width:430px}
+.A .soir .pastilles{display:flex;gap:5px;flex:none}
+.A .soir .pastilles i{width:13px;height:13px;border-radius:50%;background:var(--marne)}
+.A .soir .pastilles i.p{background:#d8d2c8}
+.A .soir p{margin:0;font-size:15px;line-height:1.35}
+.A .soir b{font-size:16px}
+@media(min-width:900px){
+  .A{display:grid;grid-template-columns:1.05fr .95fr;min-height:720px}
+  .A .photo{order:2;height:auto;max-height:none}
+  .A .vague{display:none}
+  .A .nav{color:var(--encre)}
+  .A .logo{color:var(--encre)}.A .logo small{color:#5b676a}
+  .A .liens{position:absolute;right:28px;top:16px}
+  .A .liens a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+  .A h1{font-size:clamp(56px,5.2vw,76px)}.A h1 em{white-space:nowrap}
+  .A .corps{order:1;display:flex;flex-direction:column;justify-content:center;padding:110px 56px 56px 64px}
+  .A .ctas{grid-template-columns:1fr 1fr;max-width:520px}
+}
+
+/* ---------- B : LA SALLE ---------- */
+.B{--ivoire:#FBF8F2;--bouteille:#22473B;--laiton:#B0843F;--encre:#1F2622;background:var(--ivoire);color:var(--encre);font-family:"work-sans","Work Sans"}
+.B .nav{border-bottom:1px solid rgba(34,71,59,.12)}
+.B .logo{font-family:"libre-caslon-display","Libre Caslon Display";font-size:26px;color:var(--bouteille)}
+.B .logo small{font-family:"work-sans","Work Sans";color:var(--laiton);font-weight:600}
+.B .menu-b{background:var(--bouteille);color:#fff}
+.B .liens a{color:var(--encre)}
+.B .grille{display:grid;gap:22px;padding:22px 20px 30px}
+.B .arche{position:relative;border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:4/4.3;box-shadow:0 0 0 6px var(--ivoire),0 0 0 7px rgba(176,132,63,.55)}
+.B .arche img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
+.B .billet{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(251,248,242,.95);font-size:14.5px}
+.B .billet b{display:block;font-size:16px;color:var(--bouteille)}
+.B .billet span.vert{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--bouteille);white-space:nowrap}
+.B .billet span.vert::before{content:"";width:9px;height:9px;border-radius:50%;background:#3FA36B;box-shadow:0 0 0 4px rgba(63,163,107,.18)}
+.B .sur{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--laiton)}
+.B h1{font-family:"libre-caslon-display","Libre Caslon Display";font-weight:400;font-size:clamp(40px,11vw,80px);line-height:1.02;margin:10px 0 14px;color:var(--bouteille)}
+.B h1 em{font-style:italic;color:var(--laiton)}
+.B .accroche{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:36ch}
+.B .ctas{display:grid;gap:10px;max-width:440px}
+.B .btn.p{background:var(--bouteille);color:#fff}
+.B .btn.s{background:transparent;color:var(--bouteille);box-shadow:inset 0 0 0 1.5px var(--bouteille)}
+.B .trois{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;max-width:440px}
+.B .trois div{padding:12px 8px;border-radius:14px;background:#fff;text-align:center;box-shadow:0 0 0 1px rgba(34,71,59,.1)}
+.B .trois b{display:block;font-family:"libre-caslon-display","Libre Caslon Display";font-size:24px;font-weight:400;color:var(--bouteille)}
+.B .trois span{font-size:13px;color:#59615c;line-height:1.25;display:block}
+@media(min-width:900px){
+  .B .grille{grid-template-columns:1fr .85fr;align-items:center;gap:64px;padding:56px 64px 64px}
+  .B .texte{order:1}.B .arche{order:2;aspect-ratio:4/4.6}
+  .B .ctas{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- C : LE MENU DU JOUR ---------- */
+.C{--blanc:#FFFDFa;--vin:#7A1E2C;--sauge:#6F8C74;--encre:#231A1B;background:var(--blanc);color:var(--encre);font-family:"outfit","Outfit";position:relative}
+.C .nav{position:relative;z-index:3}
+.C .logo{font-family:"playfair-display","Playfair Display";font-size:25px;color:var(--vin)}
+.C .logo small{font-family:"outfit","Outfit";color:#7d6f70;font-weight:500}
+.C .menu-b{background:#F3ECE8;color:var(--vin)}
+.C .liens a{color:var(--encre)}
+.C .scene{position:relative;padding:0 20px 30px}
+.C .plat{position:relative;margin:0 -20px;height:300px;overflow:hidden}
+.C .plat img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.C .ardoise{position:relative;z-index:2;margin:-70px 0 0;padding:18px 18px 16px;border-radius:20px;background:#fff;box-shadow:0 24px 50px -24px rgba(122,30,44,.45),0 0 0 1px rgba(122,30,44,.08)}
+.C .ardoise .jour{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sauge)}
+.C .ardoise .jour b{font-family:"playfair-display","Playfair Display";font-style:italic;font-size:19px;letter-spacing:0;text-transform:none;color:var(--vin)}
+.C .ardoise ul{list-style:none;margin:10px 0 0;padding:0}
+.C .ardoise li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px dashed rgba(122,30,44,.18);font-size:16px}
+.C .ardoise li span{color:#7d6f70;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;flex:none;padding-top:2px}
+.C .ardoise li b{font-weight:600;text-align:right}
+.C .ardoise .compte{margin-top:10px;font-size:14px;color:var(--vin);font-weight:600}
+.C h1{font-family:"playfair-display","Playfair Display";font-weight:400;font-size:clamp(40px,11vw,78px);line-height:1.02;margin:24px 0 12px}
+.C h1 em{color:var(--vin)}
+.C .accroche{font-size:18px;line-height:1.55;margin:0 0 20px;max-width:36ch;color:#4b4041}
+.C .ctas{display:grid;gap:10px;max-width:440px}
+.C .btn.p{background:var(--vin);color:#fff}
+.C .btn.s{background:#F3ECE8;color:var(--vin)}
+@media(min-width:900px){
+  .C .scene{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:center;padding:24px 64px 64px}
+  .C .plat{grid-column:2;grid-row:1/3;margin:0;height:560px;border-radius:26px}
+  .C .ardoise{grid-column:2;grid-row:2;margin:-150px 24px 0 -60px;align-self:end}
+  .C .texte{grid-column:1;grid-row:1/3}
+  .C .ctas{grid-template-columns:1fr 1fr}
+}
+.fin{max-width:1200px;margin:40px auto 60px;padding:0 16px;font-size:14px;color:#6b6259;text-align:center}
+</style>
+</head>
+<body>
+<nav class="choix" aria-label="Choisir une version">
+  <a href="#a">A<small>La terrasse</small></a>
+  <a href="#b">B<small>La salle</small></a>
+  <a href="#c">C<small>Le menu du jour</small></a>
+</nav>
+
+<p class="etiquette" id="a"><b>A</b> · La terrasse, au bord de la Marne</p>
+<div class="cadre"><div class="ecran">
+<section class="A">
+  <header class="nav"><a class="logo" href="#a">Le Quai Sorbier<small>Châlons · bord de Marne</small></a>
+    <nav class="liens"><a href="#a">Réserver</a><a href="#a">La carte</a><a href="#a">Menu du midi</a><a href="#a">Groupes</a><a href="#a">Infos</a></nav>
+    <button class="menu-b tel" type="button"><i></i>Menu</button></header>
+  <div class="photo"><img src="photos/haut-a.webp" srcset="photos/haut-a-900.webp 900w, photos/haut-a.webp 1800w" sizes="(min-width:900px) 50vw, 100vw" alt="Chaises en rotin et tables dressées en terrasse">
+    <svg class="vague" viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C60 6 120 6 200 20 S340 36 400 16 V38 H0Z" fill="currentColor"/></svg></div>
+  <div class="corps">
+    <span class="lieu">Restaurant · Châlons-en-Champagne</span>
+    <h1>Votre table<br><em>au bord de l’eau.</em></h1>
+    <p class="accroche">Cuisine du marché, terrasse sur la Marne. Choisissez votre table sur le plan, on vous la garde.</p>
+    <div class="ctas"><a class="btn p" href="#a">Choisir ma table</a><a class="btn s" href="#a">Voir le menu du midi</a></div>
+    <div class="soir"><span class="pastilles"><i></i><i></i><i></i><i class="p"></i><i class="p"></i></span><p><b>6 tables libres ce soir</b><br>dont 2 en baie, face à l’eau</p></div>
+  </div>
+</section>
+</div></div>
+<p class="note"><b>L’idée :</b> lumineux, vraie terrasse en photo, la vague rappelle la Marne. Le compteur « tables libres » donne envie de réserver tout de suite.</p>
+
+<p class="etiquette" id="b"><b>B</b> · La salle, chaleureuse et chic</p>
+<div class="cadre"><div class="ecran">
+<section class="B">
+  <header class="nav"><a class="logo" href="#b">Le Quai Sorbier<small>Châlons · bord de Marne</small></a>
+    <nav class="liens"><a href="#b">Réserver</a><a href="#b">La carte</a><a href="#b">Menu du midi</a><a href="#b">Groupes</a><a href="#b">Infos</a></nav>
+    <button class="menu-b tel" type="button"><i></i>Menu</button></header>
+  <div class="grille">
+    <div class="arche"><img src="photos/haut-b.webp" srcset="photos/haut-b-900.webp 900w, photos/haut-b.webp 1800w" sizes="(min-width:900px) 45vw, 100vw" alt="La salle du restaurant, tables dressées">
+      <div class="billet"><div><b>Ce soir</b>Table pour 2 près des baies</div><span class="vert">Libre</span></div></div>
+    <div class="texte">
+      <span class="sur">Restaurant · Châlons-en-Champagne</span>
+      <h1>Choisissez <em>votre</em> table.</h1>
+      <p class="accroche">Une salle de dix-sept tables, une terrasse sur la Marne. Touchez la vôtre sur le plan : elle vous attend.</p>
+      <div class="ctas"><a class="btn p" href="#b">Choisir ma table</a><a class="btn s" href="#b">La carte</a></div>
+      <div class="trois"><div><b>17</b><span>tables sur le plan</span></div><div><b>45 min</b><span>carte rapide le midi</span></div><div><b>SMS</b><span>table confirmée</span></div></div>
+    </div>
+  </div>
+</section>
+</div></div>
+<p class="note"><b>L’idée :</b> la photo en arche, comme une fenêtre sur la salle. Vert bouteille et laiton, l’ambiance d’une belle brasserie. Le petit billet montre une vraie table libre.</p>
+
+<p class="etiquette" id="c"><b>C</b> · Le menu du jour en vitrine</p>
+<div class="cadre"><div class="ecran">
+<section class="C">
+  <header class="nav"><a class="logo" href="#c">Le Quai Sorbier<small>Châlons · bord de Marne</small></a>
+    <nav class="liens"><a href="#c">Réserver</a><a href="#c">La carte</a><a href="#c">Menu du midi</a><a href="#c">Groupes</a><a href="#c">Infos</a></nav>
+    <button class="menu-b tel" type="button"><i></i>Menu</button></header>
+  <div class="scene">
+    <div class="plat"><img src="photos/haut-c.webp" srcset="photos/haut-c-900.webp 900w, photos/haut-c.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" alt="Une assiette du jour, joliment dressée"></div>
+    <div class="ardoise"><div class="jour">Le menu du midi <b>jeudi 3</b></div>
+      <ul><li><span>Entrée</span><b>Velouté du moment</b></li><li><span>Plat</span><b>Le plat du marché</b></li><li><span>Dessert</span><b>Tarte de saison</b></li></ul>
+      <p class="compte">Commandez en réservant : il arrive quand vous vous asseyez.</p></div>
+    <div class="texte">
+      <h1>Le marché décide,<br><em>la cuisine suit.</em></h1>
+      <p class="accroche">Au bord de la Marne, à Châlons. Une carte courte, tout est fait ici, le menu change chaque matin.</p>
+      <div class="ctas"><a class="btn p" href="#c">Réserver une table</a><a class="btn s" href="#c">Toute la carte</a></div>
+    </div>
+  </div>
+</section>
+</div></div>
+<p class="note"><b>L’idée :</b> l’assiette d’abord, et le menu du midi posé dessus comme une ardoise. Les gens savent tout de suite ce qu’ils vont manger aujourd’hui.</p>
+
+<p class="fin">Dans les 3 versions, le plan de salle à toucher, « choisissez pour moi », la carte et les groupes restent juste en dessous.</p>
+</body>
+</html>
