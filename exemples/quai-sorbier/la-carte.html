@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La carte · Le Quai Sorbier, restaurant au bord de la Marne · Exemple</title>
+<meta name="description" content="La carte du Quai Sorbier : cuisine de saison au fil du marché, suggestions du chef, plat du midi, cave de Champagne. Site d'exemple de l'Agence LDR.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F3EADB">
+<link rel="stylesheet" href="https://use.typekit.net/hyq6cev.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="plats/haut-carte-1000.webp" imagesrcset="plats/haut-carte-1000.webp 1000w, plats/haut-carte-2000.webp 2000w, plats/haut-carte-2354.webp 2354w" imagesizes="100vw">
+<link rel="preload" as="image" href="matiere/papier.webp">
+<link rel="preload" as="image" href="plats/chef.webp">
+<link rel="stylesheet" href="quai-base.css">
+<link rel="stylesheet" href="quai-composants.css">
+<link rel="stylesheet" href="quai-matiere.css">
+<style>
+/* ---------- haut ---------- */
+.hc{position:relative;overflow:hidden;padding-bottom:30px;margin-bottom:-30px}
+.hc .photo2{position:relative;height:52vw;max-height:440px;min-height:210px;overflow:hidden;background:#8a6a4a url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoYAAwAPu1iqU2ppaQiMAgBMB2JQBOmUABhVa/QHfgVtxUisAD+3SuxD6vV9B+IfTeFNMAcYQQBi+16MvllPWED/WHlZlQ8swwmUHz9D+uW9jOJ0F++U4mUFy1ymve60cptyT/meiHej5CUg5cV0MHGyAX62s56obCUlGTYIAAAAA==) center/cover;
+ -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V12C350 26 300 4 240 14S120 30 60 16 10 10 0 18Z'/%3E%3C/svg%3E") bottom/100% 27px no-repeat;
+ mask:linear-gradient(#000,#000) top/100% calc(100% - 26px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 30' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V12C350 26 300 4 240 14S120 30 60 16 10 10 0 18Z'/%3E%3C/svg%3E") bottom/100% 27px no-repeat}
+.hc .photo2 img{width:100%;height:100%;object-fit:cover;object-position:32% 60%}
+.hc .titre{position:relative;z-index:2;padding:18px var(--gx) 0;text-align:center}
+.hc .sur{font:600 11px var(--s);letter-spacing:.22em;text-transform:uppercase;color:var(--terre)}
+.hc h1{margin-top:4px;font-size:clamp(56px,15vw,108px);line-height:.95}
+.hc .lead2{margin:8px auto 0;max-width:30ch;font:italic 400 clamp(21px,5.6vw,28px)/1.2 var(--d);color:var(--marne)}
+.hc .olivier.o1{right:-40px;top:-22px;width:120px;height:72px;transform:rotate(-26deg) scaleX(-1)}
+
+/* ---------- table du QR ---------- */
+.ma-table{max-width:560px;margin:18px auto 0;text-align:left}
+.ma-table .p{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:16px 18px 18px}
+.ma-table .num{grid-row:1/3;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--marne);color:#fff;font:400 32px/1 var(--d);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+.ma-table b{font:400 24px/1.1 var(--d)}.ma-table b em{color:var(--terre)}
+.ma-table .ou{font-size:14px;font-weight:600;color:var(--gris)}
+.ma-table .hist{grid-column:1/3;margin-top:8px;font-size:15px;line-height:1.5}
+
+/* ---------- choix de la carte ---------- */
+.choixc{margin:22px auto 0;max-width:640px;padding:0 var(--gx)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;border-radius:16px;background:rgba(255,251,243,.75);box-shadow:inset 0 0 0 1px rgba(60,44,24,.14),0 10px 24px -18px rgba(40,28,14,.6)}
+.seg button{min-height:58px;padding:8px 10px;border-radius:12px;text-align:center;line-height:1.2;transition:background .2s,color .2s}
+.seg button b{display:block;font:600 16px var(--s)}.seg button small{display:block;margin-top:2px;font-size:12.5px;color:var(--gris)}
+.seg button[aria-pressed=true]{background:var(--marne);color:#fff;box-shadow:0 10px 18px -12px rgba(30,75,87,.9)}
+.seg button[aria-pressed=true] small{color:rgba(255,255,255,.8)}
+.regs{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.regs button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px;border-radius:10px;background:rgba(255,251,243,.85);box-shadow:inset 0 0 0 1px rgba(60,44,24,.18);font-weight:600;font-size:14.5px}
+.regs button i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font:700 10.5px var(--s);font-style:normal;background:#E4EFE2;color:#2C6B37}
+.regs button[data-r=sg] i{background:#F6EBD6;color:#8A5A12}
+.regs button[aria-pressed=true]{background:var(--encre);color:#fff;box-shadow:none}
+.rapide-note{margin-top:10px;text-align:center;font-size:14px;color:var(--gris)}
+
+/* ---------- suggestions + midi ---------- */
+.dujour{display:grid;gap:16px;margin-top:26px}
+.sugg{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;border-radius:18px;background:#FFFBF3 var(--papier-img) 30% 40%/520px auto;box-shadow:0 20px 40px -22px rgba(40,28,14,.6),inset 0 0 0 1px rgba(185,85,47,.3)}
+.sugg .ph{position:relative;height:190px;background:#6a5136 center/cover}
+.sugg .ph img{width:100%;height:100%;object-fit:cover}
+.sugg .badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:9px;background:var(--terre);color:#fff;font:700 12px var(--s);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
+.sugg .badge svg{width:14px;height:14px}
+.sugg .tx{padding:16px 18px 18px}
+.sugg.sans{grid-template-columns:1fr!important}.sugg.sans .badge{position:static;align-self:flex-start;justify-self:start;margin-bottom:12px}.sugg.sans .tx{padding:22px 22px 22px}.sugg.sans h3{font-size:34px}
+.sugg h3{font:400 30px/1.05 var(--d)}
+.sugg p{margin-top:6px;font-size:15.5px;line-height:1.45;color:#3d4649}
+.sugg .sbas{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.sugg .fin{font-size:13px;font-weight:600;color:var(--terre)}
+.plaque{display:inline-flex;align-items:baseline;flex:none;padding:7px 12px 6px;border-radius:9px;background:linear-gradient(180deg,#24576A,#173F4F);color:#fff;font:400 22px/1 var(--d);letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(0,0,0,.2),0 6px 12px -6px rgba(20,50,64,.7)}
+.plaque small{margin-left:2px;font:600 12px var(--s)}
+.midi-c{position:relative;padding:18px 18px 18px 20px;border-radius:16px;color:#F6EEDF;background:linear-gradient(rgba(29,78,99,.93),rgba(22,64,82,.97)),var(--papier-img) 30% 40%/520px auto;box-shadow:0 18px 34px -20px rgba(20,50,64,.9)}
+.midi-c .k{font:600 11px var(--s);letter-spacing:.2em;text-transform:uppercase;color:#FFB27A}
+.midi-c h3{margin-top:6px;font:400 27px/1.1 var(--d);color:#fff}
+.midi-c p{margin-top:6px;font-size:14.5px;color:rgba(246,238,223,.85)}
+.midi-c .sbas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.midi-c .plaque{background:linear-gradient(180deg,#C96440,#A9472A)}
+.midi-c a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#fff;color:var(--marne);font-weight:700;font-size:15px}
+
+/* ---------- onglets collants ---------- */
+.ongl{position:sticky;top:var(--haut-top,64px);z-index:20;margin-top:30px;background:var(--creme) var(--papier-img) 0 0/700px auto;box-shadow:0 1px 0 var(--trait),0 10px 18px -16px rgba(40,30,14,.6)}
+.ongl .w{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.ongl .w::-webkit-scrollbar{display:none}
+.ongl a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font-weight:600;font-size:15.5px;color:var(--gris);transition:background .2s,color .2s}
+.ongl a.on{background:var(--marne);color:#fff}
+
+/* ---------- catégories ---------- */
+.cat{padding:30px 0 6px;scroll-margin-top:calc(var(--haut-top,64px) + 70px)}
+.cat-h{display:flex;align-items:center;gap:16px}
+.cat-h h2{font-size:clamp(38px,9vw,56px);line-height:1}
+.cat-h::after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,var(--terre),transparent)}
+.cat-g{display:grid;gap:22px;margin-top:14px}
+.cat-ph{display:none}
+.liste{display:grid;gap:10px}
+.pl{position:relative;display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:start;width:100%;padding:10px 12px 10px 10px;border-radius:14px;text-align:left;background:rgba(255,251,243,.88);box-shadow:inset 0 0 0 1px rgba(60,44,24,.12),0 8px 18px -16px rgba(40,28,14,.7);transition:transform .2s,box-shadow .2s}
+.pl:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px rgba(185,85,47,.35),0 14px 24px -16px rgba(40,28,14,.7)}
+.pl .vi{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;background:#d8c7ae center/cover;box-shadow:0 4px 10px -4px rgba(40,28,14,.5)}
+.pl .vi img{width:100%;height:100%;object-fit:cover}
+.pl .nm{display:block;font:400 22px/1.1 var(--d)}
+.pl .ds{display:block;margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--gris)}
+.pl .va{display:block;margin-top:5px;font:italic 400 16px/1.2 var(--d);color:var(--terre)}
+.pl .bd{display:flex;gap:5px;margin-top:6px}
+.bd i{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 6px;border-radius:6px;font:700 10.5px var(--s);font-style:normal;background:#E4EFE2;color:#2C6B37}
+.bd i.sg{background:#F6EBD6;color:#8A5A12}.bd i.r{background:rgba(30,75,87,.1);color:var(--marne)}
+.pl .pr{align-self:start;margin-top:4px}
+.pl .gout{position:absolute;left:4px;top:4px;display:none;width:24px;height:24px;border-radius:50%;background:var(--terre);box-shadow:0 0 0 2px #fff}
+.pl .gout svg{width:14px;height:14px;margin:5px;color:#fff}
+.pl.goute .gout{display:block}
+.pl.ep .vi img{filter:grayscale(1) brightness(1.08);opacity:.6}
+.pl.ep .nm,.pl.ep .ds{color:#8b8f8c}
+.pl.ep .plaque{background:#B9B3A8;box-shadow:none}
+.pl .epq{position:absolute;left:10px;bottom:10px;width:88px;padding:4px 0;border-radius:0 0 12px 12px;background:rgba(30,42,46,.82);color:#fff;font:700 11px var(--s);text-align:center;letter-spacing:.06em;text-transform:uppercase}
+.pl[hidden],.cat[hidden]{display:none!important}
+.vide-f{padding:18px;border-radius:12px;text-align:center;color:var(--gris);background:rgba(255,251,243,.6)}
+
+/* cave */
+.cave-l{display:grid;gap:0;padding:6px 16px;border-radius:16px;background:#FFFBF3 var(--papier-img) 30% 40%/520px auto;box-shadow:0 18px 34px -22px rgba(40,28,14,.6),inset 0 0 0 1px rgba(185,85,47,.3),inset 0 0 0 6px #FFFBF3,inset 0 0 0 7px rgba(185,85,47,.45)}
+.vin{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;padding:14px 4px;border-bottom:1px solid rgba(60,44,24,.14)}
+.vin:last-child{border-bottom:0}
+.vin b{font:400 21px/1.15 var(--d)}
+.vin .dg{grid-column:1;font-size:13px;color:var(--gris)}
+.vin .px{grid-row:1/3;grid-column:2;display:grid;gap:6px;justify-items:end}
+.vin .px>span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--gris)}
+.vin .plaque{font-size:19px;padding:6px 10px 5px}
+.cave-ph{height:170px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:#3a2c20 center/cover}
+.cave-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.note-all{margin:22px 0 0;font-size:14px;color:var(--gris);text-align:center}
+
+/* appel final */
+.fin-c{position:relative;margin-top:36px;padding:30px var(--gx) 46px;text-align:center}
+.fin-c h2{font-size:clamp(36px,9vw,56px);line-height:1}
+.fin-c p{margin:8px auto 0;max-width:36ch;color:var(--gris)}
+.fin-c .btn{margin-top:18px;min-width:260px;background:linear-gradient(180deg,#C96440,#A9472A);box-shadow:0 16px 28px -16px rgba(169,71,42,.9)}
+
+/* ---------- fiche d'un plat + carnet ---------- */
+.c-voile{position:fixed;inset:0;z-index:60;background:rgba(14,26,30,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+.c-voile.on{opacity:1;visibility:visible;transition:opacity .3s}
+.c-fiche{position:fixed;left:0;right:0;bottom:0;z-index:61;max-height:92vh;overflow:auto;overscroll-behavior:contain;background:#FFFBF3 var(--papier-img) 30% 40%/520px auto;border-radius:22px 22px 0 0;box-shadow:0 -20px 50px rgba(30,42,46,.35);transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s linear .35s}
+.c-fiche.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.c-fiche .x{position:absolute;right:12px;top:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(255,251,243,.92);box-shadow:0 4px 12px -4px rgba(0,0,0,.4);font-size:24px;line-height:1}
+.cf-ph{position:relative;aspect-ratio:16/10;background:#d8c7ae center/cover}
+.cf-ph img{width:100%;height:100%;object-fit:cover}
+.cf-ph .epq{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:8px;background:rgba(30,42,46,.85);color:#fff;font:700 12px var(--s);letter-spacing:.06em;text-transform:uppercase}
+.cf-tx{padding:16px var(--gx) calc(20px + env(safe-area-inset-bottom,0px))}
+.cf-l1{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.cf-l1 h3{font:400 32px/1.05 var(--d)}
+.cf-va{margin-top:6px;font:italic 400 19px/1.2 var(--d);color:var(--terre)}
+.cf-ds{margin-top:8px;font-size:15.5px;line-height:1.5}
+.cf-k{margin-top:16px;font:700 11.5px var(--s);letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.cf-all{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.cf-all span{padding:5px 10px;border-radius:8px;background:var(--terre-clair);color:#8F4426;font-size:13.5px;font-weight:600}
+.cf-acc{display:flex;align-items:center;gap:12px;margin-top:8px;padding:12px 14px;border-radius:12px;background:rgba(30,75,87,.07)}
+.cf-acc svg{flex:none;width:26px;height:26px;color:var(--marne)}
+.cf-acc b{display:block;font-weight:600}.cf-acc span{font-size:13.5px;color:var(--gris)}
+.cf-gout{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:18px;border-radius:14px;background:var(--marne);color:#fff;font:700 16px var(--s);box-shadow:0 14px 26px -18px rgba(30,75,87,.9)}
+.cf-gout svg{width:20px;height:20px}
+.cf-gout[aria-pressed=true]{background:#fff;color:var(--terre);box-shadow:inset 0 0 0 1.5px var(--terre)}
+.cf-sous{margin-top:8px;text-align:center;font-size:13px;color:var(--gris)}
+
+.carnet-h{padding:22px var(--gx) 0}
+.carnet-h h3{font:400 32px/1.05 var(--d);padding-right:44px}
+.carnet-h p{margin-top:6px;color:var(--gris);font-size:15px}
+.jauge{height:12px;margin-top:14px;border-radius:12px;background:rgba(60,44,24,.12);overflow:hidden}
+.jauge i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--terre),#E08A5C);transition:width .6s}
+.tampons{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;padding:18px var(--gx) 6px}
+.tampon{display:grid;justify-items:center;gap:5px;text-align:center;font-size:11.5px;line-height:1.2;color:var(--gris)}
+.tampon .r{position:relative;width:62px;height:62px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(60,44,24,.18)}
+.tampon img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(.8) brightness(1.15);opacity:.45}
+.tampon.ok .r{box-shadow:0 0 0 2.5px var(--terre)}
+.tampon.ok img{filter:none;opacity:1}
+.tampon.ok .r::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border-radius:50%;background:var(--terre) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px #FFFBF3}
+.tampon.ok{color:var(--encre);font-weight:600}
+.secret{margin:14px var(--gx) calc(22px + env(safe-area-inset-bottom,0px));padding:18px;border-radius:14px;text-align:center}
+.secret.ferme{background:rgba(60,44,24,.06);box-shadow:inset 0 0 0 1.5px dashed rgba(60,44,24,.25)}
+.secret.ferme b{display:block;font:400 22px/1.15 var(--d)}.secret.ferme span{display:block;margin-top:4px;font-size:14px;color:var(--gris)}
+.secret.ouvert{color:#fff;background:linear-gradient(rgba(29,78,99,.94),rgba(22,64,82,.97)),var(--papier-img) 30% 40%/520px auto;box-shadow:0 16px 30px -16px rgba(20,50,64,.9)}
+.secret.ouvert b{display:block;font:400 26px/1.1 var(--d);color:#FFB27A}.secret.ouvert span{display:block;margin-top:6px;font-size:15px;line-height:1.5}
+.secret svg{width:30px;height:30px;margin-bottom:6px}
+
+/* barre du bas (téléphone) */
+.message{z-index:70}
+.barre-c{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(251,248,243,.97);border-top:1px solid var(--trait);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility 0s linear .3s}
+.barre-c.vue{transform:none;visibility:visible;transition:transform .3s}
+.barre-c .btn{flex:1;min-height:50px;padding:0 12px;font-size:15.5px}
+.barre-c .btn.carn{flex:.8;background:#fff;color:var(--encre);box-shadow:inset 0 0 0 1.5px rgba(30,42,46,.16)}
+.barre-c .btn.carn b{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:7px;background:var(--terre);color:#fff;font-size:12.5px}
+.btn-carnet-pc{display:none}
+
+@media(max-width:370px){.pl{grid-template-columns:72px 1fr auto;gap:11px}.pl .vi{width:72px;height:72px}.pl .epq{width:72px}.pl .nm{font-size:20px}.seg button b{font-size:15px}.tampon .r{width:54px;height:54px}}
+@media(min-width:900px){
+ .hc .photo2{height:min(32vw,460px);max-height:none}
+ .hc .titre{max-width:1200px;margin:0 auto;padding:16px 4vw 0;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 40px}
+ .hc .lead2{margin:6px 0 0;grid-column:1}
+ .hc .titre .sur{grid-column:1}
+ .hc h1{grid-column:1}
+ .hc .olivier.o1{right:4vw;top:auto;bottom:-30px;width:240px;height:140px;transform:rotate(-12deg) scaleX(-1)}
+ .ma-table{margin:0;grid-column:2;grid-row:1/4;align-self:center;width:440px}
+ .choixc{max-width:1200px;padding:0 4vw;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+ .seg{width:520px}.regs{margin:0}.rapide-note{width:100%;text-align:left;margin-top:0}
+ .dujour{grid-template-columns:1.45fr 1fr;align-items:stretch;gap:24px;margin-top:30px}
+ .sugg{grid-template-columns:1.1fr 1fr}.sugg .ph{height:auto;min-height:250px}
+ .sugg .tx{padding:24px 24px 22px;display:flex;flex-direction:column;justify-content:center}
+ .sugg h3{font-size:36px}
+ .midi-c{padding:26px 26px;display:flex;flex-direction:column;justify-content:center}.midi-c h3{font-size:32px}
+ .cat-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;align-items:start}
+ .cat-ph{display:block;position:sticky;top:calc(var(--haut-top,64px) + 84px);aspect-ratio:4/3.4;border-radius:20px;overflow:hidden;background:#d8c7ae center/cover;box-shadow:0 26px 44px -26px rgba(40,28,14,.75)}
+ .cat-ph img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+ .cat-ph figcaption{position:absolute;left:14px;bottom:14px;right:14px}
+ .cat-ph figcaption span{display:inline-block;padding:8px 14px;border-radius:9px;background:rgba(255,251,243,.94);font:400 20px/1.1 var(--d);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+ .liste{grid-template-columns:1fr}
+ .pl{grid-template-columns:104px 1fr auto;padding:12px 16px 12px 12px}.pl .vi{width:104px;height:104px}.pl .epq{left:12px;bottom:12px;width:104px}.pl .nm{font-size:25px}.pl .ds{font-size:14.5px}
+ .cave-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr)}
+ .cave-ph{display:none}
+ .c-fiche{left:50%;top:50%;bottom:auto;right:auto;width:min(560px,92vw);max-height:88vh;border-radius:22px;transform:translate(-50%,-46%);opacity:0;transition:transform .3s,opacity .3s,visibility 0s linear .3s}
+ .c-fiche.on{transform:translate(-50%,-50%);opacity:1;transition:transform .3s,opacity .3s}
+ .barre-c{display:none}
+ .btn-carnet-pc{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border-radius:14px;background:#FFFBF3;color:var(--encre);font-weight:700;box-shadow:0 18px 34px -16px rgba(40,28,14,.7),inset 0 0 0 1.5px rgba(185,85,47,.4)}
+ .btn-carnet-pc b{display:inline-grid;place-items:center;min-width:28px;height:24px;padding:0 7px;border-radius:7px;background:var(--terre);color:#fff;font-size:13px}
+ .btn-carnet-pc svg{width:20px;height:20px;color:var(--terre)}
+}
+</style>
+<link rel="stylesheet" href="quai-densite.css">
+</head>
+<body>
+<header class="top" id="top">
+<nav class="nav" aria-label="Rubriques"><a class="logo" href="index.html">Le Quai Sorbier<i>Restaurant</i></a>
+<div class="links"><a href="index.html">Accueil</a><a href="reserver.html">Réserver</a><a href="la-carte.html" aria-current="page">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes &amp; événements</a><a href="infos.html">Infos</a></div>
+<a class="btn pcbtn" href="reserver.html">Réserver une table</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="tiroir" aria-label="Ouvrir le menu"><s></s></button></nav>
+<div class="tiroir" id="tiroir"><a href="reserver.html">Réserver une table</a><a href="index.html">Accueil</a><a href="menu-du-midi.html">Le menu du midi</a><a href="groupes.html">Groupes et événements</a><a href="infos.html">Infos et accès</a><a class="res" href="reserver.html">Choisir ma table sur le plan</a></div>
+</header>
+
+<main>
+<section class="hc">
+ <div class="photo2"><img src="plats/haut-carte-1000.webp" srcset="plats/haut-carte-1000.webp 1000w, plats/haut-carte-2000.webp 2000w, plats/haut-carte-2354.webp 2354w" sizes="100vw" alt="Une table dressée devant la baie, l'eau et les lumières du quai le soir" fetchpriority="high" width="1000" height="500"></div>
+ <div class="titre">
+  <p class="sur">Le Quai Sorbier · Châlons-en-Champagne</p>
+  <h1>La carte</h1>
+  <p class="lead2">Une cuisine de saison, au fil du marché.</p>
+  <div class="ma-table dechire" id="ma-table" hidden><div class="p"><span class="num" id="mt-num">7</span><b>Vous êtes à la <em>table <span id="mt-n">7</span></em></b><span class="ou" id="mt-ou">face à la Marne</span><p class="hist" id="mt-hist"></p></div></div>
+ </div>
+ <span class="olivier o1" aria-hidden="true"></span>
+</section>
+
+<div class="choixc">
+ <div class="seg" role="group" aria-label="Quelle carte">
+  <button type="button" data-c="rapide" aria-pressed="false"><b>Carte rapide</b><small>servie en 45 minutes</small></button>
+  <button type="button" data-c="tout" aria-pressed="true"><b>Toute la carte</b><small>on prend le temps</small></button>
+ </div>
+ <div class="regs" role="group" aria-label="Régime">
+  <button type="button" data-r="v" aria-pressed="false"><i>V</i>Végétarien</button>
+  <button type="button" data-r="sg" aria-pressed="false"><i>SG</i>Sans gluten</button>
+ </div>
+ <p class="rapide-note" id="rapide-note" hidden>Pause déjeuner, rendez-vous, train à prendre : ces plats arrivent vite, sans rien bâcler.</p>
+</div>
+
+<div class="w">
+ <div class="dujour">
+  <article class="sugg" id="sugg" hidden></article>
+  <article class="midi-c" id="midi-c" hidden></article>
+ </div>
+</div>
+
+<nav class="ongl" aria-label="Rubriques de la carte"><div class="w" id="ongl"></div></nav>
+
+<div class="w" id="carte"></div>
+
+<section class="fin-c">
+ <span class="eau-bande" aria-hidden="true" style="margin:-30px 0 18px"></span>
+ <h2>Une table <em>vous attend.</em></h2>
+ <p>Choisissez-la sur le plan : face à la Marne, près de la cheminée ou en terrasse.</p>
+ <a class="btn" href="reserver.html">Réserver une table <span aria-hidden="true">→</span></a>
+</section>
+</main>
+
+<footer class="pied2">
+ <span class="eau-bande" aria-hidden="true"></span>
+ <a class="logo" href="index.html">Le Quai Sorbier<i>Restaurant</i></a>
+ <p class="infos">7 quai des Sorbiers,<br>51000 Châlons&#8209;en&#8209;Champagne<br>Du mardi au samedi, 12 h à 14 h et 19 h à 22 h</p>
+ <nav aria-label="Pages du site"><a href="reserver.html">Réserver</a><a href="la-carte.html">La carte</a><a href="menu-du-midi.html">Menu du midi</a><a href="groupes.html">Groupes</a><a href="infos.html">Infos</a><a href="mentions.html">Mentions légales</a></nav>
+ <p class="bas2"><span>Exemple · restaurant, plats et prix fictifs</span><span>Site réalisé et géré par Agence LDR</span></p>
+ <p class="ldr-veux"><a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Ce modèle vous plaît&#8239;? <b>Je veux ce site</b> <span aria-hidden="true">→</span></a></p>
+ <div class="ldr-sign"><a class="ldr-sign-in" href="https://www.agence-ldr.fr/" target="_blank" rel="noopener"><span class="ldr-sign-aigle" aria-hidden="true"></span><span class="ldr-sign-txt"><small>Site réalisé et géré par</small><b>AGENCE <i>LDR</i></b></span><span class="ldr-sign-lien">Nous contacter <span aria-hidden="true">→</span></span></a></div>
+</footer>
+
+<div class="c-voile" id="c-voile"></div>
+<div class="c-fiche" id="c-fiche" role="dialog" aria-modal="true" aria-labelledby="cf-t" aria-hidden="true">
+ <button class="x" type="button" aria-label="Fermer">×</button>
+ <div class="cf-ph"><img id="cf-img" alt="" decoding="sync" hidden><span class="epq" id="cf-ep" hidden>Épuisé pour ce service</span></div>
+ <div class="cf-tx">
+  <div class="cf-l1"><h3 id="cf-t">Plat</h3><span class="plaque" id="cf-px"></span></div>
+  <p class="cf-va" id="cf-va" hidden></p>
+  <p class="cf-ds" id="cf-ds"></p>
+  <div class="bd" id="cf-bd" style="margin-top:10px"></div>
+  <p class="cf-k">Allergènes</p><div class="cf-all" id="cf-all"></div>
+  <div id="cf-accb"><p class="cf-k">Le vin qui va avec</p><div class="cf-acc" id="cf-acc"></div></div>
+  <button class="cf-gout" type="button" id="cf-gout" aria-pressed="false"></button>
+  <p class="cf-sous" id="cf-sous">Votre carnet reste dans ce téléphone, sans compte ni inscription.</p>
+ </div>
+</div>
+<div class="c-fiche" id="c-carnet" role="dialog" aria-modal="true" aria-labelledby="cc-t" aria-hidden="true">
+ <button class="x" type="button" aria-label="Fermer">×</button>
+ <div class="carnet-h"><h3 id="cc-t">Mon carnet de dégustation</h3><p id="cc-p"></p><div class="jauge"><i id="cc-j"></i></div></div>
+ <div class="tampons" id="cc-tampons"></div>
+ <div class="secret ferme" id="cc-secret"></div>
+</div>
+
+<nav class="barre-c" id="barre-c" aria-label="Actions"><a class="btn" href="reserver.html">Réserver une table</a><button class="btn carn" type="button" data-carnet>Carnet <b class="cc-n">0/12</b></button></nav>
+<button class="btn-carnet-pc" type="button" data-carnet><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M10 8h5"/></svg>Mon carnet <b class="cc-n">0/12</b></button>
+<p class="message" id="message" role="status" aria-live="polite"></p>
+
+<script src="quai-serveur.js"></script>
+<script src="quai-carte-donnees.js"></script>
+<script src="quai-commun.js"></script>
+<script src="quai-pages.js"></script>
+<script src="quai-patron-acces.js"></script>
+<script src="quai-carte.js"></script>
+</body>
+</html>

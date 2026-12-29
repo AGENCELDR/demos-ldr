@@ -6,7 +6,7 @@
   function liens(pc) { return PAGES.filter(function (p) { return !pc || p[0] !== "dates.html" }).map(function (p) { return '<a href="' + p[0] + '"' + (p[0] === ici ? ' aria-current="page"' : "") + ">" + p[1] + "</a>" }).join("") }
   if (!appli) {
     var haut = d.createElement("div");
-    haut.innerHTML = '<p class="ex">Exemple · données fictives · site réalisé par l’Agence LDR</p>' +
+    haut.innerHTML =
       '<header class="tete"><a class="marque" href="index.html"><b>Fleurs Arnelle</b><small>FLEURISTE · VERDUN</small></a><nav aria-label="Pages">' + liens(1).replace(/<a href="index.html"[^>]*>Accueil<\/a>/, "") + '</nav><button class="menu-b" type="button" aria-expanded="false">Menu</button></header>' +
       '<div class="tiroir" role="dialog" aria-label="Menu"><div><button class="fermer" type="button">Fermer ✕</button>' + liens() + '</div></div>';
     d.body.prepend.apply(d.body, Array.prototype.slice.call(haut.childNodes));

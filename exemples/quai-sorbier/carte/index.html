@@ -1,7 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Carte du Quai Sorbier · exemple Agence LDR</title>
 <meta name="robots" content="noindex">
-<style id="ldr-public">html:not(.voir-patron) #pat{display:none!important}</style>
 <script>if(/[?&]patron=1/.test(location.search))document.documentElement.classList.add('voir-patron');</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -291,7 +290,7 @@ textarea.inp{min-height:76px;resize:vertical;font-family:var(--fs);font-style:it
 "use strict";
 var ORIGINE=document.getElementById('etat').textContent;
 var S=JSON.parse(ORIGINE);
-var CLE='carte-quai-sorbier-v2', CODE='2580', local=false;
+var CLE='carte-quai-sorbier-v2', CODE='1590', local=false;
 try{var sv=localStorage.getItem(CLE);if(sv){S=JSON.parse(sv);local=true;}}catch(e){}
 var vue='carte', B=null, base=null, code='', filtre='tout', ouvert=null, enCours=false;
 var ALL=['Gluten','Œufs','Lait','Fruits à coque','Arachides','Poissons','Crustacés','Mollusques','Soja','Céleri','Moutarde','Sésame','Sulfites','Lupin'];
@@ -380,7 +379,6 @@ function carte(st){
   h+='<p class="mt">Prix nets, service compris · V végétarien · SG sans gluten<br>'+esc(st.nom)+' · '+esc(st.adresse)+'<br>Exemple · données fictives</p>';
   h+='<div class="ldr">'+I.eagle+'<span>Carte réalisée et gérée par<b>AGENCE LDR</b></span></div></footer>';
   if(vue==='apercu')h+='<button class="pat-btn" id="pat" type="button">Revenir à mes changements</button>';
-  else h+='<button class="pat-btn" id="pat" type="button">'+I.lock+'Côté patron</button>';
   return h;
 }
 function fiche(st,id){
@@ -426,7 +424,7 @@ function nbChang(){if(!B||!base)return 0;var n=0,a=JSON.parse(base);
 function ecranCode(){
   var pts='';for(var i=0;i<4;i++)pts+='<i class="'+(i<code.length?'on':'')+'"></i>';
   var k=['1','2','3','4','5','6','7','8','9','','0','del'].map(function(x){if(!x)return '<button type="button" class="nu" tabindex="-1" aria-hidden="true"></button>';if(x==='del')return '<button type="button" class="nu" data-k="del" aria-label="Effacer">'+I.back+'</button>';return '<button type="button" data-k="'+x+'">'+x+'</button>';}).join('');
-  return '<div class="pat"><div class="g code"><span class="pt"></span><h2>Côté patron</h2><p>'+esc(S.nom)+' · votre code à 4 chiffres</p><div class="pts" id="pts" aria-live="polite">'+pts+'</div><div class="kp">'+k+'</div><div class="indice">Code de l\'exemple : <b>2580</b></div><button type="button" class="lien" id="quit" style="margin-top:22px">Revenir à la carte</button></div></div>';
+  return '<div class="pat"><div class="g code"><span class="pt"></span><h2>Côté patron</h2><p>'+esc(S.nom)+' · votre code à 4 chiffres</p><div class="pts" id="pts" aria-live="polite">'+pts+'</div><div class="kp">'+k+'</div><button type="button" class="lien" id="quit" style="margin-top:22px">Revenir à la carte</button></div></div>';
 }
 function patron(){
   var all=tous(B),ep=all.filter(function(x){return x.p.epuise;}).length;
@@ -550,9 +548,10 @@ function rendre(garde){
   app.innerHTML=carte(st);
   qa('[data-plat]').forEach(function(b){b.onclick=function(){fiche(st,b.dataset.plat);};});
   qa('[data-filtre]').forEach(function(b){b.onclick=function(){filtre=b.dataset.filtre;rendre(true);};});
-  q('#pat').onclick=function(){if(vue==='apercu'){vue='patron';rendre();window.scrollTo(0,0);return;}code='';vue='code';rendre();window.scrollTo(0,0);};
+  if(q('#pat'))q('#pat').onclick=function(){if(vue==='apercu'){vue='patron';rendre();window.scrollTo(0,0);return;}code='';vue='code';rendre();window.scrollTo(0,0);};
   var rail=q('#av-rail'),pts=qa('#av-pts i');if(rail&&pts.length)rail.addEventListener('scroll',function(){var k=Math.round(rail.scrollLeft/(rail.firstChild.offsetWidth+12));pts.forEach(function(p,i){p.classList.toggle('on',i===k);});},{passive:true});
   suivre();
+  window.LDR_PATRON={cible:'.marque .nm',ouvrir:function(){code='';vue='code';rendre();window.scrollTo(0,0);}};
   if(garde)window.scrollTo(0,y);
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fermeTiroir();});
@@ -561,4 +560,5 @@ art();
 })();
 </script>
 
+<script src="../quai-patron-acces.js"></script>
 </body></html>
