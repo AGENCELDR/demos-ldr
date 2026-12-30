@@ -1,8 +1,8 @@
 # 11/12 : boutons d'action « comme les grands sites » : couleur franche et plate, pas de dégradé ni lueur.
-# Part de saut/index.html, retire le bloc or métal, pose une variante. Rien en ligne sans l'OK de Lilian.
+# Part de saut/index.html, retire le bloc or métal, pose une variante. Rien en ligne sans l'OK de la direction.
 import re,os,sys
 s=open('/tmp/ldr/saut/index.html',encoding='utf8').read()
-i=s.index("/* 11/12 Lilian : les boutons d'action doivent se démarquer")
+i=s.index("/* 11/12 la direction : les boutons d'action doivent se démarquer")
 j=s.index('</style>',i)
 s=s[:i]+s[j:]
 B1='html body .ldr-bloc a.btn.b1.b1,html body #ldr-nav#ldr-nav#ldr-nav a.ldr-nav-devis,html body #ldr-callbar a.ldr-callbar-devis'

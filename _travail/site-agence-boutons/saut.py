@@ -10,16 +10,16 @@ s=s.replace(RUE,'img/rue-4k.webp')
 # l'aigle totem n'est plus affiché : on retire son préchargement
 import re
 CSS='''<style id="ldr-saut-1012">
-/* Saut de niveau, test 10/12 — rien en ligne sans l'OK de Lilian */
+/* Saut de niveau, test 10/12 — rien en ligne sans l'OK de la direction */
 html body .ldr-bloc{font-family:"neue-haas-grotesk-text",system-ui,sans-serif!important}
 html body .ldr-bloc .ldr-rb-ligne,html body .ldr-bloc .ldr-bientot{font-family:"neue-haas-grotesk-text",system-ui,sans-serif!important}
 html body .ldr-bloc :is(h1,h2,h3){font-family:"warbler-display",Georgia,serif!important;font-weight:700!important;letter-spacing:-.005em!important}
 html body .ldr-bloc .ldr.v3 h1{line-height:1.02!important}
 html body .ldr-bloc .tu .bande>b{font-family:"warbler-display",Georgia,serif!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;font-size:1.25em!important}
-/* 11/12 Lilian : son aigle revient partout (plus de masquage) */
+/* 11/12 la direction : son aigle revient partout (plus de masquage) */
 @media (min-width:900px){html body .ldr-bloc .ldr.v3 h1{font-size:clamp(56px,5.2vw,76px)!important}}
 @media (max-width:899px){html body .ldr-bloc .ldr.v3 h1{font-size:34px!important}}
-/* 12/12 Lilian : boutons d'action rouge feu plat (#C2301A), même rouge sur toutes les pages (comme Netflix) */
+/* 12/12 la direction : boutons d'action rouge feu plat (#C2301A), même rouge sur toutes les pages (comme Netflix) */
 html body .ldr-bloc .ldr .act a.btn.btn{padding-left:26px!important;padding-right:26px!important;min-height:52px!important;height:auto!important;font-size:17px!important;font-weight:700!important;letter-spacing:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important}
 @media (min-width:900px){html body .ldr-bloc .ldr .act a.btn.btn{min-height:54px!important}}
 html body .ldr-bloc a.btn.b1.b1,html body #ldr-nav#ldr-nav#ldr-nav a.ldr-nav-devis,html body #ldr-callbar a.ldr-callbar-devis{background:#C2301A!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:8px!important;box-shadow:none!important;font-weight:700!important}
