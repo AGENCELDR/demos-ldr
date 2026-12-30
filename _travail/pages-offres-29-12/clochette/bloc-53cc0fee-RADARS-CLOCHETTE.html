@@ -97,6 +97,23 @@ html body,html:root{background:#04070f!important}
 .rx .rx-s.dit>span{opacity:0}
 .rx .rx-s.dit>.rx-e{opacity:1}
 .rx .rx-e small{display:block;margin-bottom:4px;font:600 14.5px/1.2 "neue-haas-unica",Helvetica,Arial,sans-serif;letter-spacing:.005em;color:#FF9CC6}
+/* le bouton « Faire sonner », près de chaque clochette : on voit qu'elle se touche, sans phrase de mode d'emploi */
+.rk-cue{position:absolute;z-index:3;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 9px;border-radius:12px;background:rgba(16,8,20,.86);border:1px solid rgba(255,156,198,.62);box-shadow:0 12px 26px -12px #000,inset 0 1px 0 rgba(255,255,255,.1);color:#fff;font:600 15.5px/1 "neue-haas-unica",Helvetica,Arial,sans-serif;letter-spacing:-.005em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation;transition:transform .15s,border-color .2s,background-color .2s}
+.rk-cue:active{transform:scale(.96)}
+.rk-cue .rk-ci{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#FF4FA0;color:#fff}
+.rk-cue .rk-ci svg{display:block;width:19px;height:19px;transform-origin:50% 10%}
+.rk-cue .rk-ci b{position:absolute;right:-7px;top:-7px;box-sizing:border-box;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:#3A0B26;font:800 12px/18px "neue-haas-unica",Helvetica,Arial,sans-serif;text-align:center;box-shadow:0 0 0 2px #1A0A1E;transition:opacity .3s,transform .3s}
+.rk-cue.vu .rk-ci b{opacity:0;transform:scale(.4)}
+.rk-cue::after{content:"";position:absolute;inset:-1px;border-radius:13px;border:1.5px solid #FF9CC6;opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){html:not(.rk-su) .rk-cue .rk-ci svg{animation:rk-ding 5.2s ease-in-out infinite}html:not(.rk-su) .rk-cue::after{animation:rk-onde 5.2s ease-out infinite}}
+@keyframes rk-ding{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(18deg)}79%{transform:rotate(-15deg)}84%{transform:rotate(11deg)}89%{transform:rotate(-7deg)}94%{transform:rotate(3deg)}}
+@keyframes rk-onde{0%,72%{opacity:0;transform:scale(1)}76%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.1,1.42)}}
+@media(hover:hover){.rk-cue:hover,.rx-dg:hover+.rk-cue,.fi-dg:hover+.rk-cue{border-color:#fff;background-color:rgba(44,15,40,.94)}}
+.rx-cloche>.rk-cue{position:relative;align-self:flex-end;margin:-58px 16px 10px 0}
+@media(min-width:900px){.rx-cloche>.rk-cue{position:absolute;right:max(16px,calc((max(100svh,620px) - 64px)*1.79167*.17 - 160px));bottom:calc((max(100svh,620px) - 64px)*.06);margin:0}}
+.rk-c2>.rk-cue{left:calc(100% + 12px);top:50%;margin-top:-24px;padding:0 8px;gap:0}
+/* le bloc de texte des commerçants monte sur la photo : il ne doit pas prendre l'appui destiné au bouton */
+.rk-bou .rk-tx{pointer-events:none}.rk-bou .rk-tx>*{pointer-events:auto}
 
 /* ===== page Radars « la clochette » (30/12/2026) : les étages sous le haut de page, même décor jusqu'en bas ===== */
 .rk-et{--marge:16px;position:relative;isolation:isolate;overflow:hidden;overflow:clip;container-type:inline-size;background:#090309;color:#fff;text-align:left;font-family:"neue-haas-grotesk-text",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased}
@@ -209,7 +226,7 @@ html body,html:root{background:#04070f!important}
 </style>
 <script>document.documentElement.classList.add('rk-haut')</script>
 <section class="rx rx-cloche" aria-label="Les Radars LDR"><picture class="rx-ph" style="--ft:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABwBQCdASoWACcAPvViqU6qpSOiMBqqqVAeiUAXFQLNncTmivaWmakIJ8T+Coy6/nxqLRwAAP7ymieqYjTi6uTV6B3jYFa7cTuRunIR28bSkdxhY4GzGsaq5WimPQQ2For6Wc6X1IfLgZXasn2zUgZNIHY8ca/R4L9qLic5xF/fqa4RLwsjaG1RAQtF72s60fry8Obje+1SmT2LH8QZyLJWAAA=);--fp:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoWAAwAPvVork8qpiSiMAgBUB6JagC7ACHf4mBfYNtNP+WwAAD+8qHa5s8X6QzH9ZbV6t68JdC/FWihe+uI4UJn18rp92hvWxSfNvucWwv14SGP+mv5/OTogZbCkVFdMJQnAAAA)"><source type="image/avif" media="(min-width:900px)" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-cloche-pc.avif"><source media="(min-width:900px)" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-cloche-pc.webp"><source type="image/avif" srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-cloche-tel.avif"><img src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-cloche-tel.webp" alt="Une clochette de porte de boutique en laiton, prise en plein tintement." fetchpriority="high"></picture><picture class="rx-ph rx-ph2" aria-hidden="true"><source media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-pc.webp"><img data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-tel.webp" alt="" decoding="async"></picture>
-<button type="button" class="rx-dg" aria-label="Faire sonner la clochette"></button>
+<button type="button" class="rx-dg" aria-label="Faire sonner la clochette"></button><span class="rk-cue" aria-hidden="true"><span class="rk-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg><b>1</b></span><span class="rk-cm">Faire sonner</span></span>
 <div class="rx-t"><p class="rx-op">Les Radars LDR <em>En préparation</em></p><h1><span class="k">Pas assez de clients ?</span> <span class="g"><span>Ça va</span> <span>sonner.</span></span></h1></div><div class="rx-b"><p class="rx-s"><span><b>Artisan</b> : on trouve les rues où passer en premier.</span> <span><b>Commerçant</b> : on trouve les boutiques où vos clients vont juste avant vous.</span> <span class="rx-e" aria-live="polite"></span></p><a class="rx-b1" href="https://www.agence-ldr.fr/5897fccc">Nous écrire<span class="rk-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></section>
 <script>(function(){var s=document.querySelector('.ldr-page-rk');if(!s)return;function p(){s.style.marginTop='0';var r=s.getBoundingClientRect();s.style.marginTop=-(r.top+scrollY)+'px'}p();addEventListener('load',p);addEventListener('resize',p)})()</script>
 <section class="rk-et rk-art" id="artisan" aria-label="Pour les artisans">
@@ -225,7 +242,7 @@ html body,html:root{background:#04070f!important}
 </section><section class="rk-et rk-bou" id="cercle" aria-label="Pour les commerçants">
 <div class="rk-sc"><picture class="rk-ph fl" style="--ft:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAwBQCdASoWACAAPvVmrFCqpSQisBgIAVAeiWgAwzQQ5vb8bVk/Jt1ujc7scdfLpULpAAD+7srA4ObyA1MyJyWwfC2ePO/4oG4EFKh4sLwUPY/Ys/dn8IKq2CH+rgjNwr7Wmq/YpU6RtyWy2eclVwAA);--fp:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoWAAwAPvVkqk4qpaOiMAgBUB6JYgAAW5BUgF3jiRP1AAD+7Medi5qc9t/c2jU0TFOML2Tr8JIt3nsdc+2zSPYIDIio3U8E3ALVDAAA)"><source type="image/avif" media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-duo-pc.avif" width="2700" height="1507"><source media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-duo-pc.webp" width="2700" height="1507"><source type="image/avif" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-duo-tel.avif"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-duo-tel.webp" width="1300" height="1862" alt="Deux clochettes de boutique en laiton, pendues sous la même poutre : la seconde sonne." decoding="async"></picture><picture class="rk-ph rk-son" aria-hidden="true"><source media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-duo-pc.webp"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-duo-tel.webp" alt="" decoding="async"></picture>
 <p class="rk-c rk-c1"><small>D’abord</small><span class="rk-cn rk-g"><b class="on">Le fromager</b><b>La boutique de robes</b><b>Le vétérinaire</b><b>Le garage</b><b>La fleuriste</b></span></p>
-<p class="rk-c rk-c2"><small>Ensuite</small><span class="rk-cn"><b class="on">Vous</b></span></p></div>
+<p class="rk-c rk-c2"><small>Ensuite</small><span class="rk-cn"><b class="on">Vous</b></span><span class="rk-cue" aria-hidden="true"><span class="rk-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg><b>1</b></span></span></p></div>
 <button type="button" class="rk-dg" aria-label="Faire sonner la clochette"></button>
 <div class="rk-tx"><p class="rk-la">Vous êtes commerçant ? Par exemple :</p>
 <div class="rk-on" role="group" aria-label="Voir l’exemple d’un autre métier"><button type="button" aria-pressed="true">Boulanger</button><button type="button" aria-pressed="false">Coiffeuse</button><button type="button" aria-pressed="false">Toiletteur</button><i class="rk-br" aria-hidden="true"></i><button type="button" aria-pressed="false">Carrossier</button><button type="button" aria-pressed="false">Photographe</button></div>
@@ -441,26 +458,60 @@ position:relative;overflow:hidden;overflow:clip;background:#04070f;color:var(--b
 .fl{background:var(--ft) 50% 0/cover no-repeat}@media(min-width:900px){.fl{background-image:var(--fp,var(--ft))}}
 html.ldr-attend{--tard:none}
 
-/* ===== la fin de la page « clochette » : la clochette vue d'en dessous, entière, dans son halo ; le titre et le contact ===== */
-#ldr-fi .rue.rk-fin>picture.fi-ville{inset:auto;left:50%;top:22cqw;width:118cqw;height:118cqw;margin-left:-59cqw;--fo:radial-gradient(closest-side,#000 56%,transparent 88%)}
-#ldr-fi .rue.rk-fin>picture.fi-ville img{object-fit:cover;object-position:50% 50%}
-#ldr-fi .rue.rk-fin .boite{margin-top:92cqw}
-@media(min-width:700px){
- #ldr-fi .rue.rk-fin>picture.fi-ville{top:3cqw;width:70cqw;height:70cqw;margin-left:-35cqw}
- #ldr-fi .rue.rk-fin .boite{margin-top:52cqw}
+/* ===== le mur à l'aigle, sur cette page : l'aigle entier avec de l'air autour ; le néon n'éclaire que lui, le reste du mur reste sombre ; plus de vide sous les trois phrases ===== */
+#ldr-fi .lampe{left:8cqw;top:47cqw;width:84cqw}
+#ldr-fi .aura{-webkit-mask:radial-gradient(ellipse 72% 26% at 50% 34.5%,#000 0,#000 36%,transparent 100%);mask:radial-gradient(ellipse 72% 26% at 50% 34.5%,#000 0,#000 36%,transparent 100%)}
+#ldr-fi .ai{min-height:0;padding-bottom:30px}
+@media(min-width:700px) and (max-width:899px){
+ #ldr-fi .ai{padding-bottom:calc(9cqw + 30px)}
 }
 @media(min-width:900px){
- #ldr-fi .rue.rk-fin>picture.fi-ville{--w:min(66cqw,900px);left:auto;right:calc(var(--marge) - var(--w)*.185);top:-3cqw;width:var(--w);height:var(--w);margin-left:0;--fo:radial-gradient(closest-side,#000 66%,transparent 96%)}
- #ldr-fi .rue.rk-fin .fi-der span{display:block}
- #ldr-fi .rue.rk-fin .boite{margin-top:30px;max-width:min(580px,47cqw);grid-template-columns:minmax(0,1fr)!important}
- #ldr-fi .rue.rk-fin .fi-of{border-left:0;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;padding-bottom:14px}
+ #ldr-fi .lampe{left:6cqw;top:4.6cqw;width:42.5cqw}
+ #ldr-fi .aura{-webkit-mask:radial-gradient(ellipse 40% 62% at 27.25% 49%,#000 0,#000 32%,transparent 100%);mask:radial-gradient(ellipse 40% 62% at 27.25% 49%,#000 0,#000 32%,transparent 100%)}
+ #ldr-fi .ai{min-height:55cqw;padding-bottom:0}
 }
-/* la clochette de la fin sonne au doigt : sa deuxième position posée sur la photo, et une zone ronde sur la clochette */
+
+/* ===== la fin de la page « clochette », bâtie comme le haut : la clochette vue d'en dessous en grand, son bouton, le titre, puis le contact, sans encadré ===== */
+#ldr-fi .rue.rk-fin{--ov:26cqw;--f1:10cqw;--f2:17cqw;--pw:100cqw;--px:0cqw;--py:13cqw}
+#ldr-fi .rue.rk-fin::before{background:linear-gradient(180deg,rgba(13,6,16,0),rgba(13,6,16,.82) var(--f1),#0D0610 var(--f2),#13071A calc(var(--py) + var(--pw)),#0A0610 100%)}
+#ldr-fi .rue.rk-fin>picture.fi-ville{inset:auto;left:var(--px);top:var(--py);width:var(--pw);height:var(--pw);margin:0;--fo:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 9%,#000 20%,#000 76%,rgba(0,0,0,.45) 90%,transparent 100%)}
+#ldr-fi .rue.rk-fin>picture.fi-ville img{object-fit:cover;object-position:50% 50%}
+/* la clochette de la fin sonne au doigt : sa deuxième position posée sur la photo, une zone ronde sur la clochette, et son bouton juste dessous */
 #ldr-fi .rue.rk-fin>picture.fi-son{opacity:0;pointer-events:none}
-#ldr-fi .rue.rk-fin>.fi-dg{-webkit-appearance:none;appearance:none;touch-action:manipulation;position:absolute;z-index:1;left:50%;top:22cqw;width:118cqw;height:118cqw;min-width:0;margin:0 0 0 -59cqw;padding:0;transform:scale(.56);background:none!important;border:0!important;border-radius:50%!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ldr-fi .rue.rk-fin>.fi-dg{-webkit-appearance:none;appearance:none;touch-action:manipulation;position:absolute;z-index:1;left:var(--px);top:var(--py);width:var(--pw);height:var(--pw);min-width:0;margin:0;padding:0;transform:scale(.62);background:none!important;border:0!important;border-radius:50%!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #ldr-fi .rue.rk-fin>.fi-dg:focus-visible{outline:2px solid #FF9CC6;outline-offset:-8px}
-@media(min-width:700px){#ldr-fi .rue.rk-fin>.fi-dg{top:3cqw;width:70cqw;height:70cqw;margin-left:-35cqw}}
-@media(min-width:900px){#ldr-fi .rue.rk-fin>.fi-dg{--w:min(66cqw,900px);left:auto;right:calc(var(--marge) - var(--w)*.185);top:-3cqw;width:var(--w);height:var(--w);margin-left:0}}
+#ldr-fi .rue.rk-fin>.rk-cue{left:calc(var(--px) + var(--pw)/2);top:calc(var(--py) + var(--pw)*.835);translate:-50% 0}
+#ldr-fi .rue.rk-fin .fi-der{margin-top:calc(var(--py) + var(--pw)*.835 + 48px + 7cqw - var(--ov))}
+/* le contact, à même la photo : plus d'encadré, plus de liste */
+#ldr-fi .rue.rk-fin .boite{display:block!important;margin-top:14px;max-width:none;border:0;border-radius:0;background:none;box-shadow:none}
+#ldr-fi .rue.rk-fin .bt{margin:0;padding:0!important}
+#ldr-fi .rue.rk-fin .bt .fi-p{max-width:33em;font-size:17px;line-height:1.45;color:#F4EFF3}
+#ldr-fi .rue.rk-fin .bt .rs-act{margin-top:18px}
+#ldr-fi .rue.rk-fin .fi-dv{margin-top:16px;font-size:16px;line-height:1.4;color:#EBE4EA;text-wrap:balance}
+#ldr-fi .rue.rk-fin .fi-q{margin-top:0;font-size:16px;line-height:1.4;color:#EBE4EA}
+#ldr-fi .rue.rk-fin .fi-q a{display:inline-flex;align-items:center;min-height:48px;margin-left:2px;padding:0 3px;color:#fff;font:700 19px/1 var(--chiffre);letter-spacing:.015em;white-space:nowrap;text-decoration:underline;text-decoration-color:#FF9CC6;text-decoration-thickness:1.5px;text-underline-offset:5px}
+#ldr-fi .rue.rk-fin .fi-of{display:block;margin-top:18px;padding:0!important;border:0!important}
+#ldr-fi .rue.rk-fin .fi-of p{margin:0;font:600 15px/1.3 var(--titre);color:#FF9CC6}
+#ldr-fi .rue.rk-fin .fi-ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-left:-2px}
+#ldr-fi .rue.rk-fin .fi-of a{display:inline-flex;align-items:center;gap:0;min-height:48px;padding:0 2px;border:0!important;color:#fff;font:600 16.5px/1.2 var(--titre);letter-spacing:-.012em;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.42);text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:380px){#ldr-fi .rue.rk-fin .fi-of a{font-size:15.5px}#ldr-fi .rue.rk-fin .fi-ol{gap:0 15px}}
+@media(min-width:700px){
+ #ldr-fi .rue.rk-fin{--ov:9cqw;--f1:4cqw;--f2:6.5cqw;--pw:62cqw;--px:19cqw;--py:4cqw}
+ #ldr-fi .rue.rk-fin>picture.fi-ville{--fo:radial-gradient(closest-side,#000 62%,transparent 100%)}
+ #ldr-fi .rue.rk-fin .fi-der{margin-top:calc(var(--py) + var(--pw)*.835 + 48px + 34px - var(--ov))}
+ #ldr-fi .rue.rk-fin .fi-of a:hover{color:#FFC0DA}
+}
+@media(min-width:900px){
+ #ldr-fi .rue.rk-fin{--pw:min(57cqw,830px);--px:calc(100cqw - var(--marge) - var(--pw)*.85);--py:-2.5cqw}
+ #ldr-fi .rue.rk-fin .fi-der{margin-top:calc(var(--pw)*.2 + var(--py))}
+ #ldr-fi .rue.rk-fin .fi-der span{display:block}
+ #ldr-fi .rue.rk-fin .boite{margin-top:22px;max-width:min(520px,43cqw)}
+ #ldr-fi .rue.rk-fin .bt .fi-p{font-size:19px;line-height:1.45}
+ #ldr-fi .rue.rk-fin .bt .rs-act{margin-top:24px}
+ #ldr-fi .rue.rk-fin .fi-dv{margin-top:18px;font-size:16.5px}
+ #ldr-fi .rue.rk-fin .fi-q{font-size:16.5px}
+ #ldr-fi .rue.rk-fin .fi-of{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+}
 </style>
 <section id="ldr-fi">
  <div class="fi-ht"><p class="fi-op">Comment ça se passe</p><h2><span>De votre message</span> <span>à votre Radar.</span></h2></div>
@@ -477,12 +528,13 @@ html.ldr-attend{--tard:none}
   <div class="mots"><div><b>Un seul contact</b><p>De la recherche à l’impression, <span class="nb">c’est toujours nous.</span></p></div><div><b>Rien à installer</b><p>Votre liste et vos imprimés arrivent prêts, <span class="nb">chez vous.</span></p></div><div><b>Un avis franc</b><p>Si un Radar ne vous sert à rien, on vous le dit.</p></div></div>
  </div>
  <div class="rue rk-fin"><i id="devis" class="ancre"></i>
-  <picture class="fi-ville fl" style="--ft:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoWABYAPvVsqlCqpaOiqA1RUB6JagC1GoABqgP0tYuqfcWx0U34Ax3dCSzGMAAA/vDHIqrYPLV7egBRwaU7GD2x0PVH7miHiFswa3oMLnUdXUzYG9CEsCWnoLO3S/RS0Y51Af/2+qYgaJ5I0ydtD5lwNa3cLH6N3xVd+dknYVrpVwZRMUj9+67WrwMw9suoqJr5JAAA);--fp:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoWABYAPvVuq1GqpiOiqAqpUB6JagCw7BEcfCQcfKB+D6eSyMClz9AG1sIBiAAA/vDHIqtyVed9TI7MnnL/ocHZM4aEdt/D4e3dUCWUnwDPP/biQaVH8ri6s3CeJo0W86UWXZMT2MgxvUQGvgqNRs3/+SHhHxZPfxw3YraupdmgIGKoPolieOCunb/C6FoWPG79t1ZE5MjcAAAA)"><source type="image/avif" media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-pc.avif" width="1800" height="1800"><source media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-pc.webp" width="1800" height="1800"><source type="image/avif" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-tel.avif"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-tel.webp" width="1100" height="1100" alt="La même clochette vue d’en dessous : on voit son battant, prêt à sonner." decoding="async"></picture><picture class="fi-ville fi-son" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-fin.webp" width="1100" height="1100" alt="" decoding="async"></picture><button type="button" class="fi-dg" aria-label="Faire sonner la clochette"></button>
+  <picture class="fi-ville fl" style="--ft:url(data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABQBQCdASoWABYAPvVsqlCqpaOiqA1RUB6JagC1GoABqgP0tYuqfcWx0U34Ax3dCSzGMAAA/vDHIqrYPLV7egBRwaU7GD2x0PVH7miHiFswa3oMLnUdXUzYG9CEsCWnoLO3S/RS0Y51Af/2+qYgaJ5I0ydtD5lwNa3cLH6N3xVd+dknYVrpVwZRMUj9+67WrwMw9suoqJr5JAAA);--fp:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBQCdASoWABYAPvVuq1GqpiOiqAqpUB6JagCw7BEcfCQcfKB+D6eSyMClz9AG1sIBiAAA/vDHIqtyVed9TI7MnnL/ocHZM4aEdt/D4e3dUCWUnwDPP/biQaVH8ri6s3CeJo0W86UWXZMT2MgxvUQGvgqNRs3/+SHhHxZPfxw3YraupdmgIGKoPolieOCunb/C6FoWPG79t1ZE5MjcAAAA)"><source type="image/avif" media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-pc.avif" width="1800" height="1800"><source media="(min-width:900px)" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-pc.webp" width="1800" height="1800"><source type="image/avif" data-srcset="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-tel.avif"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-fin-tel.webp" width="1100" height="1100" alt="La même clochette vue d’en dessous : on voit son battant, prêt à sonner." decoding="async"></picture><picture class="fi-ville fi-son" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/rk-son-fin.webp" width="1100" height="1100" alt="" decoding="async"></picture><button type="button" class="fi-dg" aria-label="Faire sonner la clochette"></button><span class="rk-cue" aria-hidden="true"><span class="rk-ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg><b>1</b></span><span class="rk-cm">Faire sonner</span></span>
   <h2 class="fi-der"><span>Alors, on la fait</span> <span>sonner ?</span></h2>
   <div class="boite"><div class="bt"><p class="fi-p">Les Radars sont en préparation. Dites-⁠nous votre métier et votre ville : on vous répond par écrit, avec ce qu’on peut faire pour vous.</p>
-   <div class="rs-act"><a class="b1" href="https://www.agence-ldr.fr/5897fccc">Nous écrire<span class="rs-fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a><a class="b2" href="tel:+33749232632"><span>Appeler le <b>07 49 23 26 32</b></span><span class="rs-fl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.6 1.6a11 11 0 0 0 5 5L15 13l5 2v4a1.6 1.6 0 0 1-1.7 1.6A16 16 0 0 1 3.4 5.7 1.6 1.6 0 0 1 5 4z"/></svg></span></a></div>
-   <p class="faits"><span>Devis gratuit</span><span>Le prix écrit avant de commencer</span></p></div>
-   <nav class="fi-of" aria-label="Nos offres disponibles"><p>Disponibles tout de suite</p><a href="https://www.agence-ldr.fr/77c26f05"><span>Site web</span><b class="px">dès 490 €</b><span class="rs-fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a><a href="https://www.agence-ldr.fr/d123ba74"><span>Fiche Google</span><b class="px">390 € une fois</b><span class="rs-fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a><a href="https://www.agence-ldr.fr/reseaux"><span>Réseaux sociaux</span><b class="px">dès 299 €/mois</b><span class="rs-fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a></nav></div>
+   <div class="rs-act"><a class="b1" href="https://www.agence-ldr.fr/5897fccc">Nous écrire<span class="rs-fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></a></div>
+   <p class="fi-dv">Devis gratuit. <span class="nb">Le prix est écrit avant de commencer.</span></p>
+   <p class="fi-q">Une question ? <a href="tel:+33749232632">07 49 23 26 32</a></p></div>
+   <nav class="fi-of" aria-label="Nos offres disponibles"><p>Disponibles tout de suite</p><span class="fi-ol"><a href="https://www.agence-ldr.fr/77c26f05">Site web</a><a href="https://www.agence-ldr.fr/d123ba74">Fiche Google</a><a href="https://www.agence-ldr.fr/reseaux">Réseaux sociaux</a></span></nav></div>
   <footer><nav aria-label="Bas de page"><a href="https://www.agence-ldr.fr/77c26f05">Site web</a><a href="https://www.agence-ldr.fr/d123ba74">Fiche Google</a><a href="https://www.agence-ldr.fr/reseaux">Réseaux sociaux</a><a href="https://www.agence-ldr.fr/8ee0b286">Radars</a><a href="https://www.agence-ldr.fr/9c71372a">Mentions légales</a><a href="https://www.agence-ldr.fr/19b5caee">CGV</a><a href="https://www.agence-ldr.fr/9c71372a">Données personnelles</a></nav><p class="sig"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://cdn.jsdelivr.net/gh/AGENCELDR/demos-ldr@c19e4cc3a77134bb8ece553fdeeca8ed3371c410/_travail/pages-offres-29-12/img/rk/a21.webp" width="240" height="240" alt=""><span>Site réalisé par <b>Agence LDR</b></span></p>
    <p class="leg">Agence LDR · Le Déclencheur de Résultats&nbsp;· <span class="nb">Sainte-Menehould, Marne</span>&nbsp;· <span class="nb">Nom commercial</span> <span class="nb">d’Adeline Crombez</span>, <span class="nb">entrepreneur individuel</span>. Exemples : entreprises, rues <span class="nb">et chiffres inventés.</span></p></footer>
  </div>
@@ -501,14 +553,19 @@ function son(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)re
 function bouge(P){var i=P&&P.querySelector('img');if(!i||RM||!P.animate||i.hasAttribute('data-src')||!i.complete||!i.naturalWidth)return;P.animate([{opacity:0},{opacity:1,offset:.1},{opacity:1,offset:.24},{opacity:0,offset:.38},{opacity:0,offset:.48},{opacity:.92,offset:.6},{opacity:.92,offset:.68},{opacity:0,offset:.86},{opacity:0}],{duration:820})}
 var P2=R&&R.querySelector('.rx-ph2'),SS=R&&R.querySelector('.rx-s'),EE=R&&R.querySelector('.rx-e'),PD=BOU&&BOU.querySelector('.rk-son'),PF=FI&&FI.querySelector('.fi-son');
 function entre(){var x=EX[nb++%EX.length],S=x[0]?BOU:ART;EE.innerHTML='<small>Par exemple</small><b>'+x[2]+'</b> : '+x[3];SS.classList.add('dit');clearTimeout(tm);tm=setTimeout(function(){SS.classList.remove('dit')},7000);if(S)choix(S,x[1])}
+/* le bouton « Faire sonner » posé près de chaque clochette sonne comme elle ; au premier coup, il se calme et sa pastille s'en va */
+function su(S){H.classList.add('rk-su');var c=S&&S.querySelector('.rk-cue');if(c)c.classList.add('vu')}
+[].forEach.call(D.querySelectorAll('.rk-cue'),function(c){c.addEventListener('click',function(){var S=c.closest('.rx-cloche,.rk-bou,.rk-fin'),z=S&&S.querySelector('.rx-dg,.rk-dg,.fi-dg');if(z)z.click()})});
 function au(q,f){var b=D.querySelector(q);if(b)b.addEventListener('click',f)}
-au('.rx-cloche .rx-dg',function(){touche=1;son();bouge(P2);if(EE&&SS)entre()});
-au('.rk-bou .rk-dg',function(){son();bouge(PD)});
-au('#ldr-fi .rk-fin .fi-dg',function(){son();bouge(PF);var a=FI.querySelector('.boite a.b1');if(a&&a.animate&&!RM)a.animate([{transform:'scale(1)'},{transform:'scale(1.045)',offset:.45},{transform:'scale(1)'}],{duration:520,delay:420,easing:'ease-out'})});
+au('.rx-cloche .rx-dg',function(){touche=1;su(R);son();bouge(P2);if(EE&&SS)entre()});
+au('.rk-bou .rk-dg',function(){su(BOU);son();bouge(PD)});
+au('#ldr-fi .rk-fin .fi-dg',function(){su(FI);son();bouge(PF);var a=FI.querySelector('.boite a.b1');if(a&&a.animate&&!RM)a.animate([{transform:'scale(1)'},{transform:'scale(1.045)',offset:.45},{transform:'scale(1)'}],{duration:520,delay:420,easing:'ease-out'})});
 [].forEach.call(D.querySelectorAll('.rk-art,.rk-bou'),function(S){[].forEach.call(S.querySelectorAll('.rk-on button'),function(x,k){x.addEventListener('click',function(){choix(S,k);if(S===BOU)bouge(PD)})})});
 /* la deuxième position du haut arrive après le reste ; elle salue deux fois, sans bruit, tant qu'on n'y a pas touché */
-function salut(){if(!touche&&H.classList.contains('rk-haut'))bouge(P2)}
-if(P2){var I2=P2.querySelector('img'),ch=function(){window.LDRpose(I2)};I2.addEventListener('load',function(){setTimeout(salut,900);setTimeout(salut,7400)},{once:true});if(D.readyState==='complete')setTimeout(ch,300);else addEventListener('load',function(){setTimeout(ch,300)})}
+function salut(){if(!touche&&!D.hidden&&H.classList.contains('rk-haut'))bouge(P2)}
+if(P2){var I2=P2.querySelector('img'),ch=function(){window.LDRpose(I2)};I2.addEventListener('load',function(){setTimeout(salut,900);setTimeout(salut,7400);var n=0,iv=setInterval(function(){if(touche||++n>5)clearInterval(iv);else salut()},11000)},{once:true});if(D.readyState==='complete')setTimeout(ch,300);else addEventListener('load',function(){setTimeout(ch,300)})}
+/* les deux autres clochettes saluent une fois, sans bruit, quand on arrive devant */
+if('IntersectionObserver'in window)[[BOU&&BOU.querySelector('.rk-sc'),PD],[FI&&FI.querySelector('.fi-dg'),PF]].forEach(function(x){if(!x[0]||!x[1])return;var o=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){o.disconnect();setTimeout(function(){if(!H.classList.contains('rk-su'))bouge(x[1])},600)}},{threshold:.55});o.observe(x[0])});
 /* les photos des étages attendent celle du haut, puis arrivent dans l'ordre ; ce qu'on va voir passe devant */
 window.LDRpose=function(i){if(i.parentNode.tagName==='PICTURE')[].forEach.call(i.parentNode.querySelectorAll('source[data-srcset]'),function(s){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')});if(i.hasAttribute('data-src')){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}};
 })();
