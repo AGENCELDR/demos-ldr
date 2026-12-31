@@ -1,0 +1,15 @@
+{
+  "name": "ldr-agent", "main": "src/index.js", "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": { "bindings": [{ "name": "DISCUSSION", "class_name": "Discussion" }, { "name": "AGENCE", "class_name": "Agence" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Discussion", "Agence"] }],
+  "vars": {
+    // Propositions, à valider par Lilian avant la mise en ligne
+    "PLAFOND_JOUR": "1", "PLAFOND_MOIS": "10", "CONVERSATIONS_JOUR": "100",
+    "IA_MODELE": "gemini-3.5-flash",
+    "IA_ADRESSE": "https://aiplatform.eu.rep.googleapis.com/v1/publishers/google/models", // point d'entrée UE : à confirmer avec la vraie clé avant la mise en ligne
+    "SITES": "https://www.agence-ldr.fr"
+  }
+  // Secrets, posés chez Cloudflare, jamais écrits ici : IA_CLE, SEL, CODE_AGENCE, TURNSTILE_SECRET, NOTIF_PUBLIQUE, NOTIF_PRIVEE
+}

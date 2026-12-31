@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Vous partez de zéro ? Parlons-en · Agence LDR</title><meta name="robots" content="noindex"><meta name="theme-color" content="#070911">
+<link rel="preload" as="image" href="/f/rue.webp"><link rel="preload" as="font" type="font/woff2" href="/f/texte.woff2" crossorigin>
+<link rel="icon" href="/f/icone-192.png"><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/visiteur.css"></head>
+<body>
+<div class="rue" id="rue" aria-hidden="true"></div>
+<aside class="cote">
+  <a class="marque" href="https://www.agence-ldr.fr" target="_top"><img src="/f/aigle.webp" alt="" width="64" height="64"><div><b>Agence LDR</b><span>Sainte-Menehould, Marne</span></div></a>
+  <div class="mots"><h1>Vous partez de zéro ? Racontez-nous.</h1><p>Comme à quelqu'un au comptoir. On regarde ensemble ce que vous avez déjà et ce qu'il reste à faire.</p></div>
+  <button class="resume" id="ouvrir" aria-expanded="false" aria-controls="chemin"><span class="lampes" id="lampes"></span><span id="ou">Votre chemin</span></button>
+  <ol class="chemin" id="chemin"></ol>
+</aside>
+<main class="parole">
+  <header><i class="point"></i><p><b>Assistant IA</b> · une vraie personne prend le relais</p><a class="tel" href="tel:+33749232632">07 49 23 26 32</a></header>
+  <div class="fil" id="fil" role="log" aria-live="polite" tabindex="0"></div>
+  <form class="ecrire" id="ecrire"><label class="cache" for="texte">Votre message</label>
+    <textarea id="texte" rows="1" maxlength="600" placeholder="Écrivez ou dictez ici" autocomplete="off"></textarea>
+    <button class="envoyer" aria-label="Envoyer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.500 6.500"/></svg></button></form>
+  <p class="pied"><button id="humain">Parler à une vraie personne</button><button id="donnees">Vos données</button></p>
+</main>
+<dialog id="infos"><h2>Vos données</h2><p>Vos messages sont lus par une intelligence artificielle de Google pour vous répondre. Votre mail et votre numéro ne lui sont jamais donnés : ils vont seulement à l'agence.</p><p>La conversation s'efface toute seule au bout de 30 jours. Une demande laissée à l'agence, au bout de 90 jours.</p><p>N'écrivez jamais de mot de passe ni de numéro de carte : personne ici ne vous le demandera.</p><button class="creux" id="effacer">Effacer ma conversation</button><button class="plein" id="fermer">Revenir</button></dialog>
+<div id="robot"></div>
+<script src="/visiteur.js" type="module"></script></body></html>
