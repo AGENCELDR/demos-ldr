@@ -147,9 +147,17 @@
     var n=document.createElement('p'); n.className='ldr-note'; n.textContent='Gratuit et sans engagement. Vos coordonnées nous servent seulement à vous répondre.'; f.appendChild(n);
     return true;
   }
+  // La formule choisie sur la page Site web arrive dans l'adresse : #formule-2 ou #formule-2-qr
+  var h=/^#formule-([1-4])(-qr)?$/.exec(location.hash), FORM=h?['','Page Express 490 €','Vitrine 1 990 €','Site + Fiche Google 2 190 €','Signature dès 3 490 €'][h[1]]+(h[2]?' + carte QR 590 €':''):'';
+  function nomChoix(b){ var n=b.dataset.offre; return n==='Site web' && FORM ? n+' ('+FORM+')' : n; }
+  function choisirFormule(){
+    racine=document.getElementById('ldr-devis');
+    ['Site web'].concat(h[1]==='3'?['Fiche Google']:[]).forEach(function(n){ var b=racine.querySelector('.ld-aigle[data-offre="'+n+'"]'); if(b) b.setAttribute('aria-pressed','true'); regler(n,true); });
+    majTexte();
+  }
   function majTexte(){
     racine=document.getElementById('ldr-devis');
-    var ch=[].slice.call(racine.querySelectorAll('.ld-aigle[aria-pressed="true"]')).map(function(b){return b.dataset.offre||'Je ne sais pas encore';});
+    var ch=[].slice.call(racine.querySelectorAll('.ld-aigle[aria-pressed="true"]')).map(function(b){return nomChoix(b)||'Je ne sais pas encore';});
     document.getElementById('ldr-choix').innerHTML = ch.length ? 'Votre choix : <b>'+ch.join(', ')+'</b>' : "Vous n'avez encore rien choisi.";
   }
   function regler(nom,etat){ var c=caseDe(nom); if(c && c.checked!==etat) c.click(); }
@@ -165,6 +173,7 @@
       regler(b.dataset.offre,on);
     }
     b.setAttribute('aria-pressed',on?'true':'false');
+    if(!b.dataset.offre || (b.dataset.offre==='Site web' && !on)) FORM='';
     majTexte();
   });
   // Les choix d'offres sont ecrits dans le champ « metier » juste avant l'envoi,
@@ -173,7 +182,7 @@
   function inscrireChoix(){
     var f=leForm(); var m=f&&f.querySelector('input[name=company_name]'); if(!m) return;
     racine=document.getElementById('ldr-devis');
-    var ch=[].slice.call(racine.querySelectorAll('.ld-aigle[aria-pressed="true"]')).map(function(b){return b.dataset.offre||'je ne sais pas encore';});
+    var ch=[].slice.call(racine.querySelectorAll('.ld-aigle[aria-pressed="true"]')).map(function(b){return nomChoix(b)||'je ne sais pas encore';});
     var base=m.value.split(SEP)[0].trim();
     var v=ch.length ? (base?base:'?')+SEP+ch.join(', ') : base;
     if(v===m.value) return;
@@ -197,7 +206,8 @@
     ev.preventDefault(); ev.stopPropagation(); b.click();
   },true);
   // Habillage : tout de suite, puis surveille (si la page se redessine, on rhabille).
-  habiller(); setInterval(function(){ habiller(); majTexteSiBesoin(); },400);
+  var fait=!h; function reprise(){ if(!fait && leForm() && caseDe('Site web')){ fait=true; choisirFormule(); } }
+  habiller(); if(h) choisirFormule(); reprise(); setInterval(function(){ habiller(); majTexteSiBesoin(); reprise(); },400);
   function majTexteSiBesoin(){ var c=document.getElementById('ldr-choix'); if(c && !c.dataset.ok){ c.dataset.ok=1; majTexte(); } }
   }
 })();
