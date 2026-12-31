@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Ambrine · coiffure à Reims</title><meta name="robots" content="noindex"><meta name="description" content="Salon de coiffure à Reims. Réservez en ligne en une minute.">
+<link rel="stylesheet" href="polices/polices.css"><link rel="stylesheet" href="commun.css">
+<style>
+.hero{position:relative;min-height:calc(100svh - 96px);display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,19,16,.15) 0%,rgba(30,19,16,.55) 45%,rgba(30,19,16,.97) 85%)}
+.hero .w{position:relative;z-index:1;padding-bottom:28px;width:100%}
+.hero h1{font-size:clamp(38px,10.5vw,68px);max-width:12ch}
+.ou{margin:12px 0 0;color:var(--doux2);font-size:15.5px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(18,11,9,.75);font-size:14px;font-weight:600}.pill i{width:9px;height:9px;border-radius:50%;background:#9FD58C}.pill.ferme i{background:#E78A7E}
+.cta{display:grid;gap:10px;margin-top:18px;max-width:420px}
+.prochain{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px;border-radius:18px;background:var(--carte);border:1px solid var(--rose);text-decoration:none;margin-top:-6px}
+.prochain small{display:block;color:var(--doux);font-size:13px}.prochain b{font:400 20px Newsreader,serif}
+.creux-b{background:var(--grain),radial-gradient(70% 90% at 0% 50%,rgba(150,190,120,.25),transparent 70%),linear-gradient(120deg,#2E3A24,#1E2617)!important}.creux-b .w{display:flex;gap:14px;align-items:center}.creux-b span{font-size:34px}.creux-b p{margin:0;color:#DCEBD0}.creux-b b{display:block;font:400 22px Newsreader,serif;color:#fff}
+.defile{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin:16px -16px 0;-webkit-overflow-scrolling:touch}
+.real{flex:0 0 72%;max-width:300px;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--carte);text-decoration:none;border:1px solid var(--trait)}
+.real img{width:100%;aspect-ratio:4/5;object-fit:cover}.real div{padding:12px 14px}.real b{display:block;font:400 21px Newsreader,serif}.real small{color:var(--doux)}.real span{display:inline-block;margin-top:8px;color:var(--rose);font-weight:700}
+.equipe{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.equipe a{text-align:center;text-decoration:none;padding:12px 4px;border-radius:16px;background:var(--carte);border:1px solid var(--trait)}.equipe img{width:72px;height:72px;border-radius:50%;object-fit:cover;margin:0 auto 8px;box-shadow:0 0 0 3px var(--rose-f)}.equipe b{font:400 20px Newsreader,serif;display:block}.equipe small{color:var(--doux);font-size:12.5px;display:block;line-height:1.25}
+.themes{display:grid;gap:10px;margin-top:16px}
+.theme{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid #5A3A40;text-decoration:none}
+.theme small{display:block;font-size:12.5px;color:var(--rose);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.theme b{font:400 21px Newsreader,serif}.theme span{color:var(--rose);font-weight:700;white-space:nowrap}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tuile{position:relative;min-height:140px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;text-decoration:none}
+.tuile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tuile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(18,11,9,.9))}
+.tuile b{position:relative;z-index:1;font:400 22px Newsreader,serif}.tuile b small{display:block;font:600 13px Figtree;color:var(--doux2)}
+@media(min-width:900px){.real{flex-basis:260px}.tuiles{grid-template-columns:repeat(4,1fr)}.themes{grid-template-columns:repeat(3,1fr)}.hero{min-height:640px}}
+</style></head>
+<body data-page="index.html">
+<section class="hero"><img src="photos/sa-hero-salon.jpg" alt="Le salon Studio Ambrine"><div class="w">
+<p class="sur">Salon de coiffure · Reims</p><h1>Votre coiffeuse, <em>réservée en une minute.</em></h1>
+<p class="ou">Mardi au samedi · 6 rue de la Mèche, Reims</p><div class="pills" id="pills"></div>
+<div class="cta"><a class="go" href="reserver.html">Prendre rendez-vous</a><a class="b2" href="rdv.html">Déjà cliente ? Mon rendez-vous</a></div></div></section>
+<div class="w" id="prochain"></div>
+<section class="sec creux-b"><div class="w"><span>🌿</span><p><b>Heures creuses : le soin est offert</b>Du mardi au jeudi, avant 10 h.</p></div></section>
+<section class="sec"><div class="w"><p class="sur">Sorties du salon</p><h2 style="font-size:clamp(28px,7vw,40px)">Une coupe vous plaît ?</h2><p class="lead">Touchez-la : tout se remplit pour vous.</p>
+<div class="defile" id="real"></div></div></section>
+<section class="sec fonce fond-photo" style="--img:url(photos/sa-accueil.jpg)"><div class="w"><p class="sur">L’équipe</p><h2 style="font-size:clamp(28px,7vw,40px)">Choisissez votre <em>coiffeuse</em></h2><div class="equipe" id="eq"></div></div></section>
+<section class="sec alt"><div class="w"><p class="sur">Les semaines à thème</p><h2 style="font-size:clamp(28px,7vw,40px)">Un thème à la fois</h2><div class="themes" id="th"></div></div></section>
+<section class="sec fond-photo" style="--img:url(photos/sa-bac.jpg)"><div class="w"><p class="sur">Aussi sur le site</p><div class="tuiles">
+<a class="tuile" href="prestations.html"><img src="photos/sa-coupe.jpg" alt=""><b>Prestations<small>coupe, couleur, soins</small></b></a>
+<a class="tuile" href="salon.html"><img src="photos/sa-accueil.jpg" alt=""><b>Le salon<small>photos et plan</small></b></a>
+<a class="tuile" href="prestations.html#cadeau"><img src="photos/sa-real-longues.jpg" alt=""><b>Carte cadeau<small>à offrir par SMS</small></b></a>
+<a class="tuile" href="infos.html"><img src="photos/sa-bac.jpg" alt=""><b>Infos<small>horaires, accès</small></b></a></div></div></section>
+<script src="donnees.js"></script><script src="api.js"></script><script src="commun.js"></script>
+<script>
+(function () {
+  var A = AMBRINE, h = LDR.h, o = LDR.ouvertMaintenant();
+  document.getElementById("pills").innerHTML = '<span class="pill' + (o ? "" : " ferme") + '"><i></i>' + (o ? "Ouvert maintenant" : "Fermé en ce moment") + '</span>' + (o && A.salon.sansRdv.actif ? '<span class="pill"><i></i>Sans rendez-vous : ' + A.salon.sansRdv.libres + ' fauteuils libres</span>' : "");
+  var P = API.mes().map(API.un).filter(function (r) { return r && r.type === "rdv" && r.etat !== "annule" && r.etat !== "refuse" && (r.etat === "propose" && r.prop ? r.prop.date : r.date) >= API.iso(new Date()) })[0];
+  if (P) { var s = LDR.resume(P); document.getElementById("prochain").innerHTML = '<a class="prochain" href="rdv.html?n=' + P.id + '"><span><small>Votre prochain rendez-vous · ' + API.ETATS[P.etat].toLowerCase() + '</small><b>' + h(s.quand.charAt(0).toUpperCase() + s.quand.slice(1)) + '</b></span><span class="lien">Voir</span></a>' }
+  document.getElementById("real").innerHTML = Object.keys(A.galerie).map(function (k) { var g = A.galerie[k], p = A.photos[k] || A.photos[g.p]; return '<a class="real" href="reserver.html?g=' + k + '"><img src="photos/' + p + '" alt="" loading="lazy"><div><b>' + g.n + '</b><small>Avec ' + A.coiffeuses[g.c].n + '</small><br><span>Je veux la même →</span></div></a>' }).join("");
+  document.getElementById("eq").innerHTML = Object.keys(A.coiffeuses).map(function (c) { var o = A.coiffeuses[c]; return '<a href="reserver.html?c=' + c + '"><img src="photos/' + A.photos[c] + '" alt=""><b>' + o.n + '</b><small>' + o.s + '</small></a>' }).join("");
+  document.getElementById("th").innerHTML = Object.keys(A.themes).map(function (k) { var t = A.themes[k]; return '<a class="theme" href="reserver.html?theme=' + k + '"><span style="color:inherit;font-weight:400;white-space:normal"><small>' + t.q + '</small><b>' + t.n+ '</b><br><small style="color:var(--doux);text-transform:none;letter-spacing:0;font-weight:500">avec ' + A.coiffeuses[t.c].n + '</small></span><span>Réserver →</span></a>' }).join("");
+})();
+</script></body></html>

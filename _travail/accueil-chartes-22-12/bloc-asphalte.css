@@ -1,0 +1,72 @@
+/* ============ idée « sur le sol de la rue » : 1 2 3 peints en géant sur le sol mouillé, devant les quatre vitrines ; l'aigle debout au bout ============
+   « § » = le bloc de l'accueil (plus fort que la charte). Les chiffres sont dans l'image : les textes se calent dessus en %. */
+§ .s2{padding-bottom:0!important}
+§ .asp{position:relative;isolation:isolate;margin:-20vw calc(50% - 50vw) 0;height:235.9vw}
+/* .nappe = le sol + ses reflets : la lumière s'ajoute au sol (screen), le fondu est commun aux deux */
+§ .nappe{position:absolute;inset:0;z-index:-1;overflow:hidden;isolation:isolate;-webkit-mask-image:linear-gradient(180deg,transparent 7%,rgba(0,0,0,.3) 14%,#000 25%,#000 91%,transparent 100%);mask-image:linear-gradient(180deg,transparent 7%,rgba(0,0,0,.3) 14%,#000 25%,#000 91%,transparent 100%)}
+§ .nappe > picture,§ .nappe > .refl{position:absolute;inset:0;display:block}
+§ .nappe > .refl{overflow:hidden;mix-blend-mode:screen}
+§ .nappe img{display:block;width:100%!important;height:100%;max-width:none!important;margin:0!important;object-fit:cover;object-position:50% 0}
+§ .refl picture{position:absolute;inset:-2.2vw 0;display:block;transform:translate3d(0,var(--gl,0px),0)}
+§ .asp ol{list-style:none;margin:0!important;padding:0!important;display:block!important}
+§ .asp li{position:absolute;display:flex!important;align-items:center!important;padding:0!important;border:0!important;margin:0!important}
+§ .asp li::before{content:""!important;display:block!important;position:absolute!important;inset:-26% -14%!important;width:auto!important;height:auto!important;z-index:-1;background:radial-gradient(closest-side,rgba(3,6,14,.78),rgba(3,6,14,.5) 55%,rgba(3,6,14,0))}
+§ .asp li::after{display:none!important}
+§ .asp li:nth-child(1){left:36.5%;width:59.5%;top:25.6%;height:18%}
+§ .asp li:nth-child(2){left:5.2%;width:51.5%;top:47.2%;height:21.2%}
+§ .asp li:nth-child(3){left:47%;width:49.5%;top:71.8%;height:22.8%}
+§ .asp b{display:block;font:800 clamp(23px,7vw,44px)/1.02 var(--n-titre)!important;letter-spacing:-.036em!important;color:#fff!important;text-shadow:0 1px 14px rgba(3,6,14,.8)}
+§ .asp p{font:400 clamp(16px,4.25vw,25px)/1.38 var(--n-texte)!important;color:#EEF1F7!important;margin:8px 0 0!important;text-wrap:balance;text-shadow:0 1px 10px rgba(3,6,14,.95),0 0 3px rgba(3,6,14,.7)}
+
+/* ---------- l'aigle debout dans la rue, les promesses à ses pieds ---------- */
+§ .s4{margin-top:3vw!important}
+§ .s4 .in{display:flex!important;flex-direction:column;align-items:center;padding-top:0!important}
+§ .s4 .in > .ag{order:1}
+§ .s4 h2.tt{order:2;font-size:clamp(32px,9.4vw,58px)!important;line-height:1!important;letter-spacing:-.04em!important;margin-top:6px!important}
+§ .s4 .aig{order:3;position:relative;width:100vw;margin:18px calc(50% - 50vw) 0;height:86.7vw}
+§ .s4 .aig > img{position:absolute;left:50%;top:0;width:86.7vw!important;max-width:none!important;margin:0 0 0 -43.35vw!important;height:auto;display:block;z-index:2}
+§ .s4 .aig .nappe{inset:auto;left:0;width:100vw;top:52.9vw;height:159vw;z-index:0;-webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 18%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,transparent 4%,#000 18%,#000 74%,transparent 100%)}
+§ .s4 .aig .refl{-webkit-mask-image:linear-gradient(180deg,#000 24%,rgba(0,0,0,.62) 36%,rgba(0,0,0,.14) 47%,transparent 58%);mask-image:linear-gradient(180deg,#000 24%,rgba(0,0,0,.62) 36%,rgba(0,0,0,.14) 47%,transparent 58%)}
+§ .s4 .mots{order:4;position:relative;z-index:3;display:grid;gap:26px;margin:37vw 0 0;text-align:center;text-shadow:0 1px 16px rgba(3,7,18,.95),0 0 3px rgba(3,7,18,.8)}
+§ .s4 .mots b{display:block;font:800 clamp(31px,9.4vw,56px)/1 var(--n-titre)!important;letter-spacing:-.04em!important;color:#fff!important}
+§ .s4 .mots p{font:400 16.5px/1.42 var(--n-texte)!important;color:#E6EAF2!important;margin:8px 0 0!important;text-wrap:balance}
+§ .s4 p.qui{order:5;position:relative;z-index:3;margin-top:34px!important}
+
+/* ============ écran moyen et ordinateur : les trois chiffres côte à côte ============ */
+@media(min-width:600px){
+  § .asp{height:calc(52vw + 150px);margin-top:-44px}
+  § .s4{margin-top:0!important}
+  § .s4 .mots p{font-size:18.5px!important}
+  § .asp .nappe{inset:0 0 auto;height:55.47vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.2) 9%,rgba(0,0,0,.72) 19%,#000 30%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.2) 9%,rgba(0,0,0,.72) 19%,#000 30%,#000 84%,transparent 100%)}
+  § .refl picture{inset:-14px 0}
+  § .asp li{align-items:flex-start!important;top:calc(55.47vw*.845)!important;height:auto!important;width:27%!important}
+  § .asp li:nth-child(1){left:5.4%}§ .asp li:nth-child(2){left:34.8%}§ .asp li:nth-child(3){left:65.6%}
+  § .asp b{font-size:clamp(23px,2.7vw,30px)!important;text-wrap:balance}
+  § .asp p{font-size:16px!important}
+}
+@media(min-width:1200px){
+  § .asp{height:62.4vw}
+  § .asp li{width:23%!important}
+  § .asp li:nth-child(1){left:9.2%}§ .asp li:nth-child(2){left:36.1%}§ .asp li:nth-child(3){left:65.6%}
+  § .asp b{font-size:clamp(28px,2.3vw,44px)!important}
+  § .asp p{font-size:clamp(17px,1.26vw,23px)!important;margin-top:.7vw!important}
+}
+@media(min-width:900px){
+  § .asp{margin-top:max(-110px,calc(22.9vw - 330px))}
+  /* à gauche ce qu'on promet, à droite l'aigle en très grand, debout sur le sol mouillé */
+  § .s4{margin-top:-20px!important}
+  § .s4 .in{display:grid!important;grid-template-columns:minmax(0,1fr) 40.4vw;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:0;align-items:start;justify-items:start;max-width:none!important;width:auto!important;margin:0 calc(50% - 50vw)!important;padding:0 9vw 0 max(40px,calc(50vw - 580px))!important;min-height:54.5vw;text-align:left}
+  § .s4 .in > .ag{grid-area:2/1;justify-content:flex-start!important;margin:0!important}
+  § .s4 h2.tt{grid-area:3/1;font-size:clamp(40px,4.17vw,61px)!important;text-align:left!important;margin:14px 0 0!important;max-width:none!important}
+  § .s4 .mots{grid-area:4/1;text-align:left;margin:3vw 0 0;gap:1.9vw}
+  § .s4 .mots b{font-size:clamp(28px,2.5vw,46px)!important}
+  § .s4 .mots p{font-size:clamp(16.5px,1.25vw,22px)!important;margin-top:.45vw!important;text-wrap:pretty}
+  § .s4 p.qui{grid-area:5/1;text-align:left!important;margin:2.6vw 0 0!important;max-width:460px;text-wrap:balance}
+  § .s4 .aig{grid-area:1/2/7/3;width:40.4vw;height:40.4vw;margin:0}
+  § .s4 .aig > img{left:0;top:0;width:40.4vw!important;margin:0!important}
+  § .s4 .aig .nappe{left:auto;right:-9vw;top:30.8vw;height:41.4vw}
+  /* le reflet s'éteint avant la carte de fin */
+  § .s4 .aig .refl{-webkit-mask-image:linear-gradient(180deg,#000 32%,rgba(0,0,0,.6) 46%,rgba(0,0,0,.2) 56%,transparent 64%);mask-image:linear-gradient(180deg,#000 32%,rgba(0,0,0,.6) 46%,rgba(0,0,0,.2) 56%,transparent 64%)}
+}
+/* les vitrines s'allument l'une après l'autre quand on arrive dessus (sans script : déjà allumées) */
+§ .asp.soir .refl picture{-webkit-mask-image:linear-gradient(90deg,#000 var(--m),transparent calc(var(--m) + 7%));mask-image:linear-gradient(90deg,#000 var(--m),transparent calc(var(--m) + 7%))}
