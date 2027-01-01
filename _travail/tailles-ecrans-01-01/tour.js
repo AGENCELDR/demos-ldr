@@ -1,0 +1,8 @@
+// tablette : tourner l'écran, erreurs, débordement, textes qui se recouvrent, aigle et texte dans la même vue
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const U={accueil:'/',site:'/77c26f05',google:'/d123ba74',reseaux:'/reseaux'};
+await Promise.all(Object.keys(U).map(async p=>{const c=await b.newContext({viewport:{width:1180,height:820},hasTouch:true});await c.route(/posthog|cloudfront/,x=>x.abort());await require('./patch.js')(c,p);const g=await c.newPage();const E=[];g.on('pageerror',e=>E.push(e.message.slice(0,90)));
+await g.goto('https://www.agence-ldr.fr'+U[p],{waitUntil:'load'}).catch(()=>{});await g.waitForTimeout(800);
+for(const[w,h]of[[1180,820],[820,1180],[1180,820],[744,1133],[390,780],[768,1024]]){await g.setViewportSize({width:w,height:h});await g.waitForTimeout(500);
+const r=await g.evaluate(()=>{const s=document.querySelector('#ldr-fi .ai')||[...document.querySelectorAll('.ldr-bloc .s4')].pop();if(!s)return'pas de mur';const q=s.getBoundingClientRect(),i=s.querySelector('.briques img,.briques'),im=s.querySelector('.briques img')||i,t=[...s.querySelectorAll('h2,.mots b,.mots p,.ag')].map(e=>{const R=document.createRange();R.selectNodeContents(e);return R.getBoundingClientRect()}).filter(x=>x.width);const l=s.querySelector('.lampe')||im,a=l.getBoundingClientRect();
+return{mur:Math.round(q.height)+'='+(q.height/innerHeight).toFixed(2)+'écran',lampe:[a.left,a.width].map(Math.round).join('+'),texteG:Math.round(Math.min(...t.map(x=>x.left))),texteD:Math.round(Math.max(...t.map(x=>x.right))),img:(im.currentSrc||'').split('/').pop().slice(0,40),large:document.documentElement.scrollWidth-innerWidth}});
+console.log(p,w+'x'+h,JSON.stringify(r),E.length?E:'')}await c.close()}));await b.close()})();

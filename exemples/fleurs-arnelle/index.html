@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fleuriste à Verdun · Fleurs Arnelle</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="commun.css"><style>
+.hero{position:relative;min-height:calc(100svh - 96px);display:flex;align-items:flex-end;overflow:hidden}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,14,.2),rgba(11,19,14,.55) 45%,rgba(11,19,14,.97) 88%)}.hero .w{position:relative;z-index:1;padding-bottom:28px;width:100%}
+.hero h1{font-size:clamp(40px,11vw,72px);max-width:11ch}.ou{margin:12px 0 0;color:var(--doux2)}.cta{display:grid;gap:10px;margin-top:18px;max-width:420px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(8,16,11,.75);font-size:14px;font-weight:600}.pill i{width:9px;height:9px;border-radius:50%;background:#9FD58C}.pill.tard i{background:#F1C77A}
+h2{font-size:clamp(30px,7.5vw,44px)}
+.bq{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;margin:16px -16px 0}.bq a{flex:0 0 74%;max-width:300px;scroll-snap-align:start;border-radius:20px;overflow:hidden;text-decoration:none;background:var(--carte);border:1px solid var(--trait)}.bq img{width:100%;aspect-ratio:1;object-fit:cover}.bq div{padding:12px 14px}.bq b{display:block;font:500 24px "Cormorant Garamond",serif}.bq small{color:var(--doux)}.bq span{display:block;margin-top:8px;color:var(--rose);font-weight:700}
+.etapes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}.etapes li{display:flex;gap:14px;align-items:flex-start}.etapes b{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#14221A;font-weight:800}.etapes span{color:var(--doux2)}.etapes strong{display:block;color:var(--texte);font:500 22px "Cormorant Garamond",serif}
+.sms-p{border-radius:22px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.4);max-width:320px;margin:20px auto 0}.sms-p img{width:100%}
+.tuiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.tuile{position:relative;min-height:150px;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;text-decoration:none}.tuile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tuile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,16,11,.92))}.tuile b{position:relative;z-index:1;font:500 24px "Cormorant Garamond",serif}.tuile b small{display:block;font:600 13px Karla;color:var(--doux2)}
+@media(min-width:900px){.bq a{flex-basis:260px}.tuiles{grid-template-columns:repeat(3,1fr)}.hero{min-height:640px}.etapes{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body data-page="index.html">
+<section class="hero"><img src="photos/fa-hero-boutique.jpg" alt="La boutique Fleurs Arnelle"><div class="w"><p class="sur">Fleuriste · Verdun</p><h1>Le bouquet qu’il faut, <em>livré aujourd’hui.</em></h1>
+<p class="ou">Mardi au samedi · 9 rue des Glycines, Verdun</p><div class="pills" id="pills"></div><div class="cta"><a class="go" href="commander.html">Composer mon bouquet</a><a class="b2" href="suivi.html">Déjà commandé ? Ma commande</a></div></div></section>
+<section class="sec"><div class="w"><p class="sur">Les bouquets du moment</p><h2>Touchez celui qui vous <em>ressemble</em></h2><div class="bq" id="bq"></div></div></section>
+<section class="sec alt"><div class="w"><p class="sur">Comment ça marche</p><h2>Vous voyez <em>ce que vous offrez</em></h2>
+<ol class="etapes"><li><b>1</b><span><strong>Vous choisissez</strong>L’occasion, le style, la taille. Trois touches.</span></li><li><b>2</b><span><strong>Arnelle compose</strong>Avec les fleurs arrivées ce matin.</span></li><li><b>3</b><span><strong>Vous recevez la photo</strong>Par SMS, juste avant la livraison.</span></li></ol><div class="sms-p"><img src="photos/fa-sms-bouquet.jpg" alt="La photo du bouquet reçue par SMS"></div></div></section>
+<section class="sec fonce"><div class="w"><p class="sur">Aussi chez Arnelle</p><div class="tuiles"><a class="tuile" href="ateliers.html"><img src="photos/fa-atelier.jpg" alt=""><b>Ateliers<small>apprendre en faisant</small></b></a><a class="tuile" href="abonnement.html"><img src="photos/fa-bq-blanc.jpg" alt=""><b>Abonnement<small>des fleurs sans y penser</small></b></a><a class="tuile" href="evenements.html"><img src="photos/fa-mariage.jpg" alt=""><b>Deuil et mariage<small>sur devis</small></b></a><a class="tuile" href="dates.html"><img src="photos/fa-bq-rose.jpg" alt=""><b>Mes dates<small>on y pense pour vous</small></b></a></div></div></section>
+<script src="donnees.js"></script><script src="api.js"></script><script src="verif-tel.js"></script><script src="commun.js"></script>
+<script>
+(function () {
+  var A = ARNELLE, tard = API.apres11() && A.ouvert.indexOf(new Date().getDay()) >= 0;
+  document.getElementById("pills").innerHTML = '<span class="pill' + (tard ? " tard" : "") + '"><i></i>' + (tard ? "Livraison demain (après 11 h)" : "Commandez avant 11 h : livré cet après-midi") + '</span>';
+  document.getElementById("bq").innerHTML = A.styles.map(function (s) { return '<a href="commander.html?style=' + s[0] + '"><img src="photos/' + s[3] + '" alt="" loading="lazy"><div><b>' + s[1] + '</b><small>' + s[2] + '</small><span>Je le veux →</span></div></a>' }).join("");
+})();
+</script></body></html>

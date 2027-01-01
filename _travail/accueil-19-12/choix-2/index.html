@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#030712">
+<title>Agence LDR · haut de page, choix 2 « Le devis qui s’écrit » (essai, pas en ligne)</title>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preload" as="image" href="../img/devis-bureau-pc.webp" media="(min-width:900px)" fetchpriority="high">
+<link rel="preload" as="image" href="../img/devis-bureau-tel.webp" media="(max-width:899px)" fetchpriority="high">
+<link rel="stylesheet" href="https://use.typekit.net/uiw2zwa.css">
+<style>
+/* =====================================================================
+   CHARTE DE L'AGENCE (19/12, même méthode que les thèmes Table et Comptoir)
+   Idée      : une agence sérieuse a sa plaque dans la rue. La nuit, ce qui est allumé se touche.
+   Matières  : toutes en photo. La rue de nuit (nette, jamais floutée), ses pavés,
+               l'aluminium noir sablé (plaques, menu), l'or brossé (« LDR », liserés fins),
+               le papier crème (boutons d'action, plaques de prix, commandes). Jamais de fond uni.
+   Couleurs  : nuit #030712, blanc #F5F5F4, crème #F6F0E2, or du logo #E9C98B,
+               les 4 offres : orange #F59E0B, bleu #38BDF8, vert #34D399, rose #EC4899.
+               Elles ne servent qu'à dire « quelle offre », jamais à agir.
+   Action    : UNE couleur pour agir, le blanc crème (la lumière des vitrines). Aucun dégradé métal.
+   Polices   : 2. Neue Haas Grotesk (titres, textes, prix : chiffres droits) + Warbler Display
+               en italique pour la phrase d'accent et « LDR ». Jamais de chiffres en Warbler.
+   Formes    : plaques à coins cassés, liseré d'or en haut, pointe inclinée à la couleur de l'offre.
+               Pas de pastille ronde, pas de rectangle plat.
+   Prix      : toujours sur une plaque de papier crème, chiffres nuit, bande à la couleur de l'offre.
+   Écrans    : jamais d'appareil dessiné. L'écran flotte sans cadre dans la rue, avec son reflet.
+   Tout se touche : plaque, prix, aigle, écran. Rien qui ressemble à un bouton sans en être un.
+   ===================================================================== */
+:root{
+  --nuit:#030712;--blanc:#F5F5F4;--creme:#F6F0E2;--or:#E9C98B;
+  --alu:linear-gradient(180deg,rgba(13,20,40,.42),rgba(3,6,14,.7)),url(../img/m-alu-noir.webp) center/cover;
+  --papier:linear-gradient(180deg,rgba(255,254,250,.62) 0%,rgba(246,240,226,.16) 55%,rgba(224,214,194,.5) 100%),url(../img/m-papier-creme.webp) center/cover;
+  --sw:#F59E0B;--fg:#38BDF8;--rs:#34D399;--rd:#EC4899;
+  --m:clamp(18px,4.6vw,72px);
+  --t:"neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --x:"neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --e:"warbler-display",Georgia,"Times New Roman",serif;
+  --s:.68;--aigle:300px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--nuit)}
+body{font-family:var(--x);color:var(--blanc);background:var(--nuit);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* ---------- formes : la plaque à coins cassés ---------- */
+.pq{position:relative;display:inline-flex;isolation:isolate}
+.pq>.om{position:absolute;z-index:-1;inset:10px 6px -10px;border-radius:14px;background:rgba(0,0,0,.6);filter:blur(14px);pointer-events:none}
+.pq>.co{--c:12px;--b:rgba(255,255,255,.2);position:relative;display:flex;align-items:center;width:100%;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+  background:
+   linear-gradient(135deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 0 0/var(--c) var(--c) no-repeat,
+   linear-gradient(45deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 100% 0/var(--c) var(--c) no-repeat,
+   linear-gradient(135deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 100% 100%/var(--c) var(--c) no-repeat,
+   linear-gradient(45deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 0 100%/var(--c) var(--c) no-repeat,
+   var(--fond,var(--alu));
+  box-shadow:inset 0 0 0 1px var(--b),inset 0 1px 0 rgba(255,255,255,.22)}
+.verre>.co::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:2px;background:url(../img/m-or-brosse.webp) center/cover;opacity:.9;pointer-events:none}
+
+/* ---------- boutons : une seule couleur d'action, le blanc crème ---------- */
+.bt{min-height:56px;font-family:var(--x);font-weight:700;font-size:16px;letter-spacing:-.005em;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bt>.co{padding:0 0 0 20px;gap:14px;justify-content:space-between}
+.bt .pt{align-self:stretch;flex:none;width:56px;display:grid;place-items:center;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+.bt .pt svg{width:20px;height:20px;margin-left:10px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.bt:hover{transform:translateY(-2px)}.bt:hover .pt svg{transform:translateX(4px)}.bt:active{transform:translateY(1px) scale(.985)}
+.bt-clair>.co{--b:rgba(255,255,255,.95);--fond:var(--papier);color:#0b1020;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 0 rgba(11,16,32,.10)}
+.bt-clair .pt{background:#0b1020 url(../img/m-alu-noir.webp) center/cover;color:var(--or)}
+.bt-verre>.co{--b:rgba(255,255,255,.34);--fond:linear-gradient(180deg,rgba(30,42,74,.3),rgba(6,10,22,.56)),url(../img/m-alu-noir.webp) center/cover;color:#fff}
+.bt-verre .pt{background:rgba(255,255,255,.12);color:#fff}
+.bt-petit{min-height:46px;font-size:14.5px}.bt-petit>.co{--c:10px;padding-left:15px;gap:8px}.bt-petit .pt{width:44px;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}.bt-petit .pt svg{width:17px;height:17px;margin-left:8px}
+
+/* ---------- tête ---------- */
+.tete{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;gap:22px;padding:16px var(--m) 0}
+.marque{display:flex;align-items:center;gap:12px;flex:none}
+.marque img{width:58px;height:58px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55))}
+.marque .mq{display:grid;justify-items:start;line-height:1}
+.marque .mq i{font-style:normal;font-family:var(--x);font-weight:500;font-size:10.5px;letter-spacing:.46em;color:#fff;padding-left:2px}
+.marque .mq b{font-family:var(--e);font-weight:700;font-size:31px;letter-spacing:.04em;color:var(--or);margin-top:3px;background:url(../img/m-or-brosse.webp) center/240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.marque .dv{font-family:var(--x);font-weight:700;font-size:10px;line-height:1.35;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.9);padding-left:12px;border-left:1px solid rgba(233,201,139,.55)}
+.menu{margin-left:auto;display:flex;align-items:stretch}
+.menu>.co{--c:10px;--b:rgba(255,255,255,.18);padding:0 8px;min-height:48px}
+.menu a{position:relative;display:flex;align-items:center;padding:0 14px;min-height:48px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.92);white-space:nowrap;transition:color .2s}
+.menu a[style]::before{content:"";position:absolute;left:14px;right:14px;top:9px;height:2px;background:var(--k);box-shadow:0 0 10px var(--k);transform:scaleX(.22);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.menu a:hover{color:#fff}.menu a:hover::before{transform:scaleX(1)}
+.menu .sep{width:1px;margin:12px 6px;background:rgba(255,255,255,.16)}
+.menu-btn{display:none}
+
+/* ---------- haut de page (ordinateur) ---------- */
+.haut{position:relative;isolation:isolate;min-height:100svh;display:grid;grid-template-columns:minmax(350px,33%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:clamp(18px,2.4vw,44px);padding:92px var(--m) 22px;overflow:hidden}
+.fond{position:absolute;z-index:-3;inset:0;background:#0a1020}
+.fond img{width:100%;height:100%;object-fit:cover;object-position:var(--fx,100%) 62%}
+.voile{position:absolute;z-index:-2;inset:0;pointer-events:none;background:
+  linear-gradient(180deg,rgba(3,7,18,.74) 0,rgba(3,7,18,.3) 96px,rgba(3,7,18,0) 190px),
+  linear-gradient(90deg,rgba(3,7,18,.84) 0,rgba(3,7,18,.7) 20%,rgba(3,7,18,.3) 36%,rgba(3,7,18,0) 50%),
+  linear-gradient(0deg,var(--nuit) 0,rgba(3,7,18,.66) 64px,rgba(3,7,18,.34) 170px,rgba(3,7,18,0) 290px)}
+
+.texte{grid-column:1;grid-row:1;align-self:center;padding:6px 0 14px;min-width:0;container-type:inline-size}
+@media(min-width:900px){.texte h1 em{white-space:nowrap;font-size:min(1.07em,12.4cqi)}}
+.lieu{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.9)}
+.lieu::before{content:"";flex:none;width:26px;height:1px;background:var(--or)}
+h1{margin-top:16px;font-family:var(--t);font-weight:700;font-size:clamp(42px,4.4vw,80px);line-height:1;letter-spacing:-.022em;word-spacing:.05em;text-wrap:balance;text-shadow:0 2px 30px rgba(3,7,18,.5)}
+h1 em{display:block;margin-top:.1em;font-family:var(--e);font-style:italic;font-weight:400;font-size:1.07em;letter-spacing:-.008em;line-height:1.04}
+.sonne{display:inline-block;transform-origin:50% 85%;transition:color .3s,text-shadow .3s}
+.sonne.ding{animation:sonne .95s ease-out;color:#fff3d6;text-shadow:0 0 28px rgba(233,201,139,.85)}
+@keyframes sonne{0%,100%{transform:none}10%{transform:rotate(-3deg) translateY(-2px)}22%{transform:rotate(2.6deg)}34%{transform:rotate(-2deg)}46%{transform:rotate(1.5deg)}58%{transform:rotate(-1deg)}70%{transform:rotate(.5deg)}}
+.sous{margin-top:20px;max-width:30em;text-wrap:pretty;font-size:clamp(15.5px,1.2vw,18.5px);line-height:1.5;color:rgba(245,245,244,.92)}
+.sous b{font-weight:700;color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.actions .bt{min-width:252px}
+.gages{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;list-style:none;font-size:13.5px;color:rgba(255,255,255,.86)}
+.gages li{display:flex;align-items:center;gap:9px}.gages li::before{content:"";width:14px;height:1px;background:var(--or)}
+
+
+/* ---------- choix 2 : le bureau de l'agence, la nuit ---------- */
+:root{--encre:#18213f;--encre2:#41475e;--plume:#1f2f73}
+.haut{grid-template-columns:minmax(360px,36%) minmax(0,1fr)}
+.fond{background:#120b06}
+.fond img{object-position:50% 50%}
+.voile{background:
+  linear-gradient(180deg,rgba(3,7,18,.8) 0,rgba(3,7,18,.4) 100px,rgba(3,7,18,.16) 220px),
+  linear-gradient(90deg,rgba(3,7,18,.86) 0,rgba(3,7,18,.66) 24%,rgba(3,7,18,.3) 46%,rgba(3,7,18,.22) 100%),
+  linear-gradient(0deg,var(--nuit) 0,rgba(3,7,18,.6) 90px,rgba(3,7,18,0) 280px)}
+
+/* ---------- la scène : le porte-documents, le devis qui s'écrit ---------- */
+.scene{grid-column:2;grid-row:1;align-self:center;display:flex;justify-content:center;min-height:0;padding:6px 0 4px}
+.bureau{position:relative;margin:0;width:min(100%,max(calc((100svh - 312px)*.8047),418px),740px);aspect-ratio:1240/1541}
+.bureau picture,.bureau .photo{display:block;width:100%;height:100%}
+.bureau .photo{object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 95%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%),linear-gradient(180deg,transparent 0,#000 2.5%,#000 95%,transparent 100%);
+  mask-composite:intersect}
+
+/* la feuille : posée exactement sur le papier de la photo (photo redressée, papier = rectangle) */
+h1 em .apo{margin-right:.09em}
+.nw{white-space:nowrap}
+.souris{display:none}
+@media(hover:hover) and (pointer:fine){.doigt{display:none}.souris{display:inline}}
+.devis{position:absolute;left:11.977%;top:4%;width:81.638%;height:88.727%;container-type:inline-size;color:var(--encre);font-family:var(--x)}
+.papier{position:absolute;left:0;top:0;width:calc(100% / var(--k,1));height:calc(100% / var(--k,1));transform:scale(var(--k,1));transform-origin:0 0;
+  display:flex;flex-direction:column;padding:5.4cqi 6.2cqi 4.6cqi}
+.en-tete{display:flex;align-items:center;justify-content:space-between;gap:3cqi;padding-bottom:2.4cqi;border-bottom:1.5px solid rgba(24,33,63,.78)}
+.mq-d{display:flex;align-items:center;gap:2.2cqi}
+.mq-d img{width:clamp(30px,9.4cqi,46px);height:auto}
+.mq-d span{display:grid;justify-items:start;line-height:1}
+.mq-d i{font-style:normal;font-weight:500;font-size:clamp(9.5px,2.2cqi,11px);letter-spacing:.42em;color:var(--encre)}
+.mq-d b{font-family:var(--e);font-weight:700;font-size:clamp(20px,6.2cqi,31px);letter-spacing:.04em;margin-top:.1em;color:#8a6a2f;
+  background:url(../img/m-or-brosse.webp) center/240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:brightness(.5) saturate(1.4)}
+.num{text-align:right;font-size:clamp(12px,2.9cqi,14px);line-height:1.35;color:var(--encre2)}
+.num b{display:block;font-family:var(--t);font-weight:700;word-spacing:.07em;font-size:clamp(13px,3.4cqi,16.5px);color:var(--encre)}
+.pour{margin-top:2cqi;font-size:clamp(12.5px,3.3cqi,16px);color:var(--encre2)}
+.pour b{color:var(--encre);font-weight:700}
+.lignes{margin-top:1cqi;display:grid}
+.ligne{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 2.6cqi;min-height:44px;padding:2cqi 0;
+  text-align:left;border-bottom:1px dashed rgba(24,33,63,.3);color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.case{display:block;width:clamp(23px,6.2cqi,30px);height:clamp(23px,6.2cqi,30px)}
+.case svg{display:block;width:100%;height:100%;overflow:visible}
+.case .bord{fill:rgba(255,255,255,.4);stroke:var(--encre);stroke-width:1.6;transition:fill .2s}
+.case .coche{fill:none;stroke:var(--plume);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .34s cubic-bezier(.45,.05,.3,1)}
+.ligne[aria-pressed=true] .coche{stroke-dashoffset:0}
+.ligne:hover .bord{fill:rgba(255,255,255,.85)}
+.ligne:focus-visible{outline:2px solid var(--plume);outline-offset:2px}
+.lx{display:grid;gap:.2em;min-width:0}
+.lx b{font-family:var(--t);font-weight:700;font-size:clamp(13.5px,4cqi,19px);line-height:1.18;letter-spacing:0;word-spacing:.07em;color:var(--encre);text-wrap:balance}
+.lx small{font-size:clamp(12px,3.05cqi,15px);line-height:1.25;color:var(--encre2)}
+.lp{position:relative;font-family:var(--t);font-weight:700;font-size:clamp(14px,4.3cqi,20.5px);line-height:1.1;white-space:nowrap;text-align:right;
+  font-variant-numeric:lining-nums tabular-nums;word-spacing:.1em;color:var(--encre)}
+.lp small{font-family:var(--x);font-weight:500;font-size:max(11.5px,.64em);color:var(--encre2)}
+.lp::after{content:"";position:absolute;left:0;right:0;bottom:-.22em;height:2px;border-radius:2px;background:var(--plume);transform:scaleX(0);transform-origin:right;transition:transform .36s .1s cubic-bezier(.45,.05,.3,1)}
+.ligne[aria-pressed=true] .lp::after{transform:scaleX(1)}
+.note-qr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.ligne.lie .case{animation:lie .9s ease-out}
+@keyframes lie{0%,100%{filter:none;transform:none}30%{filter:drop-shadow(0 0 5px rgba(31,47,115,.55));transform:scale(1.14)}}
+
+/* le total imprimé, comme sur un vrai devis */
+.total{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.3cqi 3cqi;padding-top:2.4cqi;
+  border-top:3px double rgba(24,33,63,.82)}
+.total .tl{font-weight:700;word-spacing:.04em;font-size:clamp(12.5px,3.4cqi,16px);color:var(--encre)}
+.total b{grid-column:2;grid-row:1/span 2;align-self:center;font-family:var(--t);font-weight:700;font-size:clamp(27px,9.2cqi,44px);line-height:1;letter-spacing:-.02em;
+  color:var(--encre);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;word-spacing:.14em}
+.total .ens{font-size:clamp(12.5px,2.9cqi,14px);line-height:1.32;color:var(--encre);white-space:pre-line;min-height:1.32em}
+.tva{margin-top:1.8cqi;font-size:clamp(10.5px,2.5cqi,12px);color:var(--encre2)}
+
+/* le pied : la mention TVA et le cachet de l'agence, qui tombe quand le devis a une ligne */
+.pied{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqi;margin-top:1.2cqi}
+.tva{margin:0 0 .2em;font-size:clamp(11px,2.5cqi,12.5px);line-height:1.3;color:var(--encre2)}
+.cachet{position:relative;flex:none;width:clamp(58px,14.6cqi,74px);aspect-ratio:1;margin:0 .5cqi 0 0;color:#22337a;opacity:0;transform:rotate(-9deg);
+  mix-blend-mode:multiply;pointer-events:none}
+.cachet svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cachet text{fill:currentColor;font-family:var(--x);font-weight:700}
+.cachet .ldr{font-family:var(--e);font-weight:700}
+.devis.signe .cachet{animation:tampon .42s cubic-bezier(.2,.9,.3,1.25) forwards}
+@keyframes tampon{0%{opacity:0;transform:scale(1.6) rotate(-24deg)}68%{opacity:.95;transform:scale(.94) rotate(-8deg)}100%{opacity:.9;transform:scale(1) rotate(-9deg)}}
+@container (max-width:340px){.pour{display:none}}
+@container (max-width:319px){.cachet{display:none}}
+@container (max-width:400px){
+  .pour{margin-top:1.6cqi}
+  .cachet{width:clamp(46px,15cqi,56px);margin-right:0}
+  .en-tete{padding-bottom:2.2cqi}
+  .mq-d{gap:1.8cqi}.mq-d img{width:27px}
+  .mq-d i{font-size:9px}.mq-d b{font-size:18.5px}
+  .num{font-size:12px;line-height:1.3}.num b{font-size:13px}
+  .lignes{margin-top:.6cqi}
+  .ligne{padding:1cqi 0}
+  .lx{gap:.12em}
+  .total{grid-template-columns:minmax(0,1fr) auto;gap:.2em 3cqi;padding-top:2cqi}
+  .total .tl{align-self:center}
+  .total b{grid-row:1;align-self:center}
+  .total .ens{grid-column:1/-1;line-height:1.3}
+  .pied{margin-top:1.2cqi}
+}
+
+/* la note d'essai arrive en fondu (pas de trait dur entre le haut et la note) */
+.note-essai{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 44px);mask-image:linear-gradient(180deg,transparent 0,#000 44px);padding-top:46px}
+
+/* la feuille s'imprime en arrivant */
+.imp{animation:imprime .55s cubic-bezier(.3,.6,.2,1) both}
+@keyframes imprime{from{clip-path:inset(0 100% 0 0);opacity:.15}to{clip-path:inset(0 0 0 0);opacity:1}}
+.total.imp{animation-name:monte-t}
+@keyframes monte-t{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- les 4 offres, prix sur plaque ---------- */
+.bande-offres{grid-column:1/-1;grid-row:2;position:relative;z-index:5;margin-top:30px}
+.tout{display:flex;align-items:center;gap:14px;text-wrap:balance;margin-bottom:12px;font-family:var(--e);font-style:italic;font-weight:400;font-size:clamp(19px,1.55vw,23px);line-height:1.2;color:#fff;text-shadow:0 1px 14px rgba(3,7,18,.9)}
+.tout::before{content:"";flex:none;width:34px;height:1px;background:var(--or)}
+.offres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.of{display:flex;min-width:0;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.of>.co{--c:14px;--b:rgba(255,255,255,.19);min-height:108px;padding:0 0 0 108px;gap:10px;justify-content:space-between;align-items:stretch}
+.of .ai{position:absolute;z-index:2;left:3px;top:50%;width:94px;height:94px;object-fit:contain;transform:translateY(-52%);filter:drop-shadow(0 6px 14px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.of .tx{min-width:0;padding:12px 0 11px;display:flex;flex-direction:column;align-items:flex-start}
+.of .nm{display:block;font-family:var(--t);font-weight:700;font-size:13.5px;letter-spacing:.09em;text-transform:uppercase;color:#fff;white-space:nowrap}
+.of .ph{display:block;margin-top:3px;margin-bottom:8px;font-size:13px;line-height:1.3;color:rgba(255,255,255,.84);text-wrap:pretty}
+.of .px{position:relative;display:inline-flex;align-items:baseline;gap:5px;margin-top:8px;padding:5px 11px 4px 16px;font-family:var(--t);font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.01em;color:#0b1020;font-variant-numeric:lining-nums tabular-nums;background:var(--papier);margin-top:auto!important;
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);white-space:nowrap}
+.of .px::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--k)}
+.of .px small{font-family:var(--x);font-weight:500;font-size:12.5px;letter-spacing:0;color:#3b4252}
+.of .fl{align-self:stretch;flex:none;width:48px;display:grid;place-items:center;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);background:var(--papier);color:#0b1020;box-shadow:inset 0 -18px 22px -14px rgba(0,0,0,.35),inset 0 14px 18px -14px rgba(255,255,255,.5)}
+.of .fl svg{width:20px;height:20px;margin-left:9px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.of:hover{transform:translateY(-4px)}.of:hover .ai{transform:translateY(-58%) scale(1.07)}.of:hover .fl svg{transform:translateX(4px)}
+.of.prep .px{color:var(--or);background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 1px rgba(233,201,139,.45);font-size:15px;letter-spacing:.02em;padding:6px 10px 5px}
+.of.prep .px::before{display:none}
+.of.prep .fl{background:var(--papier);color:#0b1020}
+.of.prep .ai{filter:saturate(.75) brightness(.9) drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+
+.note-essai{background:linear-gradient(180deg,rgba(3,7,18,.8),rgba(3,7,18,.93)),url(../img/m-alu-noir.webp) center/cover;padding:16px var(--m) 28px;font-size:12.5px;color:rgba(255,255,255,.55);text-align:center}
+
+/* ---------- menu téléphone ---------- */
+.feuille{position:fixed;z-index:50;inset:0;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(3,7,18,.78),rgba(3,7,18,.9) 40%,rgba(3,7,18,.96)),url(../img/rue-tel-780.webp) top center/cover;overflow:auto}
+.feuille.ouvert{display:flex}
+.feuille-t{display:flex;align-items:center;justify-content:space-between}
+.feuille-t button{min-height:46px;padding:0 4px 0 14px;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.feuille-t button svg{width:22px;height:22px}
+.feuille nav{display:grid;gap:12px;margin-top:18px}
+.feuille .autres{display:grid;gap:2px;margin-top:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:8px}
+.feuille .autres a{display:flex;align-items:center;justify-content:space-between;min-height:50px;font-size:17px;font-weight:500}
+.feuille .autres a::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--or);border-top:1.5px solid var(--or);transform:rotate(45deg)}
+.feuille .bas{margin-top:auto;padding-top:18px;display:grid;gap:12px}
+.feuille .bas .bt{width:100%}
+.feuille.ouvert nav>*,.feuille.ouvert .autres,.feuille.ouvert .bas{animation:monte .5s cubic-bezier(.2,.7,.2,1) both}
+.feuille.ouvert nav>*:nth-child(2){animation-delay:.05s}.feuille.ouvert nav>*:nth-child(3){animation-delay:.1s}.feuille.ouvert nav>*:nth-child(4){animation-delay:.15s}.feuille.ouvert .autres{animation-delay:.2s}.feuille.ouvert .bas{animation-delay:.24s}
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+
+/* ---------- ordinateur : deux boutons de même largeur ---------- */
+@media(min-width:900px){.actions{display:grid;width:max-content;max-width:100%}.actions .bt{min-width:0}}
+/* ---------- ordinateur étroit ---------- */
+@media(max-width:1239px){
+  .menu a{padding:0 10px;font-size:14px}.menu a[style]::before{left:10px;right:10px}
+  .marque .dv{display:none}
+  .of>.co{padding-left:84px}.of .ai{width:72px;height:72px}.of .fl{width:40px}.of .ph{font-size:12.5px}
+}
+@media(max-width:1079px){
+  .menu{display:none}.menu-btn{display:inline-flex}.tete .bt-tete{margin-left:auto}.tete{gap:12px}
+  .offres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .haut{grid-template-columns:minmax(330px,40%) minmax(0,1fr)}
+}
+
+/* ---------- téléphone (et tablette debout) : le titre, puis la feuille en grand ---------- */
+@media(max-width:899px){
+  body{font-size:16px}
+  .tete{padding:10px 14px 0;gap:8px}
+  .marque{gap:8px}.marque img{width:46px;height:46px}
+  .marque .mq i{font-size:9px}.marque .mq b{font-size:25px;margin-top:2px}
+  .tete .bt-tete{margin-left:auto;min-height:44px;font-size:14px}
+  .tete .bt-tete .long{display:none}
+  .menu-btn{margin-left:0;min-height:44px}
+
+  .haut{display:flex;flex-direction:column;min-height:0;padding:72px 16px 26px}
+  .texte{display:contents}
+  .lieu,h1,.sous,.scene,.actions,.gages,.bande-offres{width:100%;max-width:520px;margin-left:auto;margin-right:auto}
+  .lieu{order:1}h1{order:2}.sous{order:3}.scene{order:4}.actions{order:5}.gages{order:6}.bande-offres{order:7}
+  .fond{inset:0}
+  .voile{background:linear-gradient(180deg,rgba(3,7,18,.88) 0,rgba(3,7,18,.62) 90px,rgba(3,7,18,.42) 260px,rgba(3,7,18,.3) 520px,rgba(3,7,18,.55) 100%)}
+
+  .lieu{font-size:12.5px;gap:8px}.lieu::before{width:18px}
+  h1{margin-top:8px;font-size:clamp(27px,8.2vw,36px);line-height:1.04;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(3,7,18,.75)}
+  h1 em{font-size:1.08em;margin-top:.03em}
+  .sous{margin-top:10px;font-size:15.5px;line-height:1.42;text-shadow:0 1px 10px rgba(3,7,18,.9)}
+
+  .scene{display:block;padding:0;margin-top:10px}
+  .bureau{width:calc(100% + 32px);max-width:none;margin:0 -16px;aspect-ratio:1000/1308}
+  .bureau .photo{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 93%,transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 96%,transparent 100%),linear-gradient(180deg,transparent 0,#000 3%,#000 93%,transparent 100%)}
+  .devis{left:9.419%;top:6.133%;width:84.012%;height:86.756%}
+  .papier{padding:5cqi 5.2cqi 4cqi}
+
+  .actions{margin-top:8px;gap:10px}
+  .actions .bt{flex:1 1 100%}
+  .actions .bt-verre{min-height:50px}
+  .gages{margin-top:14px;font-size:13px;gap:6px 18px}
+
+  .actions,.gages{position:relative;z-index:6}
+  .bande-offres{margin-top:34px;padding-top:4px}
+  .bande-offres::before{content:"";position:absolute;z-index:-1;left:-200vw;right:-200vw;top:-40px;bottom:-26px;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px);mask-image:linear-gradient(180deg,transparent 0,#000 120px);
+    background:linear-gradient(180deg,var(--nuit) 0,rgba(3,7,18,.62) 90px,rgba(3,7,18,.5) 60%,rgba(3,7,18,.86) 100%),url(../img/paves-tel.webp) center top/min(100vw,780px) auto repeat}
+  .tout{font-size:20px;margin-bottom:14px;gap:12px}.tout::before{width:20px}
+  .offres{grid-template-columns:minmax(0,1fr);gap:12px}
+  .of>.co{min-height:104px;padding-left:108px}
+  .of .ai{width:96px;height:96px}
+  .of .fl{width:48px}
+  .of .nm{font-size:14px}.of .ph{font-size:13px}
+  .note-essai{padding:10px 16px 26px;background:linear-gradient(180deg,rgba(3,7,18,.86),rgba(3,7,18,.94)),url(../img/paves-tel.webp) center top/min(100vw,780px) auto repeat}
+}
+@media(max-width:374px){
+  .marque .mq b{font-size:23px}.marque img{width:42px;height:42px}
+  .marque{min-height:44px}
+  .tete .bt-tete{font-size:13.5px}.tete .bt-tete>.co{padding-left:12px;gap:6px}.tete .bt-tete .pt{width:40px}
+  .of>.co{padding-left:96px}.of .ai{width:86px;height:86px}.of .ph{font-size:12.5px}.of .px{font-size:18.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.devis.signe .cachet{opacity:.9}}
+</style>
+</head>
+<body>
+
+<header class="tete">
+  <a class="marque" href="https://www.agence-ldr.fr/" aria-label="Agence LDR, Le Déclencheur de Résultats, accueil">
+    <img src="../img/aigle-160.webp" width="160" height="160" alt="">
+    <span class="mq"><i>AGENCE</i><b>LDR</b></span>
+    <span class="dv">Le Déclencheur<br>de Résultats</span>
+  </a>
+  <nav class="menu pq verre" aria-label="Menu principal"><span class="om"></span><span class="co">
+    <a style="--k:var(--sw)" href="https://www.agence-ldr.fr/77c26f05">Site web</a>
+    <a style="--k:var(--fg)" href="https://www.agence-ldr.fr/d123ba74">Fiche Google</a>
+    <a style="--k:var(--rs)" href="https://www.agence-ldr.fr/reseaux">Réseaux sociaux</a>
+    <a style="--k:var(--rd)" href="https://www.agence-ldr.fr/8ee0b286">Radars</a>
+    <i class="sep"></i>
+    <a href="https://www.agence-ldr.fr/qui-sommes-nous">Qui sommes-nous</a>
+  </span></nav>
+  <a class="pq bt bt-clair bt-petit bt-tete" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Devis<span class="long"> gratuit</span></span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+  <button class="pq verre bt bt-verre bt-petit menu-btn" id="ouvrir-menu" aria-haspopup="dialog" aria-controls="feuille"><span class="om"></span><span class="co" style="padding:0 14px"><span>Menu</span></span></button>
+</header>
+
+<main>
+<section class="haut" id="haut">
+  <div class="fond"><picture>
+    <source media="(max-width:899px)" srcset="../img/bois-nuit-tel.webp">
+    <img src="../img/bois-nuit.webp" alt="" decoding="async">
+  </picture></div>
+  <div class="voile"></div>
+
+  <div class="texte">
+    <p class="lieu">Agence web locale · Sainte-Menehould, Marne</p>
+    <h1>Cochez ce qu’il vous faut. <em>Le devis s<span class="apo">’</span>écrit.</em></h1>
+    <p class="sous">Les vrais prix de l’agence, tout de suite, sans <span class="nw">rendez-vous</span>. Vous recevez ensuite votre devis écrit, à votre&nbsp;nom. <b><span class="doigt">Touchez</span><span class="souris">Cliquez</span> une ligne&nbsp;: le total se calcule.</b></p>
+    <div class="actions">
+      <a class="pq bt bt-clair" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Recevoir mon devis écrit</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre bt bt-verre" href="https://www.agence-ldr.fr/d123ba74#ldr-test"><span class="om"></span><span class="co"><span>Tester ma fiche</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+    </div>
+    <ul class="gages"><li>Premier regard gratuit</li><li>Devis écrit avant tout</li></ul>
+  </div>
+
+  <div class="scene" id="scene">
+    <figure class="bureau" id="bureau">
+      <picture>
+        <source media="(max-width:899px)" srcset="../img/devis-bureau-tel.webp" width="1000" height="1308">
+        <img class="photo" src="../img/devis-bureau-pc.webp" width="1240" height="1541" alt="Un porte-documents en cuir noir ouvert sur un bureau en bois, un stylo à plume et une feuille de devis" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="devis" id="devis"><div class="papier">
+        <div class="en-tete imp" style="animation-delay:.1s">
+          <span class="mq-d"><img src="../img/aigle-160.webp" width="160" height="160" alt=""><span><i>AGENCE</i><b>LDR</b></span></span>
+          <span class="num"><b>Devis en direct</b><span id="date-devis">19 décembre 2026</span></span>
+        </div>
+        <p class="pour imp" style="animation-delay:.26s">Pour&nbsp;: <b>votre commerce</b></p>
+        <div class="lignes" role="group" aria-label="Ce qu’il vous faut, à cocher">
+          <button class="ligne imp" type="button" aria-pressed="false" data-k="site" style="animation-delay:0.42s"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bord" d="M7 1.5h10L22.5 7v10L17 22.5H7L1.5 17V7Z"/><path class="coche" d="M6.2 12.6l4 4.3L18.6 6.4"/></svg></span><span class="lx"><b>Un site qui fait appeler ou réserver</b><small>Page Express, une page</small></span><span class="lp">490&nbsp;€</span></button>
+          <button class="ligne imp" type="button" aria-pressed="false" data-k="fg" style="animation-delay:0.54s"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bord" d="M7 1.5h10L22.5 7v10L17 22.5H7L1.5 17V7Z"/><path class="coche" d="M6.2 12.6l4 4.3L18.6 6.4"/></svg></span><span class="lx"><b>Trouvé, choisi et appelé sur Google&nbsp;Maps</b><small>Fiche Google, faite une fois</small></span><span class="lp">590&nbsp;€</span></button>
+          <button class="ligne imp" type="button" aria-pressed="false" data-k="qr" style="animation-delay:0.66s"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bord" d="M7 1.5h10L22.5 7v10L17 22.5H7L1.5 17V7Z"/><path class="coche" d="M6.2 12.6l4 4.3L18.6 6.4"/></svg></span><span class="lx"><b>Votre carte dans le téléphone de vos clients</b><small>Carte QR, en option du site</small></span><span class="lp">590&nbsp;€</span></button>
+          <button class="ligne imp" type="button" aria-pressed="false" data-k="rs" style="animation-delay:0.78s"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="bord" d="M7 1.5h10L22.5 7v10L17 22.5H7L1.5 17V7Z"/><path class="coche" d="M6.2 12.6l4 4.3L18.6 6.4"/></svg></span><span class="lx"><b>Vos vraies photos, publiées pour vous</b><small>Réseaux sociaux</small></span><span class="lp"><small>dès </small>290&nbsp;€<small>/mois</small></span></button>
+        </div>
+        <p class="note-qr" id="note-qr" aria-live="polite"></p>
+        <div class="total imp" style="animation-delay:.92s">
+          <span class="tl" id="tl">Total, à payer une fois</span>
+          <b id="tot" aria-live="polite">0&nbsp;€</b>
+          <span class="ens" id="ens"></span>
+        </div>
+        <div class="pied"><p class="tva imp" style="animation-delay:1s">TVA non applicable, art.&nbsp;293&nbsp;B du&nbsp;CGI.</p><span class="cachet" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><filter id="encre" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="1.25" numOctaves="2" seed="11" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.3 1.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></defs><g filter="url(#encre)"><path d="M29.5 2.5h41l27 27v41l-27 27h-41l-27-27v-41Z" fill="none" stroke="currentColor" stroke-width="3.4"/><path d="M31.6 8.6h36.8l23 23v36.8l-23 23H31.6l-23-23V31.6Z" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="50" y="27" text-anchor="middle" font-size="8.4" letter-spacing="2.4">AGENCE</text><path d="M27 33.5h46M27 70.5h46" stroke="currentColor" stroke-width="1"/><text class="ldr" x="50" y="63" text-anchor="middle" font-size="27" letter-spacing=".5">LDR</text><text x="50" y="82" text-anchor="middle" font-size="8.4" letter-spacing="2.4">MARNE</text></g></svg></span></div>
+      </div></div>
+    </figure>
+  </div>
+
+  <div class="bande-offres">
+    <p class="tout">Tout ce qui fait venir vos clients, au même endroit.</p>
+    <nav class="offres" id="offres" aria-label="Nos 4 offres et leurs prix">
+      <a class="pq verre of" style="--k:var(--sw)" href="https://www.agence-ldr.fr/77c26f05"><span class="om"></span><img class="ai" src="../img/offre-site-web.webp" width="328" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Site web</b><span class="ph">Un site unique qui fait appeler ou&nbsp;réserver</span><span class="px"><small>dès</small>490&nbsp;€</span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of" style="--k:var(--fg)" href="https://www.agence-ldr.fr/d123ba74"><span class="om"></span><img class="ai" src="../img/offre-fiche-google.webp" width="324" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Fiche Google</b><span class="ph">Trouvé, choisi et appelé sur Google&nbsp;Maps</span><span class="px">590&nbsp;€ <small>une fois</small></span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of" style="--k:var(--rs)" href="https://www.agence-ldr.fr/reseaux"><span class="om"></span><img class="ai" src="../img/offre-reseaux.webp" width="324" height="330" alt=""><span class="co"><span class="tx"><b class="nm">Réseaux sociaux</b><span class="ph">Vos vraies photos, publiées pour&nbsp;vous</span><span class="px"><small>dès</small>290&nbsp;€ <small>/mois</small></span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+      <a class="pq verre of prep" style="--k:var(--rd)" href="https://www.agence-ldr.fr/8ee0b286"><span class="om"></span><img class="ai" src="../img/offre-radars.webp" width="330" height="329" alt=""><span class="co"><span class="tx"><b class="nm">Radars</b><span class="ph">Savoir où sont vos prochains&nbsp;clients</span><span class="px">En préparation</span></span><span class="fl"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+    </nav>
+  </div>
+</section>
+<p class="note-essai">Haut de page à l’essai, pas en ligne. Les prix sont ceux du site de l’agence (Page Express à 490&nbsp;€, décidée le 12/12).</p>
+</main>
+
+<!-- menu téléphone -->
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="feuille-t">
+    <a class="marque" href="https://www.agence-ldr.fr/"><img src="../img/aigle-160.webp" width="160" height="160" alt=""><span class="mq"><i>AGENCE</i><b>LDR</b></span></a>
+    <button id="fermer-menu">Fermer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav id="feuille-offres" aria-label="Nos offres"></nav>
+  <div class="autres">
+    <a href="https://www.agence-ldr.fr/qui-sommes-nous">Qui sommes-nous</a>
+    <a href="https://www.agence-ldr.fr/d123ba74#ldr-test">Tester ma fiche Google, gratuit</a>
+    <a href="tel:+33749232632">07 49 23 26 32</a>
+  </div>
+  <div class="bas">
+    <a class="pq bt bt-clair" href="https://www.agence-ldr.fr/5897fccc"><span class="om"></span><span class="co"><span>Demander mon devis</span><span class="pt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></span></a>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const souris=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- menu téléphone : les 4 offres avec leurs prix ---------- */
+const feuille=$('#feuille');
+$('#feuille-offres').innerHTML=$('#offres').innerHTML;
+const ouvrirMenu=()=>{feuille.classList.add('ouvert');document.body.style.overflow='hidden';$('#fermer-menu').focus();};
+const fermerMenu=()=>{feuille.classList.remove('ouvert');document.body.style.overflow='';};
+$('#ouvrir-menu').addEventListener('click',ouvrirMenu);$('#fermer-menu').addEventListener('click',fermerMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&feuille.classList.contains('ouvert'))fermerMenu();});
+
+/* ---------- le devis : on coche, le total s'écrit (prix du site de l'agence) ---------- */
+const devis=$('#devis'),tot=$('#tot'),tl=$('#tl'),ens=$('#ens'),note=$('#note-qr');
+const L={};$$('.ligne').forEach(b=>{L[b.dataset.k]=b;});
+const on=k=>L[k].getAttribute('aria-pressed')==='true';
+const poser=(k,v)=>L[k].setAttribute('aria-pressed',String(v));
+const euros=v=>v.toLocaleString('fr-FR').replace(/\s/g,'\u00a0')+'\u00a0€';
+let vu=0,anim=0;
+function rouler(v){
+  cancelAnimationFrame(anim);
+  if(calme){vu=v;tot.textContent=euros(v);return;}
+  const de=vu,t0=performance.now();
+  const pas=t=>{const p=Math.min(1,(t-t0)/480),e=1-Math.pow(1-p,3);vu=Math.round(de+(v-de)*e);tot.textContent=euros(vu);if(p<1)anim=requestAnimationFrame(pas);};
+  anim=requestAnimationFrame(pas);
+}
+function calcul(){
+  const fois=(on('fg')?590:0)+(on('site')?490:0)+(on('qr')?590:0),mois=on('rs'),lignes=[];
+  if(on('site'))lignes.push('puis dès 290\u00a0€/an\u00a0: domaine, hébergement, sauvegardes, retouches');
+  if(mois&&fois)lignes.push('et dès 290\u00a0€/mois pour vos réseaux');
+  if(!fois&&mois){cancelAnimationFrame(anim);vu=0;tl.textContent='Chaque mois';tot.textContent='dès\u00a0290\u00a0€';lignes.push('vos réseaux, publiés pour vous');}
+  else{tl.textContent='Total, à payer une fois';rouler(fois);}
+  if(!fois&&!mois)lignes.push((souris?'Cliquez':'Touchez')+' une ligne pour l\u2019ajouter.');
+  ens.textContent=lignes.join('\n');
+  devis.classList.toggle('signe',fois>0||mois);
+  try{localStorage.setItem('ldr-devis-coche',JSON.stringify(Object.keys(L).filter(on)));}catch(e){}
+}
+function basculer(k){
+  const v=!on(k);let msg='';
+  poser(k,v);
+  let lie='';
+  if(k==='qr'&&v&&!on('site')){poser('site',true);lie='site';msg='La carte QR va avec un site\u00a0: il est coché aussi.';}
+  if(k==='site'&&!v&&on('qr')){poser('qr',false);lie='qr';msg='Sans site, pas de carte QR\u00a0: elle est décochée aussi.';}
+  note.textContent=msg;
+  if(lie){const b=L[lie];b.classList.remove('lie');void b.offsetWidth;b.classList.add('lie');}
+  calcul();
+}
+const dv=$('.papier');
+function ajuster(){
+  const garde=[ens.textContent,tot.textContent,tl.textContent];
+  ens.textContent='puis dès 290\u00a0€/an\u00a0: domaine, hébergement, sauvegardes, retouches\net dès 290\u00a0€/mois pour vos réseaux';
+  tot.textContent=euros(1670);tl.textContent='Total, à payer une fois';
+  let k=1;dv.style.setProperty('--k','1');
+  for(let i=0;i<8&&dv.scrollHeight>dv.clientHeight+1;i++){k-=.0125*(i<4?1:2);dv.style.setProperty('--k',k.toFixed(4));}
+  ens.textContent=garde[0];tot.textContent=garde[1];tl.textContent=garde[2];
+}
+let tAj=0;
+if('ResizeObserver' in window)new ResizeObserver(()=>{clearTimeout(tAj);tAj=setTimeout(ajuster,60);}).observe(devis);
+/* recalcul quand les vraies polices arrivent (sinon l'échelle reste calculée sur la police de secours) */
+if(document.fonts){document.fonts.ready.then(ajuster);document.fonts.addEventListener('loadingdone',()=>{clearTimeout(tAj);tAj=setTimeout(ajuster,30);});}
+addEventListener('load',ajuster);
+ajuster();
+let auto=[];
+const arreter=()=>{auto.forEach(clearTimeout);auto=[];};
+$$('.ligne').forEach(b=>b.addEventListener('click',()=>{arreter();basculer(b.dataset.k);}));
+try{$('#date-devis').textContent=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+calcul();
+/* la première fois, le devis s'écrit tout seul : deux lignes cochées, ensuite c'est au visiteur */
+if(calme){poser('fg',true);poser('site',true);calcul();}
+else{auto.push(setTimeout(()=>basculer('site'),1550));auto.push(setTimeout(()=>{basculer('fg');auto=[];},2400));}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<style id="sw-charte-1912">
+/* =====================================================================
+   CHARTE DE L'AGENCE (19/12) appliquée à la page Site web. Même contenu, même ordre.
+   Idée     : une agence sérieuse a sa plaque dans la rue. La nuit, ce qui est allumé se touche.
+   Polices  : Neue Haas Grotesk pour tout ; Warbler italique pour UNE ligne (« Voyez votre site. »).
+   Couleurs : nuit #030712, blanc #F5F5F4, CRÈME #F6F0E2 = la seule couleur qui agit (boutons, prix),
+              or #E9C98B = filets fins et « LDR », orange #F59E0B = dit seulement « offre Site web ».
+   Formes   : plaques à coins coupés en aluminium noir ; le bouton qui agit en papier crème,
+              pointe en aluminium, flèche or ; prix sur papier crème avec la bande orange.
+   Écrans   : sans cadre dessiné, avec un reflet. Dans l'écran, le site du client garde sa charte.
+   ===================================================================== */
+#ldr-sw,#ldr-cqr{--n:#030712;--bl:#F5F5F4;--cr:#F6F0E2;--orl:#E9C98B;--sw:#F59E0B;
+ --t:"neue-haas-grotesk-display","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --x:"neue-haas-grotesk-text","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --e:"warbler-display",Georgia,"Times New Roman",serif;
+ --alu:linear-gradient(180deg,rgba(13,20,40,.42),rgba(3,6,14,.7)),url(BASE/m-alu-noir.webp) center/cover;
+ --pap:linear-gradient(180deg,rgba(255,254,250,.62) 0%,rgba(246,240,226,.16) 55%,rgba(224,214,194,.5) 100%),url(BASE/m-papier-creme.webp) center/cover;
+ --orb:url(BASE/m-or-brosse.webp) center/cover}
+
+/* ---------- 1. deux polices ---------- */
+html body #ldr-sw,html body #ldr-cqr,html body #ldr-sw button{font-family:var(--x)!important}
+html body #ldr-sw h1,html body #ldr-sw h2,html body #ldr-sw h3,html body #ldr-cqr h2{font-family:var(--t)!important;font-weight:700!important;letter-spacing:-.018em;word-spacing:.03em}
+#ldr-sw h1{line-height:1.02}
+html body #ldr-sw h1 em{display:block;margin-top:.08em;font-family:var(--e)!important;font-style:italic!important;font-weight:400!important;font-size:1.08em;letter-spacing:-.006em;line-height:1.02}
+html body #ldr-sw h2 em,html body #ldr-cqr h2 em{font-style:normal!important;color:rgba(245,245,244,.72)!important}
+html body #ldr-sw .bas h2{font-family:var(--x)!important;font-weight:500!important;letter-spacing:-.02em}
+
+/* ---------- 2. petites lignes d'en-tête : un filet d'or, pas de pastille ---------- */
+#ldr-sw .kick{gap:10px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:rgba(255,255,255,.92)!important}
+#ldr-sw .kick b{display:none}
+#ldr-sw .kick::before{content:"";flex:none;width:26px;height:1px;background:var(--orl)}
+html body #ldr-cqr .ck{display:inline-flex;gap:10px;padding:0;border:0;border-radius:0;font:500 13.5px/1.3 var(--x);letter-spacing:.02em;color:rgba(255,255,255,.92)}
+#ldr-cqr .ck b{display:none}
+#ldr-cqr .ck::before{content:"";flex:none;width:26px;height:1px;background:var(--orl)}
+#ldr-sw .inclus .tete,#ldr-sw .suite small{display:flex!important;align-items:center;gap:10px;color:rgba(255,255,255,.92)!important;font-family:var(--x)!important;font-weight:700!important;font-size:12px!important;letter-spacing:.14em!important}
+#ldr-sw .inclus .tete::before,#ldr-sw .suite small::before{content:"";flex:none;width:22px;height:1px;background:var(--orl)}
+html body #ldr-sw .inclus .tete::before{display:block!important}
+#ldr-sw .bas .sur{display:flex;justify-content:center;align-items:center;gap:12px;color:rgba(255,255,255,.92)!important;letter-spacing:.16em;white-space:nowrap}
+#ldr-sw .bas .sur::before,#ldr-sw .bas .sur::after{content:"";flex:none;width:26px;height:1px;background:var(--orl)}
+
+/* ---------- 3. la plaque à coins coupés (aluminium noir) ---------- */
+#ldr-sw .metiers button,#ldr-sw .onglets button,#ldr-sw .inclus .gain,#ldr-sw .suite,#ldr-sw .bas .pro .val,#ldr-sw .bas .boite,#ldr-sw .remonte,#ldr-sw .lbt>.co{
+ --c:12px;--b:rgba(255,255,255,.22);position:relative;
+ border:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+ background:
+  linear-gradient(135deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 0 0/var(--c) var(--c) no-repeat,
+  linear-gradient(45deg,transparent calc(50% - .6px),var(--b) calc(50% - .6px),var(--b) calc(50% + .9px),transparent calc(50% + .9px)) 100% 0/var(--c) var(--c) no-repeat,
+  linear-gradient(135deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 100% 100%/var(--c) var(--c) no-repeat,
+  linear-gradient(45deg,transparent calc(50% - .9px),var(--b) calc(50% - .9px),var(--b) calc(50% + .6px),transparent calc(50% + .6px)) 0 100%/var(--c) var(--c) no-repeat,
+  var(--fond,var(--alu))!important;
+ box-shadow:inset 0 0 0 1px var(--b),inset 0 1px 0 rgba(255,255,255,.2)!important}
+/* ce qui est choisi s'allume : papier crème */
+#ldr-sw .metiers button[aria-pressed=true],#ldr-sw .onglets button[aria-pressed=true],#ldr-sw .inclus .gain[aria-pressed=true]{--b:rgba(255,255,255,.95);--fond:var(--pap);color:#0b1020!important;text-shadow:none!important;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 0 rgba(11,16,32,.10)!important}
+
+/* ---------- 4. le bouton qui agit (crème) et le 2e bouton (aluminium, filet or) ---------- */
+#ldr-sw .lbt{position:relative;display:inline-flex;isolation:isolate;min-height:56px;padding:0;border:0;background:none!important;box-shadow:none!important;border-radius:0!important;font-family:var(--x)!important;font-weight:700;font-size:16px;letter-spacing:-.005em;line-height:1.2;text-decoration:none;text-shadow:none!important;cursor:pointer;transition:transform .25s cubic-bezier(.2,.7,.2,1);-webkit-tap-highlight-color:transparent}
+#ldr-sw .lbt>.om{position:absolute;z-index:-1;inset:10px 6px -10px;border-radius:14px;background:rgba(0,0,0,.6);filter:blur(14px);pointer-events:none}
+#ldr-sw .lbt>.co{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:0 0 0 20px;text-align:left}
+#ldr-sw .lbt .pt{align-self:stretch;flex:none;width:56px;display:grid;place-items:center;clip-path:polygon(18px 0,100% 0,100% 100%,0 100%)}
+#ldr-sw .lbt .pt svg{width:20px;height:20px;margin-left:10px;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+#ldr-sw .lbt:hover{transform:translateY(-2px)}
+#ldr-sw .lbt:hover .pt svg{transform:translateX(4px)}
+#ldr-sw .lbt:active{transform:translateY(1px) scale(.985)}
+#ldr-sw .lbt:focus-visible{outline:2px solid var(--orl);outline-offset:3px}
+#ldr-sw .lbt-c>.co{--b:rgba(255,255,255,.95);--fond:var(--pap);color:#0b1020;box-shadow:inset 0 0 0 1px #fff,inset 0 -3px 0 rgba(11,16,32,.10)!important}
+#ldr-sw .lbt-c .pt{background:#0b1020 url(BASE/m-alu-noir.webp) center/cover;color:var(--orl)}
+#ldr-sw .lbt-a>.co{--b:rgba(255,255,255,.34);--fond:linear-gradient(180deg,rgba(30,42,74,.3),rgba(6,10,22,.56)),url(BASE/m-alu-noir.webp) center/cover;color:#fff}
+#ldr-sw .lbt-a>.co::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orb);opacity:.95;pointer-events:none}
+#ldr-sw .lbt-a .pt{background:rgba(255,255,255,.12);color:#fff}
+
+/* ---------- 5. le prix toujours sur une plaque de papier crème, bande orange ---------- */
+#ldr-sw .lpx,#ldr-sw .inclus .eco b,#ldr-sw .ensuite b,html body #ldr-cqr .cpx strong{position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px 5px 18px;
+ font-family:var(--t)!important;font-weight:700!important;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;line-height:1.1;color:#0b1020!important;text-shadow:none!important;white-space:nowrap;text-decoration:none;
+ background:var(--pap)!important;box-shadow:inset 0 -2px 0 rgba(11,16,32,.08);
+ clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+#ldr-sw .lpx::before,#ldr-sw .inclus .eco b::before,#ldr-sw .ensuite b::before,#ldr-cqr .cpx strong::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--sw)}
+#ldr-sw .lpx small,#ldr-sw .ensuite b small{font-family:var(--x);font-weight:500;font-size:12.5px;letter-spacing:0;color:#3b4252!important;text-shadow:none!important}
+/* en haut : « À partir de 490 € » mène aux formules */
+#ldr-sw .lpx-lien{min-height:48px;align-items:center;padding:0 16px 0 22px;gap:8px;font-size:22px;margin:0}
+#ldr-sw .lpx-lien b{font-weight:700}
+#ldr-sw .lpx-lien:active{transform:scale(.98)}
+#ldr-sw .lpx-lien:focus-visible{outline:2px solid var(--orl);outline-offset:3px}
+/* le grand prix des formules */
+#ldr-sw .prixgeant{align-items:center!important;gap:12px 14px!important}
+#ldr-sw .lpx-g{padding:10px 20px 8px 28px;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#ldr-sw .lpx-g::before{width:9px}
+#ldr-sw .prixgeant .p{font-family:var(--t)!important;font-weight:700!important;color:#0b1020!important;text-shadow:none!important;letter-spacing:-.035em!important;line-height:.95!important}
+#ldr-sw .ensuite b{display:inline-block!important;text-align:left;font-size:19px!important;padding:7px 12px 6px 18px}
+#ldr-sw .ensuite b small{display:block;margin-bottom:1px}
+#ldr-sw .inclus .eco b{font-size:16px!important;padding:5px 10px 4px 15px}
+#ldr-sw .inclus .eco b::before{width:5px}
+#ldr-sw .inclus .eco s{color:#B9BEC9!important}
+html body #ldr-cqr .cpx strong{font-size:clamp(30px,3.6vw,40px)!important;padding:8px 16px 6px 24px;line-height:1}
+#ldr-cqr .cpx strong::before{width:8px}
+/* plaque de prix dans le 2e bouton (« + 1 500 € ») */
+#ldr-sw .lpx-p{font-size:14px;padding:4px 8px 3px 13px;margin-left:4px;vertical-align:1px;word-spacing:.2em}
+#ldr-sw .lpx-p::before{width:5px}
+
+/* ---------- 6. métiers et formules : des plaques, la choisie s'allume ---------- */
+#ldr-sw .metiers button{--c:10px;min-height:46px;padding:0 6px!important;font-weight:700!important;font-size:13.5px!important;color:#fff;letter-spacing:.005em}
+#ldr-sw .onglets button{--c:12px;min-height:64px;padding:11px 12px 10px 14px!important;color:#fff}
+#ldr-sw .onglets button b{font-family:var(--t);font-weight:700;font-size:15px;letter-spacing:-.005em}
+#ldr-sw .onglets button small{color:rgba(255,255,255,.8)!important;font-size:12.5px}
+#ldr-sw .onglets button[aria-pressed=true] small{color:#3b4252!important}
+html body #ldr-sw .onglets .conseil{position:relative!important;top:auto!important;right:auto!important;display:inline-block;margin:6px 0 0!important;padding:3px 7px 2px 11px;border-radius:0;background:#0b1020;color:#fff;font:700 10px/1.2 var(--x);letter-spacing:.12em;
+ clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+#ldr-sw .onglets .conseil::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sw)}
+#ldr-sw .niveau i{border-radius:0!important;transform:skewX(-24deg);background:rgba(255,255,255,.18)}
+#ldr-sw .niveau i.on{background:var(--cr)!important;box-shadow:none!important}
+/* ce qui est inclus : des plaques qui montrent l'écran correspondant */
+#ldr-sw .inclus .gain{--c:12px}
+html body #ldr-sw .inclus .gain i,html body #ldr-sw .inclus .gain[aria-pressed=true] i{background:none!important;box-shadow:none!important;color:#fff!important;width:30px!important;height:30px!important;border-radius:0!important}
+html body #ldr-sw .inclus .gain[aria-pressed=true] i{color:#0b1020!important}
+html body #ldr-sw .inclus .gain b{font-family:var(--t);font-weight:700;color:#fff!important}
+html body #ldr-sw .inclus .gain[aria-pressed=true] b{color:#0b1020!important}
+html body #ldr-sw .inclus .gain[aria-pressed=true] small{color:#3b4252!important}
+#ldr-sw .inclus .gain:focus-visible{outline:2px solid var(--orl)!important;outline-offset:3px}
+/* la suite (passer à la formule du dessus) */
+#ldr-sw .suite{--c:16px;padding:16px!important}
+#ldr-sw .suite::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--orb);opacity:.9;pointer-events:none}
+#ldr-sw .suite p{display:grid!important;gap:2px!important;margin-bottom:14px!important}
+#ldr-sw .suite p span{display:flex!important;align-items:baseline;gap:10px!important;padding:5px 0!important;border:0!important;border-radius:0!important;background:none!important;font-size:14.5px!important;font-weight:500!important;color:#fff!important}
+#ldr-sw .suite p span::before{content:"+"!important;color:var(--orl)!important;font-weight:700!important;font-size:16px!important}
+html body #ldr-sw .suite .lbt{width:100%;height:auto;min-height:52px;font-size:15px;white-space:normal;background:none!important;box-shadow:none!important;border-radius:0!important}
+#ldr-sw .suite .lbt>.co{padding-left:16px}
+#ldr-sw .inclus .eco{border-top-color:rgba(255,255,255,.14)!important}
+
+/* ---------- 7. écrans posés sans cadre dessiné, avec un reflet ---------- */
+#ldr-sw .tel{background:none!important;padding:0!important;box-shadow:none!important}
+#ldr-sw .s1 .tel::after{display:none!important}
+#ldr-sw .tel .ecran{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 30px 60px -16px rgba(0,0,0,.85),0 0 80px -24px rgba(245,180,80,.35);-webkit-box-reflect:below 8px linear-gradient(180deg,rgba(0,0,0,0) 88%,rgba(0,0,0,.16))}
+#ldr-sw .s1 .tel .ecran{border-radius:26px!important}
+#ldr-sw .scene3 .tel .ecran{border-radius:16px!important}
+#ldr-sw .scene3[data-f="4"] .tp{box-shadow:none!important}
+#ldr-sw .s1 .pc{background:none!important;padding:0!important;box-shadow:none!important;border-radius:0!important}
+#ldr-sw .s1 .pc::after{display:none!important}
+#ldr-sw .s1 .pc img{border-radius:10px!important;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 30px 70px -16px rgba(0,0,0,.85);-webkit-box-reflect:below 8px linear-gradient(180deg,rgba(0,0,0,0) 88%,rgba(0,0,0,.14))}
+#ldr-sw .scene3 .vitre{border-radius:0!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)!important;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
+#ldr-sw .scene3 .vitre::before{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body #ldr-cqr .cqtel{width:278px!important;height:595px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+#ldr-cqr .cqtel::before{display:none!important}
+html body #ldr-cqr .cqecran{border-radius:30px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 34px 70px -18px rgba(0,0,0,.85),0 0 90px -24px rgba(245,180,80,.35);-webkit-box-reflect:below 8px linear-gradient(180deg,rgba(0,0,0,0) 89%,rgba(0,0,0,.16))}
+
+/* ---------- 8. la carte QR ---------- */
+#ldr-cqr li i{width:20px!important;height:20px!important;border:0!important;border-radius:0!important;background:var(--alu)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);
+ clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
+#ldr-cqr li i::after{border-color:#F5F5F4!important}
+#ldr-cqr .cpx{align-items:center!important;gap:8px 14px!important}
+#ldr-cqr .cpx span{color:#E6E9EE!important}
+#ldr-cqr .cb2{color:rgba(255,255,255,.88)!important;line-height:1.45}
+#ldr-cqr .cqqr{border-radius:0!important;border:0!important;box-shadow:none!important;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+#ldr-cqr .cqqr small{color:#4A5160!important}
+#ldr-cqr .lbt{color:#0b1020}
+
+/* ---------- 9. comment ça se passe ---------- */
+#ldr-sw .s4 .chemin::before{left:16px!important;width:1px!important;background:linear-gradient(180deg,rgba(233,201,139,.95),rgba(233,201,139,.12))!important;box-shadow:none!important}
+#ldr-sw .moment .ic{width:34px!important;height:34px!important;left:-47px!important;border:0!important;border-radius:0!important;background:var(--alu)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important;
+ clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+#ldr-sw .moment .ic svg{stroke:#F5F5F4}
+#ldr-sw .moment b{font-family:var(--t);font-weight:700}
+
+/* ---------- 10. le bas de page ---------- */
+#ldr-sw .bas .pro .val{--c:16px}
+#ldr-sw .scn{background:radial-gradient(120% 90% at 50% 100%,rgba(255,255,255,.08),transparent 70%)!important;border-bottom:1px solid rgba(233,201,139,.28)!important}
+#ldr-sw .bas .pro .val b{font-family:var(--t)}
+#ldr-sw .feuille{background:var(--pap)!important;border-radius:2px!important}
+#ldr-sw .feuille em{color:#3b4252!important}
+#ldr-sw .feuille .l.ok i{background:#0b1020!important;border-color:#0b1020!important}
+#ldr-sw .tampon{background:transparent!important;border-color:#1f3b73!important;color:#1f3b73!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px rgba(31,59,115,.35)}
+#ldr-sw .barre{background:none!important;box-shadow:none!important;border-radius:0!important;padding:4px 2px 6px!important;color:#fff!important;font-weight:500!important;border-bottom:1px solid rgba(255,255,255,.4)!important}
+#ldr-sw .barre svg{color:#fff!important}
+#ldr-sw .cle{color:#fff!important;font-weight:700!important}
+#ldr-sw .cle svg{color:#fff;filter:drop-shadow(0 0 8px rgba(233,201,139,.55))!important}
+#ldr-sw .deux{gap:16px!important}
+#ldr-sw .deux span{padding:0!important;border:0!important;border-radius:0!important;background:none!important;font-size:12.5px!important;color:rgba(255,255,255,.86)!important}
+#ldr-sw .deux span::before{content:"";display:inline-block;width:5px;height:5px;margin-right:7px;vertical-align:2px;background:var(--orl);transform:rotate(45deg)}
+#ldr-sw .bul.q{background:rgba(255,255,255,.16)!important}
+#ldr-sw .bul.r{background:linear-gradient(180deg,#2b3b5e,#1a2540)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#ldr-sw .bas .boite{--c:18px;padding:14px!important}
+#ldr-sw .bas .boite img{border-radius:0!important;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px)}
+#ldr-sw .bas .boite .lbt{display:flex;width:100%;margin-top:14px}
+#ldr-sw .bas .lien{color:#fff!important;text-decoration:underline!important;text-decoration-color:rgba(233,201,139,.7)!important;text-underline-offset:5px}
+#ldr-sw .bas .faits span::before{border-radius:0!important;background:var(--orl)!important;transform:rotate(45deg)}
+#ldr-sw .pied2 nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;line-height:1.2!important}
+#ldr-sw .pied2 .sig b{color:var(--orl)!important}
+
+/* ---------- 11. remonter : une petite plaque ---------- */
+html body #ldr-sw .remonte{--c:10px;position:fixed!important;width:48px!important;height:48px!important}
+
+/* ---------- 12. décor : plus de lueurs orange, le fond reste la photo nette ---------- */
+#ldr-sw .matiere{display:none!important}
+
+/* ---------- mise en place téléphone ---------- */
+@media (max-width:899px){
+ #ldr-sw .s1 .ctas{display:grid;gap:14px;justify-items:center}
+ #ldr-sw .s1 .ctas .lbt{display:flex;width:100%}
+ #ldr-sw .metiers{gap:6px!important}
+ #ldr-sw .onglets{gap:8px!important}
+ #ldr-cqr .lbt{display:flex;width:100%}
+}
+@media (max-width:480px){
+ #ldr-sw .bas .sur::before,#ldr-sw .bas .sur::after{width:16px}
+ #ldr-sw .bas .sur{gap:9px;letter-spacing:.12em;font-size:11.5px!important}
+}
+@media (max-width:380px){
+ #ldr-sw .metiers button{font-size:12.5px!important;padding:0 3px!important}
+ #ldr-sw .lbt{font-size:15px}
+}
+/* ---------- mise en place ordinateur ---------- */
+@media (min-width:900px){
+ #ldr-sw .metiers button{padding:0 20px!important;font-size:14.5px!important}
+ #ldr-sw .s1 .ctas{gap:22px!important}
+ #ldr-sw .lbt{min-height:58px;font-size:16.5px}
+ #ldr-sw .bas .boite .lbt{max-width:420px}
+ #ldr-sw .lpx-g{padding:12px 26px 10px 34px}
+ #ldr-sw .lpx-g::before{width:11px}
+ html body #ldr-cqr{padding-top:clamp(48px,5vw,80px)!important}
+ #ldr-sw .s3{padding-bottom:56px!important}
+}
+
+/* ---------- 13. après le regard neuf ---------- */
+/* formules : le prix est sous les onglets. La colonne de gauche ne « colle » plus : le menu commun
+   (html, body overflow-x:hidden) empêche sticky sur tout le site, il ne laissait qu'un décalage de 110 px */
+@media (min-width:900px){
+ html body #ldr-sw .s3 .grille>div:first-child{position:static!important;top:auto!important;padding-top:0!important}
+ html body #ldr-sw .s3 .prixgeant{margin-top:34px!important}
+ html body #ldr-sw .plus3{margin-top:22px!important}
+ html body #ldr-sw .s1 h1{margin-bottom:22px!important}
+}
+/* le bouton devis sous les formules */
+#ldr-sw .sw-devis{margin-top:22px}
+#ldr-sw .sw-devis .lbt{display:flex;width:100%}
+@media (min-width:900px){#ldr-sw .sw-devis .lbt{display:inline-flex;width:auto;min-width:320px}}
+/* carte QR : sa propre photo, une table le soir (plus la photo du haut « Restaurant ») */
+#ldr-cqr .cf picture{display:block;width:100%;height:100%}
+html body #ldr-cqr .cf img{object-position:50% 50%;filter:none}
+html body #ldr-cqr .cf::after{background:linear-gradient(180deg,rgba(3,7,18,.92) 0%,rgba(3,7,18,.66) 28%,rgba(3,7,18,.7) 66%,rgba(3,7,18,.95) 100%)}
+@media (min-width:900px){
+ html body #ldr-cqr .cf img{object-position:60% 50%}
+ html body #ldr-cqr .cf::after{background:linear-gradient(90deg,rgba(3,7,18,.86) 0%,rgba(3,7,18,.5) 52%,rgba(3,7,18,.4) 100%),linear-gradient(180deg,rgba(3,7,18,.85) 0%,rgba(3,7,18,0) 24%,rgba(3,7,18,0) 76%,rgba(3,7,18,.95) 100%)}
+}
+/* les coches : un trait d'or, pas une case à cocher */
+html body #ldr-cqr li i{background:none!important;box-shadow:none!important;clip-path:none!important}
+html body #ldr-cqr li i::after{border-color:var(--orl)!important}
+/* le carton du QR : papier crème, comme une vraie carte posée sur la table */
+html body #ldr-cqr .cqqr{background:var(--pap)!important;background-color:#F6F0E2!important}
+/* « On s'occupe du reste. » sur sa ligne : plus de mot seul en bout de ligne */
+html body #ldr-sw .s4 h2 em{display:block}
+/* lisibilité des demi-titres et des textes posés sur une photo */
+html body #ldr-sw h2 em,html body #ldr-cqr h2 em{color:rgba(245,245,244,.8)!important}
+html body #ldr-sw .s4 h2,html body #ldr-sw .s4 .moment,html body #ldr-cqr h2,html body #ldr-cqr .cp,html body #ldr-cqr li,html body #ldr-cqr .cn{text-shadow:0 1px 18px rgba(3,7,18,.75)}
+</style>

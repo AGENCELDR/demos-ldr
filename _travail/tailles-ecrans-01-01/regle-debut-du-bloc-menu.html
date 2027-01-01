@@ -1,0 +1,81 @@
+<style id="ldr-ge">/* Très grands écrans : l'aigle du mur tient en entier dans la fenêtre (--ldr-k, calculé juste après), la scène se resserre autour de lui */
+@media(min-width:1921px){
+html{font-size:calc(16px*var(--ldr-z,1))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .in{min-height:calc(51vw - 40vw*(1 - var(--ldr-k,1)))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques{height:calc(52.73vw - 40vw*(1 - var(--ldr-k,1)))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques img{object-position:50% 50%}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .lampe{left:calc(8.6vw + 20vw*(1 - var(--ldr-k,1)));width:calc(40vw*var(--ldr-k,1))!important}
+html #ldr-fi .ai{min-height:calc(55cqw - 46.5cqw*(1 - var(--ldr-k,1)))}
+html #ldr-fi .ai :is(.briques,.aura){height:calc(52.73cqw - 46.5cqw*(1 - var(--ldr-k,1)))}
+html #ldr-fi .ai :is(.briques,.aura) img{object-position:50% 50%}
+html #ldr-fi .ai .lampe{left:calc(4cqw + 23.25cqw*(1 - var(--ldr-k,1)));width:calc(46.5cqw*var(--ldr-k,1))}
+.ldr-bloc p[style*="max-width:520px"]{max-width:calc(520px*var(--ldr-z,1))!important}
+/* champs et boutons sans taille écrite : leur taille de base grandit aussi */
+:where(button,input,select,textarea){font-size:calc(13.3333px*var(--ldr-z,1))}
+#ldr-qui .aigles .choix{width:calc(320px*var(--ldr-z,1))}
+[id^="optinform"] input[type=checkbox]{width:calc(13px*var(--ldr-z,1));height:calc(13px*var(--ldr-z,1))}
+}
+/* Petites fenêtres d'ordinateur : Devis, le vide sous le menu se resserre pour que les choix tiennent ; Qui sommes-nous, le bouton et les trois photos restent entiers ; Fiche Google, le texte ne touche plus le repère. Tous les ordinateurs : le bas de Qui sommes-nous, posé sur la photo du carnet, se lit */
+@media(min-width:1000px){
+html .ldr-haut:has(#ldr-devis){margin-top:calc(-1*clamp(0px,975px*var(--ldr-z,1) - 100vh,176px*var(--ldr-z,1)))}
+html #ldr-qui .pied{background:linear-gradient(rgba(4,7,15,0),rgba(4,7,15,.56) 38%,rgba(4,7,15,.56) 66%,rgba(4,7,15,0))}
+html #ldr-qui :is(.fin .signe p,.pied nav a,.pied .sig,.pied .leg){color:#F3F5FA;text-shadow:0 1px 3px rgba(4,7,15,.9),0 0 12px rgba(4,7,15,.7)}
+html #ldr-devis .ld-aigle:not(.ld-passur) img{aspect-ratio:auto;height:clamp(150px*var(--ldr-z,1),100vh - 424px*var(--ldr-z,1),231.33px*var(--ldr-z,1))}
+}
+@media(min-width:1000px) and (max-width:1200px){
+html #ldr-qui .haut{margin-top:calc(-1*clamp(0px,720px - 100vh,74px))}
+html #ldr-qui .vos{transform:scale(.84);transform-origin:0 0}
+html .fg .vitrine .ag{width:64%}
+html .fg .vitrine .lead{max-width:440px}
+}
+/* Tablette tenue droite et téléphone couché : le mur de l'aigle se pose sur deux colonnes, comme sur ordinateur, l'aigle ne remplit plus tout l'écran */
+@media(min-width:700px) and (max-width:899.98px){
+html #ldr-fi .ai{display:grid;grid-template-columns:calc(50cqw + 8px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;align-items:start;justify-items:start;margin-top:-5cqw;padding:0 20px 0 0;min-height:54cqw;text-align:left}
+html #ldr-fi .ai::before{height:auto;inset:0 0 9cqw;max-height:none}
+html #ldr-fi .ai :is(.briques,.aura){top:0;height:52.73cqw;-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 15.5%,#000 80%,rgba(0,0,0,.45) 89%,transparent 97%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 15.5%,#000 80%,rgba(0,0,0,.45) 89%,transparent 97%)}
+html #ldr-fi .ai .aura{width:58.398%}
+html #ldr-fi .ai .lampe{left:4cqw;top:2.6cqw;width:46.5cqw}
+html #ldr-fi .ai>.ag{grid-area:2/2;font-size:15px}
+html #ldr-fi .ai h2{grid-area:3/2;margin-top:8px;font-size:clamp(30px,4.45cqw,40px)}
+html #ldr-fi .ai .mots{grid-area:4/2;margin-top:2.6cqw;gap:2cqw}
+html #ldr-fi .ai .mots::before{content:"";position:absolute;inset:-34% -16% -34% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(4,5,11,.74),rgba(4,5,11,.5) 58%,rgba(4,5,11,0))}
+html #ldr-fi .ai .mots b{font-size:clamp(22px,3cqw,27px)}
+html #ldr-fi .ai .mots p{font-size:16px;margin-top:3px;text-wrap:pretty}
+}
+@media(min-width:700px) and (max-width:899.98px){
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4{margin-top:-1.6vw!important}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .in{display:grid!important;grid-template-columns:calc(50vw + 8px) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;align-items:start!important;justify-items:start;max-width:none!important;width:auto!important;margin:0 calc(50% - 50vw)!important;padding:0 20px 0 0!important;min-height:52vw;text-align:left}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques{left:0;margin-left:0;top:0;bottom:auto;height:52.73vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 15.5%,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.16) 4%,rgba(0,0,0,.5) 8%,rgba(0,0,0,.84) 12%,#000 15.5%,#000 88%,transparent 100%)}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques img{transform:none}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .lampe{position:absolute!important;left:8.6vw!important;top:5.01vw!important;width:40vw!important;margin:0!important}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .in > .ag{grid-area:2/2;margin:0!important}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 h2.tt{grid-area:3/2;font-size:clamp(30px,4.45vw,40px)!important;margin:10px 0 0!important;max-width:none!important}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 h2.tt::before{display:none}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .mots{grid-area:4/2;margin:2.6vw 0 0!important;gap:2vw}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .mots::before{content:"";position:absolute;inset:-34% -16% -34% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(4,5,11,.74),rgba(4,5,11,.5) 58%,rgba(4,5,11,0))}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .mots b{font-size:clamp(22px,3vw,27px)!important}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .mots p{font-size:16px!important;margin-top:3px!important;text-wrap:pretty}
+html .ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 p.qui{grid-area:5/2;margin:2vw 0 0!important}
+}</style><script>(function(){
+/* Grands écrans : au-delà de 1920 px de large, les tailles grandissent avec l'écran (mêmes proportions qu'en 1920), et les aigles restent entiers dans la fenêtre. En dessous, ce code ne fait rien. */
+var D=document,W=window,R=D.documentElement,z=1,k=1,vus=[],tail=[],obs=0,t=0,o9=0;
+/* laissés tels quels : adresses, seuils d'écran, les écrans de téléphone de la page Fiche Google (posés au pixel par leur propre code), les étiquettes dessinées de la vitrine */
+var re=/(url\(\s*(?:"[^"]*"|'[^']*'|[^)]*)\)|@(?:media|supports|import)[^{;]*|#fg-mom (?!\.msg)[^{}]*?\.(?:ec|e\d|g-(?!aide))[^{}]*\{[^}]*\}|\.vi-et[^{}]*\{[^}]*\})|(\d*\.?\d+)px\b/g;
+function r2(v){return Math.round(v*100)/100}
+function ecrit(o){var n=z===1?o.t:o.t.replace(re,function(m,saute,v){return saute?m:r2(v*z)+'px'});if(o.e.textContent!==n)o.e.textContent=n}
+function trait(o){o.e.setAttribute('width',r2(o.w*z));o.e.setAttribute('height',r2(o.h*z))}
+function prend(e){if(e.__ge)return;var n=e.nodeName.toLowerCase();
+if(n==='style'){var x=e.textContent;if(!x||e.id==='ldr-ge')return;e.__ge=1;var o={e:e,t:x};vus.push(o);ecrit(o)}
+else if(n==='svg'||n==='img'||n==='source'){var w=e.getAttribute('width'),h=e.getAttribute('height');if(!(+w>0&&+h>0))return;e.__ge=1;o={e:e,w:+w,h:+h};tail.push(o);trait(o)}}
+function dans(n){if(n.nodeType===3)n=n.parentNode;if(!n||n.nodeType!==1)return;prend(n);var l=n.querySelectorAll('style,svg[width],img[width],source[width]');for(var i=0;i<l.length;i++)prend(l[i])}
+/* tablette : le mur de l'aigle prend sa photo large */
+function mur(){var l=D.querySelectorAll('.briques source[media*="900px"],.aura source[media*="900px"]');for(var i=0;i<l.length;i++)l[i].media=l[i].media.replace('min-width:900px','min-width:700px')}
+function tab(){var w=W.innerWidth;if(w<700||w>899)return;mur();if(D.readyState==='loading'&&!o9){o9=new MutationObserver(mur);o9.observe(R,{childList:true,subtree:true});D.addEventListener('DOMContentLoaded',function(){mur();o9.disconnect()})}}
+function regle(){tab();var w=W.innerWidth,h=W.innerHeight,i,g=w>1920,
+nk=g?Math.round(1000*Math.min(1,h*.9/(w*.465)))/1000:1,nz=g?Math.round(1000*Math.max(1,Math.min(w/1920,h/760)))/1000:1;
+if(nk!==k){k=nk;R.style.setProperty('--ldr-k',k)}
+if(nz===z)return;z=nz;R.style.setProperty('--ldr-z',z);
+if(!obs){obs=new MutationObserver(function(l){if(z>1)for(var i=0;i<l.length;i++)for(var j=0;j<l[i].addedNodes.length;j++)dans(l[i].addedNodes[j])});obs.observe(R,{childList:true,subtree:true})}
+if(z>1)dans(R);for(i=0;i<vus.length;i++)ecrit(vus[i]);for(i=0;i<tail.length;i++)trait(tail[i])}
+regle();W.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(regle,120)});
+})();</script>
