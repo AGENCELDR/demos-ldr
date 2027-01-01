@@ -34,3 +34,11 @@ Patron (`Authorization: Bearer <code>`) : `GET patron/tout`, `GET patron/liste?d
 ## Coût (vérifié chez Cloudflare le 07/12/2026)
 Gratuit : 100 000 appels par jour pour tout le compte et 100 serveurs maximum. Au-delà, ça bloque jusqu'à 1 h du matin.
 Payant : 5 $ par mois pour tout le compte (10 millions d'appels par mois, 500 serveurs). À prendre dès le premier client payant.
+
+## Module « agenda » (rendez-vous de durées différentes, modèle : Orsenne)
+- Réglages : `clients/orsenne.json` (équipe, horaires, pauses, prestations avec durée et prix). Le serveur recalcule toujours le prix et la durée.
+- Une place prise l'est pour tous, même si plusieurs téléphones valident en même temps.
+- Cliente : `GET agenda`, `POST agenda/reserver`, `GET agenda/suivi`, `POST agenda/annuler`. Aucun nom n'est visible publiquement.
+- Patron (code) : `GET patron/agenda`, `POST patron/agenda/noter | changer | reglages | lien | effacer`.
+- `lien` donne une adresse secrète `.ics` à ajouter dans l'agenda du téléphone (iPhone, Google, Outlook). Google la relit à son rythme, souvent plusieurs heures.
+- Essais : `node outils/creer-serveur.mjs demos --essais --local`, puis `node tests/agenda.mjs`.

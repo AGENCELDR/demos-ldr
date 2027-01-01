@@ -1,0 +1,378 @@
+{
+ "id": "orsenne",
+ "nom": "Orsenne",
+ "demo": true,
+ "prefixe": "OR",
+ "modules": [
+  "agenda",
+  "demandes"
+ ],
+ "origines": [
+  "https://agenceldr.github.io",
+  "https://www.agence-ldr.fr"
+ ],
+ "agenda": {
+  "pas": 30,
+  "horizon_jours": 120,
+  "feries": [
+   "01-01",
+   "05-01",
+   "05-08",
+   "07-14",
+   "08-15",
+   "11-01",
+   "11-11",
+   "12-25"
+  ],
+  "horaires": {
+   "2": [
+    540,
+    1140
+   ],
+   "3": [
+    540,
+    1140
+   ],
+   "4": [
+    540,
+    1140
+   ],
+   "5": [
+    540,
+    1140
+   ],
+   "6": [
+    540,
+    1020
+   ]
+  },
+  "remise": 0.1,
+  "promo_depart": true,
+  "adresse": "14, rue des Halles, Valorne",
+  "qui": {
+   "helene": {
+    "n": "Hélène",
+    "repos": [
+     3
+    ],
+    "pause": [
+     720,
+     60
+    ],
+    "fait": [
+     "femme",
+     "couleur",
+     "soin",
+     "enfant"
+    ]
+   },
+   "ines": {
+    "n": "Inès",
+    "repos": [
+     4
+    ],
+    "pause": [
+     780,
+     60
+    ],
+    "fait": [
+     "femme",
+     "homme",
+     "enfant",
+     "couleur",
+     "soin"
+    ]
+   },
+   "marco": {
+    "n": "Marco",
+    "repos": [
+     2
+    ],
+    "pause": [
+     750,
+     60
+    ],
+    "fait": [
+     "homme",
+     "enfant"
+    ]
+   }
+  },
+  "prestations": {
+   "perle": {
+    "n": "Blond perle",
+    "c": "couleur",
+    "du": 180,
+    "px": [
+     128,
+     146,
+     168
+    ]
+   },
+   "dore": {
+    "n": "Blond doré",
+    "c": "couleur",
+    "du": 165,
+    "px": [
+     112,
+     128,
+     148
+    ]
+   },
+   "miel": {
+    "n": "Blond miel",
+    "c": "couleur",
+    "du": 150,
+    "px": [
+     98,
+     112,
+     132
+    ]
+   },
+   "sable": {
+    "n": "Blond sable",
+    "c": "couleur",
+    "du": 150,
+    "px": [
+     94,
+     108,
+     126
+    ]
+   },
+   "cuivre-clair": {
+    "n": "Cuivre clair",
+    "c": "couleur",
+    "du": 120,
+    "px": [
+     82,
+     94,
+     112
+    ]
+   },
+   "cuivre": {
+    "n": "Cuivre profond",
+    "c": "couleur",
+    "du": 120,
+    "px": [
+     78,
+     90,
+     106
+    ]
+   },
+   "acajou": {
+    "n": "Acajou",
+    "c": "couleur",
+    "du": 105,
+    "px": [
+     72,
+     84,
+     98
+    ]
+   },
+   "prune": {
+    "n": "Prune",
+    "c": "couleur",
+    "du": 105,
+    "px": [
+     74,
+     86,
+     102
+    ]
+   },
+   "caramel": {
+    "n": "Caramel",
+    "c": "couleur",
+    "du": 135,
+    "px": [
+     84,
+     98,
+     116
+    ]
+   },
+   "chataigne": {
+    "n": "Châtaigne",
+    "c": "couleur",
+    "du": 90,
+    "px": [
+     66,
+     76,
+     90
+    ]
+   },
+   "cafe": {
+    "n": "Café",
+    "c": "couleur",
+    "du": 90,
+    "px": [
+     66,
+     76,
+     90
+    ]
+   },
+   "noir": {
+    "n": "Noir de jais",
+    "c": "couleur",
+    "du": 90,
+    "px": [
+     64,
+     74,
+     88
+    ]
+   },
+   "boucles": {
+    "n": "Longues boucles",
+    "c": "femme",
+    "du": 75,
+    "px": [
+     52,
+     58,
+     64
+    ]
+   },
+   "carre": {
+    "n": "Carré long net",
+    "c": "femme",
+    "du": 60,
+    "px": [
+     52
+    ]
+   },
+   "boule": {
+    "n": "Carré boule",
+    "c": "femme",
+    "du": 60,
+    "px": [
+     54
+    ]
+   },
+   "courte": {
+    "n": "Court et souple",
+    "c": "femme",
+    "du": 45,
+    "px": [
+     46
+    ]
+   },
+   "frisee": {
+    "n": "Boucles coupées à sec",
+    "c": "femme",
+    "du": 90,
+    "px": [
+     58,
+     64,
+     72
+    ]
+   },
+   "grise": {
+    "n": "Gris assumé",
+    "c": "femme",
+    "du": 75,
+    "px": [
+     56,
+     64
+    ]
+   },
+   "milong": {
+    "n": "Mi-long lissé",
+    "c": "femme",
+    "du": 60,
+    "px": [
+     50
+    ]
+   },
+   "degrade": {
+    "n": "Dégradé bas",
+    "c": "homme",
+    "du": 40,
+    "px": [
+     28
+    ]
+   },
+   "classique": {
+    "n": "Coupe classique",
+    "c": "homme",
+    "du": 30,
+    "px": [
+     26
+    ]
+   },
+   "barbe": {
+    "n": "Coupe et barbe",
+    "c": "homme",
+    "du": 60,
+    "px": [
+     42
+    ]
+   },
+   "enfant": {
+    "n": "Coupe enfant",
+    "c": "enfant",
+    "du": 30,
+    "px": [
+     19
+    ]
+   },
+   "racines": {
+    "n": "Couleur des racines",
+    "c": "couleur",
+    "du": 75,
+    "px": [
+     48
+    ]
+   },
+   "balayage": {
+    "n": "Balayage",
+    "c": "couleur",
+    "du": 150,
+    "px": [
+     88,
+     104,
+     122
+    ]
+   },
+   "patine": {
+    "n": "Patine éclat",
+    "c": "couleur",
+    "du": 30,
+    "px": [
+     28
+    ]
+   },
+   "brushing": {
+    "n": "Brushing",
+    "c": "soin",
+    "du": 40,
+    "px": [
+     26,
+     30,
+     36
+    ]
+   },
+   "soin": {
+    "n": "Soin profond au bac",
+    "c": "soin",
+    "du": 40,
+    "px": [
+     32
+    ]
+   }
+  }
+ },
+ "demandes": {
+  "genres": [
+   "mariage"
+  ],
+  "statuts": [
+   "recue",
+   "rappele",
+   "fait"
+  ],
+  "mots": {
+   "rappele": "est en cours : le salon vous a appelée",
+   "fait": "est terminée, merci !"
+  }
+ },
+ "sms": {
+  "actif": false
+ }
+}

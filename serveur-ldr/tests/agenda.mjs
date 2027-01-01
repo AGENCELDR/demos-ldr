@@ -1,0 +1,63 @@
+// Essai du vrai agenda contre le serveur lancé en local (node outils/creer-serveur.mjs demos --essais --local)
+// Ne jamais le lancer contre le serveur en ligne : il efface l'agenda de l'exemple.
+import { ici, enUTC } from "../src/agenda.js";
+const B = process.env.SERVEUR || "http://127.0.0.1:8787", CODE = process.env.CODE || "1590", E = "orsenne";
+if (!/127\.0\.0\.1|localhost/.test(B)) { console.log("Seulement en local."); process.exit(1); }
+let ok = 0, ko = 0; const vrai = (c, m) => { c ? ok++ : ko++; console.log(`  ${c ? "✓" : "✗"} ${m}`); };
+const brut = (ch, corps, code, ip) => fetch(`${B}/api/${E}${ch}`, { method: corps ? "POST" : "GET", headers: { ...(corps ? { "content-type": "application/json" } : {}), ...(code ? { authorization: "Bearer " + code } : {}), ...(ip ? { "cf-connecting-ip": ip } : {}) }, body: corps ? JSON.stringify(corps) : undefined });
+const api = async (...a) => { const r = await brut(...a); return { s: r.status, j: await r.json() }; };
+await api("/patron/remise-a-zero", {}, CODE);
+// un jour d'ouverture d'Inès (pas dimanche, lundi, jeudi), dans une semaine au moins
+let d = new Date(Date.now() + 8 * 864e5); const J = x => x.toISOString().slice(0, 10), FERIES = ["01-01", "05-01", "05-08", "07-14", "08-15", "11-01", "11-11", "12-25"];
+while (![2, 5].includes(d.getUTCDay()) || FERIES.includes(J(d).slice(5))) d = new Date(+d + 864e5);
+const jour = J(d), rdv = (o = {}) => ({ items: [{ id: "carre", L: 0 }], who: "ines", date: jour, t: 600, nom: "Claire Martin", tel: "06 00 00 00 00", ...o });
+
+console.log("1. Dix téléphones veulent 10 h avec Inès");
+const dix = await Promise.all(Array.from({ length: 10 }, (_, i) => api("/agenda/reserver", rdv({ nom: "Cliente " + i }), null, "10.0.0." + i)));
+vrai(dix.filter(x => x.s === 200).length === 1 && dix.filter(x => x.s === 409).length === 9, "une seule passe, les neuf autres voient « prise »");
+const g = dix.find(x => x.s === 200).j;
+vrai(g.total === 52 && g.du === 60, "prix et durée calculés par le serveur : 52 €, 1 h");
+console.log("2. Les vraies durées");
+vrai((await api("/agenda/reserver", rdv({ t: 570 }))).s === 409, "9 h 30 pour 1 h déborde sur 10 h : refusé");
+vrai((await api("/agenda/reserver", rdv({ t: 630 }))).s === 409, "10 h 30 : refusé, elle coiffe encore");
+const long = await api("/agenda/reserver", rdv({ items: [{ id: "cuivre", L: 0 }, { id: "courte", L: 0 }], who: "helene", t: 540, total: 1 }));
+vrai(long.s === 200 && long.j.du === 165 && long.j.total === 124, "couleur et coupe ensemble : 2 h 45 et 124 €, même si le téléphone envoie 1 €");
+vrai((await api("/agenda/reserver", rdv({ who: "helene", t: 660 }))).s === 409, "11 h avec Hélène : refusé, la couleur dure encore");
+vrai((await api("/agenda/reserver", rdv({ who: "marco" }))).j.erreur === "prestation", "Marco ne fait pas les coupes femme");
+vrai((await api("/agenda/reserver", rdv({ t: 1110 }))).j.raison === "ferme", "une heure à 18 h 30 : refusé, on ferme à 19 h");
+vrai((await api("/agenda/reserver", rdv({ date: "2020-01-07" }))).s === 400 && (await api("/agenda/reserver", rdv({ date: "2027-02-31" }))).s === 400, "jour passé ou qui n'existe pas : refusé");
+vrai((await api("/agenda/reserver", rdv({ t: 605 }))).s === 400, "10 h 05 : refusé");
+console.log("3. Le patron et le client");
+const pub = await (await brut("/agenda")).text();
+vrai(!/Cliente|06 00/.test(pub) && JSON.parse(pub).pris.length === 2, "de dehors : deux places prises, aucun nom ni numéro");
+vrai((await api("/patron/agenda", null, "0000")).s === 401, "sans le bon code, rien");
+let p = (await api("/patron/agenda", null, CODE)).j;
+vrai(p.rdv.length === 2 && p.rdv.every(x => !x.vu), "le patron voit les deux, marqués nouveaux");
+vrai((await api("/patron/agenda?v=" + p.v, null, CODE)).j.pareil === true, "rien de neuf : réponse courte");
+vrai((await api("/patron/agenda/changer", { no: g.no, quoi: { t: 840 } }, CODE)).s === 200, "il la déplace à 14 h");
+vrai((await api(`/agenda/suivi?no=${g.no}&cle=${g.cle}`)).j.t === 840, "la cliente voit la nouvelle heure");
+vrai((await api("/patron/agenda/changer", { no: g.no, quoi: { t: 780 } }, CODE)).j.raison === "pause", "pas pendant la pause d'Inès");
+vrai((await api("/agenda/reserver", rdv({ nom: "Lucie Petit" }), null, "10.0.1.1")).s === 200, "10 h est de nouveau libre pour une autre");
+vrai((await api(`/agenda/suivi?no=${g.no}&cle=faux`)).s === 404, "sans sa clé, personne ne lit un rendez-vous");
+const dep = await api("/agenda/reserver", rdv({ t: 900, dep: { no: g.no, cle: g.cle } }), null, "10.0.1.2");
+vrai(dep.s === 200 && (await api(`/agenda/suivi?no=${g.no}&cle=${g.cle}`)).j.ann === 1, "elle déplace elle-même à 15 h, l'ancienne place est rendue");
+vrai((await api("/agenda/reserver", rdv({ t: 1020, dep: { no: dep.j.no, cle: "faux" } }), null, "10.0.1.3")).s === 404, "personne ne déplace le rendez-vous d'une autre");
+const note = await api("/patron/agenda/noter", rdv({ nom: "Mme Aubry", tel: "", t: 960 }), CODE);
+vrai(note.s === 200 && (await api("/agenda/reserver", rdv({ t: 960 }), null, "10.0.1.4")).s === 409, "un client noté au téléphone retire l'heure du site");
+await api("/patron/agenda/reglages", { prix: { carre: [60], faux: [1] }, promo: false, abs: { [jour + "helene"]: true }, bloc: [{ date: jour, w: "ines", t: 1020, du: 60 }], ote: {}, fait: {} }, CODE);
+const a = (await api("/agenda")).j;
+vrai(a.reglages.prix.carre[0] === 60 && !a.reglages.prix.faux, "prix changé, visible partout");
+vrai((await api("/agenda/reserver", rdv({ t: 1020 }), null, "10.0.1.5")).j.raison === "prise" && (await api("/agenda/reserver", rdv({ who: "helene", t: 900 }), null, "10.0.1.5")).j.raison === "conge", "heure bloquée et congé respectés");
+vrai((await api("/patron/agenda/changer", { no: note.j.no, quoi: { ann: 1 } }, CODE)).s === 200 && (await api("/agenda/reserver", rdv({ t: 960 }), null, "10.0.1.6")).j.total === 60, "annulé : l'heure revient sur le site, au nouveau prix");
+console.log("4. Google Agenda, iPhone, Outlook");
+const lien = (await api("/patron/agenda/lien", {}, CODE)).j.chemin, ics = await (await fetch(B + lien)).text();
+vrai(ics.startsWith("BEGIN:VCALENDAR\r\n") && ics.split("BEGIN:VEVENT").length - 1 === 4, "les 4 rendez-vous à venir, pas les annulés");
+vrai(ics.split("\r\n").every(l => new TextEncoder().encode(l).length <= 75), "lignes de 75 octets au plus");
+const t15 = new Date(enUTC(jour, 900)).toISOString().replace(/[-:]|\.\d+/g, "");
+vrai(ics.includes("DTSTART:" + t15), "15 h au salon reste 15 h dans le téléphone");
+vrai(enUTC("2027-01-05", 600) === Date.parse("2027-01-05T09:00Z") && enUTC("2027-07-06", 600) === Date.parse("2027-07-06T08:00Z") && ici(Date.parse("2027-07-06T22:30Z")).jour === "2027-07-07", "heure d'hiver et heure d'été");
+const marco = await (await fetch(B + lien + "?qui=ines")).text(); vrai(marco.split("BEGIN:VEVENT").length - 1 === 3, "un calendrier par coiffeur");
+const neuf = (await api("/patron/agenda/lien", { nouveau: 1 }, CODE)).j.chemin; vrai(neuf !== lien && (await fetch(B + lien)).status === 404, "lien changé : l'ancien ne marche plus");
+vrai((await api("/agenda/annuler", { no: dep.j.no, cle: dep.j.cle })).s === 200 && !(await (await fetch(B + neuf)).text()).includes(dep.j.no), "annulé par la cliente : sort du calendrier");
+await api("/patron/remise-a-zero", {}, CODE);
+console.log(`\n${ok} bons, ${ko} mauvais`); process.exit(ko ? 1 : 0);
