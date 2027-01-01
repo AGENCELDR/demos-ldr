@@ -1516,11 +1516,26 @@ html{--v7-t:"Alegreya",Georgia,serif;--v7-pan:linear-gradient(180deg,rgba(27,23,
 }
 @media (min-width:1280px){
   /* bouteilles : chaque nom tient sur une ligne avec son prix */
-  #app#app#app #p-bieres>#r-bouteilles .nm.nm{font-size:max(17px,calc(1.32*var(--u)))!important}
+  #app#app#app #p-bieres>#r-bouteilles .nm.nm{font-size:max(17px,calc(1.23*var(--u)))!important}
 }
 @media (min-width:1441px){
   /* très grand écran : la photo de droite rejoint le panneau (il restait une bande noire) */
   html:not(.ldr-equipe) .decor::after{height:max(100%,calc((100vw - var(--pw))*1.03 + 3*var(--u)))}
+}
+/* fiche d'un produit : la photo en grand à gauche au lieu d'une vignette, le texte à droite */
+@media (min-width:1024px){
+  #app#app .tiroir.cl:has(>.ph:is(.ldr-fv-img,.ldr-fv-photo)),.tiroir.tiroir.tiroir.cl:has(>.ph:is(.ldr-fv-img,.ldr-fv-photo)){display:grid;grid-template-columns:46% minmax(0,1fr);grid-template-rows:1fr auto;width:min(94vw,calc(940*var(--ge)))!important;max-width:none!important}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo){grid-row:1/3;height:auto!important;min-height:calc(430*var(--ge));display:flex!important;align-items:center;justify-content:center}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo) img:is(img,#_){width:100%!important;height:auto!important;max-width:none!important;max-height:100%!important;object-fit:contain}
+  .tiroir.tiroir.cl:has(>.ph:is(.ldr-fv-img,.ldr-fv-photo)){padding-bottom:0!important;align-content:stretch}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo){position:static!important}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo) .ldr-fv-fond{inset:0 auto 0 0!important;width:46%!important;height:auto!important;clip-path:inset(0);transform:none!important}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo) .x.ldr-fv-x{z-index:3}
+  .tiroir.tiroir.cl>.ph:is(.ldr-fv-img,.ldr-fv-photo)~div:not(.ct){margin-bottom:calc(12*var(--ge))}
+  #app#app .tiroir.cl>.ph.ldr-fv-photo>img,.tiroir.tiroir.tiroir.cl>.ph.ldr-fv-photo>img:is(img,#_){position:absolute!important;inset:0 auto 0 0!important;width:46%!important;height:100%!important;padding:0!important;margin:0!important;transform:none!important;object-fit:cover!important}
+  .tiroir.tiroir.cl>.ph.ldr-fv-photo>button{z-index:3}
+  /* la phrase sur l'alcool était écrite deux fois de suite : une seule ici, la plus lisible */
+  .tiroir.tiroir.cl:has(>.ph:is(.ldr-fv-img,.ldr-fv-photo)):has(.ldr-x-evin) .ldr-fv-ms{display:none}
 }
 /* le jeu à la souris */
 .v7j-mire{position:absolute;left:0;top:0;width:0;height:0;opacity:0;pointer-events:none;transition:opacity .15s}
