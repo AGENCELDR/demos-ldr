@@ -1,0 +1,28 @@
+/* Très grands écrans : l'aigle du mur tient en entier dans la fenêtre (--ldr-k, calculé juste après), la scène se resserre autour de lui */
+@media(min-width:1921px){
+html{font-size:calc(16px*var(--ldr-z,1))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .in{min-height:calc(51vw - 40vw*(1 - var(--ldr-k,1)))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques{height:calc(52.73vw - 40vw*(1 - var(--ldr-k,1)))}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .briques img{object-position:50% 50%}
+.ldr-bloc:not(#n):not(#n):not(#n):not(#n):not(#n) .s4 .lampe{left:calc(8.6vw + 20vw*(1 - var(--ldr-k,1)));width:calc(40vw*var(--ldr-k,1))!important}
+html #ldr-fi .ai{min-height:calc(55cqw - 46.5cqw*(1 - var(--ldr-k,1)))}
+html #ldr-fi .ai :is(.briques,.aura){height:calc(52.73cqw - 46.5cqw*(1 - var(--ldr-k,1)))}
+html #ldr-fi .ai :is(.briques,.aura) img{object-position:50% 50%}
+html #ldr-fi .ai .lampe{left:calc(4cqw + 23.25cqw*(1 - var(--ldr-k,1)));width:calc(46.5cqw*var(--ldr-k,1))}
+.ldr-bloc p[style*="max-width:520px"]{max-width:calc(520px*var(--ldr-z,1))!important}
+/* champs et boutons sans taille écrite : leur taille de base grandit aussi */
+:where(button,input,select,textarea){font-size:calc(13.3333px*var(--ldr-z,1))}
+#ldr-qui .aigles .choix{width:calc(320px*var(--ldr-z,1))}
+[id^="optinform"] input[type=checkbox]{width:calc(13px*var(--ldr-z,1));height:calc(13px*var(--ldr-z,1))}
+}
+/* Petites fenêtres d'ordinateur : Devis, le vide sous le menu se resserre pour que les choix tiennent ; Qui sommes-nous, le bouton et les trois photos restent entiers ; Fiche Google, le texte ne touche plus le repère */
+@media(min-width:1000px){
+html .ldr-haut:has(#ldr-devis){margin-top:calc(-1*clamp(0px,975px*var(--ldr-z,1) - 100vh,176px*var(--ldr-z,1)))}
+html #ldr-devis .ld-aigle:not(.ld-passur) img{aspect-ratio:auto;height:clamp(150px*var(--ldr-z,1),100vh - 424px*var(--ldr-z,1),231.33px*var(--ldr-z,1))}
+}
+@media(min-width:1000px) and (max-width:1200px){
+html #ldr-qui .haut{margin-top:calc(-1*clamp(0px,720px - 100vh,74px))}
+html #ldr-qui .vos{transform:scale(.84);transform-origin:0 0}
+html .fg .vitrine .ag{width:64%}
+html .fg .vitrine .lead{max-width:440px}
+}
