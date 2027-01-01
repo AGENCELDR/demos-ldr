@@ -5,10 +5,12 @@
 // Modules, allumés par le fichier de réglages du client (clients/<id>.json) :
 //   reservations : tables par jour et service, blocage 10 min pendant la saisie, puis « prise » pour tous (routes du Quai Sorbier, inchangées)
 //   commandes    : catalogue avec stock partagé, « épuisé » pour tout le monde, statuts que le patron fait avancer
+//   agenda       : vrais rendez-vous avec leur durée, par personne, et calendrier Google / iPhone / Outlook (voir agenda.js)
 //   sms          : texte du SMS rendu au site (aperçu) ; envoi réel seulement si un prestataire est branché
 // Toutes les routes : /api/<etablissement>/...   Espace patron : en-tête Authorization: Bearer <code>
 import { DurableObject } from "cloudflare:workers";
 import REGLAGES from "reglages-ldr";
+import { Agenda, TABLES_AGENDA } from "./agenda.js";
 
 const BLOCAGE_MIN = 10;
 const RESA_ST = ["en_attente", "acceptee", "refusee", "annulee"];
@@ -74,7 +76,8 @@ export class Boutique extends DurableObject {
       CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);
       CREATE TABLE IF NOT EXISTS cphoto(c TEXT PRIMARY KEY, type TEXT, data BLOB, maj INTEGER);
       CREATE TABLE IF NOT EXISTS limites(cle TEXT PRIMARY KEY, n INTEGER, fen INTEGER);
-      CREATE TABLE IF NOT EXISTS journal(t INTEGER, quoi TEXT);`);
+      CREATE TABLE IF NOT EXISTS journal(t INTEGER, quoi TEXT);` + TABLES_AGENDA);
+    this.agenda = new Agenda(this, { json, err, txt, alea, telOk });
   }
   now() { return Date.now() }
   get R() { return REGLAGES[this.etab] || {} }
@@ -94,6 +97,7 @@ export class Boutique extends DurableObject {
     this.sql.exec("DELETE FROM dem WHERE cree<?", lim);
     this.sql.exec("DELETE FROM photo WHERE num NOT IN (SELECT num FROM dem)");
     this.sql.exec("DELETE FROM journal WHERE t<?", t - 7 * 864e5);
+    if (this.R.modules?.includes("agenda")) this.agenda.menage();
   }
   limite(cle, max) {
     if (this.R.demo && this.R.sans_limites) return true;
@@ -112,7 +116,7 @@ export class Boutique extends DurableObject {
     const p = (this.R.prefixe || "LDR") + "-";
     for (let i = 0; i < 30; i++) {
       const n = p + String(1000 + Math.floor(Math.random() * 9000));
-      if (!une(this.sql, "SELECT 1 FROM resa WHERE num=? UNION SELECT 1 FROM cmd WHERE num=? UNION SELECT 1 FROM dem WHERE num=?", n, n, n)) return n;
+      if (!une(this.sql, "SELECT 1 FROM resa WHERE num=? UNION SELECT 1 FROM cmd WHERE num=? UNION SELECT 1 FROM dem WHERE num=? UNION SELECT 1 FROM rdv WHERE no=?", n, n, n, n)) return n;
     }
     return p + alea(3).toUpperCase();
   }
@@ -456,6 +460,7 @@ export class Boutique extends DurableObject {
       return json({ etablissement: this.etab, nom: R.nom || "", modules: R.modules || [], depuis: this.now(),
         nouveau: une(this.sql, "SELECT MAX(t) t FROM journal")?.t || 0 });
     }
+    if (R.modules?.includes("agenda")) { const r = await this.agenda.patron(chemin, req, url, b); if (r) return r; }
     if (R.modules?.includes("reservations")) {
       if (chemin === "/patron/liste" && req.method === "GET") {
         const depuis = url.searchParams.get("depuis") || "0000-00-00";
@@ -544,7 +549,7 @@ export class Boutique extends DurableObject {
     }
     // démo seulement : tout remettre à zéro avant un rendez-vous
     if (chemin === "/patron/remise-a-zero" && req.method === "POST" && R.demo) {
-      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "photo", "numbloque", "kv", "cphoto", "limites", "journal"]) this.sql.exec("DELETE FROM " + t);
+      for (const t of ["resa", "blocage", "fermee", "stock", "cmd", "dem", "photo", "numbloque", "kv", "cphoto", "limites", "journal", "rdv"]) this.sql.exec("DELETE FROM " + t);
       return json({ ok: true });
     }
     return err("route", "Adresse inconnue.", 404);
@@ -561,7 +566,7 @@ export class Boutique extends DurableObject {
     const mods = this.R.modules || [];
     // démo au nom d'un vrai commerce : fermée par défaut, pour qu'aucune vraie demande d'un vrai client n'arrive chez nous.
     // Lilian l'ouvre seulement en rendez-vous (espace patron → patron/rendez-vous), pour 2 h au plus.
-    const ecrit = req.method === "POST" && ["/bloquer", "/reserver", "/groupe", "/commander", "/demande"].includes(chemin);
+    const ecrit = req.method === "POST" && ["/bloquer", "/reserver", "/groupe", "/commander", "/demande", "/agenda/reserver"].includes(chemin);
     if (ecrit && this.R.vrai_commerce && !this.rdvOuvert())
       return err("demo_fermee", `Ceci est une démonstration préparée par Agence LDR, ce n'est pas le site officiel de ${this.R.nom || "ce commerce"}. Rien ne lui est envoyé : pour le joindre, contactez-le directement.`, 423);
     if (chemin === "/infos" && req.method === "GET") return json({ nom: this.R.nom || "", modules: mods, demo: !!this.R.demo,
@@ -569,7 +574,8 @@ export class Boutique extends DurableObject {
       services: this.R.reservations?.services, noms: this.R.reservations?.noms || {}, etapes: { commandes: mods.includes("commandes") ? this.cmdStatuts() : undefined, demandes: mods.includes("demandes") ? this.demStatuts() : undefined } });
     if (chemin.startsWith("/patron/")) return this.patron(chemin, req, url, b, ip);
     let r = null;
-    if (mods.includes("reservations")) r = await this.reservations(chemin, req, url, b, ip);
+    if (mods.includes("agenda")) r = await this.agenda.client(chemin, req, url, b, ip);
+    if (!r && mods.includes("reservations")) r = await this.reservations(chemin, req, url, b, ip);
     if (!r && mods.includes("commandes")) r = await this.commandes(chemin, req, url, b, ip);
     if (!r && mods.includes("carte")) r = await this.carte(chemin, req, url);
     if (!r && mods.includes("demandes")) r = await this.demandes(chemin, req, url, b, ip);
