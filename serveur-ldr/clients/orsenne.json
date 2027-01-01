@@ -312,6 +312,30 @@
      19
     ]
    },
+   "eclair": {
+    "n": "Éclair rasé",
+    "c": "enfant",
+    "du": 40,
+    "px": [
+     25
+    ]
+   },
+   "etoile": {
+    "n": "Étoile rasée",
+    "c": "enfant",
+    "du": 40,
+    "px": [
+     25
+    ]
+   },
+   "traits": {
+    "n": "Deux traits rasés",
+    "c": "enfant",
+    "du": 40,
+    "px": [
+     25
+    ]
+   },
    "racines": {
     "n": "Couleur des racines",
     "c": "couleur",
