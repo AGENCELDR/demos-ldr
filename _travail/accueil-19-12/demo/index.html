@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<script>(function(){var m=(location.hash||"").slice(1);if(!/^(client|patron|patron-compact|essai)$/.test(m))m="";window.LDR_MODE=m;if(m){document.documentElement.className+=" emb emb-"+m+(m.indexOf("patron")===0?" emb-pat":"");}if(m.indexOf("patron")!==0){[["sacs-tel","(max-width: 760px)"],["sacs-pc","(min-width: 761px)"]].forEach(function(a){var l=document.createElement("link");l.rel="preload";l.as="image";l.href="img/"+a[0]+".webp";l.media=a[1];document.head.appendChild(l);});}})();</script>
+<title>Pain & Ficelle · Thème Comptoir « Le ticket » · LDR</title>
+<link rel="stylesheet" href="https://use.typekit.net/tuh8vvn.css">
+<style>
+/* ===== Ambiance ===== */
+:root{
+  --titre:"gimlet-display",Georgia,serif;
+  --texte:"effra",system-ui,sans-serif;
+  --ticket:"dico-mono",ui-monospace,monospace;
+  --ardoise:#22262a;
+  --craie:#f2efe8;
+  --action:#e0a526;        /* jaune moutarde, couleur franche */
+  --action-fonce:#c38b12;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--texte);background:var(--ardoise);color:var(--craie);font-size:17px;line-height:1.45}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.exemple{background:#14171a;color:#c9cdd1;font-size:12.5px;text-align:center;padding:6px 12px}
+.exemple b{color:#fff}
+.exemple .patron{color:var(--action)}
+@media(max-width:760px){.exemple .patron,.exemple .sep{display:none}}
+
+.tete{position:absolute;left:0;right:0;top:30px;z-index:6;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-family:var(--titre);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.01em}
+.logo small{display:block;font-family:var(--ticket);font-weight:400;font-size:11.5px;letter-spacing:.08em;color:#c8c4ba;margin-top:5px}
+.nav{display:none;gap:26px;font-size:15.5px;font-weight:500}
+.nav a{padding:6px 0;border-bottom:2px solid transparent}.nav a:hover{border-color:var(--action)}
+.menu-btn{width:46px;height:46px;border-radius:50%;background:rgba(34,38,42,.6);backdrop-filter:blur(6px);display:grid;place-items:center}
+.menu-btn svg{width:22px;height:22px}
+
+.haut{position:relative;overflow:hidden;background:linear-gradient(rgba(24,27,30,.72),rgba(24,27,30,.72)),#22262a url(img/ardoise.webp) center/cover}
+.titre{position:relative;z-index:2;padding:96px 20px 18px}
+h1{font-family:var(--titre);font-weight:800;font-size:36px;line-height:1.02;letter-spacing:-.015em;max-width:13ch}
+h1 span{color:var(--action)}
+.sous{margin-top:10px;color:#d6d3cb;font-size:16.5px;max-width:34ch}
+.scene{position:relative}
+.scene picture img{display:block;width:100%;height:auto;aspect-ratio:1400/1203;object-fit:cover}
+.scene::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(34,38,42,.55) 0%,rgba(34,38,42,0) 18%,rgba(34,38,42,0) 70%,rgba(34,38,42,.85) 100%)}
+.sachet{position:absolute;z-index:3;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r,-3deg));display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 10px;text-align:left;color:#2a1a0c;
+  padding:8px 8px 8px 20px;border-radius:4px 10px 10px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),linear-gradient(180deg,#e6caa0,#cfa772);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);white-space:nowrap;transition:transform .15s}
+.sachet::before{content:"";position:absolute;left:7px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#5b3f24;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.sachet::after{content:"";position:absolute;left:-26px;top:50%;width:30px;height:1.5px;background:#b48a55;transform:rotate(-12deg);transform-origin:right}
+.sachet b{font-family:var(--titre);font-weight:800;font-size:15px;line-height:1.1}
+.sachet .px{font-family:var(--ticket);font-weight:700;font-size:15px}
+.sachet .stock{grid-column:1;font-family:var(--ticket);font-size:12px;color:#7a2e0e;font-weight:700}
+.sachet .stock.ok{color:#4b3a24;font-weight:400}
+.sachet i{grid-row:1/3;grid-column:2;font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--action);color:#22262a;display:grid;place-items:center;font-size:22px;font-weight:700}
+.sachet:active{transform:translate(-50%,-50%) rotate(var(--r,-3deg)) scale(.95)}
+.sachet.epuise{filter:grayscale(.8);opacity:.75}
+.sachet.epuise i{background:#8a857a}
+
+/* Ticket de caisse */
+.ticket{position:relative;z-index:4;margin:-60px 14px 0;background:#fbfaf6;color:#1f2226;font-family:var(--ticket);font-size:14.5px;padding:18px 18px 16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/16px 100% repeat-x;
+  mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;}
+.ticket-haut{text-align:center;border-bottom:1.5px dashed #b9b6ad;padding-bottom:10px;margin-bottom:10px}
+.sceau{width:40px;height:40px;margin:0 auto 6px;border-radius:50%;border:2px solid #1f2226;display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:13px;letter-spacing:-.02em}
+.ticket-haut b{font-family:var(--titre);font-weight:800;font-size:19px;letter-spacing:.02em}
+.ticket-haut div{font-size:12.5px;color:#6b6a65;margin-top:2px}
+.ticket-haut .sceau{color:#1f2226;margin-top:0}
+.fait{display:none;text-align:center;padding:10px 0 4px}
+.fait b{display:block;font-family:var(--titre);font-weight:800;font-size:20px}
+.ticket.valide .fait{display:block}
+.ticket.valide .creneaux,.ticket.valide .valider,.ticket.valide .moins{display:none}
+.lignes{min-height:44px}
+.ligne{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.vide{color:#8a877f;font-size:13.5px;padding:8px 0;text-align:center}
+.moins{width:24px;height:24px;border-radius:6px;border:1.5px solid #c9c6bd;font-size:15px;line-height:1;margin-right:8px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #b9b6ad;margin-top:10px;padding-top:10px;font-weight:800;font-size:17px}
+.total span:last-child{font-size:22px;background:#1f2226;color:#fbfaf6;padding:2px 10px;border-radius:6px}
+.creneaux{display:flex;gap:6px;margin:12px 0 4px;overflow-x:auto;scrollbar-width:none}
+.creneau{flex:0 0 auto;border:1.5px solid #c9c6bd;border-radius:999px;padding:8px 12px;font-family:var(--ticket);font-size:13.5px}
+.creneau.choisi{background:#1f2226;color:#fbfaf6;border-color:#1f2226}
+.valider{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border-radius:12px;background:var(--action);color:#1f2226;font-family:var(--texte);font-weight:700;font-size:17px}
+.valider:active{background:var(--action-fonce)}
+.repere{display:flex;flex-wrap:wrap;gap:8px 16px;padding:22px 20px 30px;font-size:14.5px;color:#b9b6ad}
+.repere .ouvert{color:#8fd19e;font-weight:600}
+
+.signature{padding:22px 20px 40px;text-align:center;font-size:13px;color:#9a9890}
+.signature a{text-decoration:underline}
+.pied .bas .ldr a{display:inline-block;padding:13px 4px;margin:-13px 0}
+.tete .logo{min-height:44px}
+
+@media (min-width:761px){
+  .tete{padding:22px 44px}.nav{display:flex}.menu-btn{display:none}
+  .haut{min-height:calc(100vh - 30px);display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr;align-content:start}
+  .titre{grid-column:1;padding:118px 36px 0 44px}
+  h1{font-size:54px;max-width:11ch}
+  .sous{font-size:18px;max-width:28ch;margin-top:14px}
+  .scene{position:absolute;top:0;bottom:0;right:0;left:40%}
+  .scene picture,.scene picture img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+  .scene picture img{object-position:75% 50%}
+  .scene::before{background:linear-gradient(90deg,rgba(24,27,30,.9) 0%,rgba(34,38,42,0) 12%),linear-gradient(180deg,rgba(34,38,42,.6) 0%,rgba(34,38,42,0) 20%,rgba(34,38,42,0) 75%,rgba(34,38,42,.7) 100%)}
+  .ticket{grid-column:1;width:auto;margin:26px 36px 70px 44px;font-size:15px;align-self:start}
+  .repere{position:absolute;z-index:3;left:44px;bottom:24px;padding:0}
+}
+@media (max-width:370px){h1{font-size:32px}}
+
+/* ===== Navigation téléphone ===== */
+.tiroir{position:fixed;inset:0;z-index:50;background:rgba(20,23,26,.97);display:none;flex-direction:column;padding:84px 28px 28px;gap:6px}
+.tiroir.ouvert{display:flex}
+.tiroir a{font-family:var(--titre);font-weight:800;font-size:30px;padding:10px 0;border-bottom:1px solid #3a3f44}
+.tiroir .fermer{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:#2d3236;font-size:26px}
+.tiroir .tel{margin-top:auto;font-family:var(--ticket);font-size:16px;color:var(--action);border:0}
+
+/* ===== Blocs sous le haut ===== */
+.bloc{position:relative;padding:44px 16px 40px;background:linear-gradient(rgba(30,33,37,.86),rgba(30,33,37,.86)),#22262a url(img/ardoise.webp) center/cover}
+.bloc+.bloc{border-top:1px solid rgba(255,255,255,.06)}
+.bloc-tete{display:flex;flex-direction:column;gap:8px;margin:0 4px 16px}
+.bloc h2{font-family:var(--titre);font-weight:800;font-size:30px;line-height:1.02;letter-spacing:-.01em}
+.bloc h2 span{color:var(--action)}
+.bloc-tete p{font-family:var(--ticket);font-size:13px;color:#b9b6ad}
+.craie-trait{display:block;width:84px;height:10px;margin:8px 0 0}
+
+/* La carte */
+.onglets{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 20px}
+.onglets::-webkit-scrollbar{display:none}
+.onglet{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(242,239,232,.35);font-size:15px;font-weight:600}
+.onglet.actif{background:var(--craie);color:#22262a;border-color:var(--craie)}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.carte{position:relative;display:flex;flex-direction:column;min-width:0}
+.carte[hidden]{display:none}
+.carte .photo{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.carte .photo img{width:100%;height:100%;object-fit:cover;display:block}
+.carte .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.35))}
+.etiq{position:relative;z-index:2;margin:-22px 6px 0 8px;transform:rotate(var(--r,-1.5deg));display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;text-align:left;color:#2a1a0c;
+  padding:8px 6px 8px 18px;border-radius:4px 10px 10px 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),linear-gradient(180deg,#e6caa0,#cfa772);box-shadow:0 8px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.etiq::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#5b3f24}
+.etiq b{font-family:var(--titre);font-weight:800;font-size:15px;line-height:1.1}
+.etiq .prix{font-family:var(--ticket);font-weight:700;font-size:15px;margin-top:2px}
+.etiq .stock{font-family:var(--ticket);font-size:11.5px;color:#7a2e0e;font-weight:700;margin-top:1px}
+.etiq .stock.ok{color:#5a4529;font-weight:400}
+.etiq i{grid-row:1/4;grid-column:2;font-style:normal;width:44px;height:44px;border-radius:10px;background:var(--action);color:#22262a;display:grid;place-items:center;font-size:24px;font-weight:700}
+.etiq:active{transform:rotate(var(--r,-1.5deg)) scale(.96)}
+.etiq.epuise{filter:grayscale(.8);opacity:.75}.etiq.epuise i{background:#8a857a}
+.carte .desc{font-size:14px;color:#c9c6bd;margin:8px 4px 0;line-height:1.35}
+
+/* Avis */
+.avis-note{display:flex;align-items:center;gap:12px;margin:0 4px 16px}
+.avis-note big{font-family:var(--titre);font-weight:800;font-size:44px;line-height:1}
+.etoiles{color:var(--action);letter-spacing:2px;font-size:18px}
+.avis-note small{display:block;font-size:13.5px;color:#b9b6ad}
+.avis-liste{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:4px 16px 8px}
+.avis-liste::-webkit-scrollbar{display:none}
+.avi{flex:0 0 84%;scroll-snap-align:start;background:#fbfaf6;color:#1f2226;border-radius:4px;padding:16px 16px 14px;transform:rotate(var(--r,0deg));box-shadow:0 12px 26px rgba(0,0,0,.4);position:relative}
+.avi::before{content:"";position:absolute;top:-8px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(230,202,160,.85);transform:rotate(-3deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.avi p{font-size:16px;line-height:1.4;margin:6px 0 10px}
+.avi footer{display:flex;justify-content:space-between;font-family:var(--ticket);font-size:12.5px;color:#6b6a65}
+.avi .etoiles{font-size:15px}
+.mention{font-family:var(--ticket);font-size:11.5px;color:#8f8c84;margin:12px 4px 0}
+
+/* Nous trouver */
+.trouver{display:grid;gap:14px}
+.plan{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#2b3034;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.plan svg{position:absolute;inset:0;width:100%;height:100%}
+.horaires{background:#fbfaf6;color:#1f2226;font-family:var(--ticket);font-size:14.5px;padding:16px 16px 14px;border-radius:4px;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.horaires h3{font-family:var(--titre);font-weight:800;font-size:19px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.etat{font-family:var(--texte);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#dff1e3;color:#1d6b35}
+.etat.ferme{background:#f6e2dc;color:#8b2c12}
+.jour{display:flex;justify-content:space-between;padding:5px 8px;margin:0 -8px;border-radius:6px}
+.jour.auj{background:#1f2226;color:#fbfaf6;font-weight:700}
+.jour .f{color:#9a978f}.jour.auj .f{color:#d9d6cf}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:12px;font-weight:700;font-size:16px}
+.btn.plein{background:var(--action);color:#1f2226}
+.btn.contour{border:2px solid rgba(242,239,232,.6)}
+.adresse{font-size:16px;margin:0 4px}.adresse small{display:block;color:#b9b6ad;font-size:14px}
+
+dialog.info{margin:auto;max-width:360px;width:calc(100% - 40px);border:0;border-radius:14px;padding:22px;background:#fbfaf6;color:#1f2226}
+dialog.info::backdrop{background:rgba(0,0,0,.6)}
+dialog.info h3{font-family:var(--titre);font-weight:800;font-size:22px;margin-bottom:8px}
+dialog.info p{font-size:15.5px;margin-bottom:16px}
+dialog.info .btn{width:100%;border:0}
+
+/* ===== C++ : impression du ticket ===== */
+@keyframes imprime{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.ligne.neuve{animation:imprime .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tamp{0%{transform:scale(1.6) rotate(-14deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.tampon{display:inline-block;margin:6px auto 4px;padding:4px 12px;border:2.5px solid #b3261e;color:#b3261e;border-radius:6px;font-family:var(--ticket);font-weight:700;font-size:15px;letter-spacing:.06em;transform:rotate(-8deg);animation:tamp .5s ease-out}
+.photo{cursor:zoom-in}
+.photo .loupe{position:absolute;z-index:2;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(20,23,26,.6);backdrop-filter:blur(4px);display:grid;place-items:center}
+.photo .loupe svg{width:16px;height:16px}
+
+/* Fiche produit */
+.fiche{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(10,12,14,.6)}
+.fiche.ouvert{display:flex}
+.fiche-in{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;background:#fbfaf6;color:#1f2226;border-radius:18px 18px 0 0;animation:monte .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes monte{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.fiche-in>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.fiche .fermer{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(20,23,26,.65);color:#fff;font-size:24px}
+.fiche-corps{padding:18px 18px 20px}
+.fiche h3{font-family:var(--titre);font-weight:800;font-size:28px;line-height:1.05}
+.fiche-prix{display:flex;align-items:center;gap:10px;margin:10px 0 12px}
+.fiche-prix b{font-family:var(--ticket);font-size:20px;background:#1f2226;color:#fbfaf6;padding:3px 10px;border-radius:6px}
+.fiche-prix span{font-family:var(--ticket);font-size:13.5px;color:#7a2e0e;font-weight:700}
+.fiche-prix span.ok{color:#5a5850;font-weight:400}
+.fiche p.d{font-size:16px;margin-bottom:12px}
+.tech{width:100%;border-collapse:collapse;font-family:var(--ticket);font-size:14px;margin-bottom:14px}
+.tech td{padding:7px 0;border-top:1.5px dashed #d3d0c6;vertical-align:top}
+.tech td:first-child{color:#6b6a65;width:42%}
+.allerg{display:flex;flex-wrap:wrap;gap:6px}
+.allerg span{font-family:var(--texte);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f1e4cf;color:#5a3d16}
+.fiche .btn{width:100%;border:0}
+@media(min-width:761px){.fiche{align-items:center}.fiche-in{border-radius:18px;display:grid;grid-template-columns:1fr 1fr;max-width:920px}.fiche-in>img{height:100%;aspect-ratio:auto}.fiche-corps{padding:26px}}
+
+.dans{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 4px 0;padding:6px 6px 6px 12px;border-radius:12px;border:1.5px solid rgba(224,165,38,.6);background:rgba(20,23,26,.78);color:var(--craie);font-size:13.5px;font-weight:600;animation:imprime .3s}
+.dans[hidden]{display:none}
+@media(max-width:760px){.dans>span{display:none}.dans{padding:4px}.dans .st{width:100%;justify-content:space-between}.dans .st b::after{content:" pris";font-family:var(--texte);font-size:13px;font-weight:600}}
+.dans .st{display:flex;align-items:center;gap:4px}
+.dans .st button{width:44px;height:40px;border-radius:9px;background:rgba(242,239,232,.14);color:var(--craie);font-size:22px;font-weight:700;line-height:1}
+.dans .st .p{background:var(--action);color:#1f2226}
+.dans .st b{min-width:22px;text-align:center;font-family:var(--ticket);font-size:17px}
+.vider{display:none;margin:6px auto 0;font-family:var(--texte);font-size:13.5px;font-weight:600;color:#7a2e0e;text-decoration:underline;padding:6px 10px}
+.ticket:not(.vide-t):not(.valide) .vider{display:block}
+/* ===== Côté site : suivi, mot du boulanger, commandes fermées ===== */
+.mot{position:relative;z-index:2;display:none;margin:12px 0 0;padding:10px 14px;border-radius:10px;background:rgba(224,165,38,.14);border:1px solid rgba(224,165,38,.45);font-size:15px;color:#f3e3bd;max-width:44ch}
+.mot.vu{display:block}.mot b{color:var(--action);font-family:var(--ticket);font-size:12px;letter-spacing:.08em;display:block;margin-bottom:2px}
+.suivi{display:flex;justify-content:space-between;gap:4px;margin:12px 0 4px;font-family:var(--texte);font-size:12.5px;font-weight:600;color:#9a978f}
+.suivi span{flex:1;text-align:center;padding-top:20px;position:relative}
+.suivi span::before{content:"";position:absolute;top:4px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#d6d3ca}
+.suivi span::after{content:"";position:absolute;top:9px;left:calc(50% + 8px);right:calc(-50% + 8px);height:2px;background:#d6d3ca}
+.suivi span:last-child::after{display:none}
+.suivi span.ok{color:#1f2226}.suivi span.ok::before{background:#2f7d4a;box-shadow:0 0 0 3px #d7eedd}.suivi span.ok::after{background:#2f7d4a}
+.ferme-cmd{display:none;text-align:center;color:#7a2e0e;font-family:var(--texte);font-weight:600;padding:10px 0 2px}
+.ticket.fermee .valider,.ticket.fermee .creneaux{display:none}.ticket.fermee .ferme-cmd{display:block}
+.creneau.plein{opacity:.4;text-decoration:line-through;pointer-events:none}
+@media(max-width:760px){.ticket.vide-t .creneaux,.ticket.vide-t .valider{display:none}.ticket.vide-t .total{display:none}.ticket.vide-t{padding-bottom:12px}}
+
+/* appui long : la boîte qui se remplit */
+.logo{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#lpbox{position:fixed;z-index:9999;left:50%;top:50%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 26px;border-radius:18px;background:rgba(24,27,30,.94);border:1px solid rgba(224,165,38,.5);box-shadow:0 20px 60px rgba(0,0,0,.6);color:#fff;font:600 15px/1.2 var(--texte);text-align:center}
+#lpbox.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#lpbox svg{width:84px;height:84px}#lpbox .bg{stroke:rgba(255,255,255,.15)}#lpbox .fg{stroke:var(--action);stroke-linecap:round;stroke-dasharray:226;stroke-dashoffset:226;transform:rotate(-90deg);transform-origin:50% 50%}
+#lpbox.on .fg{transition:stroke-dashoffset .8s linear;stroke-dashoffset:0}#lpbox small{font-weight:400;color:#bbb;font-size:13px}
+
+/* ===== Espace patron ===== */
+.ep{position:fixed;inset:0;z-index:80;display:none;background:#eceae4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:#1f2226;font-family:var(--texte);overflow:hidden}
+.ep.ouvert{display:block}
+.ep-code{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(rgba(22,25,28,.9),rgba(22,25,28,.94)),#22262a url(img/ardoise.webp) center/cover;color:var(--craie)}
+.ep.entre .ep-code{display:none}
+.ep-code-in{width:300px;text-align:center}
+.ep-code .sceau2{width:60px;height:60px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--craie);display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:18px}
+.ep-code h3{font-family:var(--titre);font-weight:800;font-size:26px}
+.ep-code p{color:#b9b6ad;margin:4px 0 18px;font-size:15px}
+.ep-pts{display:flex;justify-content:center;gap:14px;margin-bottom:24px}
+.ep-pts i{width:14px;height:14px;border-radius:50%;border:2px solid var(--craie)}.ep-pts i.on{background:var(--action);border-color:var(--action)}
+.ep-pts.faux{animation:secoue .35s}@keyframes secoue{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.ep-pave{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ep-pave button{min-height:64px;border-radius:50%;aspect-ratio:1;max-width:76px;margin:0 auto;width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:24px;font-weight:500;color:var(--craie)}
+.ep-pave button:active{background:rgba(224,165,38,.3)}
+.ep-pave button.txt{border:0;background:none;font-size:15px}
+
+.ep-app{position:absolute;inset:0;display:none;grid-template-rows:auto 1fr auto}
+.ep.entre .ep-app{display:grid}
+.ep-top{background:linear-gradient(rgba(24,27,30,.86),rgba(24,27,30,.9)),#22262a url(img/ardoise.webp) center/cover;color:var(--craie);padding:12px 16px 12px}
+.ep-top-l{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ep-marque{display:flex;align-items:center;gap:10px}
+.ep-marque .s{width:38px;height:38px;border-radius:50%;border:2px solid var(--craie);display:grid;place-items:center;font-family:var(--titre);font-weight:800;font-size:12px}
+.ep-marque b{font-family:var(--titre);font-weight:800;font-size:18px;display:block;line-height:1.1}
+.ep-marque small{font-family:var(--ticket);font-size:11.5px;color:#b9b6ad;letter-spacing:.06em}
+.ep-quitter{min-height:40px;padding:0 14px;white-space:nowrap;border-radius:999px;border:1.5px solid rgba(242,239,232,.35);font-size:14px;font-weight:600}
+.ep-phrase{margin-top:12px;font-family:var(--titre);font-weight:800;font-size:19px;line-height:1.18}
+.ep-phrase span{color:var(--action)}
+.ep-ouvert{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07)}
+.ep-ouvert div{font-size:14.5px;line-height:1.25}.ep-ouvert small{display:block;color:#b9b6ad;font-size:12.5px}
+.inter{position:relative;flex:0 0 auto;width:56px;height:32px;border-radius:999px;background:#5b6064;transition:background .2s}
+.inter::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+.inter.on{background:#2f9e5a}.inter.on::after{transform:translateX(24px)}
+
+.ep-corps{overflow:auto;padding:16px 14px 24px;-webkit-overflow-scrolling:touch}
+.ep-vue{display:none;max-width:900px;margin:0 auto}.ep-vue.actif{display:block}
+.ep h4{font-family:var(--titre);font-weight:800;font-size:20px;margin:4px 2px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ep h4 small{font-family:var(--texte);font-weight:500;font-size:13px;color:#6b6a65}
+.ep-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.ep-chiffres div{background:#fff;border-radius:14px;padding:12px 10px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.05)}
+.ep-chiffres b{display:block;font-family:var(--ticket);font-weight:700;font-size:22px;line-height:1.1}
+.ep-chiffres span{font-size:12.5px;color:#6b6a65}
+.ep-carte{background:#fff;border-radius:16px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.05);overflow:hidden;margin-bottom:14px}
+/* fournée */
+.fp{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid #efece6}
+.fp:first-child{border-top:0}
+.fp img{width:54px;height:54px;border-radius:12px;object-fit:cover}
+.fp .n{font-weight:700;font-size:15.5px;line-height:1.2}
+.fp .barre-p{height:6px;border-radius:99px;background:#efece6;margin-top:7px;overflow:hidden}.fp .barre-p i{display:block;height:100%;background:var(--action);border-radius:99px}
+.fp .det{font-family:var(--ticket);font-size:12px;color:#6b6a65;margin-top:5px}
+.fp .crs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.fp .crs span{font-family:var(--ticket);font-size:11.5px;padding:2px 7px;border-radius:6px;background:#f4f2ed;color:#3d4044}
+.fp .q{text-align:right;font-family:var(--ticket)}.fp .q b{display:block;font-size:26px;line-height:1}.fp .q small{font-size:11.5px;color:#6b6a65}
+.ep-btns{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 18px}
+.ep-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08);font-weight:600;font-size:15px;color:#1f2226}
+.ep-btn.plein{background:var(--action);box-shadow:none}
+.ep-btn svg{width:18px;height:18px}
+/* commandes */
+.ep-filtres{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}
+.ep-filtres button{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.ep-filtres button.actif{background:#1f2226;color:#fff}
+.ep-filtres button i{font-style:normal;margin-left:6px;font-family:var(--ticket);font-size:12px;opacity:.7}
+.ep-cren{font-family:var(--ticket);font-size:12.5px;letter-spacing:.08em;color:#6b6a65;margin:14px 2px 8px;display:flex;justify-content:space-between}
+.co{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:#fff;border-radius:14px;padding:12px 12px 12px 14px;margin-bottom:8px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.04);border-left:5px solid #c9c6bd}
+.co.recue{border-left-color:var(--action)}.co.prete{border-left-color:#2f9e5a}.co.retiree{opacity:.6}
+.co .t{font-weight:700;font-size:15.5px}.co .t small{font-family:var(--ticket);font-weight:400;color:#6b6a65;font-size:12.5px;margin-left:6px}
+.co .l{grid-column:1;font-size:14.5px;color:#3d4044;line-height:1.35}
+.co .m{font-family:var(--ticket);font-weight:700;font-size:16px;text-align:right}
+.co .act{grid-column:2;grid-row:2;justify-self:end}
+.co .act button{min-height:44px;min-width:104px;padding:0 14px;border-radius:12px;font-weight:700;font-size:14.5px}
+.co.recue .act button{background:var(--action);color:#1f2226}.co.prete .act button{background:#2f9e5a;color:#fff}.co.retiree .act button{background:#efece6;color:#6b6a65}
+.co .ex{font-family:var(--ticket);font-size:10.5px;color:#9a978f;margin-left:6px}
+/* vitrine */
+.vi{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-top:1px solid #efece6}
+.vi:first-child{border-top:0}
+.vi img{width:58px;height:58px;border-radius:12px;object-fit:cover}
+.vi .n{font-weight:700;font-size:15px;line-height:1.2}.vi .n small{display:block;font-weight:500;font-size:12.5px;color:#6b6a65;margin-top:3px}
+.vi .n small.ep0{color:#b3261e}
+.vi .ctl{display:flex;align-items:center;gap:4px;background:#f4f2ed;border-radius:12px;padding:3px}
+.vi .ctl button{width:42px;height:42px;border-radius:10px;font-size:22px;font-weight:600;color:#1f2226}
+.vi .ctl button:active{background:#fff}
+.vi .ctl b{min-width:30px;text-align:center;font-family:var(--ticket);font-size:18px}
+.vi .pill{margin-top:6px;min-height:32px;padding:0 10px;border-radius:8px;background:#f4f2ed;font-size:12.5px;font-weight:700;color:#3d4044}.vi .pill.rouge{background:#fbe3df;color:#b3261e}
+.vi .bas2{grid-column:2/4;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:#3d4044}
+/* réglages */
+.ep-champ{padding:14px}
+.ep-champ label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.ep-champ textarea{width:100%;min-height:76px;border:1.5px solid #dedad1;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:#fbfaf7}
+.ep-champ .aide{font-size:13px;color:#6b6a65;margin-top:6px}
+.ep-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ep-chips button{min-height:42px;padding:0 14px;border-radius:999px;border:1.5px solid #dedad1;background:#fff;font-weight:600;font-family:var(--ticket)}
+.ep-chips button.on{background:#1f2226;color:#fff;border-color:#1f2226}
+.verrou{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid #efece6}
+.verrou svg{width:20px;height:20px;flex:0 0 auto;color:#9a978f}
+.verrou div{flex:1;font-size:14.5px}.verrou small{display:block;color:#6b6a65;font-size:12.5px}
+.verrou a{font-size:13.5px;font-weight:700;color:#1f2226;text-decoration:underline;white-space:nowrap}
+.ep-note{font-size:12.5px;color:#7d7a72;margin:6px 2px 0}
+/* barre d'onglets */
+.ep-nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e3e0d8;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.ep-nav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;justify-content:center;border-radius:12px;font-size:12px;font-weight:600;color:#7d7a72;position:relative}
+.ep-nav button svg{width:24px;height:24px}
+.ep-nav button.actif{color:#1f2226;background:#f4f2ed}
+.ep-nav button .pastille{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:99px;background:#b3261e;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 5px}
+.ep-toast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,20px);opacity:0;background:#1f2226;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;transition:all .25s;pointer-events:none;white-space:nowrap}
+.ep-toast.vu{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){
+  .ep-app{grid-template-columns:280px 1fr;grid-template-rows:auto 1fr;background:linear-gradient(90deg,#1d2023 280px,transparent 280px)}
+  .ep-top{grid-column:1;grid-row:1;padding:24px 20px 18px}
+  .ep-corps{grid-column:2;grid-row:1/3;padding:28px 32px}
+  .ep-nav{grid-column:1;grid-row:2;align-self:start;grid-template-columns:1fr;background:none;border:0;padding:6px 14px;gap:4px}
+  .ep-nav button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:15px;color:#c9c6bd}
+  .ep-nav button.actif{background:rgba(255,255,255,.1);color:#fff}
+  .ep-nav button .pastille{position:static;margin-left:auto}
+  .ep-phrase{font-size:20px}
+  .ep-top-l{flex-direction:column;align-items:flex-start;gap:14px}
+  .ep-chiffres{grid-template-columns:repeat(3,1fr);gap:14px}
+  .ep-vue[data-v="commandes"] .ep-liste{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .ep-toast{bottom:30px;left:calc(50% + 140px)}
+}
+@media print{body>*:not(.ep){display:none!important}.ep{position:static;overflow:visible}.ep-top,.ep-nav,.ep-btns,.ep-chiffres{display:none!important}.ep-vue:not([data-v="fournee"]){display:none!important}}
+
+
+/* Pied */
+.pied{background:linear-gradient(rgba(17,19,22,.93),rgba(17,19,22,.93)),#15181b url(img/ardoise.webp) center/cover;padding:36px 20px 96px;color:#c9c6bd;font-size:14.5px}
+.pied .logo{color:var(--craie)}
+.pied-cols{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:20px}.pied-cols>div:first-child{grid-column:1/-1}
+.pied h4{font-family:var(--ticket);font-weight:400;font-size:12px;letter-spacing:.1em;color:#8f8c84;margin-bottom:8px}
+.pied a{display:flex;align-items:center;min-height:44px;padding:0}
+.repere{text-decoration:none}.repere .adr{text-decoration:underline;text-underline-offset:3px}
+.plan{cursor:pointer}
+.carte .desc{cursor:pointer}
+.pied .bas{margin-top:26px;padding-top:16px;border-top:1px solid #2d3236;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px;color:#8f8c84}
+.pied .bas a{display:inline;padding:0;text-decoration:underline}
+.pied .ldr{color:var(--craie)}
+
+/* Barre du ticket (suit le client) */
+.barre{visibility:hidden;opacity:0;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 8px 8px 10px;border:1.5px solid rgba(224,165,38,.55);border-radius:16px;background:linear-gradient(rgba(27,30,34,.9),rgba(27,30,34,.94)),#22262a url(img/ardoise.webp) center/cover;color:var(--craie);box-shadow:0 16px 36px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .25s,box-shadow .15s;cursor:pointer;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+.barre.vue{transform:none;visibility:visible;opacity:1}
+.barre:active{transform:scale(.98)}
+.barre:focus-visible{outline:3px solid var(--action);outline-offset:3px}
+.barre .sac-i{position:relative;flex:none;width:46px;height:46px;border-radius:10px;background:#c9a77a url(img/sacs-tel.webp) center 40%/cover;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.barre .sac-i em{position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--action);color:#1f2226;font:700 13px/24px var(--texte);font-style:normal;text-align:center;box-shadow:0 0 0 2px #22262a}
+.barre .info{flex:1;min-width:0;font-family:var(--ticket);font-size:13px;line-height:1.25;color:#cfc9bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre .info b{display:block;font-size:19px;color:var(--craie)}
+.barre .voir{flex:none;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:10px;background:var(--action);color:#1f2226;font:700 15px var(--texte);white-space:nowrap}
+.barre.hop .sac-i{animation:hop .35s}
+@keyframes hop{40%{transform:translateY(-5px) rotate(-4deg)}}
+
+@media (min-width:761px){
+  .bloc{padding:72px 44px 64px}
+  .bloc-in{max-width:1180px;margin:0 auto}
+  .bloc h2{font-size:44px}
+  .bloc-tete{flex-direction:row;align-items:end;justify-content:space-between}.bloc-tete p{font-size:14px;max-width:30ch;text-align:right}
+  .onglets{margin:0 0 22px;padding:0}
+  .grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+  .etiq b{font-size:16px}
+  .avis-liste{margin:0;padding:12px 0 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;overflow:visible}
+  .avi{flex:auto}
+  .trouver{grid-template-columns:1.25fr 1fr;align-items:start;gap:22px}
+  .trouver .plan{grid-row:1/4}
+  .pied{padding:44px 44px 40px}
+  .pied-in{max-width:1180px;margin:0 auto}
+  .pied-cols{grid-template-columns:1.4fr 1fr 1fr 1fr}.pied-cols>div:first-child{grid-column:auto}
+  .barre{left:auto;right:24px;bottom:24px;width:380px}
+}
+</style>
+
+<style id="ldr-modes">
+html.emb{scrollbar-width:none}html.emb::-webkit-scrollbar{display:none}
+html.emb-client,html.emb-pat{overflow:hidden}
+html.emb-client body{min-height:1300px}
+html.emb-client #carte,html.emb-client #avis,html.emb-client #trouver,html.emb-client .pied,html.emb-client #barre{display:none!important}
+html.emb-pat body>*:not(.ep){display:none!important}
+html.emb-pat .ep-top{background:linear-gradient(rgba(24,27,30,.86),rgba(24,27,30,.9)),#22262a url(img/ardoise-p.webp) center/cover}
+html.emb-pat .ep{display:block}
+html.emb-pat .ep-toast{display:none!important}
+html.emb-patron .ep-filtres{gap:6px}
+html.emb-patron .ep-filtres button{padding:0 9px;font-size:12.5px}
+html.emb-pat .ep-code{display:none}
+html.emb-pat .ep-app{display:grid}
+html.emb-pat #ep-quitter{display:none}
+html.emb-patron-compact .ep-ouvert,html.emb-patron-compact .ep-filtres,html.emb-patron-compact .ep-nav,html.emb-patron-compact .ep-note{display:none!important}
+html.emb-patron-compact .ep-top-l,html.emb-patron-compact .ep-cren{display:none!important}
+html.emb-patron-compact .ep-top{padding-top:14px;padding-bottom:14px}
+html.emb-patron-compact .ep-phrase{margin-top:0}
+html.emb-patron-compact .ep-corps{padding-top:10px}
+html.emb-patron-compact .ep-toast{display:none!important}
+#ldr-attente{display:none}
+html.emb-patron-compact #ldr-attente{display:flex;align-items:center;gap:10px;margin:8px 4px 0;font-size:14px;line-height:1.3;color:#6b6a65}
+html.emb-patron-compact #ldr-attente:empty{display:none}
+html.emb-patron-compact #ldr-attente.vide{margin:2px 0 0;min-height:96px;padding:18px 16px;justify-content:center;border:1.5px dashed #c4c0b4;border-radius:16px;color:#55534d;font-size:15px}
+#ldr-attente i{flex:none;width:9px;height:9px;border-radius:50%;background:#e0a526;animation:ldrBat 1.4s infinite}
+@keyframes ldrBat{0%{box-shadow:0 0 0 0 rgba(224,165,38,.6)}70%{box-shadow:0 0 0 10px rgba(224,165,38,0)}100%{box-shadow:0 0 0 0 rgba(224,165,38,0)}}
+.co.nouvelle{animation:ldrNouv 2.2s cubic-bezier(.2,.8,.2,1)}
+@keyframes ldrNouv{0%{transform:translateY(-18px) scale(.94);opacity:0}22%{transform:none;opacity:1;box-shadow:0 0 0 5px rgba(224,165,38,.75),0 14px 30px rgba(0,0,0,.18)}70%{box-shadow:0 0 0 5px rgba(224,165,38,.75),0 14px 30px rgba(0,0,0,.18)}100%{box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.04)}}
+.ep-phrase span.saute{display:inline-block;animation:ldrSaute .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes ldrSaute{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
+.ldr-tap{position:fixed;z-index:9999;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0 18%,rgba(255,255,255,.5) 19% 38%,rgba(255,255,255,0) 60%);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 18px rgba(0,0,0,.35);animation:ldrTap .75s ease-out forwards}
+@keyframes ldrTap{0%{transform:scale(.35);opacity:0}25%{transform:scale(1);opacity:1}70%{transform:scale(.82);opacity:1}100%{transform:scale(1.5);opacity:0}}
+</style>
+</head>
+<body>
+<div class="exemple"><b>Exemple Agence LDR</b> · boulangerie fictive<span class="sep"> · </span><span class="patron">Côté patron : les commandes de demain, connues avant d'allumer le four.</span></div>
+
+<header class="tete">
+  <a class="logo" id="logo" href="#">Pain &amp; Ficelle<small>BOULANGERIE · N°12</small></a>
+  <nav class="nav"><a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#avis">Avis</a><a href="#trouver">Nous trouver</a></nav>
+  <button class="menu-btn" id="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+</header>
+
+<section class="haut">
+  <div class="titre"><h1>Commandé ce soir, <span>emballé demain</span> à&nbsp;7&nbsp;h.</h1>
+    <p class="sous">Choisissez ce soir, en trente secondes. Votre sac vous attend au comptoir, sans faire la queue.</p><div class="mot" id="mot"><b>LE MOT DU BOULANGER</b><span></span></div></div>
+  <div class="scene">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/sacs-tel.webp">
+      <img src="img/sacs-pc.webp" alt="Pain aux graines, boule de campagne et baguette dans leur sac kraft" fetchpriority="high" loading="lazy">
+    </picture>
+    
+    <button class="sachet" style="--r:-4deg" data-pc="40%,76%" data-tel="31%,64%" data-nom="Boule de campagne" data-prix="4.50" data-stock="4"><b>Campagne</b><i>+</i><span class="stock"></span></button>
+    <button class="sachet" style="--r:3deg" data-pc="86%,64%" data-tel="70%,36%" data-nom="Baguette tradition" data-prix="1.30" data-stock="23"><b>Tradition</b><i>+</i><span class="stock"></span></button>
+  </div>
+
+  <div class="ticket" id="commander" aria-live="polite">
+    <div class="ticket-haut"><div class="sceau">P&amp;F</div><b>PAIN &amp; FICELLE</b><div>12 rue de la Ficelle · Retrait n° <span id="num">047</span></div><div>Payé sur place, au comptoir</div></div>
+    <div class="lignes" id="lignes"><div class="vide">Touchez une étiquette pour l'ajouter</div></div>
+    <button class="vider" id="vider">Vider le ticket</button><div class="total"><span>TOTAL</span><span id="total">0,00 €</span></div>
+    <div class="creneaux" id="creneaux"><button class="creneau choisi">7 h</button><button class="creneau">8 h</button><button class="creneau">9 h</button><button class="creneau">12 h</button><button class="creneau">17 h</button></div>
+    <div class="ferme-cmd">Commandes fermées pour demain. À très vite au comptoir !</div><button class="valider" id="valider">Valider pour 7 h demain</button>
+    <div class="fait"><b>C'est noté, n° 047 ✓</b><span id="fait-h">Prêt demain à 7 h, au comptoir.</span></div>
+  </div>
+
+  <a class="repere" href="#trouver" aria-label="Horaires et adresse"><span class="ouvert">● Ouvert</span><span>6 h 30 – 19 h 30</span><span class="adr">12 rue de la Ficelle ›</span></a>
+</section>
+
+
+<section class="bloc" id="carte"><div class="bloc-in">
+  <div class="bloc-tete"><div><h2>La carte <span>de demain</span></h2><svg class="craie-trait" viewBox="0 0 84 10"><path d="M2 6c14-4 30-5 44-2s26 2 36-2" fill="none" stroke="#e0a526" stroke-width="3" stroke-linecap="round"/></svg></div><p>Stock mis à jour par le boulanger, chaque soir</p></div>
+  <div class="onglets" role="tablist">
+    <button class="onglet actif" data-f="tout">Tout</button><button class="onglet" data-f="pains">Pains</button><button class="onglet" data-f="viennoiseries">Viennoiseries</button><button class="onglet" data-f="patisseries">Pâtisseries</button><button class="onglet" data-f="snacking">Snacking</button>
+  </div>
+  <div class="grille"><article class="carte" data-cat="pains"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-cereales.webp" alt="Baguette tradition" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:-2deg" data-nom="Baguette tradition" data-prix="1.30" data-stock="23"><b>Baguette tradition</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Farine Label Rouge, pétrie à la main.</p></article><article class="carte" data-cat="pains"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-campagne.webp" alt="Boule de campagne" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:1.5deg" data-nom="Boule de campagne" data-prix="4.50" data-stock="4"><b>Boule de campagne</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Levain naturel, croûte épaisse, 800 g.</p></article><article class="carte" data-cat="pains"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-seigle.webp" alt="Pain de seigle" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:-1deg" data-nom="Pain de seigle" data-prix="3.80" data-stock="6"><b>Pain de seigle</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Dense, légèrement acidulé. Tranché sur demande.</p></article><article class="carte" data-cat="viennoiseries"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-croissants2.webp" alt="Croissant au beurre" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:2deg" data-nom="Croissant au beurre" data-prix="1.10" data-stock="18"><b>Croissant au beurre</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Beurre AOP Charentes-Poitou.</p></article><article class="carte" data-cat="viennoiseries"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-painchoc.webp" alt="Pain au chocolat" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:-1.5deg" data-nom="Pain au chocolat" data-prix="1.25" data-stock="3"><b>Pain au chocolat</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Deux barres de chocolat noir.</p></article><article class="carte" data-cat="patisseries"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-eclair.webp" alt="Éclair au chocolat" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:1deg" data-nom="Éclair au chocolat" data-prix="2.90" data-stock="7"><b>Éclair au chocolat</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Crème pâtissière au cacao.</p></article><article class="carte" data-cat="patisseries"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-tartelette.webp" alt="Tartelette aux fruits" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:-2deg" data-nom="Tartelette aux fruits" data-prix="3.60" data-stock="5"><b>Tartelette aux fruits</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Fruits de saison, crème vanille.</p></article><article class="carte" data-cat="snacking"><div class="photo"><span class="loupe"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><img loading="lazy" src="img/p-jambon.webp" alt="Jambon-beurre" width="1200" height="900"></div>
+<button class="etiq produit" style="--r:1.5deg" data-nom="Jambon-beurre" data-prix="4.20" data-stock="9"><b>Jambon-beurre</b><span class="prix"></span><span class="stock"></span><i>+</i></button>
+<div class="dans" hidden><span>Dans le ticket</span><div class="st"><button class="m" aria-label="Retirer un">−</button><b>0</b><button class="p" aria-label="Ajouter un">+</button></div></div><p class="desc">Sur tradition, jambon à l'os.</p></article></div>
+</div></section>
+
+<section class="bloc" id="avis"><div class="bloc-in">
+  <div class="bloc-tete"><div><h2>Ils <span>reviennent</span></h2><svg class="craie-trait" viewBox="0 0 84 10"><path d="M2 6c14-4 30-5 44-2s26 2 36-2" fill="none" stroke="#e0a526" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+  <div class="avis-note"><big>4,8</big><div><span class="etoiles">★★★★★</span><small>Note Google du commerce</small></div></div>
+  <div class="avis-liste">
+    <article class="avi" style="--r:-1deg"><span class="etoiles">★★★★★</span><p>« Je commande le soir dans mon lit, je passe à 7 h, le sac est prêt. Plus jamais la queue du samedi. »</p><footer><span>Camille</span><span>il y a 2 semaines</span></footer></article>
+    <article class="avi" style="--r:1deg"><span class="etoiles">★★★★★</span><p>« La boule de campagne part vite : au moins je vois combien il en reste avant de me déplacer. »</p><footer><span>Marc</span><span>il y a 1 mois</span></footer></article>
+    <article class="avi" style="--r:-.5deg"><span class="etoiles">★★★★☆</span><p>« Les croissants sont toujours chauds à l'ouverture. Le jambon-beurre du midi, une valeur sûre. »</p><footer><span>Inès</span><span>il y a 1 mois</span></footer></article>
+  </div>
+  <p class="mention">Avis d'exemple · sur votre site, ce sont vos vrais avis Google qui s'affichent.</p>
+</div></section>
+
+<section class="bloc" id="trouver"><div class="bloc-in">
+  <div class="bloc-tete"><div><h2>Nous <span>trouver</span></h2><svg class="craie-trait" viewBox="0 0 84 10"><path d="M2 6c14-4 30-5 44-2s26 2 36-2" fill="none" stroke="#e0a526" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+  <div class="trouver">
+    <div class="plan" aria-label="Plan du quartier">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <defs><filter id="craie"><feTurbulence baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+        <rect width="400" height="300" fill="#2b3034"/>
+        <g filter="url(#craie)" fill="none" stroke="#e9e5dc" stroke-linecap="round" opacity=".85">
+          <path d="M-10 190 C80 182 170 196 260 186 S380 178 410 182" stroke-width="16" opacity=".22"/>
+          <path d="M-10 190 C80 182 170 196 260 186 S380 178 410 182" stroke-width="2"/>
+          <path d="M150 -10 C156 80 146 160 152 310" stroke-width="12" opacity=".2"/>
+          <path d="M150 -10 C156 80 146 160 152 310" stroke-width="2"/>
+          <path d="M335 -10 C327 90 345 200 331 310" stroke-width="2" stroke-dasharray="6 7"/>
+          <g stroke-width="1.2" opacity=".35"><rect x="20" y="96" width="110" height="60" rx="5"/><rect x="20" y="212" width="112" height="70" rx="5"/><rect x="172" y="212" width="140" height="70" rx="5"/><rect x="350" y="96" width="60" height="70" rx="5"/><rect x="350" y="212" width="60" height="70" rx="5"/><rect x="20" y="10" width="110" height="44" rx="5"/></g>
+          <path d="M-10 70 C60 76 110 64 150 70" stroke-width="2" stroke-dasharray="6 7"/>
+          <rect x="190" y="70" width="70" height="56" rx="6" stroke-width="1.6" opacity=".6"/>
+          <path d="M205 112 l12-24 12 24 M197 112h50" stroke-width="1.6" opacity=".6"/>
+        </g>
+        <g font-family="dico-mono,ui-monospace,monospace" font-size="11" fill="#cfcbc2">
+          <text x="18" y="176">RUE DE LA FICELLE</text>
+          <text x="160" y="30" transform="rotate(90 160 30)">AV. DU MOULIN</text>
+          <text x="196" y="142">Place de l'Église</text>
+          <text x="190" y="258">Parking · 2 min</text>
+        </g>
+        <g transform="translate(218 188)">
+          <circle r="30" fill="#e0a526" opacity=".2"/>
+          <circle r="18" fill="#e0a526"/>
+          <text y="3.5" text-anchor="middle" font-family="gimlet-display,Georgia,serif" font-weight="800" font-size="10" fill="#22262a">P&amp;F</text>
+        </g>
+      </svg>
+    </div>
+    <p class="adresse">12 rue de la Ficelle<small>À côté de la place de l'Église · parking gratuit à 2 min</small></p>
+    <div class="horaires" id="horaires"><h3>Horaires <span class="etat" id="etat">Ouvert</span></h3></div>
+    <div class="actions">
+      <a class="btn plein" href="https://www.google.com/maps/search/?api=1&amp;query=12%20rue%20de%20la%20Ficelle" target="_blank" rel="noopener">Itinéraire</a>
+      <a class="btn contour" href="tel:+33749232632">Appeler</a>
+    </div>
+  </div>
+</div></section>
+
+<footer class="pied"><div class="pied-in">
+  <a class="logo" href="#">Pain &amp; Ficelle<small>BOULANGERIE · N°12</small></a>
+  <div class="pied-cols">
+    <div><h4>LA MAISON</h4><p>Pain au levain, viennoiseries au beurre AOP, cuits chaque matin dans le fournil derrière le comptoir.</p></div>
+    <div><h4>COMMANDER</h4><a href="#carte">La carte de demain</a><a href="#commander">Mon ticket</a><a href="#trouver">Retrait au comptoir</a></div>
+    <div><h4>VENIR</h4><a href="#trouver">12 rue de la Ficelle</a><a href="tel:+33749232632">07 49 23 26 32</a><a href="#trouver">Du mardi au dimanche</a></div>
+    <div><h4>INFOS</h4><a href="#" data-info="Mentions légales">Mentions légales</a><a href="#" data-info="Conditions de vente">Conditions de vente</a><a href="#" data-info="Allergènes">Allergènes</a></div>
+  </div>
+  <div class="bas"><span>© Pain &amp; Ficelle · boulangerie fictive</span><span class="ldr">Site réalisé par <a href="https://www.agence-ldr.fr/" target="_blank" rel="noopener">Agence LDR</a></span></div>
+</div></footer>
+
+<button type="button" class="barre" id="barre" aria-live="polite" aria-label="Ouvrir mon ticket"><span class="sac-i"><em id="b-c">0</em></span><span class="info"><span id="b-n">0 article</span><b id="b-t">0,00 €</b></span><span class="voir">Voir mon ticket <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
+
+<dialog class="info" id="info"><h3 id="info-t"></h3><p>Sur le site d'un vrai client, cette page est rédigée avec lui et livrée avec le site. Ici, c'est un exemple de l'Agence LDR.</p><button class="btn plein" id="info-f">Fermer</button></dialog>
+
+<div class="fiche" id="fiche" role="dialog" aria-modal="true"><div class="fiche-in"><button class="fermer" id="fiche-x" aria-label="Fermer">×</button><img id="fi-img" alt=""><div class="fiche-corps">
+  <h3 id="fi-n"></h3><div class="fiche-prix"><b id="fi-p"></b><span id="fi-s"></span></div><p class="d" id="fi-d"></p>
+  <table class="tech"><tr><td>Poids</td><td id="fi-poids"></td></tr><tr><td>Ingrédients</td><td id="fi-ing"></td></tr><tr><td>Se garde</td><td id="fi-garde"></td></tr><tr><td>Allergènes</td><td><div class="allerg" id="fi-al"></div></td></tr></table>
+  <button class="btn plein" id="fi-add">Ajouter au ticket</button></div></div></div>
+
+<div id="lpbox" aria-hidden="true"><svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36" fill="none" stroke-width="6"/><circle class="fg" cx="42" cy="42" r="36" fill="none" stroke-width="6"/><path d="M34 40v-5a8 8 0 0 1 16 0v5m-19 0h22v14H31z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg><span>Espace patron</span><small>Gardez le doigt appuyé</small></div>
+
+<div class="ep" id="ep" role="dialog" aria-modal="true" aria-label="Espace patron">
+  <div class="ep-code"><div class="ep-code-in">
+    <div class="sceau2">P&amp;F</div><h3>Espace patron</h3><p>Entrez votre code</p>
+    <div class="ep-pts" id="ep-pts"><i></i><i></i><i></i><i></i></div>
+    <div class="ep-pave" id="ep-pave"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button class="txt" data-k="x">Annuler</button><button>0</button><button class="txt" data-k="r">Effacer</button></div>
+  </div></div>
+
+  <div class="ep-app">
+    <header class="ep-top">
+      <div class="ep-top-l"><div class="ep-marque"><span class="s">P&amp;F</span><div><b>Pain &amp; Ficelle</b><small id="ep-date">DEMAIN</small></div></div><button class="ep-quitter" id="ep-quitter">Retour au site</button></div>
+      <p class="ep-phrase" id="ep-phrase"></p>
+      <div class="ep-ouvert"><div><b id="ep-ouv-t">Commandes ouvertes</b><small id="ep-ouv-s">Les clients peuvent commander pour demain</small></div><button class="inter on" id="ep-ouv" aria-label="Ouvrir ou fermer les commandes"></button></div>
+    </header>
+
+    <main class="ep-corps" id="ep-corps">
+      <section class="ep-vue actif" data-v="fournee">
+        <div class="ep-chiffres"><div><b id="k-cmd">0</b><span>commandes</span></div><div><b id="k-ca">0 €</b><span>réservés</span></div><div><b id="k-pieces">0</b><span>pièces à sortir</span></div></div>
+        <h4>À préparer pour demain <small>commandé + vitrine</small></h4>
+        <div class="ep-carte" id="ep-fournee"></div>
+        <div class="ep-btns"><button class="ep-btn" id="ep-imprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimer la liste</button></div>
+      </section>
+
+      <section class="ep-vue" data-v="commandes">
+        <div class="ep-filtres" id="ep-filtres"><button class="actif" data-f="recue">À préparer<i></i></button><button data-f="prete">Prêtes<i></i></button><button data-f="retiree">Retirées<i></i></button><button data-f="tout">Toutes<i></i></button></div>
+        <div id="ep-cmds"></div>
+        <p class="ep-note">Quand vous touchez « Prête », le client le voit sur son ticket. Les commandes marquées « exemple » sont là pour la démonstration.</p>
+      </section>
+
+      <section class="ep-vue" data-v="vitrine">
+        <h4>Ce qui est en vente demain <small>modifié = en ligne tout de suite</small></h4>
+        <div class="ep-carte" id="ep-vitrine"></div>
+        <div class="ep-btns"><button class="ep-btn" id="ep-habitude">Remettre les quantités habituelles</button></div>
+      </section>
+
+      <section class="ep-vue" data-v="reglages">
+        <h4>Le mot du boulanger</h4>
+        <div class="ep-carte"><div class="ep-champ"><label for="ep-msg">Affiché en haut du site</label><textarea id="ep-msg" maxlength="120" placeholder="Ex. : Galette des rois dès le 2 janvier, réservez-la ici."></textarea><div class="aide"><span id="ep-msg-n">0</span>/120 · laissez vide pour ne rien afficher</div>
+          <div class="ep-btns" style="margin:10px 0 0"><button class="ep-btn plein" id="ep-msg-ok">Publier sur le site</button></div></div></div>
+        <h4>Heures de retrait proposées</h4>
+        <div class="ep-carte"><div class="ep-champ"><div class="ep-chips" id="ep-crens"></div><div class="aide">Touchez une heure pour la fermer (créneau complet, livraison, absence).</div></div></div>
+        <h4>Le reste du site</h4>
+        <div class="ep-carte">
+          <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>Horaires d'ouverture<small>Mardi au dimanche</small></div><a href="tel:+33749232632">Demander à l'agence</a></div>
+          <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>Nouveau produit, photos, prix<small>On le fait pour vous dans la journée</small></div><a href="tel:+33749232632">Demander à l'agence</a></div>
+          <div class="verrou"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>Couleurs, polices, mise en page<small>Gardées par l'agence pour que le site reste beau</small></div><a href="tel:+33749232632">Demander à l'agence</a></div>
+        </div>
+        <div class="ep-btns"><button class="ep-btn" id="ep-reset">Remettre la démo à zéro</button></div>
+      </section>
+    </main>
+
+    <nav class="ep-nav" id="ep-nav">
+      <button class="actif" data-v="fournee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M5 20V10a7 7 0 0 1 14 0v10M9 16h6"/></svg>Fournée</button>
+      <button data-v="commandes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Commandes<span class="pastille" id="ep-past">0</span></button>
+      <button data-v="vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16l-1 10H5zM8 10V7a4 4 0 0 1 8 0v3"/></svg>Vitrine</button>
+      <button data-v="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Réglages</button>
+    </nav>
+    <div class="ep-toast" id="ep-toast"></div>
+  </div>
+</div>
+
+<div class="tiroir" id="tiroir"><button class="fermer" id="fermer" aria-label="Fermer">×</button>
+  <a href="#carte">La carte</a><a href="#commander">Commander</a><a href="#avis">Avis</a><a href="#trouver">Nous trouver</a>
+  <a class="tel" href="tel:+33749232632">07 49 23 26 32</a></div>
+
+<script>
+const pc=matchMedia('(min-width:761px)');
+const sachets=[...document.querySelectorAll('.sachet')];
+const produits=[...document.querySelectorAll('.sachet,.produit')];
+function place(){sachets.forEach(e=>{const [x,y]=(pc.matches?e.dataset.pc:e.dataset.tel).split(',');e.style.setProperty('--x',x);e.style.setProperty('--y',y);});}
+place();pc.addEventListener('change',place);
+const eur=v=>v.toFixed(2).replace('.',',')+' €';
+/* un seul stock par produit, partagé entre l'étiquette du haut et la carte */
+const stock={};produits.forEach(e=>{if(!(e.dataset.nom in stock))stock[e.dataset.nom]=+e.dataset.stock;});
+const panier={};
+function etiquette(e){const st=stock[e.dataset.nom];const s=e.querySelector('.stock');const prix=eur(+e.dataset.prix);
+  e.classList.toggle('epuise',st<=0);
+  if(e.classList.contains('sachet')){s.className='stock'+(st>5?' ok':'');
+    s.textContent=st<=0?'Épuisé pour demain':(st<=5?'Plus que '+st+' · '+prix:prix+' · '+st+' dispo');}
+  else{e.querySelector('.prix').textContent=prix;s.className='stock'+(st>5?' ok':'');
+    s.textContent=st<=0?'Épuisé pour demain':(st<=5?'Plus que '+st:st+' dispo');}
+  e.querySelector('i').textContent=st<=0?'×':'+';}
+const tout=()=>produits.forEach(etiquette);tout();
+function rendre(){
+  const L=document.getElementById('lignes');const cles=Object.keys(panier).filter(k=>panier[k].q>0);let t=0,n=0;
+  L.innerHTML=cles.length?'':'<div class="vide">Touchez une étiquette pour l\'ajouter</div>';
+  cles.forEach(k=>{const a=panier[k];t+=a.q*a.p;n+=a.q;const d=document.createElement('div');d.className='ligne';
+    d.innerHTML=`<span><button class="moins" aria-label="Retirer">−</button>${a.q} × ${k}</span><span>${eur(a.q*a.p)}</span>`;
+    d.querySelector('.moins').onclick=()=>{a.q--;stock[k]++;tout();rendre();};L.appendChild(d);});
+  document.getElementById('total').textContent=eur(t);
+  document.getElementById('b-n').textContent=n+(n>1?' articles':' article');
+  document.getElementById('b-t').textContent=eur(t);const bc=document.getElementById('b-c');if(bc.textContent!=String(n)){bc.textContent=n;const B=document.getElementById('barre');B.classList.remove('hop');void B.offsetWidth;B.classList.add('hop');}majBarre();
+}
+produits.forEach(e=>e.addEventListener('click',()=>{const k=e.dataset.nom;if(stock[k]<=0)return;
+  document.querySelector('.ticket').classList.remove('valide');
+  panier[k]=panier[k]||{q:0,p:parseFloat(e.dataset.prix)};panier[k].q++;stock[k]--;tout();rendre();
+  const i=e.querySelector('i');i.textContent='✓';setTimeout(()=>{if(stock[k]>0)i.textContent='+'},700);}));
+let heure='7 h';
+document.querySelectorAll('.creneau').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.creneau').forEach(x=>x.classList.remove('choisi'));c.classList.add('choisi');heure=c.textContent;
+  document.getElementById('valider').textContent='Valider pour '+heure+' demain';rendre();}));
+document.getElementById('valider').addEventListener('click',()=>{
+  if(!Object.values(panier).some(a=>a.q>0)){document.getElementById('lignes').innerHTML='<div class="vide" style="color:#7a2e0e">Ajoutez d\'abord un pain</div>';return;}
+  document.getElementById('fait-h').textContent='Prêt demain à '+heure+', au comptoir.';
+  document.querySelector('.ticket').classList.add('valide');majBarre();});
+document.getElementById('barre').addEventListener('click',()=>{document.getElementById('commander').scrollIntoView({behavior:'smooth',block:'start'});});
+/* barre du ticket : visible quand le panier n'est pas vide et que le ticket est hors écran */
+let ticketVu=true;
+new IntersectionObserver(es=>{ticketVu=es[0].isIntersecting;majBarre();},{threshold:.15}).observe(document.querySelector('.ticket'));
+function majBarre(){const n=Object.values(panier).reduce((s,a)=>s+a.q,0);
+  document.getElementById('barre').classList.toggle('vue',n>0&&!ticketVu&&!document.querySelector('.ticket').classList.contains('valide'));}
+/* onglets de la carte */
+document.querySelectorAll('.onglet').forEach(o=>o.addEventListener('click',()=>{document.querySelectorAll('.onglet').forEach(x=>x.classList.remove('actif'));o.classList.add('actif');
+  const f=o.dataset.f;document.querySelectorAll('.carte').forEach(c=>c.hidden=!(f==='tout'||c.dataset.cat===f));}));
+/* horaires et ouvert / fermé en direct */
+const H=[['Lundi',null],['Mardi',[6.5,19.5]],['Mercredi',[6.5,19.5]],['Jeudi',[6.5,19.5]],['Vendredi',[6.5,19.5]],['Samedi',[6.5,19.5]],['Dimanche',[7,13]]];
+const fmt=h=>{const m=Math.round((h%1)*60);return Math.floor(h)+' h'+(m?' '+String(m).padStart(2,'0'):'');};
+const now=new Date();const auj=(now.getDay()+6)%7;const hh=now.getHours()+now.getMinutes()/60;
+const box=document.getElementById('horaires');
+H.forEach(([j,p],i)=>{const d=document.createElement('div');d.className='jour'+(i===auj?' auj':'');
+  d.innerHTML=`<span>${j}</span><span class="${p?'':'f'}">${p?fmt(p[0])+' – '+fmt(p[1]):'Fermé'}</span>`;box.appendChild(d);});
+const p=H[auj][1];const ouvert=p&&hh>=p[0]&&hh<p[1];
+const etat=document.getElementById('etat');etat.textContent=ouvert?'Ouvert':'Fermé';etat.classList.toggle('ferme',!ouvert);
+const rep=document.querySelector('.repere .ouvert');if(rep){rep.textContent=ouvert?'● Ouvert':'● Fermé';rep.style.color=ouvert?'#8fd19e':'#f0a58f';}
+/* pages d'infos */
+const dlg=document.getElementById('info');document.querySelectorAll('[data-info]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();document.getElementById('info-t').textContent=a.dataset.info;dlg.showModal();}));document.getElementById('info-f').onclick=()=>dlg.close();
+
+/* ===== C++ ===== */
+const INFOS={
+ 'Baguette tradition':['250 g','Farine de blé Label Rouge, eau, levain, sel de Guérande','2 jours dans un torchon','Gluten'],
+ 'Boule de campagne':['800 g','Farine de blé, farine de seigle, levain naturel, sel','5 jours, se congèle tranchée','Gluten'],
+ 'Pain de seigle':['500 g','Farine de seigle, levain, sel','1 semaine','Gluten'],
+ 'Croissant au beurre':['60 g','Farine, beurre AOP, sucre, œufs, levure','Le jour même, 1 min au four le lendemain','Gluten,Lait,Œufs'],
+ 'Pain au chocolat':['70 g','Farine, beurre AOP, chocolat noir 58 %, œufs','Le jour même','Gluten,Lait,Œufs,Soja'],
+ 'Éclair au chocolat':['90 g','Pâte à choux, crème pâtissière au cacao, glaçage','24 h au frais','Gluten,Lait,Œufs'],
+ 'Tartelette aux fruits':['110 g','Pâte sablée, crème vanille, fruits de saison','24 h au frais','Gluten,Lait,Œufs,Fruits à coque'],
+ 'Jambon-beurre':['230 g','Baguette tradition, jambon à l\'os, beurre doux','À manger dans la journée','Gluten,Lait'],
+ 'Boule de campagne ':[]};
+let ficheNom=null;const fiche=document.getElementById('fiche');
+function majFiche(){if(!ficheNom)return;const st=stock[ficheNom];const s=document.getElementById('fi-s');
+  s.textContent=st<=0?'Épuisé pour demain':(st<=5?'Plus que '+st+' pour demain':st+' disponibles');s.className=st>5?'ok':'';
+  const b=document.getElementById('fi-add');b.textContent=st<=0?'Épuisé':'Ajouter au ticket · '+document.getElementById('fi-p').textContent;b.disabled=st<=0;b.style.opacity=st<=0?.5:1;}
+document.querySelectorAll('.carte .desc').forEach(d=>d.addEventListener('click',()=>d.closest('.carte').querySelector('.photo').click()));
+document.querySelector('.plan').addEventListener('click',()=>document.querySelector('#trouver a.btn.plein').click());
+document.querySelectorAll('.carte .photo').forEach(ph=>ph.addEventListener('click',()=>{const c=ph.closest('.carte');const e=c.querySelector('.produit');const n=e.dataset.nom;const I=INFOS[n];ficheNom=n;
+  document.getElementById('fi-img').src=ph.querySelector('img').src;document.getElementById('fi-img').alt=n;
+  document.getElementById('fi-n').textContent=n;document.getElementById('fi-p').textContent=eur(+e.dataset.prix);
+  document.getElementById('fi-d').textContent=c.querySelector('.desc').textContent;
+  document.getElementById('fi-poids').textContent=I[0];document.getElementById('fi-ing').textContent=I[1];document.getElementById('fi-garde').textContent=I[2];
+  document.getElementById('fi-al').innerHTML=I[3].split(',').map(a=>`<span>${a}</span>`).join('');majFiche();fiche.classList.add('ouvert');}));
+document.getElementById('fiche-x').onclick=()=>fiche.classList.remove('ouvert');
+fiche.addEventListener('click',e=>{if(e.target===fiche)fiche.classList.remove('ouvert');});
+document.getElementById('fi-add').onclick=()=>{const e=document.querySelector(`.produit[data-nom="${ficheNom}"]`);e.click();majFiche();};
+
+/* ===== Données (démo : gardées sur l'appareil ; chez un client : serveur commun) ===== */
+const CLE='ldr-accueil-demo-1';
+const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))||{}}catch(e){return{}}};
+const ecrire=o=>localStorage.setItem(CLE,JSON.stringify(o));
+const HAB={};Object.keys(stock).forEach(k=>HAB[k]=stock[k]);
+const CRENS=['7 h','8 h','9 h','12 h','17 h'];
+const PRIX={};produits.forEach(e=>PRIX[e.dataset.nom]=+e.dataset.prix);
+const IMG={};document.querySelectorAll('.carte').forEach(c=>IMG[c.querySelector('.produit').dataset.nom]=c.querySelector('img').src);
+function exemples(){const L=[['Camille','7 h',{'Baguette tradition':2,'Croissant au beurre':4}],['Marc','7 h',{'Boule de campagne':1,'Pain au chocolat':2}],['Inès','7 h',{'Baguette tradition':1}],['Hugo','8 h',{'Pain de seigle':1,'Baguette tradition':2}],['Léa','8 h',{'Croissant au beurre':6,'Pain au chocolat':4}],['Paul','9 h',{'Tartelette aux fruits':2,'Éclair au chocolat':2}],['Sarah','12 h',{'Jambon-beurre':3}],['Yanis','12 h',{'Jambon-beurre':1,'Éclair au chocolat':1}],['Claire','17 h',{'Boule de campagne':1,'Baguette tradition':1}]];
+  return L.map(([p,h,it],i)=>({n:String(38+i).padStart(3,'0'),p,h,items:it,t:Object.keys(it).reduce((s,k)=>s+it[k]*PRIX[k],0),s:i<2?'prete':'recue',ex:1}));}
+let D=lire();
+if(!D.v){D={v:1,stock:Object.assign({},stock),cmds:exemples(),msg:'',ferme:false,crens:{}};ecrire(D);}
+Object.keys(D.stock||{}).forEach(k=>{if(k in stock)stock[k]=D.stock[k];});tout();
+const sauver=()=>{D.stock=stock;ecrire(D);};
+const nbReel=()=>D.cmds.filter(c=>!c.ex).length;
+let num=47+nbReel();const numTxt=()=>String(num).padStart(3,'0');document.getElementById('num').textContent=numTxt();
+
+/* ===== Côté site ===== */
+function appliquerSite(){
+  const m=document.getElementById('mot');m.classList.toggle('vu',!!D.msg);m.querySelector('span').textContent=D.msg||'';
+  const t=document.querySelector('.ticket');t.classList.toggle('fermee',!!D.ferme);
+  document.querySelectorAll('.creneau').forEach(c=>c.classList.toggle('plein',!!D.crens[c.textContent]));
+  const libre=[...document.querySelectorAll('.creneau:not(.plein)')];
+  if(document.querySelector('.creneau.choisi.plein')&&libre[0]){libre[0].click();}
+  suivi();}
+function suivi(){const t=document.querySelector('.ticket');if(!t.classList.contains('valide')||!D.dernier)return;
+  const c=D.cmds.find(x=>x.n===D.dernier);if(!c)return;const S=document.getElementById('suivi');if(!S)return;
+  const ordre=['recue','prete','retiree'];const i=ordre.indexOf(c.s);
+  S.querySelectorAll('span').forEach((s,j)=>s.classList.toggle('ok',j<=i));
+  document.getElementById('fait-h').textContent=c.s==='prete'?'Votre sac est prêt, il vous attend au comptoir.':(c.s==='retiree'?'Merci, à bientôt !':'Prêt demain à '+c.h+', au comptoir.');}
+function videT(){document.querySelector('.ticket').classList.toggle('vide-t',!Object.values(panier).some(a=>a.q>0)&&!document.querySelector('.ticket').classList.contains('valide'));}
+
+/* enregistrement de la commande + tampon */
+document.getElementById('valider').addEventListener('click',()=>{if(!Object.values(panier).some(a=>a.q>0))return;
+  const items={};Object.keys(panier).forEach(k=>{if(panier[k].q>0)items[k]=panier[k].q;});
+  const tot=Object.values(panier).reduce((t,a)=>t+a.q*a.p,0);
+  D.cmds.push({n:numTxt(),p:window.LDR_NOM||'Vous',h:heure,items,t:tot,s:'recue'});D.dernier=numTxt();sauver();LDR_dire({ldr:'commande',n:numTxt(),p:window.LDR_NOM||'Vous',t:tot,h:heure,items:items});
+  document.querySelector('.fait').innerHTML=`<span class="tampon">RÉSERVÉ</span><b>C'est noté, n° ${numTxt()} ✓</b><span id="fait-h">Prêt demain à ${heure}, au comptoir.</span><div class="suivi" id="suivi"><span class="ok">Reçue</span><span>Prête</span><span>Retirée</span></div>`;videT();});
+
+/* lignes qui s'impriment */
+const _rendre=rendre;let avant={};
+rendre=function(){_rendre();const L=document.querySelectorAll('#lignes .ligne');const cles=Object.keys(panier).filter(k=>panier[k].q>0);
+  L.forEach((d,i)=>{const k=cles[i];if(!avant[k]||avant[k]<panier[k].q)d.classList.add('neuve');});avant={};cles.forEach(k=>avant[k]=panier[k].q);sauver();videT();};
+/* nouveau ticket après une commande validée */
+document.addEventListener('click',e=>{const t=document.querySelector('.ticket');
+  if(t.classList.contains('valide')&&e.target.closest('.sachet,.produit,#fi-add')){Object.keys(panier).forEach(k=>delete panier[k]);avant={};num++;document.getElementById('num').textContent=numTxt();}},true);
+setInterval(()=>{const n=lire();if(n.v){D=n;suivi();}},2500);
+window.addEventListener('storage',()=>{const n0=lire();if(!n0.v)return;D=n0;Object.keys(D.stock||{}).forEach(k=>{if(k in stock)stock[k]=D.stock[k];});tout();appliquerSite();});
+appliquerSite();videT();
+
+
+/* retirer depuis la carte, vider le ticket */
+function dansTicket(){document.querySelectorAll('.carte').forEach(c=>{const k=c.querySelector('.produit').dataset.nom;const q=panier[k]?panier[k].q:0;const d=c.querySelector('.dans');
+  const valide=document.querySelector('.ticket').classList.contains('valide');d.hidden=!q||valide;d.querySelector('b').textContent=q;d.querySelector('.p').disabled=stock[k]<=0;d.querySelector('.p').style.opacity=stock[k]<=0?.4:1;});}
+document.querySelectorAll('.carte .dans').forEach(d=>{const k=d.closest('.carte').querySelector('.produit').dataset.nom;
+  d.querySelector('.m').onclick=()=>{if(panier[k]&&panier[k].q>0){panier[k].q--;stock[k]++;tout();rendre();}};
+  d.querySelector('.p').onclick=()=>d.closest('.carte').querySelector('.produit').click();});
+document.getElementById('vider').onclick=()=>{Object.keys(panier).forEach(k=>{stock[k]+=panier[k].q;delete panier[k];});tout();rendre();};
+const _r2=rendre;rendre=function(){_r2();dansTicket();};
+/* ===== Appui long sur le logo (200 ms + 800 ms, annulé si le doigt bouge) ===== */
+(function(){let tm=null,t0=null,x0=0,y0=0,cur=null,fired=false;const box=document.getElementById('lpbox');
+function stop(){if(t0){clearTimeout(t0);t0=null;}if(tm){clearTimeout(tm);tm=null;}box.classList.remove('on');cur=null;}
+document.addEventListener('pointerdown',ev=>{const l=ev.target.closest&&ev.target.closest('.tete .logo');if(!l||ev.button>0)return;stop();fired=false;cur=l;x0=ev.clientX;y0=ev.clientY;
+  t0=setTimeout(()=>{t0=null;void box.offsetWidth;box.classList.add('on');tm=setTimeout(()=>{tm=null;fired=true;box.classList.remove('on');cur=null;if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}ouvrirEP();},800);},200);},true);
+document.addEventListener('pointermove',ev=>{if(cur&&(Math.abs(ev.clientX-x0)>12||Math.abs(ev.clientY-y0)>12))stop();},true);
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,stop,true));window.addEventListener('blur',stop);
+document.addEventListener('click',ev=>{const l=ev.target.closest&&ev.target.closest('.tete .logo');if(!l)return;ev.preventDefault();if(fired){ev.stopPropagation();fired=false;return;}window.scrollTo({top:0,behavior:'smooth'});},true);
+document.addEventListener('contextmenu',ev=>{if(ev.target.closest&&ev.target.closest('.logo'))ev.preventDefault();},true);})();
+
+/* ===== Espace patron ===== */
+const EP=document.getElementById('ep');let saisie='';
+const pts=()=>document.querySelectorAll('#ep-pts i').forEach((p,i)=>p.classList.toggle('on',i<saisie.length));
+function ouvrirEP(){saisie='';pts();EP.classList.remove('entre');EP.classList.add('ouvert');document.body.style.overflow='hidden';}
+function fermerEP(){EP.classList.remove('ouvert');document.body.style.overflow='';}
+document.querySelectorAll('#ep-pave button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;
+  if(k==='x'){fermerEP();return;}if(k==='r'){saisie=saisie.slice(0,-1);pts();return;}
+  if(saisie.length<4)saisie+=b.textContent;pts();
+  if(saisie.length===4){if(saisie==='1590'){setTimeout(()=>{EP.classList.add('entre');D=lire();vue('fournee');},120);}else{const P=document.getElementById('ep-pts');P.classList.add('faux');setTimeout(()=>{P.classList.remove('faux');saisie='';pts();},400);}}}));
+document.getElementById('ep-quitter').onclick=fermerEP;
+const toast=t=>{const e=document.getElementById('ep-toast');e.textContent=t;e.classList.add('vu');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('vu'),1800);};
+const eur0=v=>eur(v).replace(',00','');
+const JOURS=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],MOIS=['janv.','févr.','mars','avril','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+let vueAct='fournee',filtre='recue';
+function vue(v){vueAct=v;document.querySelectorAll('.ep-vue').forEach(x=>x.classList.toggle('actif',x.dataset.v===v));document.querySelectorAll('#ep-nav button').forEach(x=>x.classList.toggle('actif',x.dataset.v===v));document.getElementById('ep-corps').scrollTop=0;dessiner();}
+document.querySelectorAll('#ep-nav button').forEach(b=>b.onclick=()=>vue(b.dataset.v));
+function dessiner(){
+  const dm=new Date(Date.now()+864e5);document.getElementById('ep-date').textContent=('DEMAIN · '+JOURS[dm.getDay()].slice(0,3)+'. '+dm.getDate()+' '+MOIS[dm.getMonth()]).toUpperCase();
+  const actives=D.cmds.filter(c=>c.s!=='retiree');const ca=D.cmds.reduce((s,c)=>s+c.t,0);
+  const besoin={};D.cmds.forEach(c=>Object.keys(c.items).forEach(k=>besoin[k]=(besoin[k]||0)+c.items[k]));
+  const pieces=Object.values(besoin).reduce((a,b)=>a+b,0);
+  const premier=CRENS.find(h=>D.cmds.some(c=>c.h===h&&c.s==='recue'));
+  document.getElementById('ep-phrase').innerHTML=(`Demain, <span>${D.cmds.length}\u00a0commandes</span> et ${eur0(ca)} déjà réservés.`+(premier?` Premier retrait à ${premier}.`:'')).replace(/ (€|h\.)/g,'\u00a0$1');
+  document.getElementById('k-cmd').textContent=D.cmds.length;document.getElementById('k-ca').textContent=eur0(ca);document.getElementById('k-pieces').textContent=pieces;
+  const ar=D.cmds.filter(c=>c.s==='recue').length;const P=document.getElementById('ep-past');P.textContent=ar;P.style.display=ar?'grid':'none';
+  const o=document.getElementById('ep-ouv');o.classList.toggle('on',!D.ferme);document.getElementById('ep-ouv-t').textContent=D.ferme?'Commandes fermées':'Commandes ouvertes';document.getElementById('ep-ouv-s').textContent=D.ferme?'Le site affiche « fermé pour demain »':'Les clients peuvent commander pour demain';
+  /* fournée */
+  const F=document.getElementById('ep-fournee');F.innerHTML='';
+  Object.keys(stock).forEach(k=>{const cm=besoin[k]||0,vit=Math.max(0,stock[k]),tot=cm+vit;const par=CRENS.map(h=>[h,D.cmds.filter(c=>c.h===h).reduce((s,c)=>s+(c.items[k]||0),0)]).filter(x=>x[1]);
+    const d=document.createElement('div');d.className='fp';d.innerHTML=`<img src="${IMG[k]}" alt="" loading="lazy"><div><div class="n">${k}</div><div class="barre-p"><i style="width:${tot?Math.round(cm/tot*100):0}%"></i></div><div class="det">${cm} commandé${cm>1?'s':''} + ${vit} en vitrine</div>${par.length?'<div class="crs">'+par.map(x=>'<span>'+x[0]+' · '+x[1]+'</span>').join('')+'</div>':''}</div><div class="q"><b>${tot}</b><small>à sortir</small></div>`;F.appendChild(d);});
+  /* commandes */
+  const cnt={recue:0,prete:0,retiree:0,tout:D.cmds.length};D.cmds.forEach(c=>cnt[c.s]++);
+  document.querySelectorAll('#ep-filtres button').forEach(b=>{b.classList.toggle('actif',b.dataset.f===filtre);b.querySelector('i').textContent=cnt[b.dataset.f];});
+  const C=document.getElementById('ep-cmds');C.innerHTML='';const liste=D.cmds.filter(c=>filtre==='tout'||c.s===filtre);
+  if(!liste.length)C.innerHTML='<div class="ep-carte" style="padding:18px;color:#6b6a65">Rien ici pour l\'instant.</div>';
+  CRENS.forEach(h=>{const l=liste.filter(c=>c.h===h);if(!l.length)return;const g=document.createElement('div');
+    g.innerHTML=`<div class="ep-cren"><span>RETRAIT ${h.toUpperCase()}</span><span>${l.length} commande${l.length>1?'s':''}</span></div><div class="ep-liste"></div>`;const Lz=g.querySelector('.ep-liste');
+    l.forEach(c=>{const d=document.createElement('div');d.className='co '+c.s;const lab={recue:'Prête',prete:'Retirée',retiree:'Retirée ✓'}[c.s];
+      d.innerHTML=`<div class="t">N° ${c.n}<small>${c.p}</small>${c.ex?'<span class="ex">exemple</span>':''}</div><div class="m">${eur(c.t)}</div><div class="l">${Object.keys(c.items).map(k=>c.items[k]+' × '+k).join('<br>')}</div><div class="act"><button>${lab}</button></div>`;
+      d.querySelector('button').onclick=()=>{c=D.cmds.find(x=>x.n===c.n)||c;if(c.s==='recue'){c.s='prete';toast('N° '+c.n+' : le client voit « prête »');LDR_dire({ldr:'prete',n:c.n,p:c.p});}else if(c.s==='prete'){c.s='retiree';toast('N° '+c.n+' retirée');}else{c.s='recue';}ecrire(D);dessiner();suivi();};Lz.appendChild(d);});C.appendChild(g);});
+  /* vitrine */
+  const V=document.getElementById('ep-vitrine');V.innerHTML='';
+  Object.keys(stock).forEach(k=>{const st=stock[k];const d=document.createElement('div');d.className='vi';
+    d.innerHTML=`<img src="${IMG[k]}" alt="" loading="lazy"><div class="n">${k}<small class="${st<=0?'ep0':''}">${st<=0?'Épuisé sur le site':eur(PRIX[k])+' · '+(besoin[k]||0)+' commandés'}</small><button class="pill ${st<=0?'rouge':''}">${st<=0?'Remettre en vente':'Marquer épuisé'}</button></div><div class="ctl"><button aria-label="Moins">−</button><b>${st}</b><button aria-label="Plus">+</button></div>`;
+    const sw=d.querySelector('.pill'),[m,p]=d.querySelectorAll('.ctl button');
+    m.onclick=()=>{if(stock[k]>0){stock[k]--;maj();}};p.onclick=()=>{stock[k]++;maj();};sw.onclick=()=>{stock[k]=stock[k]>0?0:(HAB[k]||6);maj();toast(stock[k]>0?k+' remis en vente':k+' : épuisé sur le site');};V.appendChild(d);});
+  /* réglages */
+  const ta=document.getElementById('ep-msg');if(document.activeElement!==ta)ta.value=D.msg||'';document.getElementById('ep-msg-n').textContent=ta.value.length;
+  document.getElementById('ep-crens').innerHTML=CRENS.map(h=>`<button class="${D.crens[h]?'':'on'}">${h}</button>`).join('');
+  document.querySelectorAll('#ep-crens button').forEach(b=>b.onclick=()=>{const h=b.textContent;D.crens[h]=!D.crens[h];ecrire(D);appliquerSite();dessiner();toast(D.crens[h]?h+' fermé sur le site':h+' rouvert');});
+}
+function maj(){sauver();tout();dessiner();}
+document.querySelectorAll('#ep-filtres button').forEach(b=>b.onclick=()=>{filtre=b.dataset.f;dessiner();});
+document.getElementById('ep-ouv').onclick=()=>{D.ferme=!D.ferme;ecrire(D);appliquerSite();dessiner();toast(D.ferme?'Commandes fermées sur le site':'Commandes rouvertes');};
+document.getElementById('ep-imprimer').onclick=()=>window.print();
+document.getElementById('ep-habitude').onclick=()=>{Object.keys(HAB).forEach(k=>stock[k]=HAB[k]);maj();toast('Quantités habituelles remises');};
+document.getElementById('ep-msg').oninput=e=>document.getElementById('ep-msg-n').textContent=e.target.value.length;
+document.getElementById('ep-msg-ok').onclick=()=>{D.msg=document.getElementById('ep-msg').value.trim();ecrire(D);appliquerSite();toast(D.msg?'Message affiché sur le site':'Message retiré du site');};
+document.getElementById('ep-reset').onclick=()=>{localStorage.removeItem(CLE);location.reload();};
+
+/* menu téléphone */
+const tir=document.getElementById('tiroir');
+document.getElementById('menu').onclick=()=>tir.classList.add('ouvert');
+document.getElementById('fermer').onclick=()=>tir.classList.remove('ouvert');
+tir.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>tir.classList.remove('ouvert')));
+
+/* ===== Accueil de l'agence : modes, messages, démonstration ===== */
+function LDR_dire(m){try{if(window.parent&&window.parent!==window)window.parent.postMessage(m,'*');}catch(e){}}
+(function(){
+  const M=window.LDR_MODE||'';
+  /* l'espace patron se redessine quand une commande arrive d'un autre écran, la nouvelle est mise en avant */
+  let vus=new Set(D.cmds.map(c=>c.n));
+  function arrivee(){
+    D=lire();if(!D.v)return;
+    Object.keys(D.stock||{}).forEach(k=>{if(k in stock)stock[k]=D.stock[k];});
+    const neuves=D.cmds.filter(c=>!vus.has(c.n)).map(c=>c.n);D.cmds.forEach(c=>vus.add(c.n));
+    if(!neuves.length)return;
+    neuves.forEach(n=>recentes.set(n,Date.now()));
+    if(EP.classList.contains('entre')||M.indexOf('patron')===0){
+      dessiner();
+      const s=document.querySelector('#ep-phrase span');if(s){s.classList.remove('saute');void s.offsetWidth;s.classList.add('saute');}
+      LDR_dire({ldr:'arrivee',n:neuves[neuves.length-1]});
+    }
+  }
+  /* après chaque dessin de l'espace patron : la commande qui vient d'arriver reste mise en avant,
+     et en mode compact (téléphone de l'accueil) on ne montre qu'une vraie commande à la fois */
+  const recentes=new Map();
+  function apresDessin(){
+    const t0=Date.now();
+    document.querySelectorAll('#ep-cmds .co').forEach(d=>{const t=d.querySelector('.t');if(!t)return;
+      recentes.forEach((q,n)=>{const age=t0-q;if(age<2200&&t.textContent.indexOf('N° '+n)===0){d.classList.add('nouvelle');d.style.animationDelay=(-age)+'ms';}});});
+    if(M!=='patron-compact')return;
+    const ph=document.getElementById('ep-phrase');ph.innerHTML=ph.innerHTML.replace(/\s*Premier retrait[^<]*$/,'');
+    const C=document.getElementById('ep-cmds');let vue1=0,attente=0;
+    [...C.children].forEach(g=>{let garde=false;
+      g.querySelectorAll('.co').forEach(d=>{d.style.display='';if(d.querySelector('.ex')){d.style.display='none';return;}
+        if(!vue1){vue1=1;garde=true;}else{attente++;d.style.display='none';}});
+      g.style.display=garde?'':'none';});
+    if(!vue1){const d=C.querySelector('.co');if(d){d.style.display='';d.closest('#ep-cmds>*').style.display='';vue1=1;}}
+    let v=document.getElementById('ldr-attente');if(!v){v=document.createElement('div');v.id='ldr-attente';C.parentNode.insertBefore(v,C.nextSibling);}
+    v.className=vue1?'plus':'vide';
+    v.innerHTML=vue1?(attente?'<i></i><span><b>'+attente+'</b> autre'+(attente>1?'s':'')+' commande'+(attente>1?'s':'')+' en attente</span>':''):'<i></i>En attente de la prochaine commande';
+  }
+  const _d3=dessiner;dessiner=function(){_d3.apply(this,arguments);apresDessin();};
+  window.addEventListener('storage',e=>{if(e.key===null||e.key===CLE)arrivee();});
+  window.LDR_arrivee=arrivee;
+  /* modes patron : l'application du patron ouverte directement sur les commandes */
+  if(M.indexOf('patron')===0){EP.classList.add('ouvert','entre');filtre='recue';vue('commandes');}
+  /* mode client : la vue glisse vers le ticket dès qu'il y a un article, sans défilement à la main */
+  function cadrer(){
+    if(M!=='client')return;
+    const t=document.querySelector('.ticket');const plein=Object.values(panier).some(a=>a.q>0)||t.classList.contains('valide');
+    let y=0;
+    if(plein){const r=t.getBoundingClientRect();const bas=r.bottom+window.scrollY+34;const s=document.querySelector('.sachet').getBoundingClientRect().top+window.scrollY;
+      y=Math.max(0,Math.min(bas-window.innerHeight,s-150));}
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+  const _r3=rendre;rendre=function(){_r3();LDR_dire({ldr:'panier',n:Object.values(panier).reduce((s,a)=>s+a.q,0)});setTimeout(cadrer,60);};
+  document.getElementById('valider').addEventListener('click',()=>setTimeout(cadrer,80));
+  window.LDR_cadrer=cadrer;
+  /* la page de l'agence sait quand le visiteur prend la main */
+  document.addEventListener('pointerdown',e=>{if(e.isTrusted)LDR_dire({ldr:'main',mode:M});},true);
+  /* outils pour la démonstration : un doigt visible, puis le vrai clic */
+  window.LDR_toucher=function(el){
+    if(typeof el==='string')el=document.querySelector(el);if(!el)return false;
+    const r=el.getBoundingClientRect();const d=document.createElement('span');d.className='ldr-tap';
+    d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);
+    setTimeout(()=>{el.click();},260);setTimeout(()=>d.remove(),800);return true;
+  };
+  window.LDR_patron=function(on){if(on){EP.classList.add('ouvert','entre');D=lire();filtre='recue';vue('commandes');document.body.style.overflow='hidden';}else{EP.classList.remove('ouvert','entre');document.body.style.overflow='';}};
+  window.LDR_etat=function(){return{panier:Object.values(panier).reduce((s,a)=>s+a.q,0),valide:document.querySelector('.ticket').classList.contains('valide'),cmds:D.cmds.length,recues:D.cmds.filter(c=>c.s==='recue').map(c=>c.n),dernier:D.dernier||null};};
+  new MutationObserver(()=>LDR_dire({ldr:'cote',patron:EP.classList.contains('entre')})).observe(EP,{attributes:true,attributeFilter:['class']});
+  if(M.indexOf('patron')===0)apresDessin();
+  LDR_dire({ldr:'pret',mode:M});
+})();
+</script>
+</body>
+</html>

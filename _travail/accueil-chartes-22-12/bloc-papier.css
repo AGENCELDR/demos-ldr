@@ -1,0 +1,116 @@
+/* ============ idée « sur la feuille » : les étapes écrites sur une vraie feuille, les promesses sur le village la nuit ============
+   « § » = le bloc de l'accueil (plus fort que la charte). Téléphone d'abord. */
+§ .s2{padding-bottom:0!important}
+§ .pap{
+  position:relative; isolation:isolate; margin:0 calc(50% - 50vw) 0; padding:244px 26px 210px; color:#17130C;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 46px,#000 104px,#000 calc(100% - 90px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 46px,#000 104px,#000 calc(100% - 90px),transparent 100%);
+}
+§ .pap picture{position:absolute;inset:-110px 0 0;z-index:-2;display:block}
+§ .pap img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* la lumière de la lampe s'arrête avant la fin de la feuille */
+§ .pap::after{content:"";position:absolute;inset:auto 0 0;height:236px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,10,0),rgba(4,5,10,.16) 24%,rgba(4,5,10,.52) 48%,rgba(4,5,10,.86) 72%,#04060D 92%)}
+§ .pap ol{list-style:none;margin:0!important;padding:0!important;display:grid!important;gap:38px!important;max-width:560px}
+§ .pap li{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;gap:14px!important;align-items:start!important;padding:0!important;border:0!important}
+§ .pap li::before,§ .pap li::after{display:none!important}
+§ .pap .num{display:block;width:64px;height:90px;margin:-8px 0 0 -10px;overflow:visible;fill:#1D2C57}
+§ .pap .num mask path{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round;stroke-linejoin:round}
+§ .pap b{display:block;font:800 29px/1.02 var(--n-titre)!important;letter-spacing:-.034em!important;color:#17130C!important;text-wrap:balance}
+§ .pap p{font:400 17px/1.42 var(--n-texte)!important;color:#33291B!important;margin:9px 0 0!important;text-wrap:balance}
+§ .pap .sl{position:relative;display:inline-block;white-space:nowrap}
+§ .pap .sl svg{position:absolute;left:-2%;bottom:-.24em;width:104%;height:.36em;overflow:visible;fill:#1D2C57}
+
+/* ---------- le village ---------- */
+§ .s4{margin-top:-58px!important;overflow:visible}
+§ .s4 .vil{
+  position:absolute; inset:-18px 0 -70px; z-index:-1; display:block;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 130px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 120px,#000 calc(100% - 130px),transparent 100%);
+}
+§ .s4 .vil img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+§ .s4 .vil::after{content:"";position:absolute;inset:auto 0 0;height:300px;background:linear-gradient(180deg,rgba(4,7,18,0),rgba(4,7,18,.72) 46%,#040712 72%)}
+§ .s4 .in{padding-top:26px!important}
+§ .s4 .haut{display:block;width:82vw!important;max-width:none!important;height:auto;margin:0 0 6px calc(50% - 41vw)!important}
+§ .s4 h2.tt{font-size:36px!important;line-height:1.02!important;letter-spacing:-.04em!important}
+§ .s4 .trois{display:grid;gap:30px;margin:250px 0 0;text-align:center}
+§ .s4 .trois b{display:block;font:800 36px/1 var(--n-titre)!important;letter-spacing:-.04em!important;color:#fff!important}
+§ .s4 .trois p{font:400 16.5px/1.42 var(--n-texte)!important;color:#E2E7F0!important;margin:8px 0 0!important;text-wrap:balance}
+§ .s4 .trois{text-shadow:0 1px 16px rgba(3,7,18,.95),0 0 3px rgba(3,7,18,.7)}
+§ .s4 p.qui{margin-top:38px!important}
+
+@media(max-width:374px){
+  § .pap{padding-left:20px;padding-right:18px;padding-top:226px}
+  § .pap b{font-size:26px!important}
+  § .pap p{font-size:16px!important}
+  § .s4 h2.tt{font-size:32px!important}
+  § .s4 .trois b{font-size:33px!important}
+}
+
+/* ============ tablette debout : la photo grandit avec l'écran, le texte reste sous le stylo ============ */
+@media(min-width:600px) and (max-width:899px){
+  § .pap{padding:58vw 9vw 230px 12vw}
+  § .pap picture{inset:-32vw 0 0}
+  § .pap ol{gap:44px!important;max-width:620px}
+  § .pap li{grid-template-columns:84px minmax(0,1fr)!important}
+  § .pap .num{width:78px;height:109px}
+  § .pap b{font-size:36px!important}
+  § .pap p{font-size:19px!important}
+  § .s4 .vil img{object-position:50% 47%}
+  § .s4 .vil{background-position:50% 47%}
+  § .s4 h2.tt{font-size:46px!important}
+  § .s4 .trois b{font-size:44px!important}
+  § .s4 .trois p{font-size:18.5px!important}
+}
+
+/* ============ ordinateur ============ */
+@media(min-width:900px){
+  /* la lampe sort de la nuit, juste sous la photo de la tablette ; les trois étapes sont écrites sous le stylo */
+  § .pap{
+    box-sizing:border-box; min-height:min(60vw,1540px); margin-top:-60px; padding:0 max(40px,calc(50vw - 580px)) max(190px,14.4vw);
+    display:flex; align-items:flex-end;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 70px,#000 170px,#000 calc(100% - 100px),transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.5) 70px,#000 170px,#000 calc(100% - 100px),transparent 100%);
+  }
+  § .pap picture{inset:0}
+  § .pap img{object-position:50% 100%}
+  § .pap picture{background-position:50% 100%}
+  § .pap::after{height:max(210px,15vw)}
+  § .pap ol{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(24px,3.4vw,48px)!important;width:100%;max-width:none}
+  § .pap li{grid-template-columns:clamp(68px,5.9vw,84px) minmax(0,1fr)!important;gap:14px!important}
+  § .pap .num{width:clamp(80px,6.8vw,98px);height:auto;aspect-ratio:100/140;margin:-14px 0 0 -12px}
+  § .pap b{font-size:clamp(26px,2.4vw,34px)!important;letter-spacing:-.038em!important}
+  § .pap p{font-size:18px!important;margin-top:12px!important}
+
+  /* le ciel d'abord (l'aigle, le titre sur une ligne), puis la ligne d'horizon, le village, et les promesses sur les arbres */
+  § .s4{margin-top:-90px!important}
+  § .s4 .vil{inset:-60px 0 -70px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 150px,#000 calc(100% - 170px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 150px,#000 calc(100% - 170px),transparent 100%)}
+  § .s4 .in{max-width:none!important;padding-top:24px!important;padding-bottom:70px!important}
+  § .s4 .haut{width:clamp(250px,27.7vw,710px)!important;margin:0 auto 10px!important}
+  § .s4 h2.tt{font-size:clamp(44px,4.6vw,88px)!important;max-width:none!important}
+  § .s4 h2.tt br{display:none}
+  § .s4 .trois{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:min(86vw,max(1160px,min(80vw,1640px)));margin:31.5vw auto 0}
+  § .s4 .trois b{font-size:clamp(34px,3.2vw,56px)!important}
+  § .s4 .trois p{font-size:clamp(17px,1.25vw,22px)!important;margin-top:10px!important}
+}
+/* ============ très grand écran : la feuille, le stylo et l'écriture grandissent ensemble ============ */
+@media(min-width:1700px){
+  § .pap{padding-left:max(13vw,calc(50vw - 950px));padding-right:max(13vw,calc(50vw - 950px))}
+  § .pap li{grid-template-columns:clamp(84px,5.4vw,140px) minmax(0,1fr)!important}
+  § .pap .num{width:clamp(98px,6.2vw,160px)}
+  § .pap b{font-size:clamp(34px,2.05vw,52px)!important}
+  § .pap p{font-size:clamp(18px,1.08vw,27px)!important}
+  § .s4 h2.tt{font-size:clamp(78px,4.6vw,116px)!important}
+  § .s4 .trois{margin-top:calc(31.5vw + (100vw - 1440px)*.09)}
+  § .s4 .trois b{font-size:clamp(56px,2.6vw,66px)!important}
+  § .s4 .trois p{font-size:clamp(22px,1.1vw,28px)!important}
+}
+/* la plume écrit les chiffres quand on arrive sur la feuille ; avant, on voit déjà la trace du crayon (sans script : tout est écrit) */
+§ .pap .num .tr{opacity:.2}
+§ .pap .num mask path{stroke-dasharray:1.02;stroke-dashoffset:0}
+§ .pap .sl svg{clip-path:inset(-40% 0 -40% 0)}
+§ .pap.attend .num mask path{stroke-dashoffset:1.02}
+§ .pap.attend .sl svg{clip-path:inset(-40% 100% -40% 0)}
+§ .pap.ecrit .num mask path{transition:stroke-dashoffset .42s cubic-bezier(.45,.1,.4,1) var(--t,0s)}
+§ .pap.ecrit .num mask path + path{transition-delay:calc(var(--t,0s) + .4s);transition-duration:.5s}
+§ .pap.ecrit .sl svg{transition:clip-path .45s cubic-bezier(.4,.1,.3,1) calc(var(--t,0s) + .85s)}
+§ .pap li:nth-child(2){--t:.55s}§ .pap li:nth-child(3){--t:1.1s}
