@@ -1,0 +1,23 @@
+{
+  "id": "quai-sorbier",
+  "nom": "Le Quai Sorbier",
+  "demo": true,
+  "prefixe": "QS",
+  "modules": [
+    "reservations",
+    "carte"
+  ],
+  "origines": [
+    "https://agenceldr.github.io"
+  ],
+  "reservations": {
+    "services": [
+      "midi",
+      "soir"
+    ],
+    "tables": 20
+  },
+  "sms": {
+    "actif": false
+  }
+}
