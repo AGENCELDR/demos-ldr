@@ -15,9 +15,11 @@ html #ldr-fi .ai .lampe{left:calc(4cqw + 23.25cqw*(1 - var(--ldr-k,1)));width:ca
 #ldr-qui .aigles .choix{width:calc(320px*var(--ldr-z,1))}
 [id^="optinform"] input[type=checkbox]{width:calc(13px*var(--ldr-z,1));height:calc(13px*var(--ldr-z,1))}
 }
-/* Petites fenêtres d'ordinateur : Devis, le vide sous le menu se resserre pour que les choix tiennent ; Qui sommes-nous, le bouton et les trois photos restent entiers ; Fiche Google, le texte ne touche plus le repère */
+/* Petites fenêtres d'ordinateur : Devis, le vide sous le menu se resserre pour que les choix tiennent ; Qui sommes-nous, le bouton et les trois photos restent entiers ; Fiche Google, le texte ne touche plus le repère. Tous les ordinateurs : le bas de Qui sommes-nous, posé sur la photo du carnet, se lit */
 @media(min-width:1000px){
 html .ldr-haut:has(#ldr-devis){margin-top:calc(-1*clamp(0px,975px*var(--ldr-z,1) - 100vh,176px*var(--ldr-z,1)))}
+html #ldr-qui .pied{background:linear-gradient(rgba(4,7,15,0),rgba(4,7,15,.56) 38%,rgba(4,7,15,.56) 66%,rgba(4,7,15,0))}
+html #ldr-qui :is(.fin .signe p,.pied nav a,.pied .sig,.pied .leg){color:#F3F5FA;text-shadow:0 1px 3px rgba(4,7,15,.9),0 0 12px rgba(4,7,15,.7)}
 html #ldr-devis .ld-aigle:not(.ld-passur) img{aspect-ratio:auto;height:clamp(150px*var(--ldr-z,1),100vh - 424px*var(--ldr-z,1),231.33px*var(--ldr-z,1))}
 }
 @media(min-width:1000px) and (max-width:1200px){
